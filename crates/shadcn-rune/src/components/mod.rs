@@ -3,6 +3,7 @@
 pub mod avatar;
 pub mod badge;
 pub mod card;
+pub mod input;
 pub mod progress;
 pub mod separator;
 pub mod skeleton;
@@ -20,6 +21,7 @@ pub use card::CardDescription;
 pub use card::CardFooter;
 pub use card::CardHeader;
 pub use card::CardTitle;
+pub use input::Input;
 pub use progress::Progress;
 pub use separator::Orientation as SeparatorOrientation;
 pub use separator::Separator;
