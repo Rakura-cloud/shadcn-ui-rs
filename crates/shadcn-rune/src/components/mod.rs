@@ -17,6 +17,7 @@ pub mod separator;
 pub mod skeleton;
 pub mod spinner;
 pub mod switch;
+pub mod table;
 
 pub use aspect_ratio::AspectRatio;
 pub use avatar::Avatar;
@@ -59,3 +60,8 @@ pub use separator::Separator;
 pub use skeleton::Skeleton;
 pub use spinner::Spinner;
 pub use switch::Switch;
+pub use table::Column as TableColumn;
+pub use table::Table;
+pub use table::TableCell;
+pub use table::TableHead;
+pub use table::TableRow;
