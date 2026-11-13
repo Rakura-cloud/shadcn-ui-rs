@@ -6,6 +6,7 @@ pub mod card;
 pub mod checkbox;
 pub mod input;
 pub mod label;
+mod part;
 pub mod progress;
 pub mod separator;
 pub mod skeleton;
