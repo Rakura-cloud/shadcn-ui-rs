@@ -1,5 +1,6 @@
 //! shadcn/ui components. One file per component; see `button.rs` for the template.
 
+pub mod aspect_ratio;
 pub mod avatar;
 pub mod badge;
 pub mod card;
@@ -14,6 +15,7 @@ pub mod skeleton;
 pub mod spinner;
 pub mod switch;
 
+pub use aspect_ratio::AspectRatio;
 pub use avatar::Avatar;
 pub use avatar::AvatarFallback;
 pub use avatar::Size as AvatarSize;
