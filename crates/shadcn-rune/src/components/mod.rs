@@ -16,6 +16,7 @@ pub mod input_otp;
 pub mod item;
 pub mod kbd;
 pub mod label;
+mod overlay;
 pub mod pagination;
 mod part;
 pub mod progress;
