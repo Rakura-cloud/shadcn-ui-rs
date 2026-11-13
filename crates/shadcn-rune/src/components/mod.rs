@@ -20,6 +20,7 @@ pub mod skeleton;
 pub mod spinner;
 pub mod switch;
 pub mod table;
+pub mod textarea;
 
 pub use aspect_ratio::AspectRatio;
 pub use avatar::Avatar;
@@ -87,3 +88,4 @@ pub use table::Table;
 pub use table::TableCell;
 pub use table::TableHead;
 pub use table::TableRow;
+pub use textarea::Textarea;

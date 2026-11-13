@@ -1,0 +1,142 @@
+//! shadcn/ui `Textarea`, ported from `ref/ui/apps/v4/registry/new-york-v4/ui/textarea.tsx`.
+//!
+//! `field-sizing-content` is what Rune's multi-line text input does: it grows with its text.
+
+use rune::{El, TextEdit, Tx, text_input};
+
+use crate::theme::Theme;
+use crate::tw::{Style, merge_classes};
+
+pub const BASE_CLASSES: &str = "flex field-sizing-content min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40";
+
+type Act = Box<dyn FnOnce(El) -> El>;
+
+pub struct Textarea {
+    edit: TextEdit,
+    placeholder: String,
+    disabled: bool,
+    invalid: bool,
+    class: String,
+    acts: Vec<Act>,
+}
+
+impl Textarea {
+    pub fn new() -> Self {
+        Textarea { edit: TextEdit::new(""), placeholder: String::new(), disabled: false, invalid: false, class: String::new(), acts: Vec::new() }
+    }
+
+    pub fn value(mut self, edit: &TextEdit) -> Self {
+        self.edit = edit.clone();
+        self
+    }
+
+    pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self {
+        self.placeholder = placeholder.into();
+        self
+    }
+
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
+
+    pub fn invalid(mut self, invalid: bool) -> Self {
+        self.invalid = invalid;
+        self
+    }
+
+    pub fn class(mut self, class: impl AsRef<str>) -> Self {
+        let class = class.as_ref();
+        if !class.is_empty() {
+            if !self.class.is_empty() { self.class.push(' '); }
+            self.class.push_str(class);
+        }
+        self
+    }
+
+    pub fn on_edit<S: 'static>(mut self, f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self {
+        self.acts.push(Box::new(move |el| el.on_edit(f)));
+        self
+    }
+
+    pub fn on_change<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+        self.acts.push(Box::new(move |el| el.on_input_change(f)));
+        self
+    }
+
+    pub fn on_submit<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+        self.acts.push(Box::new(move |el| el.on_submit(f)));
+        self
+    }
+
+    pub fn classes(&self) -> String {
+        merge_classes([BASE_CLASSES, &self.class])
+    }
+
+    pub fn resolved_style(&self, theme: &Theme) -> Style {
+        let mut classes = self.classes();
+        if self.invalid {
+            classes.push_str(" border-destructive");
+        }
+        Style::parse(&classes, theme)
+    }
+
+    pub fn build(self, theme: &Theme) -> El {
+        let style = self.resolved_style(theme);
+        let text_color = style.resolved_text_color(theme);
+        let mut field = text_input(&self.edit, style.text_style())
+            .key("input")
+            .min_w(0.0)
+            .color(text_color)
+            .placeholder(self.placeholder.clone(), theme.colors.muted_foreground)
+            .caret(text_color, theme.colors.primary.alpha(0.25));
+        if self.disabled {
+            field = field.disabled(true);
+        }
+        field = style.apply(field, theme);
+        if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {
+            field = field.focus_ring(width, 0.0, color);
+        }
+        if self.disabled {
+            field = field.layer_opacity(style.disabled_opacity.unwrap_or(0.5));
+        }
+        for act in self.acts {
+            field = act(field);
+        }
+        field
+    }
+}
+
+impl Default for Textarea {
+    fn default() -> Self { Self::new() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn light() -> Theme { Theme::light() }
+
+    #[test]
+    fn base_string_starts() {
+        assert!(BASE_CLASSES.starts_with("flex field-sizing-content min-h-16 w-full rounded-md border border-input"));
+    }
+
+    #[test]
+    fn builds_in_both_appearances() {
+        for theme in [Theme::light(), Theme::dark()] {
+            let _ = Textarea::new().placeholder("Email").invalid(true).build(&theme);
+            let _ = Textarea::new().disabled(true).build(&theme);
+        }
+    }
+
+    #[test]
+    fn handlers_attach() {
+        let theme = light();
+        let edit = TextEdit::new("hi");
+        let el = Textarea::new().value(&edit)
+            .on_change(|_: &mut (), _: &mut Tx| {})
+            .build(&theme);
+        let _ = el;
+    }
+}
