@@ -6,6 +6,7 @@ pub mod card;
 pub mod progress;
 pub mod separator;
 pub mod skeleton;
+pub mod switch;
 
 pub use avatar::Avatar;
 pub use avatar::AvatarFallback;
@@ -23,3 +24,4 @@ pub use progress::Progress;
 pub use separator::Orientation as SeparatorOrientation;
 pub use separator::Separator;
 pub use skeleton::Skeleton;
+pub use switch::Switch;
