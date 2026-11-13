@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = ["crates/shadcn-rune"]
+# `ref/` is the read-only upstream checkout. It is a workspace of its own and is only used as a
+# path dependency (and patch source), so keep its packages and tests out of this workspace.
+exclude = ["ref"]
+
+# Rune's published dependencies carry small patches for its renderer, window and text stack.
+# Cargo patches from a dependency's own workspace don't apply here, so an app that builds Rune
+# repeats them (see ref/rune/Cargo.toml).
+[patch.crates-io]
+wgpu-hal = { path = "ref/rune/vendor/wgpu-hal" }
+winit = { path = "ref/rune/vendor/winit" }
+parley_engine = { path = "ref/rune/vendor/parley_engine" }
+accesskit_windows = { path = "ref/rune/vendor/accesskit_windows" }
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+codegen-units = 16
+incremental = true
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+unsafe_code = "allow"
+
+[workspace.lints.clippy]
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+dbg_macro = "deny"
+disallowed_types = "deny"
+expect_used = "warn"
+todo = "warn"
+unwrap_used = "warn"
+undocumented_unsafe_blocks = "warn"
+let_underscore_must_use = "warn"
+disallowed_methods = "warn"

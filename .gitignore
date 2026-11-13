@@ -1,0 +1,16 @@
+# build output
+/target*
+# upstream checkouts (cloned separately)
+/ref
+# comparison harness: sources are tracked, installs and builds are not
+/reference/node_modules
+/reference/dist
+# generated previews
+/preview/web
+/preview/shadcn
+/preview/compare
+/preview/*.png
+# local tooling
+CLAUDE.md
+AGENTS.md
+.claude/
