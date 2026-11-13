@@ -2,6 +2,7 @@
 
 pub mod avatar;
 pub mod badge;
+pub mod card;
 pub mod progress;
 pub mod separator;
 pub mod skeleton;
@@ -11,6 +12,13 @@ pub use avatar::AvatarFallback;
 pub use avatar::Size as AvatarSize;
 pub use badge::Badge;
 pub use badge::Variant as BadgeVariant;
+pub use card::Card;
+pub use card::CardAction;
+pub use card::CardContent;
+pub use card::CardDescription;
+pub use card::CardFooter;
+pub use card::CardHeader;
+pub use card::CardTitle;
 pub use progress::Progress;
 pub use separator::Orientation as SeparatorOrientation;
 pub use separator::Separator;
