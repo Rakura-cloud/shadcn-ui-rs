@@ -3,6 +3,7 @@
 pub mod avatar;
 pub mod badge;
 pub mod card;
+pub mod checkbox;
 pub mod input;
 pub mod label;
 pub mod progress;
@@ -22,6 +23,7 @@ pub use card::CardDescription;
 pub use card::CardFooter;
 pub use card::CardHeader;
 pub use card::CardTitle;
+pub use checkbox::Checkbox;
 pub use input::Input;
 pub use label::Label;
 pub use progress::Progress;
