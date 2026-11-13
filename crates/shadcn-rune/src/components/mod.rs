@@ -21,6 +21,7 @@ pub mod spinner;
 pub mod switch;
 pub mod table;
 pub mod textarea;
+pub mod toggle;
 
 pub use aspect_ratio::AspectRatio;
 pub use avatar::Avatar;
@@ -89,3 +90,6 @@ pub use table::TableCell;
 pub use table::TableHead;
 pub use table::TableRow;
 pub use textarea::Textarea;
+pub use toggle::Size as ToggleSize;
+pub use toggle::Toggle;
+pub use toggle::Variant as ToggleVariant;
