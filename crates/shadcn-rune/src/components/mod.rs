@@ -11,6 +11,7 @@ mod part;
 pub mod progress;
 pub mod separator;
 pub mod skeleton;
+pub mod spinner;
 pub mod switch;
 
 pub use avatar::Avatar;
@@ -34,4 +35,5 @@ pub use progress::Progress;
 pub use separator::Orientation as SeparatorOrientation;
 pub use separator::Separator;
 pub use skeleton::Skeleton;
+pub use spinner::Spinner;
 pub use switch::Switch;
