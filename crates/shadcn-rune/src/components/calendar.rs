@@ -1,0 +1,379 @@
+//! shadcn/ui `Calendar` (react-day-picker), ported from `ref/ui/apps/v4/registry/new-york-v4/ui/calendar.tsx`.
+//!
+//! One month at a time, weeks starting on Sunday, outside days shown: `mode="single"` through
+//! [`Calendar::selected`] and `mode="range"` through [`Calendar::range`] (with [`Range::pick`]
+//! applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
+//! are the caller's state: Rune has no clock on every target, so `today` is passed in.
+//! Gaps: the `captionLayout="dropdown"` month and year selects, week numbers, multiple months,
+//! disabled days, and keyboard movement beyond Rune's arrow-key focus group (it does not cross
+//! months).
+
+use std::rc::Rc;
+
+use rune::{Color, Cursor, El, TextStyle, col, el, row, text};
+
+use super::button::{Button, Size, Variant};
+use crate::icons;
+use crate::theme::Theme;
+use crate::tw::{Style, merge_classes};
+
+pub const ROOT_CLASSES: &str = "w-fit bg-background p-3";
+/// `--cell-size: --spacing(8)`.
+const CELL: f32 = 32.0;
+const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WEEKDAYS: [&str; 7] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+/// A calendar day (proleptic Gregorian).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct Date {
+    pub year: i32,
+    /// 1 to 12.
+    pub month: u32,
+    /// 1 to 31.
+    pub day: u32,
+}
+
+impl Date {
+    pub fn new(year: i32, month: u32, day: u32) -> Date {
+        debug_assert!((1..=12).contains(&month) && day >= 1 && day <= days_in_month(year, month), "not a date: {year}-{month}-{day}");
+        Date { year, month, day }
+    }
+
+    /// Days since 1970-01-01 (Howard Hinnant's `days_from_civil`).
+    fn ordinal(self) -> i64 {
+        let y = i64::from(self.year) - i64::from(self.month <= 2);
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let m = i64::from(self.month);
+        let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + i64::from(self.day) - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146_097 + doe - 719_468
+    }
+
+    fn from_ordinal(z: i64) -> Date {
+        let z = z + 719_468;
+        let era = z.div_euclid(146_097);
+        let doe = z - era * 146_097;
+        let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let day = (doy - (153 * mp + 2) / 5 + 1) as u32;
+        let month = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+        let year = (yoe + era * 400 + i64::from(month <= 2)) as i32;
+        Date { year, month, day }
+    }
+
+    /// 0 for Sunday.
+    pub fn weekday(self) -> u32 {
+        (self.ordinal() + 4).rem_euclid(7) as u32
+    }
+
+    pub fn first_of_month(self) -> Date {
+        Date { day: 1, ..self }
+    }
+
+    /// The first day of the month `delta` months away.
+    pub fn add_months(self, delta: i32) -> Date {
+        let index = self.year * 12 + self.month as i32 - 1 + delta;
+        Date { year: index.div_euclid(12), month: index.rem_euclid(12) as u32 + 1, day: 1 }
+    }
+
+    fn plus_days(self, days: i64) -> Date {
+        Date::from_ordinal(self.ordinal() + days)
+    }
+}
+
+/// Rows in the month's grid: weeks are not padded to six, as in react-day-picker.
+fn week_count(month: Date) -> u32 {
+    (month.weekday() + days_in_month(month.year, month.month)).div_ceil(7)
+}
+
+pub fn days_in_month(year: i32, month: u32) -> u32 {
+    match month {
+        2 if (year % 4 == 0 && year % 100 != 0) || year % 400 == 0 => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    }
+}
+
+/// A `mode="range"` selection.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Range {
+    pub from: Option<Date>,
+    pub to: Option<Date>,
+}
+
+impl Range {
+    /// react-day-picker's `addToRange` (with its defaults): what the range becomes when `day` is pressed.
+    pub fn pick(self, day: Date) -> Range {
+        let one = Range { from: Some(day), to: Some(day) };
+        match (self.from, self.to) {
+            (None, None) | (None, Some(_)) => one,
+            (Some(from), None) if from == day => one,
+            (Some(from), None) if day < from => Range { from: Some(day), to: Some(from) },
+            (Some(from), None) => Range { from: Some(from), to: Some(day) },
+            (Some(from), Some(to)) if from == day && to == day => Range::default(),
+            (Some(_), Some(to)) if day == to || self.from == Some(day) => one,
+            (Some(from), Some(to)) if day < from => Range { from: Some(day), to: Some(to) },
+            (Some(from), Some(_)) => Range { from: Some(from), to: Some(day) },
+        }
+    }
+}
+
+enum Selection {
+    Single(Option<Date>),
+    Range(Range),
+}
+
+type Press = Rc<dyn Fn(El, Date) -> El>;
+type Nav = Rc<dyn Fn(El, Date) -> El>;
+
+pub struct Calendar {
+    month: Date,
+    today: Option<Date>,
+    selection: Selection,
+    show_outside_days: bool,
+    tab_stop: Option<Date>,
+    class: String,
+    press: Option<Press>,
+    nav: Option<Nav>,
+}
+
+impl Calendar {
+    /// Shows the month containing `month`.
+    pub fn new(month: Date) -> Calendar {
+        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None }
+    }
+
+    pub fn today(mut self, today: Date) -> Self {
+        self.today = Some(today);
+        self
+    }
+
+    /// `mode="single"`.
+    pub fn selected(mut self, selected: Option<Date>) -> Self {
+        self.tab_stop = selected;
+        self.selection = Selection::Single(selected);
+        self
+    }
+
+    /// `mode="range"`.
+    pub fn range(mut self, range: Range) -> Self {
+        self.tab_stop = range.from;
+        self.selection = Selection::Range(range);
+        self
+    }
+
+    pub fn show_outside_days(mut self, show: bool) -> Self {
+        self.show_outside_days = show;
+        self
+    }
+
+    /// Classes for the root, applied after its own (`rounded-md border shadow-sm`).
+    pub fn class(mut self, class: impl AsRef<str>) -> Self {
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
+        self
+    }
+
+    /// Called with the pressed day.
+    pub fn on_select<S: 'static>(mut self, f: impl Fn(&mut S, Date) + 'static) -> Self {
+        let f = Rc::new(f);
+        self.press = Some(Rc::new(move |el, day| {
+            let f = f.clone();
+            // ArrowUp / ArrowDown move a week, as react-day-picker does; Left / Right use the focus group.
+            el.on_press(move |s: &mut S| f(s, day)).on_key(move |_: &mut S, key, tx| {
+                let days = match key.key {
+                    rune::Key::Up => -7,
+                    rune::Key::Down => 7,
+                    _ => return false,
+                };
+                let to = day.plus_days(days);
+                tx.focus(format!("day-{}-{}-{}", to.year, to.month, to.day), true);
+                true
+            })
+        }));
+        self
+    }
+
+    /// Called with the first day of the month the previous / next button moves to.
+    pub fn on_month_change<S: 'static>(mut self, f: impl Fn(&mut S, Date) + 'static) -> Self {
+        let f = Rc::new(f);
+        self.nav = Some(Rc::new(move |el, month| {
+            let f = f.clone();
+            el.on_press(move |s: &mut S| f(s, month))
+        }));
+        self
+    }
+
+    pub fn build(self, theme: &Theme) -> El {
+        let root_style = Style::parse(&merge_classes([ROOT_CLASSES, &self.class]), theme);
+        let root = root_style.apply(col(), theme).key("calendar").role("group");
+
+        // `month_caption`: `h-8 px-8` around the centred label; `nav`: the two buttons at its ends.
+        let label = format!("{} {}", MONTHS[self.month.month as usize - 1], self.month.year);
+        let caption = row().w_full().h(CELL).items_center().justify_center().child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line());
+        let step = |delta: i32, glyph, name: &str| {
+            let button = Button::icon_only(glyph).variant(Variant::Ghost).size(Size::Icon).class("size-8 p-0").aria_label(name).build(theme);
+            match &self.nav {
+                Some(nav) => nav(button, self.month.add_months(delta)),
+                None => button,
+            }
+        };
+        let nav = row()
+            .absolute(0.0, 0.0)
+            .w_full()
+            .items_center()
+            .justify_between()
+            .child(step(-1, &icons::CHEVRON_LEFT, "Go to the Previous Month"))
+            .child(step(1, &icons::CHEVRON_RIGHT, "Go to the Next Month"));
+
+        // `weekday`: `flex-1 text-[0.8rem] font-normal text-muted-foreground` at a 1.5 line height.
+        let mut weekdays = row().w_full();
+        for name in WEEKDAYS {
+            weekdays = weekdays.child(row().w(CELL).justify_center().child(text(name).font(TextStyle::new(12.8, 400.0).lh(19.2)).color(theme.colors.muted_foreground).single_line().a11y_hidden()));
+        }
+
+        let lead = self.month.weekday();
+        let weeks = week_count(self.month);
+        let start = self.month.plus_days(-i64::from(lead));
+        let mut grid = col().role("grid").focus_group();
+        for w in 0..weeks {
+            let mut week = row().mt(8.0);
+            for d in 0..7 {
+                let day = start.plus_days(i64::from(w * 7 + d));
+                week = week.child(if day.month == self.month.month || self.show_outside_days {
+                    self.cell(theme, day, d)
+                } else {
+                    el().w(CELL).h(CELL)
+                });
+            }
+            grid = grid.child(week);
+        }
+
+        root.child(
+            // The nav comes first in the tree so Tab reaches it before the days, as in react-day-picker.
+        col().w_full().gap(16.0).child(nav).child(caption).child(col().child(weekdays).child(grid)))
+    }
+
+    fn cell(&self, theme: &Theme, day: Date, column: u32) -> El {
+        let outside = day.month != self.month.month;
+        let today = self.today == Some(day);
+        let (single, start, end, middle) = match &self.selection {
+            Selection::Single(selected) => (*selected == Some(day), false, false, false),
+            Selection::Range(r) => {
+                let (start, end) = (r.from == Some(day), r.to == Some(day) || (r.to.is_none() && r.from == Some(day)));
+                (false, start, end, matches!((r.from, r.to), (Some(a), Some(b)) if a < day && day < b))
+            }
+        };
+        let selected = single || start || end || middle;
+        let radius = theme.radius_md();
+        let c = &theme.colors;
+
+        // The `td`: `range_start` / `range_end` bands and `today`'s fill, behind the button.
+        let corners = match (start, end) {
+            (true, true) => [radius; 4],
+            (true, false) => [radius, 0.0, 0.0, radius],
+            (false, true) => [0.0, radius, radius, 0.0],
+            _ => [0.0; 4],
+        };
+        let mut td = row().w(CELL).h(CELL);
+        if start || end {
+            td = td.fill(c.accent).corners(corners);
+        } else if middle {
+            td = td.fill(c.accent);
+        } else if today {
+            td = td.fill(c.accent).radius(if selected { 0.0 } else { radius });
+        }
+
+        // The button: primary for a single day and the range's ends, accent inside the range.
+        let (fill, color, button_radius): (Option<Color>, Color, f32) = if single || start || end {
+            (Some(c.primary), c.primary_foreground, radius)
+        } else if middle {
+            (None, c.accent_foreground, 0.0)
+        } else if today {
+            (None, c.accent_foreground, radius)
+        } else if outside {
+            (None, c.muted_foreground, radius)
+        } else {
+            (None, c.foreground, radius)
+        };
+        // `[&:first-child[data-selected=true]_button]:rounded-l-md` and `last-child … rounded-r-md`.
+        let edge_corners = match (middle, column) {
+            (true, 0) => Some([radius, 0.0, 0.0, radius]),
+            (true, 6) => Some([0.0, radius, radius, 0.0]),
+            _ => None,
+        };
+        let mut button = row().key(format!("day-{}-{}-{}", day.year, day.month, day.day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(Cursor::Pointer).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
+        if let Some(corners) = edge_corners {
+            button = button.corners(corners);
+        }
+        match fill {
+            Some(fill) => button = button.fill(fill),
+            None if !middle => button = button.hover(if theme.dark { super::button::composite(c.accent.alpha(0.5), c.background) } else { c.accent }),
+            None => {}
+        }
+        button = button.child(text(day.day.to_string()).font(TextStyle::new(14.0, 400.0).lh(14.0)).color(color).single_line().a11y_hidden());
+        if let Some(press) = &self.press {
+            button = press(button, day);
+        }
+        td.child(button)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dates_round_trip_and_know_their_weekday() {
+        let d = Date::new(2026, 11, 1);
+        assert_eq!(d.weekday(), 0, "2026-11-01 is a Sunday");
+        assert_eq!(Date::new(1970, 1, 1).weekday(), 4);
+        assert_eq!(Date::new(2024, 2, 29).weekday(), 4);
+        for z in [-800_000, -1, 0, 1, 20_000, 60_000] {
+            assert_eq!(Date::from_ordinal(z).ordinal(), z);
+        }
+        assert_eq!(d.plus_days(30), Date::new(2026, 12, 1));
+        assert_eq!(days_in_month(2100, 2), 28);
+        assert_eq!(days_in_month(2000, 2), 29);
+    }
+
+    #[test]
+    fn months_step_across_years() {
+        assert_eq!(Date::new(2026, 12, 9).add_months(1), Date::new(2027, 1, 1));
+        assert_eq!(Date::new(2026, 1, 9).add_months(-1), Date::new(2025, 12, 1));
+        assert_eq!(Date::new(2026, 11, 9).add_months(-23), Date::new(2024, 12, 1));
+    }
+
+    #[test]
+    fn range_picks_follow_react_day_picker() {
+        let (a, b, c) = (Date::new(2026, 11, 10), Date::new(2026, 11, 17), Date::new(2026, 11, 12));
+        let one = |d| Range { from: Some(d), to: Some(d) };
+        assert_eq!(Range::default().pick(a), one(a), "an empty range takes the day as both ends");
+        let full = Range { from: Some(a), to: Some(b) };
+        assert_eq!(full.pick(c), Range { from: Some(a), to: Some(c) });
+        assert_eq!(full.pick(a), one(a));
+        assert_eq!(full.pick(b), one(b));
+        assert_eq!(one(a).pick(a), Range::default());
+        assert_eq!(one(a).pick(b), full);
+        assert_eq!(one(b).pick(a), full);
+        assert_eq!(full.pick(Date::new(2026, 11, 3)), Range { from: Some(Date::new(2026, 11, 3)), to: Some(b) });
+    }
+
+    #[test]
+    fn weeks_are_not_padded() {
+        assert_eq!(week_count(Date::new(2026, 11, 1)), 5);
+        assert_eq!(week_count(Date::new(2026, 2, 1)), 4);
+        assert_eq!(week_count(Date::new(2027, 1, 1)), 6);
+    }
+
+    #[test]
+    fn builds_every_mode_in_both_appearances() {
+        for theme in [Theme::light(), Theme::dark()] {
+            let month = Date::new(2026, 11, 14);
+            let _ = Calendar::new(month).today(month).selected(Some(month)).build(&theme);
+            let _ = Calendar::new(month).range(Range { from: Some(month), to: Some(month.plus_days(3)) }).show_outside_days(false).build(&theme);
+        }
+    }
+}
