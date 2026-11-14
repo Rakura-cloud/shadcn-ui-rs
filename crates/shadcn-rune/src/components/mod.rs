@@ -36,6 +36,7 @@ pub mod switch;
 pub mod table;
 pub mod textarea;
 pub mod toggle;
+pub mod toggle_group;
 
 pub use alert::Alert;
 pub use alert::AlertDescription;
@@ -163,3 +164,4 @@ pub use textarea::Textarea;
 pub use toggle::Size as ToggleSize;
 pub use toggle::Toggle;
 pub use toggle::Variant as ToggleVariant;
+pub use toggle_group::ToggleGroup;
