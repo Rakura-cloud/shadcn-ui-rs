@@ -1,0 +1,157 @@
+//! shadcn/ui `Slider` (horizontal, single value).
+
+use rune::{Color, Drag, El, Tx, el, row};
+
+use crate::theme::Theme;
+use crate::tw::{Style, merge_classes};
+
+pub const ROOT_CLASSES: &str = "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50";
+pub const TRACK_CLASSES: &str = "relative grow overflow-hidden rounded-full bg-muted h-1.5 w-full";
+pub const RANGE_CLASSES: &str = "absolute bg-primary h-full";
+pub const THUMB_CLASSES: &str = "block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm";
+
+/// A handler attached at build time, given the `(min, max, step)` the builder ended with.
+/// `(min, max, step, value)`.
+type Act = Box<dyn FnOnce(El, (f32, f32, f32, f32)) -> El>;
+
+pub fn snap_value(raw: f32, min: f32, max: f32, step: f32) -> f32 {
+    let clamped = raw.clamp(min, max);
+    if step <= 0.0 { return clamped; }
+    let steps = ((clamped - min) / step).round();
+    (min + steps * step).clamp(min, max)
+}
+
+pub fn value_from_pointer(x: f32, width: f32, min: f32, max: f32, step: f32) -> f32 {
+    if width <= 0.0 { return min; }
+    let t = (x / width).clamp(0.0, 1.0);
+    let raw = min + t * (max - min);
+    snap_value(raw, min, max, step)
+}
+
+pub struct Slider {
+    value: f32,
+    min: f32,
+    max: f32,
+    step: f32,
+    disabled: bool,
+    class: String,
+    acts: Vec<Act>,
+}
+
+impl Slider {
+    pub fn new() -> Self {
+        Slider { value: 0.0, min: 0.0, max: 100.0, step: 1.0, disabled: false, class: String::new(), acts: Vec::new() }
+    }
+
+    pub fn value(mut self, value: f32) -> Self { self.value = value; self }
+    pub fn min(mut self, min: f32) -> Self { self.min = min; self }
+    pub fn max(mut self, max: f32) -> Self { self.max = max; self }
+    pub fn step(mut self, step: f32) -> Self { self.step = step; self }
+    pub fn disabled(mut self, disabled: bool) -> Self { self.disabled = disabled; self }
+
+    pub fn class(mut self, class: impl AsRef<str>) -> Self {
+        let class = class.as_ref();
+        if !class.is_empty() {
+            if !self.class.is_empty() { self.class.push(' '); }
+            self.class.push_str(class);
+        }
+        self
+    }
+
+    pub fn on_change<S: 'static>(mut self, f: impl Fn(&mut S, f32) + 'static) -> Self {
+        let f = std::rc::Rc::new(f);
+        self.acts.push(Box::new(move |el, (min, max, step, value)| {
+            let (drag, keys, ends) = (f.clone(), f.clone(), f);
+            // Arrows move one step and Page Up/Down ten (Radix does the same); Home and End go to the ends.
+            el.on_drag(move |s: &mut S, d: &mut Drag, _tx: &mut Tx| {
+                drag(s, value_from_pointer(d.x, d.w, min, max, step));
+            })
+            .on_step(move |s: &mut S, delta, _tx: &mut Tx| keys(s, snap_value(value + delta as f32 * step, min, max, step)))
+            .on_step_limit(move |s: &mut S, to_max, _tx: &mut Tx| ends(s, if to_max { max } else { min }))
+        }));
+        self
+    }
+
+    pub fn classes(&self) -> String { merge_classes([ROOT_CLASSES, &self.class]) }
+
+    pub fn resolved_style(&self, theme: &Theme) -> Style {
+        Style::parse(&self.classes(), theme)
+    }
+
+    pub fn build(self, theme: &Theme) -> El {
+        let style = self.resolved_style(theme);
+        let fraction = if self.max > self.min {
+            ((self.value.clamp(self.min, self.max) - self.min) / (self.max - self.min)).clamp(0.0, 1.0)
+        } else { 0.0 };
+        let track_style = Style::parse(TRACK_CLASSES, theme);
+        let range_color = Style::parse(RANGE_CLASSES, theme).background.unwrap_or(theme.colors.primary);
+        let track_color = track_style.background.unwrap_or(theme.colors.muted);
+        let radius = track_style.radius.unwrap_or(9999.0);
+
+        let range = el().h_full().w_frac(fraction).fill(range_color);
+        let track = el().w_full().h_full().clip_rounded(radius).fill(track_color).child(range);
+
+        let mut root = el().key("slider");
+        root = style.apply(root, theme);
+        // shadcn's root is the 6pt track; the 16pt thumb overflows it. Keep 16pt for the hit area
+        // and pull the neighbours back in with negative margins.
+        root = root.h(16.0).mt(-5.0).mb(-5.0).items_center();
+        if self.disabled {
+            root = root.disabled(true).layer_opacity(style.disabled_opacity.unwrap_or(0.5));
+        } else {
+            root = root.focusable(true);
+        }
+        root = root.child(el().w_full().h(6.0).items_center().child(track));
+        // The thumb sits over the track: a spacer of `fraction` of the width, then the thumb pulled
+        // back by `fraction` of its own width so it stays inside the track ends, as Radix keeps it.
+        let thumb = el()
+            .key("slider-thumb")
+            .size(16.0, 16.0)
+            .radius(8.0)
+            .fill(Color::WHITE)
+            .border(1.0, theme.colors.primary)
+            .ml(-16.0 * fraction);
+        root = root.child(
+            row().w_full().h(16.0).items_center().child(el().w_frac(fraction).h(16.0)).child(thumb).absolute(0.0, 0.0),
+        );
+
+        // A disabled control takes no handlers: Rune's `disabled` leaves drag handling on.
+        if !self.disabled {
+            for act in self.acts {
+                root = act(root, (self.min, self.max, self.step, self.value));
+            }
+        }
+        root
+    }
+}
+
+impl Default for Slider {
+    fn default() -> Self { Self::new() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn snap_value_basic() {
+        assert_eq!(snap_value(0.0, 0.0, 100.0, 10.0), 0.0);
+        assert_eq!(snap_value(25.0, 0.0, 100.0, 10.0), 30.0);
+        assert_eq!(snap_value(100.0, 0.0, 100.0, 10.0), 100.0);
+    }
+
+    #[test]
+    fn value_from_pointer_clamps() {
+        assert_eq!(value_from_pointer(-10.0, 100.0, 0.0, 100.0, 1.0), 0.0);
+        assert_eq!(value_from_pointer(200.0, 100.0, 0.0, 100.0, 1.0), 100.0);
+        assert_eq!(value_from_pointer(50.0, 100.0, 0.0, 100.0, 10.0), 50.0);
+    }
+
+    #[test]
+    fn builds_in_both_appearances() {
+        for theme in [Theme::light(), Theme::dark()] {
+            let _ = Slider::new().value(50.0).build(&theme);
+            let _ = Slider::new().disabled(true).build(&theme);
+        }
+    }
+}
