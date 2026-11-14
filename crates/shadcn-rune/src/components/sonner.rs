@@ -1,0 +1,183 @@
+//! shadcn/ui `Sonner` (the `Toaster` over the sonner library), ported from
+//! `ref/ui/apps/v4/registry/new-york-v4/ui/sonner.tsx` and sonner's own styles.
+//!
+//! The list of toasts is the caller's state: push a [`Toast`] to show one, drop it (from
+//! [`Toast::on_action`] or its own timer) to hide it. [`Toaster::build`] pushes the stack into
+//! `layer`, bottom right, newest last, like `<Toaster expand />`: sonner's default stack (older
+//! toasts peeking behind the newest, expanding on hover) is not drawn, and there is no swipe to
+//! dismiss, pause on hover or enter animation. The 4 s timeout is the caller's (a deadline on its
+//! toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
+//! 13 px in the app's font (sonner uses the system's).
+
+use std::rc::Rc;
+
+use rune::{Color, Cursor, El, Icon, LoopSpec, TextStyle, col, icon, row, text};
+
+use crate::icons;
+use crate::theme::Theme;
+
+/// `--width: 356px`, `--offset: 24px`, the gap between expanded toasts, `visibleToasts`.
+const WIDTH: f32 = 356.0;
+const OFFSET: f32 = 24.0;
+const GAP: f32 = 14.0;
+const VISIBLE: usize = 3;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ToastKind {
+    #[default]
+    Default,
+    Success,
+    Info,
+    Warning,
+    Error,
+    Loading,
+}
+
+impl ToastKind {
+    fn icon(self) -> Option<&'static Icon> {
+        match self {
+            ToastKind::Default => None,
+            ToastKind::Success => Some(&icons::CIRCLE_CHECK),
+            ToastKind::Info => Some(&icons::INFO),
+            ToastKind::Warning => Some(&icons::TRIANGLE_ALERT),
+            ToastKind::Error => Some(&icons::OCTAGON_X),
+            ToastKind::Loading => Some(&icons::LOADER_CIRCLE),
+        }
+    }
+}
+
+type Action = Rc<dyn Fn(El) -> El>;
+
+pub struct Toast {
+    key: String,
+    title: String,
+    description: Option<String>,
+    kind: ToastKind,
+    action: Option<(String, Action)>,
+}
+
+impl Toast {
+    pub fn new(key: impl Into<String>, title: impl Into<String>) -> Toast {
+        Toast { key: key.into(), title: title.into(), description: None, kind: ToastKind::Default, action: None }
+    }
+
+    pub fn description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+
+    /// `toast.success(…)` and the other types.
+    pub fn kind(mut self, kind: ToastKind) -> Self {
+        self.kind = kind;
+        self
+    }
+
+    /// `action: { label, onClick }`.
+    pub fn on_action<S: 'static>(mut self, label: impl Into<String>, f: impl Fn(&mut S) + 'static) -> Self {
+        let f = Rc::new(f);
+        self.action = Some((label.into(), Rc::new(move |el| {
+            let f = f.clone();
+            el.on_press(move |s: &mut S| f(s))
+        })));
+        self
+    }
+}
+
+pub struct Toaster {
+    toasts: Vec<Toast>,
+}
+
+impl Toaster {
+    pub fn new() -> Toaster {
+        Toaster { toasts: Vec::new() }
+    }
+
+    /// Oldest first; the newest sits at the bottom.
+    pub fn toasts(mut self, toasts: impl IntoIterator<Item = Toast>) -> Self {
+        self.toasts = toasts.into_iter().collect();
+        self
+    }
+
+    pub fn build(self, theme: &Theme, layer: &mut Vec<El>) {
+        if self.toasts.is_empty() {
+            return;
+        }
+        let skip = self.toasts.len().saturating_sub(VISIBLE);
+        let mut stack = col().gap(GAP).items_end();
+        for toast in self.toasts.into_iter().skip(skip) {
+            stack = stack.child(toast_el(theme, toast));
+        }
+        layer.push(row().key("toaster").absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
+    }
+}
+
+impl Default for Toaster {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+fn toast_el(theme: &Theme, toast: Toast) -> El {
+    let c = &theme.colors;
+    // `--normal-bg: var(--popover)`, `--normal-border: var(--border)`, `--border-radius: var(--radius)`.
+    let description_color = rune::color::hex(if theme.dark { "#e8e8e8" } else { "#3f3f3f" }).unwrap_or(c.muted_foreground);
+    let mut body = col().grow(1.0).gap(2.0).child(text(toast.title).font(TextStyle::new(13.0, 500.0).lh(19.5)).color(c.popover_foreground).wrap().w_full());
+    if let Some(description) = toast.description {
+        body = body.child(text(description).font(TextStyle::new(13.0, 400.0).lh(18.2)).color(description_color).wrap().w_full());
+    }
+    let mut el = row()
+        .key(toast.key)
+        .role("status")
+        .w(WIDTH)
+        .items_center()
+        .gap(6.0)
+        .padding(16.0)
+        .fill(c.popover)
+        .border(1.0, c.border)
+        .border_layout()
+        .radius(theme.radius)
+        .shadow(4.0, 12.0, Color::BLACK.alpha(0.1));
+    if let Some(glyph) = toast.kind.icon() {
+        // `margin-left: -3px` and the svg's `-1px`; `margin-right: 4px`.
+        let mut glyph = icon(glyph, 16.0).a11y_hidden().color(c.popover_foreground).ml(-4.0).mr(4.0);
+        if toast.kind == ToastKind::Loading {
+            // shadcn's `Loader2Icon animate-spin`.
+            glyph = glyph.looping(LoopSpec::rotation(1.0));
+        }
+        el = el.child(glyph);
+    }
+    el = el.child(body);
+    if let Some((label, wire)) = toast.action {
+        // `[data-button]`: `bg: normal-text`, `color: normal-bg`, 24 pt tall, `px-2`, 12 px / 500, radius 4.
+        let button = row()
+            .role("button")
+            .label(label.clone())
+            .h(24.0)
+            .px(8.0)
+            .items_center()
+            .radius(4.0)
+            .fill(c.popover_foreground)
+            .cursor(Cursor::Pointer)
+            .focusable(true)
+            .focus_ring(2.0, 0.0, Color::BLACK.alpha(0.4))
+            .child(text(label).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.popover).single_line().a11y_hidden());
+        el = el.child(wire(button));
+    }
+    el
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shows_only_the_newest_three() {
+        let theme = Theme::light();
+        let toasts = (0..5).map(|i| Toast::new(format!("t{i}"), "x")).collect::<Vec<_>>();
+        let mut layer = Vec::new();
+        Toaster::new().toasts(toasts).build(&theme, &mut layer);
+        assert_eq!(layer.len(), 1);
+        Toaster::new().build(&theme, &mut layer);
+        assert_eq!(layer.len(), 1, "no toasts, no layer");
+    }
+}
