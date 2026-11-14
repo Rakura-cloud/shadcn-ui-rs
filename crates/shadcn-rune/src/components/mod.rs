@@ -1,5 +1,6 @@
 //! shadcn/ui components. One file per component; see `button.rs` for the template.
 
+pub mod alert_dialog;
 pub mod aspect_ratio;
 pub mod avatar;
 pub mod badge;
@@ -30,6 +31,13 @@ pub mod table;
 pub mod textarea;
 pub mod toggle;
 
+pub use alert_dialog::AlertDialog;
+pub use alert_dialog::AlertDialogDescription;
+pub use alert_dialog::AlertDialogFooter;
+pub use alert_dialog::AlertDialogHeader;
+pub use alert_dialog::AlertDialogMedia;
+pub use alert_dialog::AlertDialogSize;
+pub use alert_dialog::AlertDialogTitle;
 pub use aspect_ratio::AspectRatio;
 pub use avatar::Avatar;
 pub use avatar::AvatarFallback;
