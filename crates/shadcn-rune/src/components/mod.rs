@@ -1,5 +1,6 @@
 //! shadcn/ui components. One file per component; see `button.rs` for the template.
 
+pub mod accordion;
 pub mod alert;
 pub mod alert_dialog;
 pub mod aspect_ratio;
@@ -42,6 +43,8 @@ pub mod toggle;
 pub mod toggle_group;
 pub mod tooltip;
 
+pub use accordion::Accordion;
+pub use accordion::AccordionItem;
 pub use alert::Alert;
 pub use alert::AlertDescription;
 pub use alert::AlertTitle;
