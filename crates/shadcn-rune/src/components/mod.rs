@@ -40,6 +40,7 @@ pub mod table;
 pub mod textarea;
 pub mod toggle;
 pub mod toggle_group;
+pub mod tooltip;
 
 pub use alert::Alert;
 pub use alert::AlertDescription;
@@ -176,3 +177,4 @@ pub use toggle::Size as ToggleSize;
 pub use toggle::Toggle;
 pub use toggle::Variant as ToggleVariant;
 pub use toggle_group::ToggleGroup;
+pub use tooltip::Tooltip;
