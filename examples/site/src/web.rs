@@ -1,0 +1,51 @@
+//! The address bar. Each page has a hash, `#/button`, so links, reloads and the back button work.
+//! Native builds have no address bar: every function here is a no-op there.
+
+use rune::Waker;
+
+#[cfg(target_arch = "wasm32")]
+mod imp {
+    use wasm_bindgen::prelude::*;
+
+    #[wasm_bindgen(inline_js = "
+        export function get_hash() { return location.hash; }
+        export function push_hash(h) { if (location.hash !== h) history.pushState(null, '', h); }
+        export function set_title(t) { document.title = t; }
+        export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
+    ")]
+    extern "C" {
+        pub fn get_hash() -> String;
+        pub fn push_hash(hash: &str);
+        pub fn set_title(title: &str);
+        pub fn on_hash(cb: &Closure<dyn FnMut()>);
+    }
+}
+
+/// The current `location.hash`, `None` without an address bar.
+pub fn hash() -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    return Some(imp::get_hash());
+    #[cfg(not(target_arch = "wasm32"))]
+    None
+}
+
+/// Adds a history entry for this hash.
+pub fn push(_hash: &str) {
+    #[cfg(target_arch = "wasm32")]
+    imp::push_hash(_hash);
+}
+
+pub fn title(_title: &str) {
+    #[cfg(target_arch = "wasm32")]
+    imp::set_title(_title);
+}
+
+/// Wakes the app when the back or forward button (or a typed hash) changes the address.
+pub fn listen(_wake: Waker) {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let cb = wasm_bindgen::closure::Closure::wrap(Box::new(move || _wake()) as Box<dyn FnMut()>);
+        imp::on_hash(&cb);
+        cb.forget();
+    }
+}

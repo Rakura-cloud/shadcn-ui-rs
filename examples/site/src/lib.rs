@@ -8,16 +8,17 @@
 
 use std::collections::HashSet;
 
-use rune::{AppSpec, Cx, El, ScrollSpec, Span, TextEdit, TextStyle, col, el, rich, row, rule, text};
+use rune::{AppSpec, Cx, Tx, Waker, El, ScrollSpec, Span, TextEdit, TextStyle, col, el, rich, row, rule, text};
 use shadcn_rune::components::*;
 use shadcn_rune::{Theme, icons};
 
 mod highlight;
 mod page;
 mod pages;
+mod web;
 
 use page::{Block, Page, Spans};
-use pages::PAGES;
+use pages::{PAGES, SCENES};
 
 /// The sidebar shows from this window width; narrower windows get a menu button and a sheet.
 const WIDE: f32 = 1024.0;
@@ -44,6 +45,8 @@ impl Route {
 /// The site's state, plus the fields the docs snippets' handlers write to.
 pub struct State {
     route: Route,
+    /// The address-bar hash last read or written, to tell a back-button change from our own.
+    synced: String,
     dark: Option<bool>,
     menu_open: bool,
     search_open: bool,
@@ -65,8 +68,12 @@ pub struct State {
 
 impl State {
     fn new() -> State {
+        let hash = web::hash().unwrap_or_default();
+        let route = route_of(&hash);
+        web::title(&title_of(route));
         State {
-            route: Route::Home,
+            route,
+            synced: hash,
             dark: None,
             menu_open: false,
             search_open: false,
@@ -91,9 +98,37 @@ fn find(slug: &str) -> Route {
     PAGES.iter().position(|p| p.slug == slug).map_or(Route::Home, Route::Doc)
 }
 
+/// `#/button`: the address of a page. Home is `#/`.
+fn hash_of(route: Route) -> String {
+    match route {
+        Route::Home => "#/".to_string(),
+        Route::Components => "#/components".to_string(),
+        Route::Doc(i) => format!("#/{}", PAGES[i].slug),
+    }
+}
+
+fn route_of(hash: &str) -> Route {
+    match hash.trim_start_matches('#').trim_matches('/') {
+        "" => Route::Home,
+        "components" => Route::Components,
+        slug => PAGES.iter().position(|p| p.slug == slug).map_or(Route::Home, Route::Doc),
+    }
+}
+
+fn title_of(route: Route) -> String {
+    match route {
+        Route::Home => "shadcn-rune".to_string(),
+        Route::Components => "Components - shadcn-rune".to_string(),
+        Route::Doc(i) => format!("{} - shadcn-rune", PAGES[i].title),
+    }
+}
+
 fn go(route: Route) -> impl Fn(&mut State) + Clone + 'static {
     move |s: &mut State| {
         s.route = route;
+        s.synced = hash_of(route);
+        web::push(&s.synced);
+        web::title(&title_of(route));
         s.menu_open = false;
         s.search_open = false;
     }
@@ -337,19 +372,6 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     el().key("site-root").w_full().h_full().fill(c.background).child(col().w_full().h_full().child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body)).children(layer)
 }
 
-fn scene_home(_: &mut State) {}
-fn scene_components(s: &mut State) {
-    s.route = Route::Components;
-}
-fn scene_start(s: &mut State) {
-    s.route = find("getting-started");
-}
-fn scene_button(s: &mut State) {
-    s.route = find("button");
-}
-fn scene_dialog(s: &mut State) {
-    s.route = find("dialog");
-}
 fn scene_search(s: &mut State) {
     s.search_open = true;
 }
@@ -357,11 +379,31 @@ fn scene_menu(s: &mut State) {
     s.menu_open = true;
 }
 
+fn setup(_: &mut State, wake: Waker) {
+    web::listen(wake);
+}
+
+/// Follows the back and forward buttons: the address changed under us, so show that page.
+fn poll(s: &mut State, _: f64, _: &mut Tx) -> bool {
+    let Some(hash) = web::hash() else { return false };
+    if hash == s.synced {
+        return false;
+    }
+    s.synced = hash.clone();
+    let route = route_of(&hash);
+    web::title(&title_of(route));
+    s.menu_open = false;
+    s.search_open = false;
+    std::mem::replace(&mut s.route, route) != route
+}
+
 pub fn spec() -> AppSpec<State> {
     AppSpec {
+        setup: Some(setup),
+        poll: Some(poll),
         fonts: shadcn_rune::fonts::GEIST,
         families: shadcn_rune::fonts::FAMILIES,
-        scenes: &[("home", scene_home), ("components", scene_components), ("start", scene_start), ("button", scene_button), ("dialog", scene_dialog), ("search", scene_search), ("menu", scene_menu)],
+        scenes: SCENES,
         ..AppSpec::new("shadcn-rune", (1280.0, 800.0), State::new, view)
     }
 }

@@ -326,6 +326,13 @@ g+=allmods
 g.append('pub static PAGES: &[Page] = &[')
 for slug,t,grp,b in pages: g.append(f'    Page {{ slug: {rs(slug)}, title: {rs(t)}, group: {rs(grp)}, blocks: &[\n        '+',\n        '.join(b)+',\n    ] },')
 g.append('];')
+g+=['','use crate::Route;','']
+names=[('home','Route::Home'),('components','Route::Components')]+[(sl,f'Route::Doc({i})') for i,(sl,_,_,_) in enumerate(pages)]
+for n,r in names: g.append(f'fn scene_{n.replace("-","_")}(s: &mut State) {{ s.route = {r}; }}')
+g.append('/// Every page as a headless scene: `--scene button`.')
+g.append('pub static SCENES: &[(&str, fn(&mut State))] = &[')
+g+=[f'    ({rs(n)}, scene_{n.replace("-","_")}),' for n,_ in names]
+g+=['    ("search", crate::scene_search),','    ("menu", crate::scene_menu),','];']
 os.makedirs('examples/site/src',exist_ok=True)
 open('examples/site/src/pages.rs','w').write('\n'.join(g)+'\n')
 print('site pages:',len(pages))

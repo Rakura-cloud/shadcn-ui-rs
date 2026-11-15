@@ -4307,3 +4307,125 @@ Tooltip::new("add")
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Tooltip"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: Side) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"side_offset(side_offset: f32) -> Self"####,r####"Gap between the trigger and the popup, in points."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"text(label: impl Into<String>) -> Self"####,r####"Sets text."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
     ] },
 ];
+
+use crate::Route;
+
+fn scene_home(s: &mut State) { s.route = Route::Home; }
+fn scene_components(s: &mut State) { s.route = Route::Components; }
+fn scene_getting_started(s: &mut State) { s.route = Route::Doc(0); }
+fn scene_accordion(s: &mut State) { s.route = Route::Doc(1); }
+fn scene_alert(s: &mut State) { s.route = Route::Doc(2); }
+fn scene_alert_dialog(s: &mut State) { s.route = Route::Doc(3); }
+fn scene_aspect_ratio(s: &mut State) { s.route = Route::Doc(4); }
+fn scene_avatar(s: &mut State) { s.route = Route::Doc(5); }
+fn scene_badge(s: &mut State) { s.route = Route::Doc(6); }
+fn scene_breadcrumb(s: &mut State) { s.route = Route::Doc(7); }
+fn scene_button(s: &mut State) { s.route = Route::Doc(8); }
+fn scene_button_group(s: &mut State) { s.route = Route::Doc(9); }
+fn scene_calendar(s: &mut State) { s.route = Route::Doc(10); }
+fn scene_card(s: &mut State) { s.route = Route::Doc(11); }
+fn scene_carousel(s: &mut State) { s.route = Route::Doc(12); }
+fn scene_chart(s: &mut State) { s.route = Route::Doc(13); }
+fn scene_checkbox(s: &mut State) { s.route = Route::Doc(14); }
+fn scene_collapsible(s: &mut State) { s.route = Route::Doc(15); }
+fn scene_combobox(s: &mut State) { s.route = Route::Doc(16); }
+fn scene_command(s: &mut State) { s.route = Route::Doc(17); }
+fn scene_context_menu(s: &mut State) { s.route = Route::Doc(18); }
+fn scene_dialog(s: &mut State) { s.route = Route::Doc(19); }
+fn scene_drawer(s: &mut State) { s.route = Route::Doc(20); }
+fn scene_dropdown_menu(s: &mut State) { s.route = Route::Doc(21); }
+fn scene_empty(s: &mut State) { s.route = Route::Doc(22); }
+fn scene_field(s: &mut State) { s.route = Route::Doc(23); }
+fn scene_hover_card(s: &mut State) { s.route = Route::Doc(24); }
+fn scene_input(s: &mut State) { s.route = Route::Doc(25); }
+fn scene_input_group(s: &mut State) { s.route = Route::Doc(26); }
+fn scene_input_otp(s: &mut State) { s.route = Route::Doc(27); }
+fn scene_item(s: &mut State) { s.route = Route::Doc(28); }
+fn scene_kbd(s: &mut State) { s.route = Route::Doc(29); }
+fn scene_label(s: &mut State) { s.route = Route::Doc(30); }
+fn scene_menu(s: &mut State) { s.route = Route::Doc(31); }
+fn scene_menubar(s: &mut State) { s.route = Route::Doc(32); }
+fn scene_navigation_menu(s: &mut State) { s.route = Route::Doc(33); }
+fn scene_pagination(s: &mut State) { s.route = Route::Doc(34); }
+fn scene_popover(s: &mut State) { s.route = Route::Doc(35); }
+fn scene_progress(s: &mut State) { s.route = Route::Doc(36); }
+fn scene_radio_group(s: &mut State) { s.route = Route::Doc(37); }
+fn scene_resizable(s: &mut State) { s.route = Route::Doc(38); }
+fn scene_scroll_area(s: &mut State) { s.route = Route::Doc(39); }
+fn scene_select(s: &mut State) { s.route = Route::Doc(40); }
+fn scene_separator(s: &mut State) { s.route = Route::Doc(41); }
+fn scene_sheet(s: &mut State) { s.route = Route::Doc(42); }
+fn scene_sidebar(s: &mut State) { s.route = Route::Doc(43); }
+fn scene_skeleton(s: &mut State) { s.route = Route::Doc(44); }
+fn scene_slider(s: &mut State) { s.route = Route::Doc(45); }
+fn scene_sonner(s: &mut State) { s.route = Route::Doc(46); }
+fn scene_spinner(s: &mut State) { s.route = Route::Doc(47); }
+fn scene_switch(s: &mut State) { s.route = Route::Doc(48); }
+fn scene_table(s: &mut State) { s.route = Route::Doc(49); }
+fn scene_tabs(s: &mut State) { s.route = Route::Doc(50); }
+fn scene_textarea(s: &mut State) { s.route = Route::Doc(51); }
+fn scene_toggle(s: &mut State) { s.route = Route::Doc(52); }
+fn scene_toggle_group(s: &mut State) { s.route = Route::Doc(53); }
+fn scene_tooltip(s: &mut State) { s.route = Route::Doc(54); }
+/// Every page as a headless scene: `--scene button`.
+pub static SCENES: &[(&str, fn(&mut State))] = &[
+    (r####"home"####, scene_home),
+    (r####"components"####, scene_components),
+    (r####"getting-started"####, scene_getting_started),
+    (r####"accordion"####, scene_accordion),
+    (r####"alert"####, scene_alert),
+    (r####"alert-dialog"####, scene_alert_dialog),
+    (r####"aspect-ratio"####, scene_aspect_ratio),
+    (r####"avatar"####, scene_avatar),
+    (r####"badge"####, scene_badge),
+    (r####"breadcrumb"####, scene_breadcrumb),
+    (r####"button"####, scene_button),
+    (r####"button-group"####, scene_button_group),
+    (r####"calendar"####, scene_calendar),
+    (r####"card"####, scene_card),
+    (r####"carousel"####, scene_carousel),
+    (r####"chart"####, scene_chart),
+    (r####"checkbox"####, scene_checkbox),
+    (r####"collapsible"####, scene_collapsible),
+    (r####"combobox"####, scene_combobox),
+    (r####"command"####, scene_command),
+    (r####"context-menu"####, scene_context_menu),
+    (r####"dialog"####, scene_dialog),
+    (r####"drawer"####, scene_drawer),
+    (r####"dropdown-menu"####, scene_dropdown_menu),
+    (r####"empty"####, scene_empty),
+    (r####"field"####, scene_field),
+    (r####"hover-card"####, scene_hover_card),
+    (r####"input"####, scene_input),
+    (r####"input-group"####, scene_input_group),
+    (r####"input-otp"####, scene_input_otp),
+    (r####"item"####, scene_item),
+    (r####"kbd"####, scene_kbd),
+    (r####"label"####, scene_label),
+    (r####"menu"####, scene_menu),
+    (r####"menubar"####, scene_menubar),
+    (r####"navigation-menu"####, scene_navigation_menu),
+    (r####"pagination"####, scene_pagination),
+    (r####"popover"####, scene_popover),
+    (r####"progress"####, scene_progress),
+    (r####"radio-group"####, scene_radio_group),
+    (r####"resizable"####, scene_resizable),
+    (r####"scroll-area"####, scene_scroll_area),
+    (r####"select"####, scene_select),
+    (r####"separator"####, scene_separator),
+    (r####"sheet"####, scene_sheet),
+    (r####"sidebar"####, scene_sidebar),
+    (r####"skeleton"####, scene_skeleton),
+    (r####"slider"####, scene_slider),
+    (r####"sonner"####, scene_sonner),
+    (r####"spinner"####, scene_spinner),
+    (r####"switch"####, scene_switch),
+    (r####"table"####, scene_table),
+    (r####"tabs"####, scene_tabs),
+    (r####"textarea"####, scene_textarea),
+    (r####"toggle"####, scene_toggle),
+    (r####"toggle-group"####, scene_toggle_group),
+    (r####"tooltip"####, scene_tooltip),
+    ("search", crate::scene_search),
+    ("menu", crate::scene_menu),
+];
