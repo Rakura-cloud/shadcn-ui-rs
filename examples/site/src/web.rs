@@ -12,12 +12,25 @@ mod imp {
         export function push_hash(h) { if (location.hash !== h) history.pushState(null, '', h); }
         export function set_title(t) { document.title = t; }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
+        let chrome = '';
+        export function set_chrome(bg, dark) {
+            if (chrome === bg) return;
+            chrome = bg;
+            document.documentElement.style.background = bg;
+            document.body.style.background = bg;
+            let m = document.querySelector('meta[name=theme-color]');
+            if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
+            m.content = bg;
+            const cs = document.querySelector('meta[name=color-scheme]');
+            if (cs) cs.content = dark ? 'dark' : 'light';
+        }
     ")]
     extern "C" {
         pub fn get_hash() -> String;
         pub fn push_hash(hash: &str);
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
+        pub fn set_chrome(bg: &str, dark: bool);
     }
 }
 
@@ -48,4 +61,11 @@ pub fn listen(_wake: Waker) {
         imp::on_hash(&cb);
         cb.forget();
     }
+}
+
+/// Colours the browser's own bars (Safari's status bar and toolbar, the page behind the canvas) to
+/// match the theme: they follow `theme-color` and the page's background, not what the canvas draws.
+pub fn chrome(_dark: bool) {
+    #[cfg(target_arch = "wasm32")]
+    imp::set_chrome(if _dark { "#0a0a0a" } else { "#ffffff" }, _dark);
 }
