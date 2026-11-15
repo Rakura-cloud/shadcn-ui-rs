@@ -13,3 +13,6 @@ ref/rune/scripts/web-build.sh "${PACKAGE:-gallery}" "$@" --out "$out"
 # Rune's page stops at `!navigator.gpu`, which a browser hides on plain http from another machine
 # (a phone on http://<lan-ip>:8000). The app falls back to drawing on the CPU by itself, so drop the guard.
 [[ -f $out/index.html ]] && sed -i "/if (!navigator.gpu) throw/d" "$out/index.html"
+# Without WebGPU the page paints on the CPU, and a phone at 3x repaints about 9x the pixels of 1x on every
+# scroll step. Draw at no more than 2x there (a little softer, a lot cheaper).
+[[ -f $out/index.html ]] && sed -i "s|<script type=\"module\">|<script>if (!navigator.gpu \&\& window.devicePixelRatio > 2) Object.defineProperty(window, 'devicePixelRatio', { get: () => 2 });</script>\n<script type=\"module\">|" "$out/index.html"

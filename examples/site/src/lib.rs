@@ -167,7 +167,8 @@ fn header(theme: &Theme, s: &State, dark: bool, wide: bool) -> El {
         let class = if s.route == route { "text-foreground" } else { "text-foreground/70" };
         Button::new(label.to_string()).variant(Variant::Ghost).size(Size::Sm).class(class).on_press(go(route)).build(theme).href(hash_of(route))
     };
-    let mut bar = row().role("banner").w_full().h(56.0).items_center().gap(8.0).px(if wide { 24.0 } else { 12.0 });
+    // iOS Safari's back swipe starts in the left ~20 pt; a button there would catch its tap.
+    let mut bar = row().role("banner").w_full().h(56.0).items_center().gap(8.0).px(if wide { 24.0 } else { 28.0 });
     if !wide {
         bar = bar.child(Button::icon_only(&icons::MENU).variant(Variant::Ghost).size(Size::Icon).aria_label("Toggle menu").on_press(|s: &mut State| s.menu_open = true).build(theme));
     }
