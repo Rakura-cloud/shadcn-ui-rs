@@ -12,6 +12,12 @@ mod imp {
         export function push_hash(h) { if (location.hash !== h) history.pushState(null, '', h); }
         export function set_title(t) { document.title = t; }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
+        // iOS shows the keyboard only for a focus made inside the tap. The search field is focused a frame
+        // later, so the tap focuses Rune's hidden text field first and the field then keeps the focus.
+        export function focus_keyboard() {
+            const t = document.querySelector('textarea');
+            if (t) { t.inputMode = 'text'; t.focus({ preventScroll: true }); }
+        }
         let chrome = '';
         export function set_chrome(bg, dark) {
             if (chrome === bg) return;
@@ -31,6 +37,7 @@ mod imp {
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
         pub fn set_chrome(bg: &str, dark: bool);
+        pub fn focus_keyboard();
     }
 }
 
@@ -68,4 +75,11 @@ pub fn listen(_wake: Waker) {
 pub fn chrome(_dark: bool) {
     #[cfg(target_arch = "wasm32")]
     imp::set_chrome(if _dark { "#0a0a0a" } else { "#ffffff" }, _dark);
+}
+
+/// Call from a tap that is about to put a text field on screen (the search button), so a phone shows
+/// its keyboard.
+pub fn focus_keyboard() {
+    #[cfg(target_arch = "wasm32")]
+    imp::focus_keyboard();
 }

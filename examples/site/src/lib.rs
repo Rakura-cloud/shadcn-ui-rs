@@ -177,7 +177,10 @@ fn header(theme: &Theme, s: &State, dark: bool, wide: bool) -> El {
         bar = bar.child(ghost("Docs", find("getting-started"))).child(ghost("Components", Route::Components));
     }
     bar = bar.child(el().grow(1.0));
-    let open = |s: &mut State| s.search_open = true;
+    let open = |s: &mut State| {
+        s.search_open = true;
+        web::focus_keyboard();
+    };
     bar = bar.child(if wide {
         Button::new("Search documentation...").variant(Variant::Outline).icon(&icons::SEARCH).class("w-64 justify-start font-normal text-muted-foreground").on_press(open).build(theme)
     } else {
