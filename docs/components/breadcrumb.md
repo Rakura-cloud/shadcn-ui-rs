@@ -1,6 +1,6 @@
 # Breadcrumb
 
-Port of the shadcn/ui [Breadcrumb](https://ui.shadcn.com/docs/components/breadcrumb) component. Source: [`breadcrumb.rs`](../../crates/shadcn-rune/src/components/breadcrumb.rs).
+Rust port of the shadcn/ui Breadcrumb. Source: [`breadcrumb.rs`](../../crates/shadcn-rune/src/components/breadcrumb.rs).
 
 ![Breadcrumb](../screenshots/scenes/blocks.png)
 

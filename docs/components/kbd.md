@@ -1,6 +1,6 @@
 # Kbd
 
-Port of the shadcn/ui [Kbd](https://ui.shadcn.com/docs/components/kbd) component. Source: [`kbd.rs`](../../crates/shadcn-rune/src/components/kbd.rs).
+Rust port of the shadcn/ui Kbd. Source: [`kbd.rs`](../../crates/shadcn-rune/src/components/kbd.rs).
 
 ## Import
 

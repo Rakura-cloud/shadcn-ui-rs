@@ -1,6 +1,6 @@
 # Switch
 
-Port of the shadcn/ui [Switch](https://ui.shadcn.com/docs/components/switch) component. Source: [`switch.rs`](../../crates/shadcn-rune/src/components/switch.rs).
+Rust port of the shadcn/ui Switch. Source: [`switch.rs`](../../crates/shadcn-rune/src/components/switch.rs).
 
 ![Switch](../screenshots/scenes/forms.png)
 

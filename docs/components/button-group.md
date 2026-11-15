@@ -1,6 +1,6 @@
 # Button Group
 
-Port of the shadcn/ui [Button Group](https://ui.shadcn.com/docs/components/button-group) component. Source: [`button_group.rs`](../../crates/shadcn-rune/src/components/button_group.rs).
+Rust port of the shadcn/ui Button Group. Source: [`button_group.rs`](../../crates/shadcn-rune/src/components/button_group.rs).
 
 ![Button Group](../screenshots/scenes/controls.png)
 

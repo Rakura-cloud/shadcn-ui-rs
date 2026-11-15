@@ -1,6 +1,6 @@
 # Toggle
 
-Port of the shadcn/ui [Toggle](https://ui.shadcn.com/docs/components/toggle) component. Source: [`toggle.rs`](../../crates/shadcn-rune/src/components/toggle.rs).
+Rust port of the shadcn/ui Toggle. Source: [`toggle.rs`](../../crates/shadcn-rune/src/components/toggle.rs).
 
 ![Toggle](../screenshots/scenes/controls.png)
 

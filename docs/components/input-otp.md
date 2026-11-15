@@ -1,6 +1,6 @@
 # Input Otp
 
-Port of the shadcn/ui [Input Otp](https://ui.shadcn.com/docs/components/input-otp) component. Source: [`input_otp.rs`](../../crates/shadcn-rune/src/components/input_otp.rs).
+Rust port of the shadcn/ui Input Otp. Source: [`input_otp.rs`](../../crates/shadcn-rune/src/components/input_otp.rs).
 
 ![Input Otp](../screenshots/scenes/controls.png)
 

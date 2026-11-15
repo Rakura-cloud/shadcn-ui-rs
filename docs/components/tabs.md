@@ -1,6 +1,6 @@
 # Tabs
 
-Port of the shadcn/ui [Tabs](https://ui.shadcn.com/docs/components/tabs) component. Source: [`tabs.rs`](../../crates/shadcn-rune/src/components/tabs.rs).
+Rust port of the shadcn/ui Tabs. Source: [`tabs.rs`](../../crates/shadcn-rune/src/components/tabs.rs).
 
 ![Tabs](../screenshots/scenes/layout.png)
 

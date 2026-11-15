@@ -1,6 +1,6 @@
 # Input
 
-Port of the shadcn/ui [Input](https://ui.shadcn.com/docs/components/input) component. Source: [`input.rs`](../../crates/shadcn-rune/src/components/input.rs).
+Rust port of the shadcn/ui Input. Source: [`input.rs`](../../crates/shadcn-rune/src/components/input.rs).
 
 ![Input](../screenshots/scenes/controls.png)
 

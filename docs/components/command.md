@@ -1,6 +1,6 @@
 # Command
 
-Port of the shadcn/ui [Command](https://ui.shadcn.com/docs/components/command) component. Source: [`command.rs`](../../crates/shadcn-rune/src/components/command.rs).
+Rust port of the shadcn/ui Command. Source: [`command.rs`](../../crates/shadcn-rune/src/components/command.rs).
 
 ![Command](../screenshots/scenes/command.png)
 

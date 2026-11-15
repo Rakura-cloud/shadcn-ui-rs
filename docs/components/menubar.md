@@ -1,6 +1,6 @@
 # Menubar
 
-Port of the shadcn/ui [Menubar](https://ui.shadcn.com/docs/components/menubar) component. Source: [`menubar.rs`](../../crates/shadcn-rune/src/components/menubar.rs).
+Rust port of the shadcn/ui Menubar. Source: [`menubar.rs`](../../crates/shadcn-rune/src/components/menubar.rs).
 
 ![Menubar](../screenshots/scenes/menubar.png)
 

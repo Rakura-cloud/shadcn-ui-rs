@@ -1,6 +1,6 @@
 # Item
 
-Port of the shadcn/ui [Item](https://ui.shadcn.com/docs/components/item) component. Source: [`item.rs`](../../crates/shadcn-rune/src/components/item.rs).
+Rust port of the shadcn/ui Item. Source: [`item.rs`](../../crates/shadcn-rune/src/components/item.rs).
 
 ![Item](../screenshots/scenes/blocks.png)
 

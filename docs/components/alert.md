@@ -1,6 +1,6 @@
 # Alert
 
-Port of the shadcn/ui [Alert](https://ui.shadcn.com/docs/components/alert) component. Source: [`alert.rs`](../../crates/shadcn-rune/src/components/alert.rs).
+Rust port of the shadcn/ui Alert. Source: [`alert.rs`](../../crates/shadcn-rune/src/components/alert.rs).
 
 ![Alert](../screenshots/scenes/display.png)
 

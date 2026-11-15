@@ -1,6 +1,6 @@
 # Context Menu
 
-Port of the shadcn/ui [Context Menu](https://ui.shadcn.com/docs/components/context-menu) component. Source: [`context_menu.rs`](../../crates/shadcn-rune/src/components/context_menu.rs).
+Rust port of the shadcn/ui Context Menu. Source: [`context_menu.rs`](../../crates/shadcn-rune/src/components/context_menu.rs).
 
 ![Context Menu](../screenshots/scenes/context.png)
 

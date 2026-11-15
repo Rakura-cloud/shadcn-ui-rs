@@ -1,6 +1,6 @@
 # Sidebar
 
-Port of the shadcn/ui [Sidebar](https://ui.shadcn.com/docs/components/sidebar) component. Source: [`sidebar.rs`](../../crates/shadcn-rune/src/components/sidebar.rs).
+Rust port of the shadcn/ui Sidebar. Source: [`sidebar.rs`](../../crates/shadcn-rune/src/components/sidebar.rs).
 
 ![Sidebar](../screenshots/scenes/sidebar.png)
 

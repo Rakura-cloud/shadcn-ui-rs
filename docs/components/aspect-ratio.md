@@ -1,6 +1,6 @@
 # Aspect Ratio
 
-Port of the shadcn/ui [Aspect Ratio](https://ui.shadcn.com/docs/components/aspect-ratio) component. Source: [`aspect_ratio.rs`](../../crates/shadcn-rune/src/components/aspect_ratio.rs).
+Rust port of the shadcn/ui Aspect Ratio. Source: [`aspect_ratio.rs`](../../crates/shadcn-rune/src/components/aspect_ratio.rs).
 
 ![Aspect Ratio](../screenshots/scenes/blocks.png)
 

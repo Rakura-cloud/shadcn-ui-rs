@@ -1,6 +1,6 @@
 # Pagination
 
-Port of the shadcn/ui [Pagination](https://ui.shadcn.com/docs/components/pagination) component. Source: [`pagination.rs`](../../crates/shadcn-rune/src/components/pagination.rs).
+Rust port of the shadcn/ui Pagination. Source: [`pagination.rs`](../../crates/shadcn-rune/src/components/pagination.rs).
 
 ## Import
 

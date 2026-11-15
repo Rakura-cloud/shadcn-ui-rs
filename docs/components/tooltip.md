@@ -1,6 +1,6 @@
 # Tooltip
 
-Port of the shadcn/ui [Tooltip](https://ui.shadcn.com/docs/components/tooltip) component. Source: [`tooltip.rs`](../../crates/shadcn-rune/src/components/tooltip.rs).
+Rust port of the shadcn/ui Tooltip. Source: [`tooltip.rs`](../../crates/shadcn-rune/src/components/tooltip.rs).
 
 ![Tooltip](../screenshots/scenes/popups.png)
 

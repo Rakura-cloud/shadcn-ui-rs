@@ -1,6 +1,6 @@
 # Badge
 
-Port of the shadcn/ui [Badge](https://ui.shadcn.com/docs/components/badge) component. Source: [`badge.rs`](../../crates/shadcn-rune/src/components/badge.rs).
+Rust port of the shadcn/ui Badge. Source: [`badge.rs`](../../crates/shadcn-rune/src/components/badge.rs).
 
 ![Badge](../screenshots/scenes/display.png)
 

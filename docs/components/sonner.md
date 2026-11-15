@@ -1,6 +1,6 @@
 # Sonner
 
-Port of the shadcn/ui [Sonner](https://ui.shadcn.com/docs/components/sonner) component. Source: [`sonner.rs`](../../crates/shadcn-rune/src/components/sonner.rs).
+Rust port of the shadcn/ui Sonner. Source: [`sonner.rs`](../../crates/shadcn-rune/src/components/sonner.rs).
 
 ![Sonner](../screenshots/scenes/sonner.png)
 
@@ -34,7 +34,7 @@ Toaster::new()
 
 ## Notes
 
-``sonner.tsx`(https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/sonner.tsx)` and sonner's own styles.
+`shadcn\'s `sonner.tsx`` and sonner's own styles.
 
 The list of toasts is the caller's state: push a `Toast` to show one, drop it (from
 `Toast::on_action` or its own timer) to hide it. `Toaster::build` pushes the stack into

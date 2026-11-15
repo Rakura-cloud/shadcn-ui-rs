@@ -1,6 +1,6 @@
 # Dialog
 
-Port of the shadcn/ui [Dialog](https://ui.shadcn.com/docs/components/dialog) component. Source: [`dialog.rs`](../../crates/shadcn-rune/src/components/dialog.rs).
+Rust port of the shadcn/ui Dialog. Source: [`dialog.rs`](../../crates/shadcn-rune/src/components/dialog.rs).
 
 ![Dialog](../screenshots/scenes/dialogs.png)
 

@@ -1,6 +1,6 @@
 # Avatar
 
-Port of the shadcn/ui [Avatar](https://ui.shadcn.com/docs/components/avatar) component. Source: [`avatar.rs`](../../crates/shadcn-rune/src/components/avatar.rs).
+Rust port of the shadcn/ui Avatar. Source: [`avatar.rs`](../../crates/shadcn-rune/src/components/avatar.rs).
 
 ![Avatar](../screenshots/scenes/display.png)
 

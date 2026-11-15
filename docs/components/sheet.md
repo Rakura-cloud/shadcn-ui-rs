@@ -1,6 +1,6 @@
 # Sheet
 
-Port of the shadcn/ui [Sheet](https://ui.shadcn.com/docs/components/sheet) component. Source: [`sheet.rs`](../../crates/shadcn-rune/src/components/sheet.rs).
+Rust port of the shadcn/ui Sheet. Source: [`sheet.rs`](../../crates/shadcn-rune/src/components/sheet.rs).
 
 ![Sheet](../screenshots/scenes/sheet-right.png)
 

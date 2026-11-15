@@ -1,6 +1,6 @@
 # Input Group
 
-Port of the shadcn/ui [Input Group](https://ui.shadcn.com/docs/components/input-group) component. Source: [`input_group.rs`](../../crates/shadcn-rune/src/components/input_group.rs).
+Rust port of the shadcn/ui Input Group. Source: [`input_group.rs`](../../crates/shadcn-rune/src/components/input_group.rs).
 
 ![Input Group](../screenshots/scenes/controls.png)
 

@@ -1,6 +1,6 @@
 # Button
 
-Port of the shadcn/ui [Button](https://ui.shadcn.com/docs/components/button) component. Source: [`button.rs`](../../crates/shadcn-rune/src/components/button.rs).
+Rust port of the shadcn/ui Button. Source: [`button.rs`](../../crates/shadcn-rune/src/components/button.rs).
 
 ![Button](../screenshots/scenes/buttons.png)
 

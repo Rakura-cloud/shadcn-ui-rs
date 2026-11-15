@@ -1,6 +1,6 @@
 # Combobox
 
-Port of the shadcn/ui [Combobox](https://ui.shadcn.com/docs/components/combobox) component. Source: [`combobox.rs`](../../crates/shadcn-rune/src/components/combobox.rs).
+Rust port of the shadcn/ui Combobox. Source: [`combobox.rs`](../../crates/shadcn-rune/src/components/combobox.rs).
 
 ![Combobox](../screenshots/scenes/combobox.png)
 

@@ -1,6 +1,6 @@
 # Field
 
-Port of the shadcn/ui [Field](https://ui.shadcn.com/docs/components/field) component. Source: [`field.rs`](../../crates/shadcn-rune/src/components/field.rs).
+Rust port of the shadcn/ui Field. Source: [`field.rs`](../../crates/shadcn-rune/src/components/field.rs).
 
 ![Field](../screenshots/scenes/controls.png)
 

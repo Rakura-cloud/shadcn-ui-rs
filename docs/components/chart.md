@@ -1,6 +1,6 @@
 # Chart
 
-Port of the shadcn/ui [Chart](https://ui.shadcn.com/docs/components/chart) component. Source: [`chart.rs`](../../crates/shadcn-rune/src/components/chart.rs).
+Rust port of the shadcn/ui Chart. Source: [`chart.rs`](../../crates/shadcn-rune/src/components/chart.rs).
 
 ![Chart](../screenshots/scenes/chart.png)
 

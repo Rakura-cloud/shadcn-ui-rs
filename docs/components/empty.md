@@ -1,6 +1,6 @@
 # Empty
 
-Port of the shadcn/ui [Empty](https://ui.shadcn.com/docs/components/empty) component. Source: [`empty.rs`](../../crates/shadcn-rune/src/components/empty.rs).
+Rust port of the shadcn/ui Empty. Source: [`empty.rs`](../../crates/shadcn-rune/src/components/empty.rs).
 
 ![Empty](../screenshots/scenes/blocks.png)
 

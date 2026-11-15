@@ -1,6 +1,6 @@
 # Collapsible
 
-Port of the shadcn/ui [Collapsible](https://ui.shadcn.com/docs/components/collapsible) component. Source: [`collapsible.rs`](../../crates/shadcn-rune/src/components/collapsible.rs).
+Rust port of the shadcn/ui Collapsible. Source: [`collapsible.rs`](../../crates/shadcn-rune/src/components/collapsible.rs).
 
 ![Collapsible](../screenshots/scenes/layout.png)
 

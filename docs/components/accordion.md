@@ -1,6 +1,6 @@
 # Accordion
 
-Port of the shadcn/ui [Accordion](https://ui.shadcn.com/docs/components/accordion) component. Source: [`accordion.rs`](../../crates/shadcn-rune/src/components/accordion.rs).
+Rust port of the shadcn/ui Accordion. Source: [`accordion.rs`](../../crates/shadcn-rune/src/components/accordion.rs).
 
 ![Accordion](../screenshots/scenes/layout.png)
 

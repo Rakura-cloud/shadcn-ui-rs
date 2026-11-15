@@ -1,6 +1,6 @@
 # Select
 
-Port of the shadcn/ui [Select](https://ui.shadcn.com/docs/components/select) component. Source: [`select.rs`](../../crates/shadcn-rune/src/components/select.rs).
+Rust port of the shadcn/ui Select. Source: [`select.rs`](../../crates/shadcn-rune/src/components/select.rs).
 
 ![Select](../screenshots/scenes/nativeselect.png)
 

@@ -1,6 +1,6 @@
 # Hover Card
 
-Port of the shadcn/ui [Hover Card](https://ui.shadcn.com/docs/components/hover-card) component. Source: [`hover_card.rs`](../../crates/shadcn-rune/src/components/hover_card.rs).
+Rust port of the shadcn/ui Hover Card. Source: [`hover_card.rs`](../../crates/shadcn-rune/src/components/hover_card.rs).
 
 ![Hover Card](../screenshots/scenes/hovercard.png)
 

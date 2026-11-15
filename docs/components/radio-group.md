@@ -1,6 +1,6 @@
 # Radio Group
 
-Port of the shadcn/ui [Radio Group](https://ui.shadcn.com/docs/components/radio-group) component. Source: [`radio_group.rs`](../../crates/shadcn-rune/src/components/radio_group.rs).
+Rust port of the shadcn/ui Radio Group. Source: [`radio_group.rs`](../../crates/shadcn-rune/src/components/radio_group.rs).
 
 ![Radio Group](../screenshots/scenes/controls.png)
 

@@ -1,6 +1,6 @@
 # Navigation Menu
 
-Port of the shadcn/ui [Navigation Menu](https://ui.shadcn.com/docs/components/navigation-menu) component. Source: [`navigation_menu.rs`](../../crates/shadcn-rune/src/components/navigation_menu.rs).
+Rust port of the shadcn/ui Navigation Menu. Source: [`navigation_menu.rs`](../../crates/shadcn-rune/src/components/navigation_menu.rs).
 
 ![Navigation Menu](../screenshots/scenes/navmenu.png)
 

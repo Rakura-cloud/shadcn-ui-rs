@@ -1,6 +1,6 @@
 # Label
 
-Port of the shadcn/ui [Label](https://ui.shadcn.com/docs/components/label) component. Source: [`label.rs`](../../crates/shadcn-rune/src/components/label.rs).
+Rust port of the shadcn/ui Label. Source: [`label.rs`](../../crates/shadcn-rune/src/components/label.rs).
 
 ![Label](../screenshots/scenes/forms.png)
 

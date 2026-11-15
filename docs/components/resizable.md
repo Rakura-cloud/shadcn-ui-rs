@@ -1,6 +1,6 @@
 # Resizable
 
-Port of the shadcn/ui [Resizable](https://ui.shadcn.com/docs/components/resizable) component. Source: [`resizable.rs`](../../crates/shadcn-rune/src/components/resizable.rs).
+Rust port of the shadcn/ui Resizable. Source: [`resizable.rs`](../../crates/shadcn-rune/src/components/resizable.rs).
 
 ![Resizable](../screenshots/scenes/resizable.png)
 

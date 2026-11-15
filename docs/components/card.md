@@ -1,6 +1,6 @@
 # Card
 
-Port of the shadcn/ui [Card](https://ui.shadcn.com/docs/components/card) component. Source: [`card.rs`](../../crates/shadcn-rune/src/components/card.rs).
+Rust port of the shadcn/ui Card. Source: [`card.rs`](../../crates/shadcn-rune/src/components/card.rs).
 
 ![Card](../screenshots/scenes/carousel.png)
 

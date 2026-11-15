@@ -1,6 +1,6 @@
 # Skeleton
 
-Port of the shadcn/ui [Skeleton](https://ui.shadcn.com/docs/components/skeleton) component. Source: [`skeleton.rs`](../../crates/shadcn-rune/src/components/skeleton.rs).
+Rust port of the shadcn/ui Skeleton. Source: [`skeleton.rs`](../../crates/shadcn-rune/src/components/skeleton.rs).
 
 ![Skeleton](../screenshots/scenes/display.png)
 

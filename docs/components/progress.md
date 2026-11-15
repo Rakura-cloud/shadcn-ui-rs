@@ -1,6 +1,6 @@
 # Progress
 
-Port of the shadcn/ui [Progress](https://ui.shadcn.com/docs/components/progress) component. Source: [`progress.rs`](../../crates/shadcn-rune/src/components/progress.rs).
+Rust port of the shadcn/ui Progress. Source: [`progress.rs`](../../crates/shadcn-rune/src/components/progress.rs).
 
 ![Progress](../screenshots/scenes/display.png)
 

@@ -1,6 +1,6 @@
 # Textarea
 
-Port of the shadcn/ui [Textarea](https://ui.shadcn.com/docs/components/textarea) component. Source: [`textarea.rs`](../../crates/shadcn-rune/src/components/textarea.rs).
+Rust port of the shadcn/ui Textarea. Source: [`textarea.rs`](../../crates/shadcn-rune/src/components/textarea.rs).
 
 ![Textarea](../screenshots/scenes/controls.png)
 

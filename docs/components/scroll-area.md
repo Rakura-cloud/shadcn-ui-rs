@@ -1,6 +1,6 @@
 # Scroll Area
 
-Port of the shadcn/ui [Scroll Area](https://ui.shadcn.com/docs/components/scroll-area) component. Source: [`scroll_area.rs`](../../crates/shadcn-rune/src/components/scroll_area.rs).
+Rust port of the shadcn/ui Scroll Area. Source: [`scroll_area.rs`](../../crates/shadcn-rune/src/components/scroll_area.rs).
 
 ![Scroll Area](../screenshots/scenes/scrollarea.png)
 

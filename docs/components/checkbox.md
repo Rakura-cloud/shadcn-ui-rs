@@ -1,6 +1,6 @@
 # Checkbox
 
-Port of the shadcn/ui [Checkbox](https://ui.shadcn.com/docs/components/checkbox) component. Source: [`checkbox.rs`](../../crates/shadcn-rune/src/components/checkbox.rs).
+Rust port of the shadcn/ui Checkbox. Source: [`checkbox.rs`](../../crates/shadcn-rune/src/components/checkbox.rs).
 
 ![Checkbox](../screenshots/scenes/forms.png)
 

@@ -1,6 +1,6 @@
 # Alert Dialog
 
-Port of the shadcn/ui [Alert Dialog](https://ui.shadcn.com/docs/components/alert-dialog) component. Source: [`alert_dialog.rs`](../../crates/shadcn-rune/src/components/alert_dialog.rs).
+Rust port of the shadcn/ui Alert Dialog. Source: [`alert_dialog.rs`](../../crates/shadcn-rune/src/components/alert_dialog.rs).
 
 ![Alert Dialog](../screenshots/scenes/alert.png)
 

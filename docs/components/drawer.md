@@ -1,6 +1,6 @@
 # Drawer
 
-Port of the shadcn/ui [Drawer](https://ui.shadcn.com/docs/components/drawer) component. Source: [`drawer.rs`](../../crates/shadcn-rune/src/components/drawer.rs).
+Rust port of the shadcn/ui Drawer. Source: [`drawer.rs`](../../crates/shadcn-rune/src/components/drawer.rs).
 
 ![Drawer](../screenshots/scenes/drawer-right.png)
 

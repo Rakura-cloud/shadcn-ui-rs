@@ -1,6 +1,6 @@
 # Calendar
 
-Port of the shadcn/ui [Calendar](https://ui.shadcn.com/docs/components/calendar) component. Source: [`calendar.rs`](../../crates/shadcn-rune/src/components/calendar.rs).
+Rust port of the shadcn/ui Calendar. Source: [`calendar.rs`](../../crates/shadcn-rune/src/components/calendar.rs).
 
 ![Calendar](../screenshots/scenes/calendar.png)
 

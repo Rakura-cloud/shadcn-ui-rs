@@ -1,6 +1,6 @@
 # Toggle Group
 
-Port of the shadcn/ui [Toggle Group](https://ui.shadcn.com/docs/components/toggle-group) component. Source: [`toggle_group.rs`](../../crates/shadcn-rune/src/components/toggle_group.rs).
+Rust port of the shadcn/ui Toggle Group. Source: [`toggle_group.rs`](../../crates/shadcn-rune/src/components/toggle_group.rs).
 
 ![Toggle Group](../screenshots/scenes/controls.png)
 

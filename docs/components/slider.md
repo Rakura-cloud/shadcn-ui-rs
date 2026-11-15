@@ -1,6 +1,6 @@
 # Slider
 
-Port of the shadcn/ui [Slider](https://ui.shadcn.com/docs/components/slider) component. Source: [`slider.rs`](../../crates/shadcn-rune/src/components/slider.rs).
+Rust port of the shadcn/ui Slider. Source: [`slider.rs`](../../crates/shadcn-rune/src/components/slider.rs).
 
 ![Slider](../screenshots/scenes/inputs.png)
 

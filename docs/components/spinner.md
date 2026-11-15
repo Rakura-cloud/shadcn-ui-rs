@@ -1,6 +1,6 @@
 # Spinner
 
-Port of the shadcn/ui [Spinner](https://ui.shadcn.com/docs/components/spinner) component. Source: [`spinner.rs`](../../crates/shadcn-rune/src/components/spinner.rs).
+Rust port of the shadcn/ui Spinner. Source: [`spinner.rs`](../../crates/shadcn-rune/src/components/spinner.rs).
 
 ![Spinner](../screenshots/scenes/blocks.png)
 

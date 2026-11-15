@@ -1,6 +1,6 @@
 # Separator
 
-Port of the shadcn/ui [Separator](https://ui.shadcn.com/docs/components/separator) component. Source: [`separator.rs`](../../crates/shadcn-rune/src/components/separator.rs).
+Rust port of the shadcn/ui Separator. Source: [`separator.rs`](../../crates/shadcn-rune/src/components/separator.rs).
 
 ![Separator](../screenshots/scenes/display.png)
 

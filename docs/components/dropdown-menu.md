@@ -1,6 +1,6 @@
 # Dropdown Menu
 
-Port of the shadcn/ui [Dropdown Menu](https://ui.shadcn.com/docs/components/dropdown-menu) component. Source: [`dropdown_menu.rs`](../../crates/shadcn-rune/src/components/dropdown_menu.rs).
+Rust port of the shadcn/ui Dropdown Menu. Source: [`dropdown_menu.rs`](../../crates/shadcn-rune/src/components/dropdown_menu.rs).
 
 ![Dropdown Menu](../screenshots/scenes/dropdown.png)
 

@@ -1,6 +1,6 @@
 # Carousel
 
-Port of the shadcn/ui [Carousel](https://ui.shadcn.com/docs/components/carousel) component. Source: [`carousel.rs`](../../crates/shadcn-rune/src/components/carousel.rs).
+Rust port of the shadcn/ui Carousel. Source: [`carousel.rs`](../../crates/shadcn-rune/src/components/carousel.rs).
 
 ![Carousel](../screenshots/scenes/carousel.png)
 

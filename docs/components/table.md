@@ -1,6 +1,6 @@
 # Table
 
-Port of the shadcn/ui [Table](https://ui.shadcn.com/docs/components/table) component. Source: [`table.rs`](../../crates/shadcn-rune/src/components/table.rs).
+Rust port of the shadcn/ui Table. Source: [`table.rs`](../../crates/shadcn-rune/src/components/table.rs).
 
 ![Table](../screenshots/scenes/blocks.png)
 

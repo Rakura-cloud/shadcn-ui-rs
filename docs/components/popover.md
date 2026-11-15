@@ -1,6 +1,6 @@
 # Popover
 
-Port of the shadcn/ui [Popover](https://ui.shadcn.com/docs/components/popover) component. Source: [`popover.rs`](../../crates/shadcn-rune/src/components/popover.rs).
+Rust port of the shadcn/ui Popover. Source: [`popover.rs`](../../crates/shadcn-rune/src/components/popover.rs).
 
 ![Popover](../screenshots/scenes/popups.png)
 
