@@ -1,0 +1,372 @@
+//! The shadcn/ui docs website, built with shadcn-rune. Pages come from `docs/` through
+//! `scripts/gen-docs.py` (`pages.rs`); every snippet on them is built live.
+//!
+//! ```sh
+//! cargo run -p site
+//! cargo run -p site -- --snap /tmp/site.png --scene button --size 1280x900
+//! ```
+
+use std::collections::HashSet;
+
+use rune::{AppSpec, Cx, El, ScrollSpec, Span, TextEdit, TextStyle, col, el, rich, row, rule, text};
+use shadcn_rune::components::*;
+use shadcn_rune::{Theme, icons};
+
+mod highlight;
+mod page;
+mod pages;
+
+use page::{Block, Page, Spans};
+use pages::PAGES;
+
+/// The sidebar shows from this window width; narrower windows get a menu button and a sheet.
+const WIDE: f32 = 1024.0;
+const SCROLL: ScrollSpec = ScrollSpec { stick_bottom: false };
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Route {
+    Home,
+    Components,
+    Doc(usize),
+}
+
+impl Route {
+    /// A key that changes with the page, so each page starts scrolled to the top.
+    fn id(self) -> usize {
+        match self {
+            Route::Home => 0,
+            Route::Components => 1,
+            Route::Doc(i) => 2 + i,
+        }
+    }
+}
+
+/// The site's state, plus the fields the docs snippets' handlers write to.
+pub struct State {
+    route: Route,
+    dark: Option<bool>,
+    menu_open: bool,
+    search_open: bool,
+    search_q: TextEdit,
+    search_active: Option<String>,
+    /// Examples (page, block) showing their code instead of the preview.
+    code_tabs: HashSet<(usize, usize)>,
+    pub count: u32,
+    pub on: bool,
+    pub open: bool,
+    pub value: String,
+    pub tab: String,
+    pub index: usize,
+    pub text: TextEdit,
+    pub query: TextEdit,
+    pub num: f32,
+    pub pick: Option<String>,
+}
+
+impl State {
+    fn new() -> State {
+        State {
+            route: Route::Home,
+            dark: None,
+            menu_open: false,
+            search_open: false,
+            search_q: TextEdit::new(""),
+            search_active: None,
+            code_tabs: HashSet::new(),
+            count: 0,
+            on: false,
+            open: false,
+            value: String::new(),
+            tab: String::new(),
+            index: 0,
+            text: TextEdit::new(""),
+            query: TextEdit::new(""),
+            num: 0.0,
+            pick: None,
+        }
+    }
+}
+
+fn find(slug: &str) -> Route {
+    PAGES.iter().position(|p| p.slug == slug).map_or(Route::Home, Route::Doc)
+}
+
+fn go(route: Route) -> impl Fn(&mut State) + Clone + 'static {
+    move |s: &mut State| {
+        s.route = route;
+        s.menu_open = false;
+        s.search_open = false;
+    }
+}
+
+fn heading(theme: &Theme, label: &str, size: f32, weight: f32, lh: f32) -> El {
+    text(label.to_string()).font(TextStyle::new(size, weight, ).lh(lh)).color(theme.colors.foreground).wrap().w_full()
+}
+
+fn nav_item(theme: &Theme, label: &str, route: Route, current: Route) -> El {
+    let variant = if route == current { Variant::Secondary } else { Variant::Ghost };
+    Button::new(label.to_string()).variant(variant).size(Size::Sm).class("w-full justify-start font-normal").on_press(go(route)).build(theme)
+}
+
+/// The sidebar's list: "Get Started", then every component.
+fn nav(theme: &Theme, current: Route) -> El {
+    let c = &theme.colors;
+    let label = |t: &str| text(t.to_string()).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.muted_foreground).px(8.0).pt(16.0).pb(6.0);
+    let mut list = col().w_full().gap(2.0).padding(12.0).child(label("Get Started"));
+    list = list.child(nav_item(theme, "Introduction", Route::Home, current)).child(nav_item(theme, "Components", Route::Components, current));
+    for (i, p) in PAGES.iter().enumerate() {
+        if i == 1 {
+            list = list.child(label("Components"));
+        }
+        list = list.child(nav_item(theme, p.title, Route::Doc(i), current));
+    }
+    list
+}
+
+fn header(theme: &Theme, s: &State, dark: bool, wide: bool) -> El {
+    let ghost = |label: &str, route: Route| {
+        let class = if s.route == route { "text-foreground" } else { "text-foreground/70" };
+        Button::new(label.to_string()).variant(Variant::Ghost).size(Size::Sm).class(class).on_press(go(route)).build(theme)
+    };
+    let mut bar = row().w_full().h(56.0).items_center().gap(8.0).px(if wide { 24.0 } else { 12.0 });
+    if !wide {
+        bar = bar.child(Button::icon_only(&icons::MENU).variant(Variant::Ghost).size(Size::Icon).aria_label("Toggle menu").on_press(|s: &mut State| s.menu_open = true).build(theme));
+    }
+    bar = bar.child(Button::new("shadcn-rune").variant(Variant::Ghost).class("text-base font-semibold").on_press(go(Route::Home)).build(theme));
+    if wide {
+        bar = bar.child(ghost("Docs", find("getting-started"))).child(ghost("Components", Route::Components));
+    }
+    bar = bar.child(el().grow(1.0));
+    let open = |s: &mut State| s.search_open = true;
+    bar = bar.child(if wide {
+        Button::new("Search documentation...").variant(Variant::Outline).icon(&icons::SEARCH).class("w-64 justify-start font-normal text-muted-foreground").on_press(open).build(theme)
+    } else {
+        Button::icon_only(&icons::SEARCH).variant(Variant::Ghost).size(Size::Icon).aria_label("Search documentation").on_press(open).build(theme)
+    });
+    let glyph = if dark { &icons::SUN } else { &icons::MOON };
+    bar.child(
+        Button::icon_only(glyph).variant(Variant::Ghost).size(Size::Icon).aria_label("Toggle theme").on_press(move |s: &mut State| s.dark = Some(!dark)).build(theme),
+    )
+}
+
+fn paragraph(theme: &Theme, t: &'static str, spans: Spans, lead: bool) -> El {
+    let c = &theme.colors;
+    let spans: Vec<Span> = spans.iter().map(|&(a, z, _)| Span::new(a as usize, z as usize).mono().size(13.0).bg(c.muted, 3.0)).collect();
+    let (size, lh, color) = if lead { (18.0, 28.0, c.muted_foreground) } else { (16.0, 28.0, c.foreground) };
+    rich(t, spans).font(TextStyle::new(size, 400.0).lh(lh)).color(color).w_full()
+}
+
+fn code_box(theme: &Theme, src: &str) -> El {
+    col().w_full().fill(theme.colors.muted).radius(theme.radius_md()).padding(16.0).scroll_x().child(highlight::code(theme, src))
+}
+
+/// An API table. shadcn's `TableCell` is `whitespace-nowrap`, so long descriptions would overflow;
+/// these rows wrap instead.
+fn table(theme: &Theme, head: &[&str], rows: &[&[&str]]) -> El {
+    let c = &theme.colors;
+    let cell = |i: usize, t: &str, header: bool| {
+        let font = if i == 0 && !header { TextStyle::new(12.0, 400.0).lh(18.0) } else { TextStyle::new(14.0, if header { 500.0 } else { 400.0 }).lh(20.0) };
+        let label = if i == 0 && !header { rich(t.to_string(), vec![Span::new(0, t.len()).mono()]) } else { text(t.to_string()).wrap() };
+        let label = label.font(font).color(c.foreground).w_full();
+        col().w(0.0).grow(if i == 0 { 1.6 } else { 1.4 }).min_w(0.0).pr(12.0).child(label)
+    };
+    let line = |cells: &[&str], header: bool| {
+        let r = cells.iter().enumerate().fold(row().w_full().px(12.0).py(10.0).gap(0.0), |r, (i, t)| r.child(cell(i, t, header)));
+        col().w_full().child(rule(1.0, c.border)).child(r)
+    };
+    let mut t = col().w_full().child(row().w_full().px(12.0).py(10.0).children(head.iter().enumerate().map(|(i, h)| cell(i, h, true))));
+    for r in rows {
+        t = t.child(line(r, false));
+    }
+    col().w_full().border(1.0, c.border).border_layout().radius(theme.radius_lg()).clip_rounded(theme.radius_lg()).child(t)
+}
+
+/// A live example over its code, in tabs, like shadcn's `ComponentPreview`.
+fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, build: fn(&Theme, &mut Vec<El>) -> Option<El>) -> El {
+    let c = &theme.colors;
+    let mut layer = Vec::new();
+    let live = build(theme, &mut layer);
+    // A popup builds into the layer and returns nothing; its stage shows the layer alone.
+    if live.is_none() && layer.is_empty() {
+        return code_box(theme, src);
+    }
+    let live = live.unwrap_or_else(el);
+    // A popup's layer fills the box it is in, so the stage is tall enough to hold it.
+    let height = if layer.is_empty() { 260.0 } else { 460.0 };
+    let stage = col().w_full().h(height).items_center().justify_center().padding(24.0).child(live).children(layer);
+    let value = if s.code_tabs.contains(&at) { "code" } else { "preview" };
+    let tabs = Tabs::new(value)
+        .variant(TabsVariant::Line)
+        .trigger("preview", "Preview")
+        .trigger("code", "Code")
+        .content("preview", stage)
+        .content("code", code_box(theme, src))
+        .on_change(move |s: &mut State, v: &str, _| {
+            if v == "code" {
+                s.code_tabs.insert(at);
+            } else {
+                s.code_tabs.remove(&at);
+            }
+        })
+        .build(theme);
+    col().w_full().border(1.0, c.border).border_layout().radius(theme.radius_lg()).clip_rounded(theme.radius_lg()).child(tabs)
+}
+
+fn block(theme: &Theme, s: &State, pi: usize, bi: usize, b: &'static Block) -> El {
+    match b {
+        Block::Lead(t, spans) => paragraph(theme, t, spans, true).mt(8.0),
+        Block::P(t, spans) => paragraph(theme, t, spans, false).mt(20.0),
+        Block::H2(t) => heading(theme, t, 24.0, 600.0, 32.0).mt(40.0),
+        Block::H3(t) => heading(theme, t, 20.0, 600.0, 28.0).mt(32.0),
+        Block::Code(src) => code_box(theme, src).mt(20.0),
+        Block::Example(src, build) => example(theme, s, (pi, bi), src, *build).mt(20.0),
+        Block::Table(head, rows) => table(theme, head, rows).mt(20.0),
+    }
+}
+
+fn page_shell(wide: bool, children: Vec<El>) -> El {
+    let pad = if wide { 48.0 } else { 20.0 };
+    row().w_full().justify_center().child(col().w_full().max_w(720.0 + pad * 2.0).px(pad).pt(40.0).pb(96.0).children(children))
+}
+
+fn doc_page(theme: &Theme, s: &State, wide: bool, i: usize) -> El {
+    let page: &'static Page = &PAGES[i];
+    let mut body = vec![heading(theme, page.title, 36.0, 700.0, 40.0)];
+    body.extend(page.blocks.iter().enumerate().map(|(bi, b)| block(theme, s, i, bi, b)));
+    page_shell(wide, body)
+}
+
+fn components_page(theme: &Theme, wide: bool) -> El {
+    let c = &theme.colors;
+    let mut body = vec![
+        heading(theme, "Components", 36.0, 700.0, 40.0),
+        text("Here you can find all the components available in the library. We are working on adding more components.".to_string())
+            .font(TextStyle::new(18.0, 400.0).lh(28.0))
+            .color(c.muted_foreground)
+            .wrap()
+            .w_full()
+            .mt(8.0),
+        heading(theme, "All Components", 24.0, 600.0, 32.0).mt(40.0),
+    ];
+    let per_row = if wide { 3 } else { 2 };
+    let items: Vec<(usize, &Page)> = PAGES.iter().enumerate().skip(1).collect();
+    for chunk in items.chunks(per_row) {
+        let mut r = row().w_full().gap(8.0).mt(4.0);
+        for (i, p) in chunk {
+            r = r.child(Button::new(p.title.to_string()).variant(Variant::Link).class("flex-1 justify-start px-0 text-foreground").on_press(go(Route::Doc(*i))).build(theme));
+        }
+        body.push(r);
+    }
+    page_shell(wide, body)
+}
+
+fn home_page(theme: &Theme, s: &State, wide: bool) -> El {
+    let c = &theme.colors;
+    let mut body = vec![
+        text("The Foundation for your Design System".to_string()).font(TextStyle::new(if wide { 48.0 } else { 34.0 }, 700.0).lh(if wide { 52.0 } else { 38.0 })).color(c.foreground).wrap().w_full().mt(24.0),
+        text("A set of beautifully designed components, ported to Rust. Built on Rune, it draws natively and in the browser. Accessible. Customizable. Open source.".to_string())
+            .font(TextStyle::new(18.0, 400.0).lh(28.0))
+            .color(c.muted_foreground)
+            .wrap()
+            .w_full()
+            .mt(16.0),
+        row()
+            .gap(12.0)
+            .mt(24.0)
+            .child(Button::new("Get Started").size(Size::Sm).on_press(go(find("getting-started"))).build(theme))
+            .child(Button::new("View Components").variant(Variant::Ghost).size(Size::Sm).on_press(go(Route::Components)).build(theme)),
+    ];
+    for slug in ["card", "tabs", "alert", "badge"] {
+        let Route::Doc(pi) = find(slug) else { continue };
+        if let Some((bi, Block::Example(src, build))) = PAGES[pi].blocks.iter().enumerate().find(|(_, b)| matches!(b, Block::Example(..))) {
+            body.push(example(theme, s, (pi, bi), src, *build).mt(32.0));
+        }
+    }
+    page_shell(wide, body)
+}
+
+fn search(theme: &Theme, s: &State, layer: &mut Vec<El>) {
+    let mut group = CommandGroup::new().heading("Documentation");
+    for (i, p) in PAGES.iter().enumerate() {
+        group = group.item(CommandItem::new(p.title.to_string()).on_select(go(Route::Doc(i))));
+    }
+    Dialog::new("search")
+        .open(s.search_open)
+        .show_close_button(false)
+        .on_close(|s: &mut State| s.search_open = false)
+        .child(
+            Command::new("palette")
+                .placeholder("Type a command or search...")
+                .query(&s.search_q)
+                .active(s.search_active.as_deref())
+                .group(group)
+                .on_edit(|s: &mut State| &mut s.search_q)
+                .on_active(|s: &mut State, v: &str| s.search_active = Some(v.to_string()))
+                .build(theme),
+        )
+        .build(theme, layer);
+}
+
+fn view(s: &State, cx: &mut Cx<State>) -> El {
+    let dark = s.dark.unwrap_or_else(|| cx.system_dark());
+    let theme = if dark { Theme::dark() } else { Theme::light() };
+    let wide = cx.layout_size("site-root").is_none_or(|size| size[0] >= WIDE);
+    let c = theme.colors;
+    cx.foreground(c.foreground);
+    let mut layer = Vec::new();
+
+    let main = match s.route {
+        Route::Home => home_page(&theme, s, wide),
+        Route::Components => components_page(&theme, wide),
+        Route::Doc(i) => doc_page(&theme, s, wide, i),
+    };
+    let main = col().key(format!("main-{}", s.route.id())).grow(1.0).min_w(0.0).h_full().scroll(SCROLL).child(main);
+    let mut body = row().w_full().grow(1.0).min_h(0.0);
+    if wide {
+        body = body.child(col().key("sidebar").w(256.0).h_full().scroll(SCROLL).child(nav(&theme, s.route)));
+    } else {
+        Sheet::new("nav")
+            .open(s.menu_open)
+            .side(SheetSide::Left)
+            .on_close(|s: &mut State| s.menu_open = false)
+            .child(col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).child(nav(&theme, s.route)))
+            .build(&theme, &mut layer);
+    }
+    body = body.child(main);
+    search(&theme, s, &mut layer);
+    el().key("site-root").w_full().h_full().fill(c.background).child(col().w_full().h_full().child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body)).children(layer)
+}
+
+fn scene_home(_: &mut State) {}
+fn scene_components(s: &mut State) {
+    s.route = Route::Components;
+}
+fn scene_start(s: &mut State) {
+    s.route = find("getting-started");
+}
+fn scene_button(s: &mut State) {
+    s.route = find("button");
+}
+fn scene_dialog(s: &mut State) {
+    s.route = find("dialog");
+}
+fn scene_search(s: &mut State) {
+    s.search_open = true;
+}
+fn scene_menu(s: &mut State) {
+    s.menu_open = true;
+}
+
+pub fn spec() -> AppSpec<State> {
+    AppSpec {
+        fonts: shadcn_rune::fonts::GEIST,
+        families: shadcn_rune::fonts::FAMILIES,
+        scenes: &[("home", scene_home), ("components", scene_components), ("start", scene_start), ("button", scene_button), ("dialog", scene_dialog), ("search", scene_search), ("menu", scene_menu)],
+        ..AppSpec::new("shadcn-rune", (1280.0, 800.0), State::new, view)
+    }
+}
+
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen(start))]
+pub fn start() {
+    rune::run(spec());
+}

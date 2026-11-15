@@ -31,6 +31,16 @@ Real shadcn/ui (left) next to Rune (right), same layout and size:
 ![Inset sidebar](docs/screenshots/compare/sidebar-inset.png)
 ![Bar chart](docs/screenshots/compare/chart.png)
 
+## Docs site
+
+The docs are also a website, built with these components (`examples/site`): sidebar, search palette, light and dark, a phone layout, and every example on the component pages built live above its code.
+
+```sh
+cargo run -p site                                   # native window
+PACKAGE=site OUT=web-site scripts/web-build.sh      # browser build in target/web-site
+python3 scripts/gen-docs.py                         # regenerate docs/ and the site's pages.rs
+```
+
 ## Build (native)
 
 ```sh
