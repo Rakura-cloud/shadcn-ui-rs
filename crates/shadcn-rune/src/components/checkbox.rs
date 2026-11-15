@@ -33,13 +33,14 @@ pub struct Checkbox {
     indeterminate: bool,
     disabled: bool,
     invalid: bool,
+    aria_label: Option<String>,
     class: String,
     acts: Vec<Act>,
 }
 
 impl Checkbox {
     pub fn new() -> Checkbox {
-        Checkbox { checked: false, indeterminate: false, disabled: false, invalid: false, class: String::new(), acts: Vec::new() }
+        Checkbox { checked: false, indeterminate: false, disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
     }
 
     /// Whether the checkbox is on.
@@ -107,6 +108,13 @@ impl Checkbox {
         }
     }
 
+    /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to
+    /// it, so name the control here.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
+    }
+
     /// Parse the classes for `theme` without building the element.
     pub fn resolved_style(&self, theme: &Theme) -> Style {
         // The tw parser drops `aria-invalid:` classes, so an invalid checkbox takes the border
@@ -131,7 +139,10 @@ impl Checkbox {
             el = el.focusable(true);
         }
         el = if self.indeterminate { el.checked_mixed() } else { el.checked(self.checked) };
-        el = el.invalid(self.invalid);
+        el = el.invalid(self.invalid).role("checkbox");
+        if let Some(label) = &self.aria_label {
+            el = el.label(label.clone());
+        }
         if self.checked || self.indeterminate {
             let mark_color = style.resolved_text_color(theme);
             el = el.child(icon(&crate::icons::CHECK, 14.0).key("mark").color(mark_color));

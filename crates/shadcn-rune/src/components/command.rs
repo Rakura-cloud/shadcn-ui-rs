@@ -336,11 +336,11 @@ impl Command {
         let active = self.active.filter(|a| enabled.iter().any(|(v, _)| v == a)).or_else(|| enabled.first().map(|(v, _)| v.clone()));
 
         let root_style = Style::parse(&merge_classes([ROOT_CLASSES, &self.class]), theme);
-        let mut root = root_style.apply(col(), theme).key(self.key.clone()).role("combobox");
+        let mut root = root_style.apply(col(), theme).key(self.key.clone()).role("combobox").label(if self.placeholder.is_empty() { "Command menu".to_string() } else { self.placeholder.clone() });
 
         // `CommandInput`: the search icon (50%) and the field in an `h-9 border-b px-3` row.
         let wrapper = Style::parse(INPUT_WRAPPER_CLASSES, theme);
-        let mut field = Input::new().value(&self.query).placeholder(self.placeholder).class(merge_classes([INPUT_CLASSES, &self.input_class])).build(theme).key(format!("{}-input", self.key));
+        let mut field = Input::new().aria_label(if self.placeholder.is_empty() { "Search".to_string() } else { self.placeholder.clone() }).value(&self.query).placeholder(self.placeholder).class(merge_classes([INPUT_CLASSES, &self.input_class])).build(theme).key(format!("{}-input", self.key));
         if let Some(wire) = self.input {
             field = wire(field);
         }

@@ -124,6 +124,7 @@ impl Sidebar {
     pub fn build_sheet<S: 'static>(self, theme: &Theme, key: &str, open: bool, on_close: impl Fn(&mut S) + Clone + 'static, layer: &mut Vec<El>) {
         let c = SidebarColors::of(theme);
         Sheet::new(key)
+            .aria_label("Sidebar")
             .open(open)
             .side(SheetSide::Left)
             .show_close_button(false)
@@ -229,6 +230,7 @@ pub struct SidebarMenuButton {
     size: SidebarMenuSize,
     active: bool,
     collapsed: bool,
+    aria_label: Option<String>,
     children: Vec<Content>,
     press: Option<Box<dyn FnOnce(El) -> El>>,
 }
@@ -241,11 +243,17 @@ enum Content {
 
 impl SidebarMenuButton {
     pub fn new() -> SidebarMenuButton {
-        SidebarMenuButton { variant: SidebarMenuVariant::Default, size: SidebarMenuSize::Default, active: false, collapsed: false, children: Vec::new(), press: None }
+        SidebarMenuButton { variant: SidebarMenuVariant::Default, size: SidebarMenuSize::Default, active: false, collapsed: false, aria_label: None, children: Vec::new(), press: None }
     }
 
     pub fn icon(mut self, icon: &'static Icon) -> Self {
         self.children.push(Content::Icon(icon));
+        self
+    }
+
+    /// The accessible name, for a button with no `label` of its own (a logo tile).
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
         self
     }
 
@@ -297,6 +305,7 @@ impl SidebarMenuButton {
         let font = TextStyle::new(if self.size == SidebarMenuSize::Sm { 12.0 } else { 14.0 }, if self.active { 500.0 } else { 400.0 })
             .lh(if self.size == SidebarMenuSize::Sm { 16.0 } else { 20.0 });
         let color = if self.active { c.accent_foreground } else { c.foreground };
+        let name = self.aria_label.clone().or_else(|| self.children.iter().find_map(|c| if let Content::Label(l) = c { Some(l.clone()) } else { None }));
         let mut button = row().role("button").items_center().gap(8.0).radius(theme.radius_md()).cursor(Cursor::Pointer).focusable(true);
         button = if self.collapsed { button.w(32.0).h(32.0).padding(if self.size == SidebarMenuSize::Lg { 0.0 } else { 8.0 }).justify_center() } else { button.w_full().h(height).padding(8.0) };
         if self.active {
@@ -310,6 +319,10 @@ impl SidebarMenuButton {
             if !self.active {
                 button = button.fill(theme.colors.background);
             }
+        }
+        // Collapsed to an icon, the label is not drawn but is still the button's name.
+        if let Some(name) = name {
+            button = button.label(name);
         }
         for (i, content) in self.children.into_iter().enumerate() {
             if self.collapsed && i > 0 {
@@ -389,7 +402,7 @@ impl SidebarMenuSubButton {
         let mut button = row().role("link").w_full().h(28.0).px(8.0).ml(-1.0).items_center().radius(theme.radius_md()).cursor(Cursor::Pointer).focusable(true);
         button = if self.active { button.fill(c.accent) } else { button.hover(c.accent) };
         let color = if self.active { c.accent_foreground } else { c.foreground };
-        button = button.child(text(self.label).font(TextStyle::new(14.0, 400.0).lh(20.0)).color(color).single_line().a11y_hidden());
+        button = button.label(self.label.clone()).child(text(self.label).font(TextStyle::new(14.0, 400.0).lh(20.0)).color(color).single_line().a11y_hidden());
         match self.press {
             Some(press) => press(button),
             None => button,

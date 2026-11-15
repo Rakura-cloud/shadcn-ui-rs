@@ -33,6 +33,7 @@ mod accordion_1 {
         let _ = {
             
             Accordion::new()
+                .class("w-full")
                 .open(["a", "b"])
                 .item(AccordionItem::new("a", "First").child(text("One")))
                 .item(AccordionItem::new("b", "Second").child(text("Two")))
@@ -49,6 +50,7 @@ mod accordion_2 {
         let _ = {
             
             Accordion::new()
+                .class("w-full")
                 .item(AccordionItem::new("a", "Can't open this").disabled(true))
                 .build(theme)
             
@@ -81,8 +83,8 @@ mod alert_1 {
             Alert::new()
                 .variant(AlertVariant::Destructive)
                 .icon(&icons::OCTAGON_X)
-                .child(AlertTitle::new("Unable to process your payment.").build(theme))
-                .child(AlertDescription::new("Please verify your billing information and try again.").build(theme))
+                .child(AlertTitle::new("Unable to process your payment.").color(theme.colors.destructive).build(theme))
+                .child(AlertDescription::new("Please verify your billing information and try again.").color(theme.colors.destructive).build(theme))
                 .build(theme)
             
         };
@@ -113,6 +115,7 @@ mod alert_dialog_0 {
         let _ = {
             
             AlertDialog::new("delete-account")
+                .aria_label("Are you absolutely sure?")
                 .open(true)
                 .on_close(|s: &mut State| s.open = false)
                 .child(
@@ -140,6 +143,7 @@ mod alert_dialog_1 {
         let _ = {
             
             AlertDialog::new("small")
+                .aria_label("Allow accessory to connect?")
                 .open(true)
                 .size(AlertDialogSize::Sm)
                 .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
@@ -255,7 +259,7 @@ mod badge_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Badge::new("8").class("h-5 min-w-5 rounded-full px-1 tabular-nums").build(theme)
+            Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)
             
         };
     }
@@ -330,6 +334,8 @@ mod button_1 {
             
             row()
                 .gap(8.0)
+                .flex_wrap()
+                .justify_center()
                 .child(Button::new("Default").build(theme))
                 .child(Button::new("Destructive").variant(Variant::Destructive).build(theme))
                 .child(Button::new("Outline").variant(Variant::Outline).build(theme))
@@ -506,7 +512,7 @@ mod card_0 {
         let _ = {
             
             Card::new()
-                .class("w-[350px]")
+                .class("w-full max-w-sm")
                 .child(
                     CardHeader::new()
                         .child(CardTitle::new("Create project").build(theme))
@@ -528,6 +534,7 @@ mod card_1 {
         let _ = {
             
             Card::new()
+                .class("w-full max-w-sm")
                 .child(
                     CardHeader::new()
                         .child(CardTitle::new("Login to your account").build(theme))
@@ -542,7 +549,7 @@ mod card_1 {
 
 mod carousel_0 {
     use super::*;
-    use shadcn_rune::components::Carousel;
+    use shadcn_rune::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
@@ -550,9 +557,9 @@ mod carousel_0 {
                 .class("w-full max-w-xs")
                 .length(320.0)
                 .index(0)
-                .item(text("1"))
-                .item(text("2"))
-                .item(text("3"))
+                .item(Card::new().child(CardContent::new().child(text("1")).build(theme)).build(theme))
+                .item(Card::new().child(CardContent::new().child(text("2")).build(theme)).build(theme))
+                .item(Card::new().child(CardContent::new().child(text("3")).build(theme)).build(theme))
                 .on_change(|s: &mut State, i: usize| s.index = i)
                 .build(theme)
             
@@ -634,7 +641,7 @@ mod checkbox_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Checkbox::new().checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
+            Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
             
         };
     }
@@ -646,7 +653,7 @@ mod checkbox_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Checkbox::new().indeterminate(true).build(theme)
+            Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)
             
         };
     }
@@ -658,7 +665,7 @@ mod checkbox_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Checkbox::new().disabled(true).build(theme)
+            Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)
             
         };
     }
@@ -670,7 +677,7 @@ mod checkbox_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Checkbox::new().invalid(true).build(theme)
+            Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)
             
         };
     }
@@ -685,7 +692,7 @@ mod checkbox_4 {
             row()
                 .gap(8.0)
                 .items_center()
-                .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+                .child(Checkbox::new().aria_label("Accept terms and conditions").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
                 .child(Label::new("Accept terms and conditions").build(theme))
             
         };
@@ -822,6 +829,7 @@ mod dialog_0 {
         let _ = {
             
             Dialog::new("profile")
+                .aria_label("Edit profile")
                 .open(true)
                 .on_close(|s: &mut State| s.open = false)
                 .child(
@@ -849,6 +857,7 @@ mod dialog_1 {
         let _ = {
             
             Dialog::new("plain")
+                .aria_label("Plain dialog")
                 .open(true)
                 .show_close_button(false)
                 .child(DialogHeader::new().child(DialogTitle::new("No close button").build(theme)).build(theme))
@@ -865,6 +874,7 @@ mod dialog_2 {
         let _ = {
             
             Dialog::new("sticky")
+                .aria_label("Pick an option")
                 .open(true)
                 .close_on_outside_press(false)
                 .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
@@ -881,6 +891,7 @@ mod drawer_0 {
         let _ = {
             
             Drawer::new("goal")
+                .aria_label("Move Goal")
                 .open(true)
                 .side(DrawerSide::Bottom)
                 .on_close(|s: &mut State| s.open = false)
@@ -909,6 +920,7 @@ mod drawer_1 {
         let _ = {
             
             Drawer::new("right")
+                .aria_label("Settings")
                 .open(true)
                 .side(DrawerSide::Right)
                 .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))
@@ -1064,7 +1076,7 @@ mod field_1 {
             
             Field::new()
                 .orientation(FieldOrientation::Horizontal)
-                .child(Checkbox::new().build(theme))
+                .child(Checkbox::new().aria_label("Accept terms").build(theme))
                 .child(field_label("Accept terms").build(theme))
                 .build(theme)
             
@@ -1081,7 +1093,7 @@ mod field_2 {
             
             Field::new()
                 .child(field_label("Email").build(theme))
-                .child(Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+                .child(Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
                 .child(FieldError::new("Enter a valid email address.").build(theme))
                 .build(theme)
             
@@ -1125,7 +1137,7 @@ mod input_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Input::new()
+            Input::new().aria_label("Email")
                 .value(&TextEdit::new("Hello"))
                 .placeholder("Email")
                 .on_edit(|s: &mut State| &mut s.text)
@@ -1142,7 +1154,7 @@ mod input_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Input::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme)
+            Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)
             
         };
     }
@@ -1155,7 +1167,7 @@ mod input_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
+            Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
             
         };
     }
@@ -1168,7 +1180,7 @@ mod input_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Input::new()
+            Input::new().aria_label("Email")
                 .value(&TextEdit::new(""))
                 .on_edit(|s: &mut State| &mut s.text)
                 .on_change(|s: &mut State, _tx| s.count += 1)
@@ -1218,7 +1230,7 @@ mod input_group_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            InputGroup::new().invalid(true).control(input_group_input().value(&TextEdit::new("oops")).build(theme)).build(theme)
+            InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&TextEdit::new("oops")).build(theme)).build(theme)
             
         };
     }
@@ -1383,7 +1395,7 @@ mod label_1 {
             row()
                 .gap(8.0)
                 .items_center()
-                .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+                .child(Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
                 .child(Label::new("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))
             
         };
@@ -1511,6 +1523,7 @@ mod popover_0 {
         let _ = {
             
             Popover::new("dimensions")
+                .aria_label("Dimensions")
                 .open(true)
                 .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
                 .child(
@@ -1532,7 +1545,7 @@ mod popover_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Popover::new("offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
+            Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
             
         };
     }
@@ -1560,7 +1573,7 @@ mod radio_group_0 {
                 row()
                     .gap(12.0)
                     .items_center()
-                    .child(RadioGroupItem::new().checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
+                    .child(RadioGroupItem::new().aria_label(label.to_string()).checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
                     .child(Label::new(label.to_string()).build(theme))
             };
             RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)
@@ -1575,7 +1588,7 @@ mod radio_group_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            row().gap(12.0).child(RadioGroupItem::new().disabled(true).build(theme)).child(RadioGroupItem::new().invalid(true).build(theme))
+            row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
             
         };
     }
@@ -1752,6 +1765,7 @@ mod sheet_0 {
         let _ = {
             
             Sheet::new("profile")
+                .aria_label("Edit profile")
                 .open(true)
                 .side(SheetSide::Right)
                 .on_close(|s: &mut State| s.open = false)
@@ -1775,6 +1789,7 @@ mod sheet_1 {
         let _ = {
             
             Sheet::new("left")
+                .aria_label("Navigation")
                 .open(true)
                 .side(SheetSide::Left)
                 .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
@@ -1790,7 +1805,7 @@ mod sheet_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Sheet::new("plain").open(true).show_close_button(false).build(theme, layer)
+            Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)
             
         };
     }
@@ -1874,7 +1889,7 @@ mod slider_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Slider::new().value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
+            Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
             
         };
     }
@@ -1980,7 +1995,7 @@ mod switch_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+            Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
             
         };
     }
@@ -1992,7 +2007,7 @@ mod switch_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Switch::new().size(SwitchSize::Sm).build(theme)
+            Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
             
         };
     }
@@ -2004,7 +2019,7 @@ mod switch_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Switch::new().checked(true).disabled(true).build(theme)
+            Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)
             
         };
     }
@@ -2016,7 +2031,7 @@ mod switch_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            row().gap(8.0).items_center().child(Switch::new().build(theme)).child(Label::new("Airplane Mode").build(theme))
+            row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
             
         };
     }
@@ -2048,7 +2063,7 @@ mod tabs_0 {
         let _ = {
             
             Tabs::new("account")
-                .class("w-[400px]")
+                .class("w-full max-w-sm")
                 .trigger("account", "Account")
                 .trigger("password", "Password")
                 .content("account", text("Make changes to your account here."))
@@ -2103,7 +2118,7 @@ mod textarea_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) {
         let _ = {
             
-            Textarea::new()
+            Textarea::new().aria_label("Message")
                 .value(&TextEdit::new(""))
                 .placeholder("Type your message here.")
                 .on_edit(|s: &mut State| &mut s.text)
@@ -2122,8 +2137,8 @@ mod textarea_1 {
             
             col()
                 .gap(8.0)
-                .child(Textarea::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-                .child(Textarea::new().value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+                .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
+                .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
             
         };
     }
@@ -2283,6 +2298,7 @@ mod getting_started_2 {
         let _ = {
             
             Dialog::new("hello")
+                .aria_label("Hello")
                 .open(true)
                 .on_close(|s: &mut State| s.open = false)
                 .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))

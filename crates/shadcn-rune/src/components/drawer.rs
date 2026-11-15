@@ -90,6 +90,7 @@ impl DrawerSide {
 
 pub struct Drawer {
     key: String,
+    aria_label: Option<String>,
     open: bool,
     side: DrawerSide,
     class: String,
@@ -100,7 +101,13 @@ pub struct Drawer {
 
 impl Drawer {
     pub fn new(key: impl Into<String>) -> Drawer {
-        Drawer { key: key.into(), open: false, side: DrawerSide::Bottom, class: String::new(), content: Vec::new(), modal: None, drag: None }
+        Drawer { key: key.into(), aria_label: None, open: false, side: DrawerSide::Bottom, class: String::new(), content: Vec::new(), modal: None, drag: None }
+    }
+
+    /// The accessible name a screen reader announces with the dialog: usually its title.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn open(mut self, open: bool) -> Self {
@@ -181,6 +188,9 @@ impl Drawer {
             DrawerSide::Left => ([0.0, 1.0, 0.0, 0.0], [0.0; 4]),
         };
         let mut panel = style.apply(col(), theme).key(format!("{}-content", self.key)).role("dialog");
+        if let Some(label) = &self.aria_label {
+            panel = panel.label(label.clone());
+        }
         if matches!(self.side, DrawerSide::Left | DrawerSide::Right) {
             panel = panel.h_full();
         }

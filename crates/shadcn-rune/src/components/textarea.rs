@@ -16,13 +16,21 @@ pub struct Textarea {
     placeholder: String,
     disabled: bool,
     invalid: bool,
+    aria_label: Option<String>,
     class: String,
     acts: Vec<Act>,
 }
 
 impl Textarea {
     pub fn new() -> Self {
-        Textarea { edit: TextEdit::new(""), placeholder: String::new(), disabled: false, invalid: false, class: String::new(), acts: Vec::new() }
+        Textarea { edit: TextEdit::new(""), placeholder: String::new(), disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+    }
+
+    /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to
+    /// it, so name the control here.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn value(mut self, edit: &TextEdit) -> Self {
@@ -90,6 +98,11 @@ impl Textarea {
             .color(text_color)
             .placeholder(self.placeholder.clone(), theme.colors.muted_foreground)
             .caret(text_color, theme.colors.primary.alpha(0.25));
+        // A field's name: the one you gave it, else its placeholder (what browsers do).
+        let name = self.aria_label.clone().or_else(|| (!self.placeholder.is_empty()).then(|| self.placeholder.clone()));
+        if let Some(name) = name {
+            field = field.label(name);
+        }
         if self.disabled {
             field = field.disabled(true);
         }

@@ -154,7 +154,7 @@ impl Combobox {
             .placeholder(self.search_placeholder)
             .empty(self.empty)
             .group(group);
-        let popover = Popover::new(self.key).open(self.open).class("w-[200px] p-0").trigger(trigger);
+        let popover = Popover::new(self.key).aria_label("Options").open(self.open).class("w-[200px] p-0").trigger(trigger);
         let (popover, command) = self.acts.into_iter().fold((popover, command), |(p, c), act| act(p, c));
         popover.child(command.build(theme)).build(theme, layer)
     }

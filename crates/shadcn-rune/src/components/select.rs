@@ -309,7 +309,7 @@ fn build_trigger(style: &Style, selected: &Option<String>, placeholder: &str, di
     let mut el = style.apply(if style.flow == Flow::Column { col() } else { row() }, theme);
     el = el
         .role("combobox")
-        .label(selected.clone().unwrap_or_else(|| placeholder.to_string()))
+        .label(selected.clone().filter(|l| !l.is_empty()).or_else(|| Some(placeholder.to_string()).filter(|p| !p.is_empty())).unwrap_or_else(|| "Select".to_string()))
         .expanded(open)
         .cursor(if disabled { Cursor::Default } else { Cursor::Pointer })
         .focusable(!disabled);

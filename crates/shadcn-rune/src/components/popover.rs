@@ -24,6 +24,7 @@ type Open = Rc<dyn Fn(El, bool) -> El>;
 
 pub struct Popover {
     key: String,
+    aria_label: Option<String>,
     open: bool,
     side: Side,
     align: Align,
@@ -39,6 +40,7 @@ impl Popover {
     pub fn new(key: impl Into<String>) -> Popover {
         Popover {
             key: key.into(),
+            aria_label: None,
             open: false,
             side: Side::Bottom,
             align: Align::Center,
@@ -49,6 +51,12 @@ impl Popover {
             change: None,
             modal: None,
         }
+    }
+
+    /// The accessible name a screen reader announces with the dialog: usually its title.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn open(mut self, open: bool) -> Self {
@@ -118,6 +126,10 @@ impl Popover {
         }
         let style = Style::parse(&merge_classes([CONTENT_CLASSES, &self.class]), theme);
         let content = style.apply(col(), theme).key(format!("{}-content", self.key)).role("dialog").children(self.content);
+        let content = match &self.aria_label {
+            Some(label) => content.label(label.clone()),
+            None => content,
+        };
         let content = match self.modal {
             Some(modal) => modal(content, anchor.clone()),
             None => content,

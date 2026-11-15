@@ -34,13 +34,21 @@ pub struct Slider {
     max: f32,
     step: f32,
     disabled: bool,
+    aria_label: Option<String>,
     class: String,
     acts: Vec<Act>,
 }
 
 impl Slider {
     pub fn new() -> Self {
-        Slider { value: 0.0, min: 0.0, max: 100.0, step: 1.0, disabled: false, class: String::new(), acts: Vec::new() }
+        Slider { value: 0.0, min: 0.0, max: 100.0, step: 1.0, disabled: false, aria_label: None, class: String::new(), acts: Vec::new() }
+    }
+
+    /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to
+    /// it, so name the control here.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn value(mut self, value: f32) -> Self { self.value = value; self }
@@ -92,6 +100,9 @@ impl Slider {
         let track = el().w_full().h_full().clip_rounded(radius).fill(track_color).child(range);
 
         let mut root = el().key("slider");
+        if let Some(label) = &self.aria_label {
+            root = root.label(label.clone());
+        }
         root = style.apply(root, theme);
         // shadcn's root is the 6pt track; the 16pt thumb overflows it. Keep 16pt for the hit area
         // and pull the neighbours back in with negative margins.

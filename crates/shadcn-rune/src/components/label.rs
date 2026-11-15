@@ -64,6 +64,8 @@ impl Label {
             el = el.disabled(true).layer_opacity(0.5);
         }
         if !self.label.is_empty() {
+            // The text is hidden from the tree (it would be read twice), so the element carries it.
+            el = el.label(self.label.clone());
             el = el.child(
                 text(self.label)
                     .key("label")

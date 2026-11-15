@@ -61,6 +61,7 @@ pub enum SheetSide {
 
 pub struct Sheet {
     key: String,
+    aria_label: Option<String>,
     open: bool,
     side: SheetSide,
     class: String,
@@ -74,7 +75,13 @@ use std::rc::Rc;
 
 impl Sheet {
     pub fn new(key: impl Into<String>) -> Sheet {
-        Sheet { key: key.into(), open: false, side: SheetSide::Right, class: String::new(), show_close_button: true, content: Vec::new(), press: None, modal: None }
+        Sheet { key: key.into(), aria_label: None, open: false, side: SheetSide::Right, class: String::new(), show_close_button: true, content: Vec::new(), press: None, modal: None }
+    }
+
+    /// The accessible name a screen reader announces with the dialog: usually its title.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn open(mut self, open: bool) -> Self {
@@ -125,6 +132,9 @@ impl Sheet {
         };
         let style = Style::parse(&merge_classes([BASE, side_classes, &self.class]), theme);
         let mut panel = style.apply(col(), theme).key(format!("{}-content", self.key)).role("dialog");
+        if let Some(label) = &self.aria_label {
+            panel = panel.label(label.clone());
+        }
         // `border-l` and the like: one side, taking its width in layout as a CSS border does.
         let widths = match self.side {
             SheetSide::Right => [0.0, 0.0, 0.0, 1.0],

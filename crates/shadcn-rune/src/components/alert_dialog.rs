@@ -33,6 +33,12 @@ impl AlertDialog {
         AlertDialog { dialog: Dialog::new(key).show_close_button(false).close_on_outside_press(false) }
     }
 
+    /// The accessible name a screen reader announces with the dialog: usually its title.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.dialog = self.dialog.aria_label(label);
+        self
+    }
+
     pub fn open(mut self, open: bool) -> Self {
         self.dialog = self.dialog.open(open);
         self

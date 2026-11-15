@@ -56,13 +56,21 @@ pub struct RadioGroupItem {
     checked: bool,
     disabled: bool,
     invalid: bool,
+    aria_label: Option<String>,
     class: String,
     acts: Vec<Act>,
 }
 
 impl RadioGroupItem {
     pub fn new() -> RadioGroupItem {
-        RadioGroupItem { checked: false, disabled: false, invalid: false, class: String::new(), acts: Vec::new() }
+        RadioGroupItem { checked: false, disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+    }
+
+    /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to
+    /// it, so name the control here.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn checked(mut self, checked: bool) -> Self {
@@ -124,6 +132,9 @@ impl RadioGroupItem {
             el = el.focusable(true);
         }
         el = el.role("radio").checked(self.checked).focus_selected(self.checked).invalid(self.invalid);
+        if let Some(label) = &self.aria_label {
+            el = el.label(label.clone());
+        }
         if self.checked {
             el = el.child(icon(&DOT, 8.0).key("dot").a11y_hidden().color(theme.colors.primary));
         }

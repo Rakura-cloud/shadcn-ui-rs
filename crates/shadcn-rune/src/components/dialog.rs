@@ -27,6 +27,7 @@ type Modal = Rc<dyn Fn(El, bool) -> El>;
 
 pub struct Dialog {
     key: String,
+    aria_label: Option<String>,
     open: bool,
     class: String,
     show_close_button: bool,
@@ -38,7 +39,13 @@ pub struct Dialog {
 
 impl Dialog {
     pub fn new(key: impl Into<String>) -> Dialog {
-        Dialog { key: key.into(), open: false, class: String::new(), show_close_button: true, content: Vec::new(), modal: None, outside: true, press: None }
+        Dialog { key: key.into(), aria_label: None, open: false, class: String::new(), show_close_button: true, content: Vec::new(), modal: None, outside: true, press: None }
+    }
+
+    /// The accessible name a screen reader announces with the dialog: usually its title.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn open(mut self, open: bool) -> Self {
@@ -87,6 +94,9 @@ impl Dialog {
         // edges. The max width is the `sm:max-w-lg` unless the caller's class replaced it.
         let max = style.max_width;
         let mut panel = style.apply(col(), theme).key(format!("{}-content", self.key)).role("dialog").w_full();
+        if let Some(label) = &self.aria_label {
+            panel = panel.label(label.clone());
+        }
         if let Some(max) = max {
             panel = match max {
                 crate::tw::Length::Px(px) => panel.max_w(px),

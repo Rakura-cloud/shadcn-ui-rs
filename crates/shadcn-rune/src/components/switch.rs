@@ -49,13 +49,14 @@ pub struct Switch {
     checked: bool,
     size: Size,
     disabled: bool,
+    aria_label: Option<String>,
     class: String,
     acts: Vec<Act>,
 }
 
 impl Switch {
     pub fn new() -> Switch {
-        Switch { checked: false, size: Size::Default, disabled: false, class: String::new(), acts: Vec::new() }
+        Switch { checked: false, size: Size::Default, disabled: false, aria_label: None, class: String::new(), acts: Vec::new() }
     }
 
     pub fn checked(mut self, checked: bool) -> Self {
@@ -114,6 +115,13 @@ impl Switch {
         }
     }
 
+    /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to
+    /// it, so name the control here.
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
+    }
+
     /// Parse the classes for `theme` without building the element.
     pub fn resolved_style(&self, theme: &Theme) -> Style {
         Style::parse(&self.classes(), theme)
@@ -132,7 +140,10 @@ impl Switch {
         } else {
             track = track.focusable(true);
         }
-        track = track.checked(self.checked);
+        track = track.checked(self.checked).role("switch");
+        if let Some(label) = &self.aria_label {
+            track = track.label(label.clone());
+        }
         let thumb_fill = if theme.dark {
             if self.checked { theme.colors.primary_foreground } else { theme.colors.foreground }
         } else {

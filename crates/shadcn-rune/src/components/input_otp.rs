@@ -23,6 +23,7 @@ pub struct InputOTP {
     groups: Vec<usize>,
     disabled: bool,
     invalid: bool,
+    aria_label: Option<String>,
     class: String,
     acts: Vec<Box<dyn FnOnce(El, &str, usize) -> El>>,
 }
@@ -30,7 +31,13 @@ pub struct InputOTP {
 impl InputOTP {
     /// `length` slots in one group; split them with [`InputOTP::groups`].
     pub fn new(length: usize) -> InputOTP {
-        InputOTP { value: String::new(), length, groups: vec![length], disabled: false, invalid: false, class: String::new(), acts: Vec::new() }
+        InputOTP { value: String::new(), length, groups: vec![length], disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+    }
+
+    /// The accessible name; the default is "One-time code".
+    pub fn aria_label(mut self, label: impl Into<String>) -> Self {
+        self.aria_label = Some(label.into());
+        self
     }
 
     pub fn value(mut self, value: impl Into<String>) -> Self {
@@ -106,7 +113,7 @@ impl InputOTP {
         let ring = if self.invalid { theme.colors.destructive.alpha(if theme.dark { 0.4 } else { 0.2 }) } else { theme.colors.ring.alpha(0.5) };
         let radius = theme.radius_md();
         let chars: Vec<char> = self.value.chars().collect();
-        let mut root = container.apply(row(), theme).role("group").key("otp");
+        let mut root = container.apply(row(), theme).role("group").key("otp").label(self.aria_label.clone().unwrap_or_else(|| "One-time code".to_string()));
         if self.disabled {
             root = root.layer_opacity(container.disabled_opacity.unwrap_or(0.5));
         }
