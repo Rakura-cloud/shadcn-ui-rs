@@ -12,35 +12,6 @@ mod imp {
         export function push_hash(h) { if (location.hash !== h) history.pushState(null, '', h); }
         export function set_title(t) { document.title = t; }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
-        // iOS shows the keyboard only for a focus made inside the tap itself. Rune focuses its hidden text
-        // field a frame later and only if it already had focus, so on a tap of the search button a native
-        // listener focuses a throwaway input (the keyboard comes up), and once the dialog is open hands the
-        // focus to Rune's field; moving focus between inputs keeps the keyboard.
-        export function search_keyboard() {
-            const button = () => [...document.querySelectorAll('[data-rune-a11y] button')].find(b => (b.textContent || '').startsWith('Search documentation'));
-            addEventListener('touchend', e => {
-                const b = button(), t = e.changedTouches[0];
-                if (!b || !t) return;
-                const r = b.getBoundingClientRect();
-                if (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) return;
-                const h = document.createElement('input');
-                h.type = 'text'; h.spellcheck = false; h.tabIndex = -1; h.setAttribute('aria-hidden', 'true');
-                h.setAttribute('autocapitalize', 'off'); h.setAttribute('autocomplete', 'off'); h.setAttribute('autocorrect', 'off');
-                h.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;pointer-events:none;';
-                document.body.append(h);
-                h.focus({ preventScroll: true });
-                const start = performance.now();
-                const hand = setInterval(() => {
-                    // The dialog is modal: the page's header leaves the mirror once it is up.
-                    const up = !document.querySelector('[data-rune-a11y] header');
-                    if (!up && performance.now() - start < 8000) return;
-                    clearInterval(hand);
-                    const ta = document.querySelector('textarea');
-                    if (up && ta) { ta.inputMode = 'text'; ta.focus({ preventScroll: true }); }
-                    h.remove();
-                }, 100);
-            }, { capture: true, passive: true });
-        }
         let chrome = '';
         export function set_chrome(bg, dark) {
             if (chrome === bg) return;
@@ -60,7 +31,6 @@ mod imp {
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
         pub fn set_chrome(bg: &str, dark: bool);
-        pub fn search_keyboard();
     }
 }
 
@@ -100,8 +70,3 @@ pub fn chrome(_dark: bool) {
     imp::set_chrome(if _dark { "#0a0a0a" } else { "#ffffff" }, _dark);
 }
 
-/// Makes a tap on the search button bring up a phone's keyboard (see the JS above).
-pub fn search_keyboard() {
-    #[cfg(target_arch = "wasm32")]
-    imp::search_keyboard();
-}

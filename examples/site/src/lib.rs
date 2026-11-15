@@ -62,6 +62,11 @@ pub struct State {
     pub index: usize,
     pub text: TextEdit,
     pub query: TextEdit,
+    // One field per docs example: two inputs bound to the same TextEdit can't take focus.
+    pub name: TextEdit,
+    pub email: TextEdit,
+    pub message: TextEdit,
+    pub search: TextEdit,
     pub num: f32,
     pub pick: Option<String>,
 }
@@ -88,6 +93,10 @@ impl State {
             index: 0,
             text: TextEdit::new(""),
             query: TextEdit::new(""),
+            name: TextEdit::new(""),
+            email: TextEdit::new(""),
+            message: TextEdit::new(""),
+            search: TextEdit::new(""),
             num: 0.0,
             pick: None,
         }
@@ -222,10 +231,10 @@ fn table(theme: &Theme, head: &[&str], rows: &[&[&str]]) -> El {
 }
 
 /// A live example over its code, in tabs, like shadcn's `ComponentPreview`.
-fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, build: fn(&Theme, &mut Vec<El>) -> Option<El>) -> El {
+fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, build: fn(&Theme, &mut Vec<El>, &State) -> Option<El>) -> El {
     let c = &theme.colors;
     let mut layer = Vec::new();
-    let live = build(theme, &mut layer);
+    let live = build(theme, &mut layer, s);
     // A popup builds into the layer and returns nothing; its stage shows the layer alone.
     if live.is_none() && layer.is_empty() {
         return code_box(theme, src);
@@ -236,7 +245,8 @@ fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, buil
     // min_h: a tall example (a calendar) grows the box instead of spilling out of it.
     let mut stage = col().w_full().min_h(height).items_center().padding(24.0);
     stage = if layer.is_empty() { stage.justify_center() } else { stage.justify_start().pt(48.0) };
-    let stage = stage.child(live).children(layer);
+    // In a row, so a field that grows (an Input) fills the width, not the stage's height.
+    let stage = stage.child(row().w_full().max_w(560.0).justify_center().items_center().child(live)).children(layer);
     let value = if s.code_tabs.contains(&at) { "code" } else { "preview" };
     let tabs = Tabs::new(value)
         .variant(TabsVariant::Line)
@@ -394,7 +404,6 @@ fn scene_menu(s: &mut State) {
 
 fn setup(_: &mut State, wake: Waker) {
     web::listen(wake);
-    web::search_keyboard();
 }
 
 /// Follows the back and forward buttons: the address changed under us, so show that page.

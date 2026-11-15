@@ -5,13 +5,12 @@ Fast, composable command menu: a search field over a grouped list.
 The search text and the highlighted item are your state. The list filters itself as the text changes.
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
 
 Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
     .placeholder("Type a command or search...")
-    .query(&TextEdit::new(""))
+    .query(&state.query)
     .group(
         CommandGroup::new()
             .heading("Suggestions")
@@ -38,12 +37,11 @@ Command::new("command")
 `keywords` make an item match searches that its label doesn't contain.
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::components::{Command, CommandGroup, CommandItem};
 
 Command::new("keywords")
-    .query(&TextEdit::new(""))
+    .query(&state.search)
     .group(CommandGroup::new().item(CommandItem::new("Settings").keywords(["preferences", "config"])))
-    .on_edit(|s: &mut State| &mut s.query)
+    .on_edit(|s: &mut State| &mut s.search)
     .build(theme)
 ```

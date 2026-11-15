@@ -13,13 +13,12 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 Like [`Input`](input.md), the text lives in a `TextEdit` in your state.
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::components::Textarea;
 
 Textarea::new().aria_label("Message")
-    .value(&TextEdit::new(""))
+    .value(&state.message)
     .placeholder("Type your message here.")
-    .on_edit(|s: &mut State| &mut s.text)
+    .on_edit(|s: &mut State| &mut s.message)
     .build(theme)
 ```
 

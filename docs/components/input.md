@@ -13,13 +13,12 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 A text field's content lives in a `TextEdit` that you keep in your state. `value` shows it and `on_edit` tells the input where to find it, so typing, selection and undo all work.
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::components::Input;
 
 Input::new().aria_label("Email")
-    .value(&TextEdit::new("Hello"))
+    .value(&state.email)
     .placeholder("Email")
-    .on_edit(|s: &mut State| &mut s.text)
+    .on_edit(|s: &mut State| &mut s.email)
     .build(theme)
 ```
 
@@ -37,21 +36,19 @@ Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true
 ### Invalid
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
+Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &mut State| &mut s.name).build(theme)
 ```
 
 ### Reacting to changes and Enter
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::components::Input;
 
 Input::new().aria_label("Email")
-    .value(&TextEdit::new(""))
-    .on_edit(|s: &mut State| &mut s.text)
+    .value(&state.message)
+    .on_edit(|s: &mut State| &mut s.message)
     .on_change(|s: &mut State, _tx| s.count += 1)
     .on_submit(|s: &mut State, _tx| s.on = true)
     .build(theme)

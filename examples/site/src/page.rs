@@ -3,6 +3,8 @@
 use rune::El;
 use shadcn_rune::{Theme, components::Menu};
 
+use crate::State;
+
 /// `(start, end, kind)` byte ranges of a paragraph; kind 0 is inline code.
 pub type Spans = &'static [(u32, u32, u8)];
 
@@ -13,7 +15,7 @@ pub enum Block {
     H3(&'static str),
     Code(&'static str),
     /// A snippet that builds a live element (`None` when it builds something that isn't one).
-    Example(&'static str, fn(&Theme, &mut Vec<El>) -> Option<El>),
+    Example(&'static str, fn(&Theme, &mut Vec<El>, &State) -> Option<El>),
     Table(&'static [&'static str], &'static [&'static [&'static str]]),
 }
 

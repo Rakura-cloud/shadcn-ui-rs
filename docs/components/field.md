@@ -11,12 +11,11 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
 
 Field::new()
     .child(field_label("Full name").build(theme))
-    .child(Input::new().value(&TextEdit::new("")).placeholder("Evil Rabbit").build(theme))
+    .child(Input::new().value(&state.name).placeholder("Evil Rabbit").on_edit(|s: &mut State| &mut s.name).build(theme))
     .child(FieldDescription::new("Use your legal name.").build(theme))
     .build(theme)
 ```
@@ -38,12 +37,11 @@ Field::new()
 ### Error
 
 ```rust
-use rune::TextEdit;
 use shadcn_rune::components::{Field, FieldError, Input, field_label};
 
 Field::new()
     .child(field_label("Email").build(theme))
-    .child(Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+    .child(Input::new().aria_label("Email").value(&state.email).invalid(true).on_edit(|s: &mut State| &mut s.email).build(theme))
     .child(FieldError::new("Enter a valid email address.").build(theme))
     .build(theme)
 ```

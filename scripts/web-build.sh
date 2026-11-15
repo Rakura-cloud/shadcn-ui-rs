@@ -16,3 +16,11 @@ ref/rune/scripts/web-build.sh "${PACKAGE:-gallery}" "$@" --out "$out"
 # Without WebGPU the page paints on the CPU, and a phone at 3x repaints about 9x the pixels of 1x on every
 # scroll step. Draw at no more than 2x there (a little softer, a lot cheaper).
 [[ -f $out/index.html ]] && sed -i "s|<script type=\"module\">|<script>if (!navigator.gpu \&\& window.devicePixelRatio > 2) Object.defineProperty(window, 'devicePixelRatio', { get: () => 2 });</script>\n<script type=\"module\">|" "$out/index.html"
+# A tap on a Rune text field raises the iPhone's keyboard (see scripts/web/ios-keyboard.js): hook it into the
+# bridge's `mount`, just before its `return h;`.
+for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
+    grep -q 'iosKeyboard(h, listen)' "$bridge" && continue
+    grep -q '^    return h;$' "$bridge" || { echo "web-build.sh: $bridge has no 'return h;' to hook the iOS keyboard patch into" >&2; exit 1; }
+    sed -i '0,/^    return h;$/s//    iosKeyboard(h, listen);\n    return h;/' "$bridge"
+    cat scripts/web/ios-keyboard.js >> "$bridge"
+done

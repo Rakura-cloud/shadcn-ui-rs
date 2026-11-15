@@ -10,7 +10,7 @@ use crate::State;
 mod ex_accordion_0 {
     use super::*;
     use shadcn_rune::components::{Accordion, AccordionItem};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Accordion::new()
@@ -29,7 +29,7 @@ Accordion::new()
 mod ex_accordion_1 {
     use super::*;
     use shadcn_rune::components::{Accordion, AccordionItem};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Accordion::new()
@@ -45,7 +45,7 @@ Accordion::new()
 mod ex_accordion_2 {
     use super::*;
     use shadcn_rune::components::{Accordion, AccordionItem};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Accordion::new()
@@ -59,7 +59,7 @@ Accordion::new()
 mod ex_alert_0 {
     use super::*;
     use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Alert::new()
@@ -74,7 +74,7 @@ Alert::new()
 mod ex_alert_1 {
     use super::*;
     use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Alert::new()
@@ -90,7 +90,7 @@ Alert::new()
 mod ex_alert_2 {
     use super::*;
     use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Alert::new()
@@ -106,7 +106,7 @@ mod ex_alert_dialog_0 {
     use shadcn_rune::components::{
         AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant,
     };
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 AlertDialog::new("delete-account")
@@ -133,7 +133,7 @@ AlertDialog::new("delete-account")
 mod ex_alert_dialog_1 {
     use super::*;
     use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 AlertDialog::new("small")
@@ -150,7 +150,7 @@ AlertDialog::new("small")
 mod ex_aspect_ratio_0 {
     use super::*;
     use shadcn_rune::components::AspectRatio;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 AspectRatio::new(16.0 / 9.0)
@@ -165,7 +165,7 @@ AspectRatio::new(16.0 / 9.0)
 mod ex_aspect_ratio_1 {
     use super::*;
     use shadcn_rune::components::AspectRatio;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)
@@ -176,7 +176,7 @@ AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)
 mod ex_avatar_0 {
     use super::*;
     use shadcn_rune::components::{Avatar, AvatarFallback};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
@@ -187,7 +187,7 @@ Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
 mod ex_avatar_1 {
     use super::*;
     use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -202,7 +202,7 @@ row()
 mod ex_badge_0 {
     use super::*;
     use shadcn_rune::components::Badge;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Badge::new("Badge").build(theme)
@@ -213,7 +213,7 @@ Badge::new("Badge").build(theme)
 mod ex_badge_1 {
     use super::*;
     use shadcn_rune::components::{Badge, BadgeVariant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -231,7 +231,7 @@ row()
 mod ex_badge_2 {
     use super::*;
     use shadcn_rune::{components::{Badge, BadgeVariant}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHECK).build(theme)
@@ -242,7 +242,7 @@ Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHEC
 mod ex_badge_3 {
     use super::*;
     use shadcn_rune::components::Badge;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)
@@ -255,7 +255,7 @@ mod ex_breadcrumb_0 {
     use shadcn_rune::components::{
         Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, breadcrumb_separator,
     };
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 let link = |label: &str| {
@@ -281,7 +281,7 @@ mod ex_breadcrumb_1 {
     use shadcn_rune::components::{
         Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, breadcrumb_ellipsis, breadcrumb_separator,
     };
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Breadcrumb::new()
@@ -300,7 +300,7 @@ Breadcrumb::new()
 mod ex_button_0 {
     use super::*;
     use shadcn_rune::components::Button;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Button::new("Button").on_press(|s: &mut State| s.count += 1).build(theme)
@@ -311,7 +311,7 @@ Button::new("Button").on_press(|s: &mut State| s.count += 1).build(theme)
 mod ex_button_1 {
     use super::*;
     use shadcn_rune::components::{Button, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -331,7 +331,7 @@ row()
 mod ex_button_2 {
     use super::*;
     use shadcn_rune::components::{Button, Size, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -346,7 +346,7 @@ row()
 mod ex_button_3 {
     use super::*;
     use shadcn_rune::{components::{Button, Variant}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Button::new("New").variant(Variant::Outline).icon(&icons::PLUS).build(theme)
@@ -357,7 +357,7 @@ Button::new("New").variant(Variant::Outline).icon(&icons::PLUS).build(theme)
 mod ex_button_4 {
     use super::*;
     use shadcn_rune::{components::{Button, Size, Variant}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(Size::Icon).aria_label("Add").build(theme)
@@ -368,7 +368,7 @@ Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(Size::Icon).aria_
 mod ex_button_5 {
     use super::*;
     use shadcn_rune::components::Button;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Button::new("Disabled").disabled(true).build(theme)
@@ -380,7 +380,7 @@ mod ex_button_6 {
     use super::*;
     use std::time::Duration;
     use shadcn_rune::components::Button;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after(Duration::from_secs(2)); }).build(theme)
@@ -391,7 +391,7 @@ Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after
 mod ex_button_group_0 {
     use super::*;
     use shadcn_rune::components::{Button, ButtonGroup, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ButtonGroup::new()
@@ -406,7 +406,7 @@ ButtonGroup::new()
 mod ex_button_group_1 {
     use super::*;
     use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ButtonGroup::new()
@@ -421,7 +421,7 @@ ButtonGroup::new()
 mod ex_button_group_2 {
     use super::*;
     use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ButtonGroup::new()
@@ -436,7 +436,7 @@ ButtonGroup::new()
 mod ex_calendar_0 {
     use super::*;
     use shadcn_rune::components::{Calendar, Date};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Calendar::new(Date::new(2026, 11, 1))
@@ -453,7 +453,7 @@ Calendar::new(Date::new(2026, 11, 1))
 mod ex_calendar_1 {
     use super::*;
     use shadcn_rune::components::{Calendar, Date, DateRange};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Calendar::new(Date::new(2026, 11, 1))
@@ -467,7 +467,7 @@ Calendar::new(Date::new(2026, 11, 1))
 mod ex_calendar_2 {
     use super::*;
     use shadcn_rune::components::{Calendar, Date};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)
@@ -478,7 +478,7 @@ Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)
 mod ex_card_0 {
     use super::*;
     use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Card::new()
@@ -499,7 +499,7 @@ Card::new()
 mod ex_card_1 {
     use super::*;
     use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Card::new()
@@ -518,7 +518,7 @@ Card::new()
 mod ex_carousel_0 {
     use super::*;
     use shadcn_rune::components::{Card, CardContent, Carousel};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Carousel::new()
@@ -537,7 +537,7 @@ Carousel::new()
 mod ex_carousel_1 {
     use super::*;
     use shadcn_rune::components::Carousel;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Carousel::new().vertical(true).length(200.0).item(text("1")).item(text("2")).build(theme)
@@ -549,7 +549,7 @@ mod ex_chart_0 {
     use super::*;
     use rune::oklch;
     use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Chart::new(
@@ -574,7 +574,7 @@ mod ex_chart_1 {
     use super::*;
     use rune::oklch;
     use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Chart::new(ChartKind::Line, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0]), ("Mar".to_string(), vec![2.0])])
@@ -588,7 +588,7 @@ mod ex_chart_2 {
     use super::*;
     use rune::oklch;
     use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0])])
@@ -601,7 +601,7 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
 mod ex_checkbox_0 {
     use super::*;
     use shadcn_rune::components::Checkbox;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
@@ -612,7 +612,7 @@ Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut Stat
 mod ex_checkbox_1 {
     use super::*;
     use shadcn_rune::components::Checkbox;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)
@@ -623,7 +623,7 @@ Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)
 mod ex_checkbox_2 {
     use super::*;
     use shadcn_rune::components::Checkbox;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)
@@ -634,7 +634,7 @@ Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)
 mod ex_checkbox_3 {
     use super::*;
     use shadcn_rune::components::Checkbox;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)
@@ -645,7 +645,7 @@ Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)
 mod ex_checkbox_4 {
     use super::*;
     use shadcn_rune::components::{Checkbox, Label};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -660,7 +660,7 @@ row()
 mod ex_collapsible_0 {
     use super::*;
     use shadcn_rune::components::{Button, Collapsible, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Collapsible::new(true)
@@ -682,9 +682,8 @@ Collapsible::new(true)
 
 mod ex_combobox_0 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::Combobox;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Combobox::new("framework")
@@ -694,7 +693,7 @@ Combobox::new("framework")
     .search_placeholder("Search framework...")
     .empty("No framework found.")
     .open(true)
-    .query(&TextEdit::new(""))
+    .query(&state.query)
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .on_edit(|s: &mut State| &mut s.query)
     .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
@@ -706,15 +705,14 @@ Combobox::new("framework")
 
 mod ex_command_0 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
     .placeholder("Type a command or search...")
-    .query(&TextEdit::new(""))
+    .query(&state.query)
     .group(
         CommandGroup::new()
             .heading("Suggestions")
@@ -738,15 +736,14 @@ Command::new("command")
 
 mod ex_command_1 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::{Command, CommandGroup, CommandItem};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Command::new("keywords")
-    .query(&TextEdit::new(""))
+    .query(&state.search)
     .group(CommandGroup::new().item(CommandItem::new("Settings").keywords(["preferences", "config"])))
-    .on_edit(|s: &mut State| &mut s.query)
+    .on_edit(|s: &mut State| &mut s.search)
     .build(theme)
         })
     }
@@ -755,7 +752,7 @@ Command::new("keywords")
 mod ex_context_menu_0 {
     use super::*;
     use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ContextMenu::new("context")
@@ -778,7 +775,7 @@ ContextMenu::new("context")
 mod ex_dialog_0 {
     use super::*;
     use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Dialog::new("profile")
@@ -805,7 +802,7 @@ Dialog::new("profile")
 mod ex_dialog_1 {
     use super::*;
     use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Dialog::new("plain")
@@ -821,7 +818,7 @@ Dialog::new("plain")
 mod ex_dialog_2 {
     use super::*;
     use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Dialog::new("sticky")
@@ -837,7 +834,7 @@ Dialog::new("sticky")
 mod ex_drawer_0 {
     use super::*;
     use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Drawer::new("goal")
@@ -865,7 +862,7 @@ Drawer::new("goal")
 mod ex_drawer_1 {
     use super::*;
     use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Drawer::new("right")
@@ -881,7 +878,7 @@ Drawer::new("right")
 mod ex_dropdown_menu_0 {
     use super::*;
     use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 DropdownMenu::new("account")
@@ -904,7 +901,7 @@ DropdownMenu::new("account")
 mod ex_dropdown_menu_1 {
     use super::*;
     use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 DropdownMenu::new("checks")
@@ -925,7 +922,7 @@ DropdownMenu::new("checks")
 mod ex_dropdown_menu_2 {
     use super::*;
     use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 DropdownMenu::new("radio")
@@ -945,7 +942,7 @@ DropdownMenu::new("radio")
 mod ex_dropdown_menu_3 {
     use super::*;
     use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 DropdownMenu::new("sub")
@@ -966,7 +963,7 @@ DropdownMenu::new("sub")
 mod ex_empty_0 {
     use super::*;
     use shadcn_rune::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 EmptyHeader::new()
@@ -981,7 +978,7 @@ EmptyHeader::new()
 mod ex_empty_1 {
     use super::*;
     use shadcn_rune::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 col()
@@ -995,14 +992,13 @@ col()
 
 mod ex_field_0 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Field::new()
     .child(field_label("Full name").build(theme))
-    .child(Input::new().value(&TextEdit::new("")).placeholder("Evil Rabbit").build(theme))
+    .child(Input::new().value(&state.name).placeholder("Evil Rabbit").on_edit(|s: &mut State| &mut s.name).build(theme))
     .child(FieldDescription::new("Use your legal name.").build(theme))
     .build(theme)
         })
@@ -1012,7 +1008,7 @@ Field::new()
 mod ex_field_1 {
     use super::*;
     use shadcn_rune::components::{Checkbox, Field, FieldOrientation, field_label};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Field::new()
@@ -1026,14 +1022,13 @@ Field::new()
 
 mod ex_field_2 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::{Field, FieldError, Input, field_label};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Field::new()
     .child(field_label("Email").build(theme))
-    .child(Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+    .child(Input::new().aria_label("Email").value(&state.email).invalid(true).on_edit(|s: &mut State| &mut s.email).build(theme))
     .child(FieldError::new("Enter a valid email address.").build(theme))
     .build(theme)
         })
@@ -1043,7 +1038,7 @@ Field::new()
 mod ex_field_3 {
     use super::*;
     use shadcn_rune::components::{FieldGroup, FieldSet, field_legend_label};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGroup::new().build(theme)).build(theme)
@@ -1054,7 +1049,7 @@ FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGr
 mod ex_hover_card_0 {
     use super::*;
     use shadcn_rune::components::{Button, HoverCard, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 HoverCard::new("nextjs")
@@ -1069,15 +1064,14 @@ HoverCard::new("nextjs")
 
 mod ex_input_0 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::Input;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Input::new().aria_label("Email")
-    .value(&TextEdit::new("Hello"))
+    .value(&state.email)
     .placeholder("Email")
-    .on_edit(|s: &mut State| &mut s.text)
+    .on_edit(|s: &mut State| &mut s.email)
     .build(theme)
         })
     }
@@ -1087,7 +1081,7 @@ mod ex_input_1 {
     use super::*;
     use rune::TextEdit;
     use shadcn_rune::components::Input;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)
@@ -1097,26 +1091,24 @@ Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true
 
 mod ex_input_2 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::Input;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
+Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &mut State| &mut s.name).build(theme)
         })
     }
 }
 
 mod ex_input_3 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::Input;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Input::new().aria_label("Email")
-    .value(&TextEdit::new(""))
-    .on_edit(|s: &mut State| &mut s.text)
+    .value(&state.message)
+    .on_edit(|s: &mut State| &mut s.message)
     .on_change(|s: &mut State, _tx| s.count += 1)
     .on_submit(|s: &mut State, _tx| s.on = true)
     .build(theme)
@@ -1126,13 +1118,12 @@ Input::new().aria_label("Email")
 
 mod ex_input_group_0 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 InputGroup::new()
-    .control(input_group_input().value(&TextEdit::new("")).placeholder("Search...").on_edit(|s: &mut State| &mut s.query).build(theme))
+    .control(input_group_input().value(&state.query).placeholder("Search...").on_edit(|s: &mut State| &mut s.query).build(theme))
     .addon(InputGroupAddon::new().icon(&icons::SEARCH, theme))
     .build(theme)
         })
@@ -1141,13 +1132,12 @@ InputGroup::new()
 
 mod ex_input_group_1 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 InputGroup::new()
-    .control(input_group_input().value(&TextEdit::new("")).placeholder("Enter your email").build(theme))
+    .control(input_group_input().value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
     .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(&icons::CIRCLE_CHECK, theme))
     .build(theme)
         })
@@ -1156,12 +1146,11 @@ InputGroup::new()
 
 mod ex_input_group_2 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::{InputGroup, input_group_input};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&TextEdit::new("oops")).build(theme)).build(theme)
+InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)
         })
     }
 }
@@ -1169,7 +1158,7 @@ InputGroup::new().invalid(true).control(input_group_input().aria_label("Search")
 mod ex_input_otp_0 {
     use super::*;
     use shadcn_rune::components::InputOTP;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
@@ -1180,7 +1169,7 @@ InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v
 mod ex_input_otp_1 {
     use super::*;
     use shadcn_rune::components::InputOTP;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 InputOTP::new(4).value("12").invalid(true).build(theme)
@@ -1191,7 +1180,7 @@ InputOTP::new(4).value("12").invalid(true).build(theme)
 mod ex_input_otp_2 {
     use super::*;
     use shadcn_rune::components::InputOTP;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 InputOTP::new(4).disabled(true).build(theme)
@@ -1202,7 +1191,7 @@ InputOTP::new(4).disabled(true).build(theme)
 mod ex_item_0 {
     use super::*;
     use shadcn_rune::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Item::new()
@@ -1223,7 +1212,7 @@ Item::new()
 mod ex_item_1 {
     use super::*;
     use shadcn_rune::components::{Item, ItemContent, ItemTitle, ItemVariant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 col()
@@ -1238,7 +1227,7 @@ col()
 mod ex_item_2 {
     use super::*;
     use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Compact item").build(theme)).build(theme)).build(theme)
@@ -1249,7 +1238,7 @@ Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Co
 mod ex_item_3 {
     use super::*;
     use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ItemGroup::new()
@@ -1264,7 +1253,7 @@ ItemGroup::new()
 mod ex_kbd_0 {
     use super::*;
     use shadcn_rune::components::Kbd;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Kbd::new("⌘K").build(theme)
@@ -1275,7 +1264,7 @@ Kbd::new("⌘K").build(theme)
 mod ex_kbd_1 {
     use super::*;
     use shadcn_rune::components::{Kbd, KbdGroup};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 KbdGroup::new().child(Kbd::new("Ctrl").build(theme)).child(Kbd::new("B").build(theme)).build(theme)
@@ -1286,7 +1275,7 @@ KbdGroup::new().child(Kbd::new("Ctrl").build(theme)).child(Kbd::new("B").build(t
 mod ex_kbd_2 {
     use super::*;
     use shadcn_rune::{components::Kbd, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)
@@ -1297,7 +1286,7 @@ Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)
 mod ex_label_0 {
     use super::*;
     use shadcn_rune::components::Label;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Label::new("Your email address").build(theme)
@@ -1308,7 +1297,7 @@ Label::new("Your email address").build(theme)
 mod ex_label_1 {
     use super::*;
     use shadcn_rune::components::{Checkbox, Label};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -1323,7 +1312,7 @@ row()
 mod ex_label_2 {
     use super::*;
     use shadcn_rune::components::Label;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Label::new("Disabled").disabled(true).build(theme)
@@ -1334,7 +1323,7 @@ Label::new("Disabled").disabled(true).build(theme)
 mod ex_menu_0 {
     use super::*;
     use shadcn_rune::{components::{Menu, MenuItem}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Menu::new()
@@ -1351,7 +1340,7 @@ Menu::new()
 mod ex_menu_1 {
     use super::*;
     use shadcn_rune::components::{Menu, MenuItem};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("Inset").inset())
@@ -1362,7 +1351,7 @@ Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("I
 mod ex_menubar_0 {
     use super::*;
     use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Menubar::new("menubar")
@@ -1378,7 +1367,7 @@ Menubar::new("menubar")
 mod ex_navigation_menu_0 {
     use super::*;
     use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 NavigationMenu::new("nav")
@@ -1395,7 +1384,7 @@ NavigationMenu::new("nav")
 mod ex_navigation_menu_1 {
     use super::*;
     use shadcn_rune::components::NavigationMenuLink;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s.count += 1).build(theme)
@@ -1408,7 +1397,7 @@ mod ex_pagination_0 {
     use shadcn_rune::components::{
         Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
     };
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 let item = |content| PaginationItem::new().child(content).build(theme);
@@ -1430,7 +1419,7 @@ Pagination::new()
 mod ex_popover_0 {
     use super::*;
     use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Popover::new("dimensions")
@@ -1452,7 +1441,7 @@ Popover::new("dimensions")
 mod ex_popover_1 {
     use super::*;
     use shadcn_rune::components::{Button, Popover};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
@@ -1463,7 +1452,7 @@ Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger
 mod ex_progress_0 {
     use super::*;
     use shadcn_rune::components::Progress;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Progress::new().value(60.0).class("w-[60%]").build(theme)
@@ -1474,7 +1463,7 @@ Progress::new().value(60.0).class("w-[60%]").build(theme)
 mod ex_radio_group_0 {
     use super::*;
     use shadcn_rune::components::{Label, RadioGroup, RadioGroupItem};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 let item = |value: u32, label: &str| {
@@ -1492,7 +1481,7 @@ RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(
 mod ex_radio_group_1 {
     use super::*;
     use shadcn_rune::components::RadioGroupItem;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
@@ -1503,7 +1492,7 @@ row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).
 mod ex_resizable_0 {
     use super::*;
     use shadcn_rune::components::ResizablePanelGroup;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ResizablePanelGroup::new()
@@ -1522,7 +1511,7 @@ ResizablePanelGroup::new()
 mod ex_resizable_1 {
     use super::*;
     use shadcn_rune::components::ResizablePanelGroup;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ResizablePanelGroup::new()
@@ -1540,7 +1529,7 @@ ResizablePanelGroup::new()
 mod ex_scroll_area_0 {
     use super::*;
     use shadcn_rune::components::ScrollArea;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ScrollArea::new()
@@ -1554,7 +1543,7 @@ ScrollArea::new()
 mod ex_scroll_area_1 {
     use super::*;
     use shadcn_rune::components::ScrollArea;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().gap(16.0).padding(16.0).child(text("One")).child(text("Two"))).build(theme)
@@ -1565,7 +1554,7 @@ ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().g
 mod ex_select_0 {
     use super::*;
     use shadcn_rune::components::Select;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Select::new("fruit")
@@ -1587,7 +1576,7 @@ Select::new("fruit")
 mod ex_select_1 {
     use super::*;
     use shadcn_rune::components::{Select, SelectSize};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Select::new("small").size(SelectSize::Sm).placeholder("Small").item("a", "A").build(theme, layer)
@@ -1598,7 +1587,7 @@ Select::new("small").size(SelectSize::Sm).placeholder("Small").item("a", "A").bu
 mod ex_select_2 {
     use super::*;
     use shadcn_rune::components::Select;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 col()
@@ -1612,7 +1601,7 @@ col()
 mod ex_select_3 {
     use super::*;
     use shadcn_rune::components::Select;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Select::new("status")
@@ -1629,7 +1618,7 @@ Select::new("status")
 mod ex_separator_0 {
     use super::*;
     use shadcn_rune::components::Separator;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Separator::new().build(theme)
@@ -1640,7 +1629,7 @@ Separator::new().build(theme)
 mod ex_separator_1 {
     use super::*;
     use shadcn_rune::components::{Separator, SeparatorOrientation};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -1657,7 +1646,7 @@ row()
 mod ex_sheet_0 {
     use super::*;
     use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Sheet::new("profile")
@@ -1680,7 +1669,7 @@ Sheet::new("profile")
 mod ex_sheet_1 {
     use super::*;
     use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Sheet::new("left")
@@ -1696,7 +1685,7 @@ Sheet::new("left")
 mod ex_sheet_2 {
     use super::*;
     use shadcn_rune::components::Sheet;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)
@@ -1707,7 +1696,7 @@ Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false
 mod ex_sidebar_0 {
     use super::*;
     use shadcn_rune::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 let collapsed = false;
@@ -1733,7 +1722,7 @@ Sidebar::new()
 mod ex_sidebar_1 {
     use super::*;
     use shadcn_rune::components::{Sidebar, SidebarVariant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Sidebar::new().variant(SidebarVariant::Floating).build(theme)
@@ -1744,7 +1733,7 @@ Sidebar::new().variant(SidebarVariant::Floating).build(theme)
 mod ex_sidebar_2 {
     use super::*;
     use shadcn_rune::components::Sidebar;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = false, layer)
@@ -1755,7 +1744,7 @@ Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = fals
 mod ex_skeleton_0 {
     use super::*;
     use shadcn_rune::components::Skeleton;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row()
@@ -1775,7 +1764,7 @@ row()
 mod ex_slider_0 {
     use super::*;
     use shadcn_rune::components::Slider;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
@@ -1786,7 +1775,7 @@ Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &m
 mod ex_slider_1 {
     use super::*;
     use shadcn_rune::components::Slider;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)
@@ -1797,7 +1786,7 @@ Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)
 mod ex_slider_2 {
     use super::*;
     use shadcn_rune::components::Slider;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Slider::new().value(50.0).disabled(true).build(theme)
@@ -1808,7 +1797,7 @@ Slider::new().value(50.0).disabled(true).build(theme)
 mod ex_sonner_0 {
     use super::*;
     use shadcn_rune::components::{Toast, Toaster};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toaster::new()
@@ -1821,7 +1810,7 @@ Toaster::new()
 mod ex_sonner_1 {
     use super::*;
     use shadcn_rune::components::{Toast, ToastKind, Toaster};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toaster::new()
@@ -1838,7 +1827,7 @@ Toaster::new()
 mod ex_sonner_2 {
     use super::*;
     use shadcn_rune::components::{Toast, Toaster};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toaster::new()
@@ -1851,7 +1840,7 @@ Toaster::new()
 mod ex_spinner_0 {
     use super::*;
     use shadcn_rune::components::Spinner;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Spinner::new().build(theme)
@@ -1862,7 +1851,7 @@ Spinner::new().build(theme)
 mod ex_spinner_1 {
     use super::*;
     use shadcn_rune::components::Spinner;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Spinner::new().class("size-8 text-primary").build(theme)
@@ -1873,7 +1862,7 @@ Spinner::new().class("size-8 text-primary").build(theme)
 mod ex_switch_0 {
     use super::*;
     use shadcn_rune::components::Switch;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
@@ -1884,7 +1873,7 @@ Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State
 mod ex_switch_1 {
     use super::*;
     use shadcn_rune::components::{Switch, SwitchSize};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
@@ -1895,7 +1884,7 @@ Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
 mod ex_switch_2 {
     use super::*;
     use shadcn_rune::components::Switch;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)
@@ -1906,7 +1895,7 @@ Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(the
 mod ex_switch_3 {
     use super::*;
     use shadcn_rune::components::{Label, Switch};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
@@ -1917,7 +1906,7 @@ row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").bu
 mod ex_table_0 {
     use super::*;
     use shadcn_rune::components::{Table, TableCell, TableColumn, TableHead, TableRow};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Table::new()
@@ -1935,7 +1924,7 @@ Table::new()
 mod ex_tabs_0 {
     use super::*;
     use shadcn_rune::components::Tabs;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Tabs::new("account")
@@ -1953,7 +1942,7 @@ Tabs::new("account")
 mod ex_tabs_1 {
     use super::*;
     use shadcn_rune::components::{Tabs, TabsVariant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", "Analytics").content("a", text("Overview")).build(theme)
@@ -1964,7 +1953,7 @@ Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", 
 mod ex_tabs_2 {
     use super::*;
     use shadcn_rune::components::{Tabs, TabsOrientation};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Tabs::new("a").orientation(TabsOrientation::Vertical).trigger("a", "One").trigger("b", "Two").content("a", text("First")).build(theme)
@@ -1975,7 +1964,7 @@ Tabs::new("a").orientation(TabsOrientation::Vertical).trigger("a", "One").trigge
 mod ex_tabs_3 {
     use super::*;
     use shadcn_rune::components::Tabs;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)
@@ -1985,15 +1974,14 @@ Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("
 
 mod ex_textarea_0 {
     use super::*;
-    use rune::TextEdit;
     use shadcn_rune::components::Textarea;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Textarea::new().aria_label("Message")
-    .value(&TextEdit::new(""))
+    .value(&state.message)
     .placeholder("Type your message here.")
-    .on_edit(|s: &mut State| &mut s.text)
+    .on_edit(|s: &mut State| &mut s.message)
     .build(theme)
         })
     }
@@ -2003,7 +1991,7 @@ mod ex_textarea_1 {
     use super::*;
     use rune::TextEdit;
     use shadcn_rune::components::Textarea;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 col()
@@ -2017,7 +2005,7 @@ col()
 mod ex_toggle_0 {
     use super::*;
     use shadcn_rune::{components::Toggle, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toggle::new("Italic").icon(&icons::BOLD).pressed(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
@@ -2028,7 +2016,7 @@ Toggle::new("Italic").icon(&icons::BOLD).pressed(true).on_toggle(|s: &mut State,
 mod ex_toggle_1 {
     use super::*;
     use shadcn_rune::components::{Toggle, ToggleVariant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
@@ -2039,7 +2027,7 @@ Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
 mod ex_toggle_2 {
     use super::*;
     use shadcn_rune::components::{Toggle, ToggleSize};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).child(Toggle::new("Large").size(ToggleSize::Lg).build(theme))
@@ -2050,7 +2038,7 @@ row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).chi
 mod ex_toggle_3 {
     use super::*;
     use shadcn_rune::{components::Toggle, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
@@ -2061,7 +2049,7 @@ Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
 mod ex_toggle_4 {
     use super::*;
     use shadcn_rune::components::Toggle;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toggle::new("Disabled").disabled(true).build(theme)
@@ -2072,7 +2060,7 @@ Toggle::new("Disabled").disabled(true).build(theme)
 mod ex_toggle_group_0 {
     use super::*;
     use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ToggleGroup::new()
@@ -2087,7 +2075,7 @@ ToggleGroup::new()
 mod ex_toggle_group_1 {
     use super::*;
     use shadcn_rune::components::{Toggle, ToggleGroup, ToggleVariant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)
@@ -2098,7 +2086,7 @@ ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new
 mod ex_tooltip_0 {
     use super::*;
     use shadcn_rune::components::{Button, Tooltip, Variant};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Tooltip::new("add")
@@ -2115,7 +2103,7 @@ mod ex_getting_started_0 {
     use super::*;
     use rune::{AppSpec, Cx, El, col};
     use shadcn_rune::{Theme, components::Button};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 struct State {
@@ -2143,7 +2131,7 @@ fn main() {
 mod ex_getting_started_1 {
     use super::*;
     use shadcn_rune::components::Switch;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
@@ -2154,7 +2142,7 @@ Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build
 mod ex_getting_started_2 {
     use super::*;
     use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Dialog::new("hello")
@@ -2171,7 +2159,7 @@ mod ex_getting_started_3 {
     use super::*;
     use rune::oklch;
     use shadcn_rune::Theme;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Theme::light().primary(oklch(0.55, 0.2, 260.0)).primary_foreground(oklch(0.985, 0.0, 0.0)).radius(12.0)
@@ -2182,7 +2170,7 @@ Theme::light().primary(oklch(0.55, 0.2, 260.0)).primary_foreground(oklch(0.985, 
 mod ex_getting_started_4 {
     use super::*;
     use shadcn_rune::components::Button;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Button::new("Full width").class("w-full rounded-full").build(theme)
@@ -2900,8 +2888,7 @@ Collapsible::new(true)
         Block::P(r####"Rust port of the shadcn/ui Combobox. Source: combobox.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A combobox is a button that opens a popover with a searchable list. You own the value, the open flag, the search text and the highlighted row. It is pushed into the overlay layer."####, &[(173, 178, 0)]),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::Combobox;
+        Block::Example(r####"use shadcn_rune::components::Combobox;
 
 Combobox::new("framework")
     .options([("next", "Next.js"), ("svelte", "SvelteKit"), ("nuxt", "Nuxt.js")])
@@ -2910,7 +2897,7 @@ Combobox::new("framework")
     .search_placeholder("Search framework...")
     .empty("No framework found.")
     .open(true)
-    .query(&TextEdit::new(""))
+    .query(&state.query)
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .on_edit(|s: &mut State| &mut s.query)
     .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
@@ -2927,13 +2914,12 @@ Combobox::new("framework")
         Block::P(r####"Rust port of the shadcn/ui Command. Source: command.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The search text and the highlighted item are your state. The list filters itself as the text changes."####, &[]),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
+        Block::Example(r####"use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
 
 Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
     .placeholder("Type a command or search...")
-    .query(&TextEdit::new(""))
+    .query(&state.query)
     .group(
         CommandGroup::new()
             .heading("Suggestions")
@@ -2954,13 +2940,12 @@ Command::new("command")
         Block::H2(r####"Examples"####),
         Block::H3(r####"Keywords"####),
         Block::P(r####"keywords make an item match searches that its label doesn't contain."####, &[(0, 8, 0)]),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+        Block::Example(r####"use shadcn_rune::components::{Command, CommandGroup, CommandItem};
 
 Command::new("keywords")
-    .query(&TextEdit::new(""))
+    .query(&state.search)
     .group(CommandGroup::new().item(CommandItem::new("Settings").keywords(["preferences", "config"])))
-    .on_edit(|s: &mut State| &mut s.query)
+    .on_edit(|s: &mut State| &mut s.search)
     .build(theme)"####, ex_command_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The query (a TextEdit) and the active item are the caller's state, as with the other popups: Command::on_edit reaches the query, Command::on_active reports the item the pointer or the arrow keys moved to, and each CommandItem::on_select runs on a press or Enter. Focus stays in the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and results are sorted by that rank. Gaps: cmdk's exact scoring, CommandDialog (put a Command in a super::Dialog with overflow-hidden p-0), and scrolling to the active item."####, &[(13, 21, 0), (93, 109, 0), (129, 147, 0), (214, 236, 0), (525, 538, 0), (546, 553, 0), (559, 572, 0), (578, 597, 0)]),
@@ -3232,12 +3217,11 @@ col()
         Block::Lead(r####"Combine labels, controls, and help text to compose accessible form fields and grouped inputs."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Field. Source: field.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
+        Block::Example(r####"use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
 
 Field::new()
     .child(field_label("Full name").build(theme))
-    .child(Input::new().value(&TextEdit::new("")).placeholder("Evil Rabbit").build(theme))
+    .child(Input::new().value(&state.name).placeholder("Evil Rabbit").on_edit(|s: &mut State| &mut s.name).build(theme))
     .child(FieldDescription::new("Use your legal name.").build(theme))
     .build(theme)"####, ex_field_0::f),
         Block::H2(r####"Examples"####),
@@ -3250,12 +3234,11 @@ Field::new()
     .child(field_label("Accept terms").build(theme))
     .build(theme)"####, ex_field_1::f),
         Block::H3(r####"Error"####),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::{Field, FieldError, Input, field_label};
+        Block::Example(r####"use shadcn_rune::components::{Field, FieldError, Input, field_label};
 
 Field::new()
     .child(field_label("Email").build(theme))
-    .child(Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+    .child(Input::new().aria_label("Email").value(&state.email).invalid(true).on_edit(|s: &mut State| &mut s.email).build(theme))
     .child(FieldError::new("Enter a valid email address.").build(theme))
     .build(theme)"####, ex_field_2::f),
         Block::H3(r####"Field set"####),
@@ -3318,13 +3301,12 @@ HoverCard::new("nextjs")
         Block::P(r####"Rust port of the shadcn/ui Input. Source: input.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A text field's content lives in a TextEdit that you keep in your state. value shows it and on_edit tells the input where to find it, so typing, selection and undo all work."####, &[(34, 42, 0), (72, 77, 0), (91, 98, 0)]),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::Input;
+        Block::Example(r####"use shadcn_rune::components::Input;
 
 Input::new().aria_label("Email")
-    .value(&TextEdit::new("Hello"))
+    .value(&state.email)
     .placeholder("Email")
-    .on_edit(|s: &mut State| &mut s.text)
+    .on_edit(|s: &mut State| &mut s.email)
     .build(theme)"####, ex_input_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Disabled"####),
@@ -3333,17 +3315,15 @@ use shadcn_rune::components::Input;
 
 Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)"####, ex_input_1::f),
         Block::H3(r####"Invalid"####),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::Input;
+        Block::Example(r####"use shadcn_rune::components::Input;
 
-Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme)"####, ex_input_2::f),
+Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &mut State| &mut s.name).build(theme)"####, ex_input_2::f),
         Block::H3(r####"Reacting to changes and Enter"####),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::Input;
+        Block::Example(r####"use shadcn_rune::components::Input;
 
 Input::new().aria_label("Email")
-    .value(&TextEdit::new(""))
-    .on_edit(|s: &mut State| &mut s.text)
+    .value(&state.message)
+    .on_edit(|s: &mut State| &mut s.message)
     .on_change(|s: &mut State, _tx| s.count += 1)
     .on_submit(|s: &mut State, _tx| s.on = true)
     .build(theme)"####, ex_input_3::f),
@@ -3356,27 +3336,24 @@ Input::new().aria_label("Email")
         Block::P(r####"Rust port of the shadcn/ui Input Group. Source: input_group.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"An InputGroup wraps one control and any number of addons. Build the control with input_group_input().aria_label("Search") so it drops its own border."####, &[(3, 13, 0), (81, 121, 0)]),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
+        Block::Example(r####"use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
 
 InputGroup::new()
-    .control(input_group_input().value(&TextEdit::new("")).placeholder("Search...").on_edit(|s: &mut State| &mut s.query).build(theme))
+    .control(input_group_input().value(&state.query).placeholder("Search...").on_edit(|s: &mut State| &mut s.query).build(theme))
     .addon(InputGroupAddon::new().icon(&icons::SEARCH, theme))
     .build(theme)"####, ex_input_group_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Addon at the end"####),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
+        Block::Example(r####"use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
 
 InputGroup::new()
-    .control(input_group_input().value(&TextEdit::new("")).placeholder("Enter your email").build(theme))
+    .control(input_group_input().value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
     .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(&icons::CIRCLE_CHECK, theme))
     .build(theme)"####, ex_input_group_1::f),
         Block::H3(r####"Invalid"####),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::{InputGroup, input_group_input};
+        Block::Example(r####"use shadcn_rune::components::{InputGroup, input_group_input};
 
-InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&TextEdit::new("oops")).build(theme)).build(theme)"####, ex_input_group_2::f),
+InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)"####, ex_input_group_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The TSX styles the field from the group with has-[…] selectors; Rune has no parent selectors, so the group is told what it holds: InputGroup::control takes the field (built with input_group_input or input_group_textarea), InputGroup::addon the addons, and the group lays them out by align, pulls the field's padding in beside inline addons, and draws the focus ring when focus is anywhere inside (focus_within_ring). The ring colour changes, the border colour does not. ml-auto on an addon's child has no equivalent: give the addon justify-between. has-[>button]:ml-[-0.45rem] is left out: pass the margin as a class."####, &[(45, 54, 0), (132, 151, 0), (180, 197, 0), (201, 221, 0), (224, 241, 0), (285, 290, 0), (399, 416, 0), (472, 479, 0), (534, 549, 0), (551, 578, 0)]),
         Block::H2(r####"API reference"####),
@@ -4230,13 +4207,12 @@ Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("
         Block::P(r####"Rust port of the shadcn/ui Textarea. Source: textarea.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Like Input, the text lives in a TextEdit in your state."####, &[(5, 10, 0), (32, 40, 0)]),
-        Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::Textarea;
+        Block::Example(r####"use shadcn_rune::components::Textarea;
 
 Textarea::new().aria_label("Message")
-    .value(&TextEdit::new(""))
+    .value(&state.message)
     .placeholder("Type your message here.")
-    .on_edit(|s: &mut State| &mut s.text)
+    .on_edit(|s: &mut State| &mut s.message)
     .build(theme)"####, ex_textarea_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Disabled and invalid"####),
