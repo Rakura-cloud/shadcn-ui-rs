@@ -1,7 +1,35 @@
 # shadcn-rune
 
-shadcn/ui components for the [Rune](ref/rune) UI framework, styled with a Tailwind-like
+shadcn/ui components for the [Rune](https://github.com/anomalyco/rune) UI framework, styled with a Tailwind-like
 class string. Runs native and in the browser (WebGPU canvas).
+
+## Setup
+
+`ref/` is not part of this repo. Clone the two upstream projects into it first:
+
+```sh
+git clone https://github.com/anomalyco/rune ref/rune
+git clone https://github.com/shadcn-ui/ui ref/ui
+```
+
+## Screenshots
+
+Rune renders from the gallery (light theme):
+
+| | |
+|---|---|
+| ![Dialog](docs/screenshots/components/dialogs.png) | ![Dropdown menu](docs/screenshots/components/dropdown.png) |
+| ![Command](docs/screenshots/components/command.png) | ![Calendar](docs/screenshots/components/calendar.png) |
+| ![Combobox](docs/screenshots/components/combobox.png) | ![Hover card](docs/screenshots/components/hovercard.png) |
+| ![Sheet](docs/screenshots/components/sheet-right.png) | ![Menubar](docs/screenshots/components/menubar.png) |
+| ![Sidebar](docs/screenshots/components/sidebar-floating.png) | ![Sonner](docs/screenshots/components/sonner-types.png) |
+| ![Line chart](docs/screenshots/components/chart-line.png) | ![Area chart](docs/screenshots/components/chart-area.png) |
+
+Real shadcn/ui (left) next to Rune (right), same layout and size:
+
+![Dialog](docs/screenshots/compare/dialogs.png)
+![Inset sidebar](docs/screenshots/compare/sidebar-inset.png)
+![Bar chart](docs/screenshots/compare/chart.png)
 
 ## Build (native)
 
@@ -23,7 +51,7 @@ scripts/web-build.sh                      # output: target/web
 
 ## Components
 
-- `Button` (`crates/shadcn-rune/src/components/button.rs`)
+One file per component in `crates/shadcn-rune/src/components/`: accordion, alert, alert_dialog, aspect_ratio, avatar, badge, breadcrumb, button, button_group, calendar, card, carousel, chart, checkbox, collapsible, combobox, command, context_menu, dialog, drawer, dropdown_menu, empty, field, hover_card, input, input_group, input_otp, item, kbd, label, menu, menubar, navigation_menu, pagination, popover, progress, radio_group, resizable, scroll_area, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, toggle, toggle_group, tooltip.
 
 ## Adding a component
 
