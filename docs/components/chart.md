@@ -58,9 +58,6 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
 
 ## Differences from React
 
-charts its examples start from: a grouped bar chart, a `LineChart` and an `AreaChart`
-(recharts, `type="natural"`) with `CartesianGrid`, an `XAxis`, `ChartTooltip` and `ChartLegend`.
-
 The container is `aspect-video` by default (`Chart::size` sets both sides). The active
 category (the tooltip's index) is the caller's state: hovering a category reports it through
 `Chart::on_active`. Layout follows recharts: no margins but `margin_top` and `margin_x`, a

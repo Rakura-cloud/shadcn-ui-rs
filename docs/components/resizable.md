@@ -45,8 +45,6 @@ ResizablePanelGroup::new()
 
 ## Differences from React
 
-(react-resizable-panels).
-
 The panel sizes (percentages that add up to 100) are the caller's state: pass them with
 `ResizablePanelGroup::sizes` and take dragged ones from `ResizablePanelGroup::on_resize`.
 Rune has no container queries, so the group needs its length along its axis

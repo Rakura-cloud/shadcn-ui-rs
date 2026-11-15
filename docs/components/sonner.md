@@ -50,8 +50,6 @@ Toaster::new()
 
 ## Differences from React
 
-`shadcn\'s `sonner.tsx`` and sonner's own styles.
-
 The list of toasts is the caller's state: push a `Toast` to show one, drop it (from
 `Toast::on_action` or its own timer) to hide it. `Toaster::build` pushes the stack into
 `layer`, bottom right, newest last, like `<Toaster expand />`: sonner's default stack (older

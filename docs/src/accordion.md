@@ -28,6 +28,7 @@ Accordion::new()
 use shadcn_rune::components::{Accordion, AccordionItem};
 
 Accordion::new()
+    .class("w-full")
     .open(["a", "b"])
     .item(AccordionItem::new("a", "First").child(text("One")))
     .item(AccordionItem::new("b", "Second").child(text("Two")))
@@ -40,6 +41,7 @@ Accordion::new()
 use shadcn_rune::components::{Accordion, AccordionItem};
 
 Accordion::new()
+    .class("w-full")
     .item(AccordionItem::new("a", "Can't open this").disabled(true))
     .build(theme)
 ```

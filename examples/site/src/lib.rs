@@ -186,8 +186,8 @@ fn header(theme: &Theme, s: &State, dark: bool, wide: bool) -> El {
 
 fn paragraph(theme: &Theme, t: &'static str, spans: Spans, lead: bool) -> El {
     let c = &theme.colors;
-    let spans: Vec<Span> = spans.iter().map(|&(a, z, _)| Span::new(a as usize, z as usize).mono().size(13.0).bg(c.muted, 3.0)).collect();
-    let (size, lh, color) = if lead { (18.0, 28.0, c.muted_foreground) } else { (16.0, 28.0, c.foreground) };
+    let spans: Vec<Span> = spans.iter().map(|&(a, z, _)| Span::new(a as usize, z as usize).mono().size(13.0).bg(c.muted, 4.0)).collect();
+    let (size, lh, color) = if lead { (16.0, 24.0, c.muted_foreground) } else { (15.0, 26.0, c.foreground) };
     rich(t, spans).font(TextStyle::new(size, 400.0).lh(lh)).color(color).w_full()
 }
 
@@ -228,7 +228,10 @@ fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, buil
     let live = live.unwrap_or_else(el);
     // A popup's layer fills the box it is in, so the stage is tall enough to hold it.
     let height = if layer.is_empty() { 260.0 } else { 460.0 };
-    let stage = col().w_full().h(height).items_center().justify_center().padding(24.0).child(live).children(layer);
+    // min_h: a tall example (a calendar) grows the box instead of spilling out of it.
+    let mut stage = col().w_full().min_h(height).items_center().padding(24.0);
+    stage = if layer.is_empty() { stage.justify_center() } else { stage.justify_start().pt(48.0) };
+    let stage = stage.child(live).children(layer);
     let value = if s.code_tabs.contains(&at) { "code" } else { "preview" };
     let tabs = Tabs::new(value)
         .variant(TabsVariant::Line)
@@ -251,8 +254,8 @@ fn block(theme: &Theme, s: &State, pi: usize, bi: usize, b: &'static Block) -> E
     match b {
         Block::Lead(t, spans) => paragraph(theme, t, spans, true).mt(8.0),
         Block::P(t, spans) => paragraph(theme, t, spans, false).mt(20.0),
-        Block::H2(t) => heading(theme, t, 24.0, 600.0, 32.0).mt(40.0),
-        Block::H3(t) => heading(theme, t, 20.0, 600.0, 28.0).mt(32.0),
+        Block::H2(t) => heading(theme, t, 20.0, 600.0, 28.0).mt(40.0),
+        Block::H3(t) => heading(theme, t, 17.0, 600.0, 24.0).mt(32.0),
         Block::Code(src) => code_box(theme, src).mt(20.0),
         Block::Example(src, build) => example(theme, s, (pi, bi), src, *build).mt(20.0),
         Block::Table(head, rows) => table(theme, head, rows).mt(20.0),
@@ -261,12 +264,12 @@ fn block(theme: &Theme, s: &State, pi: usize, bi: usize, b: &'static Block) -> E
 
 fn page_shell(wide: bool, children: Vec<El>) -> El {
     let pad = if wide { 48.0 } else { 20.0 };
-    row().w_full().justify_center().child(col().w_full().max_w(720.0 + pad * 2.0).px(pad).pt(40.0).pb(96.0).children(children))
+    row().w_full().justify_center().child(col().w_full().max_w(640.0 + pad * 2.0).px(pad).pt(40.0).pb(96.0).children(children))
 }
 
 fn doc_page(theme: &Theme, s: &State, wide: bool, i: usize) -> El {
     let page: &'static Page = &PAGES[i];
-    let mut body = vec![heading(theme, page.title, 36.0, 700.0, 40.0)];
+    let mut body = vec![heading(theme, page.title, 30.0, 600.0, 36.0)];
     body.extend(page.blocks.iter().enumerate().map(|(bi, b)| block(theme, s, i, bi, b)));
     page_shell(wide, body)
 }
@@ -274,21 +277,21 @@ fn doc_page(theme: &Theme, s: &State, wide: bool, i: usize) -> El {
 fn components_page(theme: &Theme, wide: bool) -> El {
     let c = &theme.colors;
     let mut body = vec![
-        heading(theme, "Components", 36.0, 700.0, 40.0),
+        heading(theme, "Components", 30.0, 600.0, 36.0),
         text("Here you can find all the components available in the library. We are working on adding more components.".to_string())
-            .font(TextStyle::new(18.0, 400.0).lh(28.0))
+            .font(TextStyle::new(16.0, 400.0).lh(24.0))
             .color(c.muted_foreground)
             .wrap()
             .w_full()
             .mt(8.0),
-        heading(theme, "All Components", 24.0, 600.0, 32.0).mt(40.0),
+        heading(theme, "All Components", 20.0, 600.0, 28.0).mt(40.0),
     ];
     let per_row = if wide { 3 } else { 2 };
     let items: Vec<(usize, &Page)> = PAGES.iter().enumerate().skip(1).collect();
     for chunk in items.chunks(per_row) {
-        let mut r = row().w_full().gap(8.0).mt(4.0);
+        let mut r = row().w_full().gap(8.0).mt(10.0);
         for (i, p) in chunk {
-            r = r.child(Button::new(p.title.to_string()).variant(Variant::Link).class("flex-1 justify-start px-0 text-foreground").on_press(go(Route::Doc(*i))).build(theme));
+            r = r.child(Button::new(p.title.to_string()).variant(Variant::Link).class("flex-1 justify-start px-0 text-base font-medium text-foreground").on_press(go(Route::Doc(*i))).build(theme));
         }
         body.push(r);
     }

@@ -33,8 +33,6 @@ Combobox::new("framework")
 
 ## Differences from React
 
-outline `Button` that holds a `Command` list, with a trailing check on the chosen option.
-
 The value, `open`, the query and the active option are the caller's state.
 `Combobox::on_select` gets the pressed option's value (the demo clears the value when it is
 pressed again: that is the caller's `if`) and `Combobox::on_open_change` the trigger's toggle,

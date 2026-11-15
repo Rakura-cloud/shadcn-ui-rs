@@ -40,5 +40,5 @@ Pass Tailwind classes with `class`. They are merged after the badge's own.
 ```rust
 use shadcn_rune::components::Badge;
 
-Badge::new("8").class("h-5 min-w-5 rounded-full px-1 tabular-nums").build(theme)
+Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)
 ```

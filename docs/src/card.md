@@ -6,7 +6,7 @@ Displays a card with header, content, and footer.
 use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
 
 Card::new()
-    .class("w-[350px]")
+    .class("w-full max-w-sm")
     .child(
         CardHeader::new()
             .child(CardTitle::new("Create project").build(theme))
@@ -28,6 +28,7 @@ Card::new()
 use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
 
 Card::new()
+    .class("w-full max-w-sm")
     .child(
         CardHeader::new()
             .child(CardTitle::new("Login to your account").build(theme))

@@ -16,7 +16,7 @@ _Shown in the `layout` gallery scene (full page, click to open)._
 use shadcn_rune::components::Tabs;
 
 Tabs::new("account")
-    .class("w-[400px]")
+    .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
     .content("account", text("Make changes to your account here."))

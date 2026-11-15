@@ -33,6 +33,7 @@ mod ex_accordion_1 {
         Preview::preview({
 
 Accordion::new()
+    .class("w-full")
     .open(["a", "b"])
     .item(AccordionItem::new("a", "First").child(text("One")))
     .item(AccordionItem::new("b", "Second").child(text("Two")))
@@ -48,6 +49,7 @@ mod ex_accordion_2 {
         Preview::preview({
 
 Accordion::new()
+    .class("w-full")
     .item(AccordionItem::new("a", "Can't open this").disabled(true))
     .build(theme)
         })
@@ -78,8 +80,8 @@ mod ex_alert_1 {
 Alert::new()
     .variant(AlertVariant::Destructive)
     .icon(&icons::OCTAGON_X)
-    .child(AlertTitle::new("Unable to process your payment.").build(theme))
-    .child(AlertDescription::new("Please verify your billing information and try again.").build(theme))
+    .child(AlertTitle::new("Unable to process your payment.").color(theme.colors.destructive).build(theme))
+    .child(AlertDescription::new("Please verify your billing information and try again.").color(theme.colors.destructive).build(theme))
     .build(theme)
         })
     }
@@ -241,7 +243,7 @@ mod ex_badge_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Badge::new("8").class("h-5 min-w-5 rounded-full px-1 tabular-nums").build(theme)
+Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)
         })
     }
 }
@@ -312,6 +314,8 @@ mod ex_button_1 {
 
 row()
     .gap(8.0)
+    .flex_wrap()
+    .justify_center()
     .child(Button::new("Default").build(theme))
     .child(Button::new("Destructive").variant(Variant::Destructive).build(theme))
     .child(Button::new("Outline").variant(Variant::Outline).build(theme))
@@ -476,7 +480,7 @@ mod ex_card_0 {
         Preview::preview({
 
 Card::new()
-    .class("w-[350px]")
+    .class("w-full max-w-sm")
     .child(
         CardHeader::new()
             .child(CardTitle::new("Create project").build(theme))
@@ -497,6 +501,7 @@ mod ex_card_1 {
         Preview::preview({
 
 Card::new()
+    .class("w-full max-w-sm")
     .child(
         CardHeader::new()
             .child(CardTitle::new("Login to your account").build(theme))
@@ -510,7 +515,7 @@ Card::new()
 
 mod ex_carousel_0 {
     use super::*;
-    use shadcn_rune::components::Carousel;
+    use shadcn_rune::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
@@ -518,9 +523,9 @@ Carousel::new()
     .class("w-full max-w-xs")
     .length(320.0)
     .index(0)
-    .item(text("1"))
-    .item(text("2"))
-    .item(text("3"))
+    .item(Card::new().child(CardContent::new().child(text("1")).build(theme)).build(theme))
+    .item(Card::new().child(CardContent::new().child(text("2")).build(theme)).build(theme))
+    .item(Card::new().child(CardContent::new().child(text("3")).build(theme)).build(theme))
     .on_change(|s: &mut State, i: usize| s.index = i)
     .build(theme)
         })
@@ -1924,7 +1929,7 @@ mod ex_tabs_0 {
         Preview::preview({
 
 Tabs::new("account")
-    .class("w-[400px]")
+    .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
     .content("account", text("Make changes to your account here."))
@@ -2258,6 +2263,7 @@ Accordion::new()
         Block::Example(r####"use shadcn_rune::components::{Accordion, AccordionItem};
 
 Accordion::new()
+    .class("w-full")
     .open(["a", "b"])
     .item(AccordionItem::new("a", "First").child(text("One")))
     .item(AccordionItem::new("b", "Second").child(text("Two")))
@@ -2266,6 +2272,7 @@ Accordion::new()
         Block::Example(r####"use shadcn_rune::components::{Accordion, AccordionItem};
 
 Accordion::new()
+    .class("w-full")
     .item(AccordionItem::new("a", "Can't open this").disabled(true))
     .build(theme)"####, ex_accordion_2::f),
         Block::H2(r####"Differences from React"####),
@@ -2294,8 +2301,8 @@ Alert::new()
 Alert::new()
     .variant(AlertVariant::Destructive)
     .icon(&icons::OCTAGON_X)
-    .child(AlertTitle::new("Unable to process your payment.").build(theme))
-    .child(AlertDescription::new("Please verify your billing information and try again.").build(theme))
+    .child(AlertTitle::new("Unable to process your payment.").color(theme.colors.destructive).build(theme))
+    .child(AlertDescription::new("Please verify your billing information and try again.").color(theme.colors.destructive).build(theme))
     .build(theme)"####, ex_alert_1::f),
         Block::H3(r####"Without an icon"####),
         Block::Example(r####"use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
@@ -2458,7 +2465,7 @@ Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHEC
         Block::P(r####"Pass Tailwind classes with class. They are merged after the badge's own."####, &[(27, 32, 0)]),
         Block::Example(r####"use shadcn_rune::components::Badge;
 
-Badge::new("8").class("h-5 min-w-5 rounded-full px-1 tabular-nums").build(theme)"####, ex_badge_3::f),
+Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)"####, ex_badge_3::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The class string is the TSX file's, in order (base, variant, consumer), so merge_classes resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(75, 88, 0), (129, 133, 0)]),
         Block::H2(r####"API reference"####),
@@ -2543,6 +2550,8 @@ Button::new("Button").on_press(|s: &mut State| s.count += 1).build(theme)"####, 
 
 row()
     .gap(8.0)
+    .flex_wrap()
+    .justify_center()
     .child(Button::new("Default").build(theme))
     .child(Button::new("Destructive").variant(Variant::Destructive).build(theme))
     .child(Button::new("Outline").variant(Variant::Outline).build(theme))
@@ -2685,7 +2694,7 @@ Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)"####
         Block::Example(r####"use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
 
 Card::new()
-    .class("w-[350px]")
+    .class("w-full max-w-sm")
     .child(
         CardHeader::new()
             .child(CardTitle::new("Create project").build(theme))
@@ -2701,6 +2710,7 @@ Card::new()
         Block::Example(r####"use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
 
 Card::new()
+    .class("w-full max-w-sm")
     .child(
         CardHeader::new()
             .child(CardTitle::new("Login to your account").build(theme))
@@ -2738,15 +2748,15 @@ Card::new()
         Block::P(r####"Rust port of the shadcn/ui Carousel. Source: carousel.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The current slide index is your state. Give the carousel its length in points along the scroll axis."####, &[(61, 67, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Carousel;
+        Block::Example(r####"use shadcn_rune::components::{Card, CardContent, Carousel};
 
 Carousel::new()
     .class("w-full max-w-xs")
     .length(320.0)
     .index(0)
-    .item(text("1"))
-    .item(text("2"))
-    .item(text("3"))
+    .item(Card::new().child(CardContent::new().child(text("1")).build(theme)).build(theme))
+    .item(Card::new().child(CardContent::new().child(text("2")).build(theme)).build(theme))
+    .item(Card::new().child(CardContent::new().child(text("3")).build(theme)).build(theme))
     .on_change(|s: &mut State, i: usize| s.index = i)
     .build(theme)"####, ex_carousel_0::f),
         Block::H2(r####"Examples"####),
@@ -2798,7 +2808,6 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
     .margin_x(12.0)
     .build(theme)"####, ex_chart_2::f),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"charts its examples start from: a grouped bar chart, a LineChart and an AreaChart (recharts, type="natural") with CartesianGrid, an XAxis, ChartTooltip and ChartLegend."####, &[(55, 64, 0), (72, 81, 0), (93, 107, 0), (114, 127, 0), (132, 137, 0), (139, 151, 0), (156, 167, 0)]),
         Block::P(r####"The container is aspect-video by default (Chart::size sets both sides). The active category (the tooltip's index) is the caller's state: hovering a category reports it through Chart::on_active. Layout follows recharts: no margins but margin_top and margin_x, a 30 pt axis, a 28 pt legend; bars split a band 10% / 80% / 10% with a 4 pt gap, lines and areas put the first point on the left margin and the last on the right. Gaps: no pie or radar, Y axis, stacked series or animation; ticks are rounded as recharts' default ticks are, and negative bars draw nothing."####, &[(17, 29, 0), (42, 53, 0), (176, 192, 0), (234, 244, 0), (249, 257, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Chart"####),
@@ -2894,7 +2903,6 @@ Combobox::new("framework")
     .on_select(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
     .build(theme, layer)"####, ex_combobox_0::f),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"outline Button that holds a Command list, with a trailing check on the chosen option."####, &[(8, 14, 0), (28, 35, 0)]),
         Block::P(r####"The value, open, the query and the active option are the caller's state. Combobox::on_select gets the pressed option's value (the demo clears the value when it is pressed again: that is the caller's if) and Combobox::on_open_change the trigger's toggle, Escape and an outside press. The @base-ui combobox.tsx in the registry (multiple values, chips, a clear button) is not ported."####, &[(11, 15, 0), (73, 92, 0), (199, 201, 0), (207, 231, 0), (287, 295, 0), (296, 308, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Combobox"####),
@@ -3369,9 +3377,9 @@ InputGroup::new().invalid(true).control(input_group_input().value(&TextEdit::new
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"input_group_input() -> Input"####,r####"The borderless field for a group: flex-1 rounded-none border-0 bg-transparent shadow-none."####],&[r####"input_group_textarea() -> Textarea"####,r####"The borderless multi-line field for a group."####],&[r####"input_group_button(label: impl Into<String>, size: ButtonSizeKind, theme: &Theme) -> Button"####,r####"InputGroupButton: a ghost [Button] with the group's sizes (xs by default)."####]]),
     ] },
-    Page { slug: r####"input-otp"####, title: r####"Input Otp"####, group: r####"Components"####, blocks: &[
+    Page { slug: r####"input-otp"####, title: r####"Input OTP"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Accessible one-time password component with copy-paste functionality."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Input Otp. Source: input_otp.rs."####, &[(46, 58, 0)]),
+        Block::P(r####"Rust port of the shadcn/ui Input OTP. Source: input_otp.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"InputOTP::new(length) takes the number of slots. The value is your state."####, &[(0, 21, 0)]),
         Block::Example(r####"use shadcn_rune::components::InputOTP;
@@ -3545,7 +3553,6 @@ Menu::new()
 
 Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("Inset").inset())"####, ex_menu_1::f),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"ported from the *MenuContent, *Item, *CheckboxItem, *RadioItem, *Label, *Separator, *Shortcut and *Sub* parts of the three TSX files (they differ in a few classes, see MenuKind)."####, &[(16, 28, 0), (30, 35, 0), (37, 50, 0), (52, 62, 0), (64, 70, 0), (72, 82, 0), (84, 93, 0), (98, 103, 0), (168, 176, 0)]),
         Block::P(r####"Handlers are stored type-erased and wired when the owning menu gets its on_open_change: a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens while its trigger is hovered (caller state plus MenuSub::on_open_change) and closes when the pointer moves to a sibling. Gaps: no keyboard movement, typeahead or scrolling."####, &[(72, 86, 0), (228, 251, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Menu"####),
@@ -3767,7 +3774,6 @@ ResizablePanelGroup::new()
     .panel(75.0, text("Content"))
     .build(theme)"####, ex_resizable_1::f),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"(react-resizable-panels)."####, &[]),
         Block::P(r####"The panel sizes (percentages that add up to 100) are the caller's state: pass them with ResizablePanelGroup::sizes and take dragged ones from ResizablePanelGroup::on_resize. Rune has no container queries, so the group needs its length along its axis (ResizablePanelGroup::length, in points) to turn a drag distance into a percentage. Gaps: no keyboard resizing, no min/max or collapsible panels (a panel stops at 5%), no layout persistence."####, &[(88, 114, 0), (142, 172, 0), (251, 278, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ResizablePanelGroup"####),
@@ -4065,7 +4071,6 @@ Toaster::new()
     .toasts([Toast::new("undo", "Event has been created").on_action("Undo", |s: &mut State| s.count = 0)])
     .build(theme, layer)"####, ex_sonner_2::f),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"shadcn\'s sonner.tsx`` and sonner's own styles."####, &[(0, 10, 0)]),
         Block::P(r####"The list of toasts is the caller's state: push a Toast to show one, drop it (from Toast::on_action or its own timer) to hide it. Toaster::build pushes the stack into layer, bottom right, newest last, like <Toaster expand />: sonner's default stack (older toasts peeking behind the newest, expanding on hover) is not drawn, and there is no swipe to dismiss, pause on hover or enter animation. The 4 s timeout is the caller's (a deadline on its toast data, fired from AppSpec::poll). Like sonner, it shows at most three. The toast's font is sonner's 13 px in the app's font (sonner uses the system's)."####, &[(49, 54, 0), (82, 98, 0), (129, 143, 0), (166, 171, 0), (205, 223, 0), (466, 479, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ToastKind"####),
@@ -4167,7 +4172,7 @@ Table::new()
         Block::Example(r####"use shadcn_rune::components::Tabs;
 
 Tabs::new("account")
-    .class("w-[400px]")
+    .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
     .content("account", text("Make changes to your account here."))
@@ -4427,5 +4432,5 @@ pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"toggle-group"####, scene_toggle_group),
     (r####"tooltip"####, scene_tooltip),
     ("search", crate::scene_search),
-    ("menu", crate::scene_menu),
+    ("nav", crate::scene_menu),
 ];

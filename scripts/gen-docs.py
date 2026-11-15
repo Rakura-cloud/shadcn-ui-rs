@@ -12,7 +12,7 @@ fn_scene={'dialog_section':'dialogs','alert_section':'alert','sheet_section':'sh
  'resizable_section':'resizable','carousel_section':'carousel','sonner_section':'sonner','chart_section':'chart','sidebar_page':'sidebar'}
 file_scene={'buttons.rs':'buttons','forms.rs':'forms','inputs.rs':'inputs','display.rs':'display','controls.rs':'controls','layout.rs':'layout','blocks.rs':'blocks','popups.rs':'popups'}
 def camel(n): return ''.join(p.capitalize() for p in n.split('_'))
-def title(n): return ' '.join(p.capitalize() for p in n.split('_'))
+def title(n): return ' '.join('OTP' if p=='otp' else p.capitalize() for p in n.split('_'))
 # mod.rs re-exports per module
 reexp={}
 for l in open(f'{C}/mod.rs'):
@@ -229,7 +229,9 @@ for f in sorted(os.listdir(C)):
         ex=reexp.get(n,[])
         md+=['## Import','','```rust',f'use shadcn_rune::components::{{{", ".join(sorted(ex))}}};' if ex else '// see components/mod.rs','```','']
         if use: md+=['## Usage','','From the gallery (`examples/gallery/src/'+use[1]+'`):','','```rust',reindent(use[0]),'```','']
-    body=link_moddoc(moddoc[1:])
+    # the first paragraph is the "ported from" line, which can wrap over several lines
+    rest=moddoc[moddoc.index('')+1:] if '' in moddoc else moddoc[1:]
+    body=link_moddoc(rest)
     if body: md+=['## Differences from React','',body,'']
     md+=['## API reference','']
     if not items: md+=['_No public items._','']
@@ -332,7 +334,7 @@ for n,r in names: g.append(f'fn scene_{n.replace("-","_")}(s: &mut State) {{ s.r
 g.append('/// Every page as a headless scene: `--scene button`.')
 g.append('pub static SCENES: &[(&str, fn(&mut State))] = &[')
 g+=[f'    ({rs(n)}, scene_{n.replace("-","_")}),' for n,_ in names]
-g+=['    ("search", crate::scene_search),','    ("menu", crate::scene_menu),','];']
+g+=['    ("search", crate::scene_search),','    ("nav", crate::scene_menu),','];']
 os.makedirs('examples/site/src',exist_ok=True)
 open('examples/site/src/pages.rs','w').write('\n'.join(g)+'\n')
 print('site pages:',len(pages))

@@ -32,7 +32,7 @@ One page per component. Each has a screenshot, the import, a usage snippet taken
 | [Hover Card](components/hover-card.md) |
 | [Input](components/input.md) |
 | [Input Group](components/input-group.md) |
-| [Input Otp](components/input-otp.md) |
+| [Input OTP](components/input-otp.md) |
 | [Item](components/item.md) |
 | [Kbd](components/kbd.md) |
 | [Label](components/label.md) |

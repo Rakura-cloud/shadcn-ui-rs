@@ -8,7 +8,7 @@ A set of layered sections of content, known as tab panels, that are displayed on
 use shadcn_rune::components::Tabs;
 
 Tabs::new("account")
-    .class("w-[400px]")
+    .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
     .content("account", text("Make changes to your account here."))

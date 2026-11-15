@@ -22,8 +22,8 @@ use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant
 Alert::new()
     .variant(AlertVariant::Destructive)
     .icon(&icons::OCTAGON_X)
-    .child(AlertTitle::new("Unable to process your payment.").build(theme))
-    .child(AlertDescription::new("Please verify your billing information and try again.").build(theme))
+    .child(AlertTitle::new("Unable to process your payment.").color(theme.colors.destructive).build(theme))
+    .child(AlertDescription::new("Please verify your billing information and try again.").color(theme.colors.destructive).build(theme))
     .build(theme)
 ```
 

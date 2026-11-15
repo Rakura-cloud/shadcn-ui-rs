@@ -1,10 +1,10 @@
-# Input Otp
+# Input OTP
 
 Accessible one-time password component with copy-paste functionality.
 
-Rust port of the shadcn/ui Input Otp. Source: [`input_otp.rs`](../../crates/shadcn-rune/src/components/input_otp.rs).
+Rust port of the shadcn/ui Input OTP. Source: [`input_otp.rs`](../../crates/shadcn-rune/src/components/input_otp.rs).
 
-![Input Otp](../screenshots/scenes/controls.png)
+![Input OTP](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 

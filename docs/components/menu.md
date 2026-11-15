@@ -34,10 +34,6 @@ Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("I
 
 ## Differences from React
 
-ported from the `*MenuContent`, `*Item`, `*CheckboxItem`, `*RadioItem`, `*Label`, `*Separator`,
-`*Shortcut` and `*Sub*` parts of the three TSX files (they differ in a few classes, see
-`MenuKind`).
-
 Handlers are stored type-erased and wired when the owning menu gets its `on_open_change`:
 a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens
 while its trigger is hovered (caller state plus `MenuSub::on_open_change`) and closes when the

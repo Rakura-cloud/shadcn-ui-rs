@@ -19,6 +19,8 @@ use shadcn_rune::components::{Button, Variant};
 
 row()
     .gap(8.0)
+    .flex_wrap()
+    .justify_center()
     .child(Button::new("Default").build(theme))
     .child(Button::new("Destructive").variant(Variant::Destructive).build(theme))
     .child(Button::new("Outline").variant(Variant::Outline).build(theme))
