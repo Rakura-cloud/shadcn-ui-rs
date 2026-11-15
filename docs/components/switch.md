@@ -1,0 +1,61 @@
+# Switch
+
+Port of the shadcn/ui [Switch](https://ui.shadcn.com/docs/components/switch) component. Source: [`switch.rs`](../../crates/shadcn-rune/src/components/switch.rs).
+
+![Switch](../screenshots/scenes/forms.png)
+
+_Shown in the `forms` gallery scene (full page, click to open)._
+
+## Import
+
+```rust
+use shadcn_rune::components::{Switch};
+```
+
+## Usage
+
+From the gallery (`examples/gallery/src/forms.rs`):
+
+```rust
+Switch::new().checked(state.switch_on).on_toggle(toggle_switch).build(theme)
+```
+
+## Notes
+
+The class strings are the TSX file's, in the same order (base, checked, consumer). The track
+and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating `calc(100% - 2px)`)
+is Rune points 1:1 with CSS pixels, and the thumb springs on `Spring::SNAPPY`.
+
+## API
+
+### `Switch`
+
+A shadcn Switch. Build it with `Switch::build`; the checked state lives in the builder, and
+`on_toggle` reports the state a press flipped to.
+
+```ignore
+Switch::new().checked(s.forms.dark_mode).on_toggle(|s: &mut State, checked: bool| s.forms.dark_mode = checked).build(&theme)
+```
+
+| Method | Description |
+|---|---|
+| `new() -> Switch` | Creates it with shadcn's defaults. |
+| `checked(checked: bool) -> Self` | Whether it is checked. The caller owns this state. |
+| `size(size: Size) -> Self` | The `size` prop. |
+| `disabled(disabled: bool) -> Self` | Disables it: 50% opacity and no pointer events. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when toggled, with the app state and the new state. |
+| `on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self` | Like `on_toggle`, with a `Tx` for scheduling work. |
+| `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
+| `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `Size`
+
+`sm` / `default`, the TSX `size` prop.
+
+Variants: `Default`, `Sm`.
+
+| Method | Description |
+|---|---|
+| `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |

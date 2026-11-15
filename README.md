@@ -51,6 +51,8 @@ scripts/web-build.sh                      # output: target/web
 
 ## Components
 
+Per-component docs (screenshot, usage, API): [docs/README.md](docs/README.md).
+
 One file per component in `crates/shadcn-rune/src/components/`: accordion, alert, alert_dialog, aspect_ratio, avatar, badge, breadcrumb, button, button_group, calendar, card, carousel, chart, checkbox, collapsible, combobox, command, context_menu, dialog, drawer, dropdown_menu, empty, field, hover_card, input, input_group, input_otp, item, kbd, label, menu, menubar, navigation_menu, pagination, popover, progress, radio_group, resizable, scroll_area, select, separator, sheet, sidebar, skeleton, slider, sonner, spinner, switch, table, tabs, textarea, toggle, toggle_group, tooltip.
 
 ## Adding a component

@@ -1,0 +1,67 @@
+# Avatar
+
+Port of the shadcn/ui [Avatar](https://ui.shadcn.com/docs/components/avatar) component. Source: [`avatar.rs`](../../crates/shadcn-rune/src/components/avatar.rs).
+
+![Avatar](../screenshots/scenes/display.png)
+
+_Shown in the `display` gallery scene (full page, click to open)._
+
+## Import
+
+```rust
+use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
+```
+
+## Usage
+
+From the gallery (`examples/gallery/src/display.rs`):
+
+```rust
+Avatar::new().child(AvatarFallback::new("JD").build(theme)).build(theme)
+```
+
+## Notes
+
+`AvatarImage` is not ported: Rune's image pipeline loads and decodes asynchronously and needs a
+bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback
+circle with initials, or an app's own child.
+
+## API
+
+### `Avatar`
+
+A circular avatar box. Put an `AvatarFallback` or an app child inside.
+
+| Method | Description |
+|---|---|
+| `new() -> Avatar` | Creates it with shadcn's defaults. |
+| `size(size: Size) -> Self` | The `size` prop. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `Size`
+
+`size` in the TSX file. The web writes the pixel sizes as `data-[size=…]` variants.
+
+Variants: `Default`, `Sm`, `Lg`.
+
+| Method | Description |
+|---|---|
+| `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
+| `points() -> f32` | Sets `points`. |
+
+### `AvatarFallback`
+
+The initials circle shown when no image is ready.
+
+| Method | Description |
+|---|---|
+| `new(initials: impl Into<String>) -> AvatarFallback` | Creates it with the given arguments. |
+| `empty() -> AvatarFallback` | Sets `empty`. |
+| `initials(initials: impl Into<String>) -> Self` | Sets `initials`. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
