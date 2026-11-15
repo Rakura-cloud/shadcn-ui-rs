@@ -8,7 +8,7 @@ Like [`Input`](input.md), the text lives in a `TextEdit` in your state.
 use rune::TextEdit;
 use shadcn_rune::components::Textarea;
 
-Textarea::new()
+Textarea::new().aria_label("Message")
     .value(&TextEdit::new(""))
     .placeholder("Type your message here.")
     .on_edit(|s: &mut State| &mut s.text)
@@ -25,6 +25,6 @@ use shadcn_rune::components::Textarea;
 
 col()
     .gap(8.0)
-    .child(Textarea::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-    .child(Textarea::new().value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
 ```

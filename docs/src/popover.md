@@ -8,6 +8,7 @@ Whether it is open is your state. It is pushed into the overlay `layer`.
 use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
 
 Popover::new("dimensions")
+    .aria_label("Dimensions")
     .open(true)
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
     .child(
@@ -27,5 +28,5 @@ Popover::new("dimensions")
 ```rust
 use shadcn_rune::components::{Button, Popover};
 
-Popover::new("offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
+Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
 ```

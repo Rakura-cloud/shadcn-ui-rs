@@ -8,6 +8,7 @@ Whether it is open is your state. It is pushed into the overlay `layer`.
 use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
 
 Sheet::new("profile")
+    .aria_label("Edit profile")
     .open(true)
     .side(SheetSide::Right)
     .on_close(|s: &mut State| s.open = false)
@@ -31,6 +32,7 @@ Sheet::new("profile")
 use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle};
 
 Sheet::new("left")
+    .aria_label("Navigation")
     .open(true)
     .side(SheetSide::Left)
     .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
@@ -42,5 +44,5 @@ Sheet::new("left")
 ```rust
 use shadcn_rune::components::Sheet;
 
-Sheet::new("plain").open(true).show_close_button(false).build(theme, layer)
+Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)
 ```

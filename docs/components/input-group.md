@@ -10,7 +10,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 
 ## Usage
 
-An `InputGroup` wraps one control and any number of addons. Build the control with `input_group_input()` so it drops its own border.
+An `InputGroup` wraps one control and any number of addons. Build the control with `input_group_input().aria_label("Search")` so it drops its own border.
 
 ```rust
 use rune::TextEdit;
@@ -42,7 +42,7 @@ InputGroup::new()
 use rune::TextEdit;
 use shadcn_rune::components::{InputGroup, input_group_input};
 
-InputGroup::new().invalid(true).control(input_group_input().value(&TextEdit::new("oops")).build(theme)).build(theme)
+InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&TextEdit::new("oops")).build(theme)).build(theme)
 ```
 
 ## Differences from React

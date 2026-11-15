@@ -18,6 +18,7 @@ use shadcn_rune::components::{
 };
 
 AlertDialog::new("delete-account")
+    .aria_label("Are you absolutely sure?")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -45,6 +46,7 @@ The `sm` size is narrower and stacks the footer buttons in a grid.
 use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
 
 AlertDialog::new("small")
+    .aria_label("Allow accessory to connect?")
     .open(true)
     .size(AlertDialogSize::Sm)
     .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
@@ -66,6 +68,7 @@ so pass the same size to the header, title, description and footer.
 | Method | Description |
 |---|---|
 | `new(key: impl Into<String>) -> AlertDialog` | Creates it. Pass a stable `key` so state and focus survive rebuilds. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `open(open: bool) -> Self` | Whether it is open. The caller owns this state. |
 | `size(size: AlertDialogSize) -> Self` | The `size` prop. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |

@@ -187,7 +187,7 @@ pub fn sidebar_page(theme: &Theme, state: &State, scene: &str, layer: &mut Vec<E
     let logo = row().w(32.0).h(32.0).radius(theme.radius_lg()).fill(c.primary).items_center().justify_center().child(rune::icon(&shadcn_rune::icons::COMMAND, 16.0).color(c.primary_foreground));
     let header = sidebar_section([sidebar_menu([sidebar_menu_item(
         theme,
-        SidebarMenuButton::new().size(SidebarMenuSize::Lg).collapsed(collapsed).child(logo).child(two_lines("Acme Inc", "Enterprise")).build(theme),
+        SidebarMenuButton::new().size(SidebarMenuSize::Lg).collapsed(collapsed).aria_label("Acme Inc").child(logo).child(two_lines("Acme Inc", "Enterprise")).build(theme),
         None,
         None,
     )])]);

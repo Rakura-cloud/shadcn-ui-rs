@@ -16,7 +16,7 @@ Like [`Input`](input.md), the text lives in a `TextEdit` in your state.
 use rune::TextEdit;
 use shadcn_rune::components::Textarea;
 
-Textarea::new()
+Textarea::new().aria_label("Message")
     .value(&TextEdit::new(""))
     .placeholder("Type your message here.")
     .on_edit(|s: &mut State| &mut s.text)
@@ -33,8 +33,8 @@ use shadcn_rune::components::Textarea;
 
 col()
     .gap(8.0)
-    .child(Textarea::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-    .child(Textarea::new().value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
 ```
 
 ## Differences from React
@@ -48,6 +48,7 @@ col()
 | Method | Description |
 |---|---|
 | `new() -> Self` | Creates it with shadcn's defaults. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `value(edit: &TextEdit) -> Self` | The current value. The caller owns this state. |
 | `placeholder(placeholder: impl Into<String>) -> Self` | Placeholder text shown while empty. |
 | `disabled(disabled: bool) -> Self` | Disables it: 50% opacity and no pointer events. |

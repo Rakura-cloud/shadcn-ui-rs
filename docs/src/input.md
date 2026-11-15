@@ -8,7 +8,7 @@ A text field's content lives in a `TextEdit` that you keep in your state. `value
 use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new()
+Input::new().aria_label("Email")
     .value(&TextEdit::new("Hello"))
     .placeholder("Email")
     .on_edit(|s: &mut State| &mut s.text)
@@ -23,7 +23,7 @@ Input::new()
 use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme)
+Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)
 ```
 
 ### Invalid
@@ -32,7 +32,7 @@ Input::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme)
 use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
+Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
 ```
 
 ### Reacting to changes and Enter
@@ -41,7 +41,7 @@ Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
 use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new()
+Input::new().aria_label("Email")
     .value(&TextEdit::new(""))
     .on_edit(|s: &mut State| &mut s.text)
     .on_change(|s: &mut State, _tx| s.count += 1)

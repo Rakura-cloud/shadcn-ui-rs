@@ -73,9 +73,10 @@ fn popover(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
         .child(
             row().w_full().mt(12.0).items_center().gap(16.0)
                 .child(Label::new("Width").build(theme))
-                .child(Input::new().value(&state.width).class("h-8 min-w-0 flex-1").on_edit(|s: &mut App| &mut s.popups.width).build(theme)),
+                .child(Input::new().aria_label("Width").value(&state.width).class("h-8 min-w-0 flex-1").on_edit(|s: &mut App| &mut s.popups.width).build(theme)),
         );
     Popover::new("pop")
+        .aria_label("Dimensions")
         .open(state.pop)
         .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
         .child(body)
@@ -127,7 +128,7 @@ pub fn section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
 }
 
 fn field(theme: &Theme, label: &str, edit: &TextEdit, f: for<'a> fn(&'a mut App) -> &'a mut TextEdit) -> El {
-    col().w_full().gap(12.0).child(Label::new(label).build(theme)).child(Input::new().value(edit).on_edit(f).build(theme))
+    col().w_full().gap(12.0).child(Label::new(label).build(theme)).child(Input::new().aria_label(label).value(edit).on_edit(f).build(theme))
 }
 
 fn name(s: &mut App) -> &mut TextEdit {
@@ -140,6 +141,7 @@ fn username(s: &mut App) -> &mut TextEdit {
 
 pub fn dialog_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
     Dialog::new("profile")
+        .aria_label("Edit profile")
         .open(state.dialog)
         .on_close(|s: &mut App| s.popups.dialog = false)
         .child(

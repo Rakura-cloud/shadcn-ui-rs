@@ -85,16 +85,17 @@ pub fn hover_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
 pub fn drawer_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<El>) -> El {
     let close = |s: &mut App| s.menus.drawer = None;
     for side in [DrawerSide::Bottom, DrawerSide::Right, DrawerSide::Left, DrawerSide::Top] {
-        let round = || Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(shadcn_rune::components::button::Size::Icon).class("size-8 shrink-0 rounded-full").build(theme);
+        let round = |glyph: &'static rune::Icon, label: &str| Button::icon_only(glyph).aria_label(label.to_string()).variant(Variant::Outline).size(shadcn_rune::components::button::Size::Icon).class("size-8 shrink-0 rounded-full").build(theme);
         let goal = row().w_full().items_center().justify_center().gap(8.0)
-            .child(round())
+            .child(round(&icons::MINUS, "Decrease"))
             .child(
                 col().grow(1.0).items_center()
                     .child(text("350").font(TextStyle::new(72.0, 700.0).lh(72.0).tracking(-3.6)).color(theme.colors.foreground))
                     .child(muted(theme, "CALORIES/DAY", 11.2, 16.8)),
             )
-            .child(round());
+            .child(round(&icons::PLUS, "Increase"));
         Drawer::new(format!("drawer-{side:?}"))
+            .aria_label("Move Goal")
             .open(state.drawer == Some(side))
             .side(side)
             .on_close(close)

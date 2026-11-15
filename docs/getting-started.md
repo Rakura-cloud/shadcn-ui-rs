@@ -62,6 +62,7 @@ Dialogs, sheets, menus, popovers, selects and toasts draw above the page. Their 
 use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
 
 Dialog::new("hello")
+    .aria_label("Hello")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))

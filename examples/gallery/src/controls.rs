@@ -50,9 +50,9 @@ fn group(theme: &Theme, title: &str, content: El) -> El {
 
 fn textareas(theme: &Theme, state: &State) -> El {
     col().w_full().gap(10.0)
-        .child(Textarea::new().value(&state.message).placeholder("Type your message here.").on_edit(|s: &mut App| &mut s.controls.message).build(theme))
-        .child(Textarea::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-        .child(Textarea::new().value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+        .child(Textarea::new().aria_label("Message").value(&state.message).placeholder("Type your message here.").on_edit(|s: &mut App| &mut s.controls.message).build(theme))
+        .child(Textarea::new().aria_label("Disabled message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
+        .child(Textarea::new().aria_label("Invalid message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
 }
 
 fn radios(theme: &Theme, state: &State) -> El {
@@ -60,13 +60,13 @@ fn radios(theme: &Theme, state: &State) -> El {
     for (value, label) in [("default", "Default"), ("comfortable", "Comfortable"), ("compact", "Compact")] {
         group = group.child(
             row().items_center().gap(12.0)
-                .child(RadioGroupItem::new().checked(state.radio == value).on_select(move |s: &mut App| s.controls.radio = value).build(theme))
+                .child(RadioGroupItem::new().aria_label(format!("Option {value}")).checked(state.radio == value).on_select(move |s: &mut App| s.controls.radio = value).build(theme))
                 .child(Label::new(label).on_press(move |s: &mut App| s.controls.radio = value).build(theme)),
         );
     }
     group = group.child(
         row().items_center().gap(12.0)
-            .child(RadioGroupItem::new().disabled(true).build(theme))
+            .child(RadioGroupItem::new().aria_label("Disabled option").disabled(true).build(theme))
             // A radio has no `peer` class, so shadcn leaves its label undimmed.
             .child(Label::new("Disabled").build(theme)),
     );
@@ -174,7 +174,7 @@ fn fields(theme: &Theme) -> El {
                 .child(
                     Field::new()
                         .orientation(FieldOrientation::Horizontal)
-                        .child(Switch::new().build(theme))
+                        .child(Switch::new().aria_label("Airplane Mode").build(theme))
                         .child(field_label("Subscribe to the newsletter").build(theme))
                         .build(theme),
                 )
@@ -183,7 +183,7 @@ fn fields(theme: &Theme) -> El {
                     Field::new()
                         .child(field_label("Email").class("text-destructive").build(theme))
                         // `data-[invalid=true]:text-destructive` on the Field is inherited text colour.
-                        .child(Input::new().value(&mail).invalid(true).class("text-destructive").build(theme))
+                        .child(Input::new().aria_label("Email").value(&mail).invalid(true).class("text-destructive").build(theme))
                         .child(FieldError::new("Enter a valid email address.").build(theme))
                         .build(theme),
                 )

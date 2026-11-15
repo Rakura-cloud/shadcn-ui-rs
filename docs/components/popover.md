@@ -16,6 +16,7 @@ Whether it is open is your state. It is pushed into the overlay `layer`.
 use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
 
 Popover::new("dimensions")
+    .aria_label("Dimensions")
     .open(true)
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
     .child(
@@ -35,7 +36,7 @@ Popover::new("dimensions")
 ```rust
 use shadcn_rune::components::{Button, Popover};
 
-Popover::new("offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
+Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
 ```
 
 ## Differences from React
@@ -52,6 +53,7 @@ it landed on. `build` returns the trigger for the page and pushes the surface in
 | Method | Description |
 |---|---|
 | `new(key: impl Into<String>) -> Popover` | Creates it. Pass a stable `key` so state and focus survive rebuilds. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `open(open: bool) -> Self` | Whether it is open. The caller owns this state. |
 | `side(side: Side) -> Self` | Which side of the trigger or window it appears on. |
 | `align(align: Align) -> Self` | Alignment against the trigger (`start`, `center`, `end`). |

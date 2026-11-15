@@ -8,6 +8,7 @@ Whether it is open is your state. It is pushed into the overlay `layer`. `side` 
 use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
 
 Drawer::new("goal")
+    .aria_label("Move Goal")
     .open(true)
     .side(DrawerSide::Bottom)
     .on_close(|s: &mut State| s.open = false)
@@ -34,6 +35,7 @@ Drawer::new("goal")
 use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle};
 
 Drawer::new("right")
+    .aria_label("Settings")
     .open(true)
     .side(DrawerSide::Right)
     .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))

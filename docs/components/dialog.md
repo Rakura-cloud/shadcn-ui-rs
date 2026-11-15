@@ -16,6 +16,7 @@ Whether it is open is your state. It is pushed into the overlay `layer` and draw
 use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
 
 Dialog::new("profile")
+    .aria_label("Edit profile")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -41,6 +42,7 @@ Dialog::new("profile")
 use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
 
 Dialog::new("plain")
+    .aria_label("Plain dialog")
     .open(true)
     .show_close_button(false)
     .child(DialogHeader::new().child(DialogTitle::new("No close button").build(theme)).build(theme))
@@ -53,6 +55,7 @@ Dialog::new("plain")
 use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
 
 Dialog::new("sticky")
+    .aria_label("Pick an option")
     .open(true)
     .close_on_outside_press(false)
     .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
@@ -72,6 +75,7 @@ The TSX's `sm:` breakpoints are taken as met (desktop widths).
 | Method | Description |
 |---|---|
 | `new(key: impl Into<String>) -> Dialog` | Creates it. Pass a stable `key` so state and focus survive rebuilds. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `open(open: bool) -> Self` | Whether it is open. The caller owns this state. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `show_close_button(show: bool) -> Self` | Shows or hides the close (x) button. |

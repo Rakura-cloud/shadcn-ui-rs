@@ -22,6 +22,7 @@ fn title(value: &str, theme: &Theme) -> rune::El {
 pub fn alert_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<rune::El>) -> rune::El {
     let sm = AlertDialogSize::Sm;
     AlertDialog::new("alert")
+        .aria_label("Are you absolutely sure?")
         .open(state.alert)
         .on_close(|s: &mut App| s.sheets.alert = false)
         .child(
@@ -43,6 +44,7 @@ pub fn alert_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<ru
         )
         .build(theme, layer);
     AlertDialog::new("alert-sm")
+        .aria_label("Allow accessory to connect?")
         .open(state.alert_sm)
         .size(sm)
         .on_close(|s: &mut App| s.sheets.alert_sm = false)
@@ -74,7 +76,7 @@ pub fn alert_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<ru
 }
 
 fn field(theme: &Theme, label: &str, edit: &TextEdit, f: for<'a> fn(&'a mut App) -> &'a mut TextEdit) -> rune::El {
-    col().w_full().gap(12.0).child(Label::new(label).build(theme)).child(Input::new().value(edit).on_edit(f).build(theme))
+    col().w_full().gap(12.0).child(Label::new(label).build(theme)).child(Input::new().aria_label(label).value(edit).on_edit(f).build(theme))
 }
 
 fn name(s: &mut App) -> &mut TextEdit {
@@ -89,6 +91,7 @@ pub fn sheet_section(theme: &Theme, state: &State, app: &crate::popups::State, a
     let close = |s: &mut App| s.sheets.sheet = None;
     for side in [SheetSide::Right, SheetSide::Left, SheetSide::Top, SheetSide::Bottom] {
         Sheet::new(format!("sheet-{side:?}"))
+            .aria_label("Edit profile")
             .open(state.sheet == Some(side))
             .side(side)
             .on_close(close)

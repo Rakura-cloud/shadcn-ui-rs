@@ -110,6 +110,7 @@ mod ex_alert_dialog_0 {
         Preview::preview({
 
 AlertDialog::new("delete-account")
+    .aria_label("Are you absolutely sure?")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -136,6 +137,7 @@ mod ex_alert_dialog_1 {
         Preview::preview({
 
 AlertDialog::new("small")
+    .aria_label("Allow accessory to connect?")
     .open(true)
     .size(AlertDialogSize::Sm)
     .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
@@ -602,7 +604,7 @@ mod ex_checkbox_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Checkbox::new().checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
+Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
         })
     }
 }
@@ -613,7 +615,7 @@ mod ex_checkbox_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Checkbox::new().indeterminate(true).build(theme)
+Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)
         })
     }
 }
@@ -624,7 +626,7 @@ mod ex_checkbox_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Checkbox::new().disabled(true).build(theme)
+Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)
         })
     }
 }
@@ -635,7 +637,7 @@ mod ex_checkbox_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Checkbox::new().invalid(true).build(theme)
+Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)
         })
     }
 }
@@ -649,7 +651,7 @@ mod ex_checkbox_4 {
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms and conditions").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms and conditions").build(theme))
         })
     }
@@ -780,6 +782,7 @@ mod ex_dialog_0 {
         Preview::preview({
 
 Dialog::new("profile")
+    .aria_label("Edit profile")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -806,6 +809,7 @@ mod ex_dialog_1 {
         Preview::preview({
 
 Dialog::new("plain")
+    .aria_label("Plain dialog")
     .open(true)
     .show_close_button(false)
     .child(DialogHeader::new().child(DialogTitle::new("No close button").build(theme)).build(theme))
@@ -821,6 +825,7 @@ mod ex_dialog_2 {
         Preview::preview({
 
 Dialog::new("sticky")
+    .aria_label("Pick an option")
     .open(true)
     .close_on_outside_press(false)
     .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
@@ -836,6 +841,7 @@ mod ex_drawer_0 {
         Preview::preview({
 
 Drawer::new("goal")
+    .aria_label("Move Goal")
     .open(true)
     .side(DrawerSide::Bottom)
     .on_close(|s: &mut State| s.open = false)
@@ -863,6 +869,7 @@ mod ex_drawer_1 {
         Preview::preview({
 
 Drawer::new("right")
+    .aria_label("Settings")
     .open(true)
     .side(DrawerSide::Right)
     .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))
@@ -1010,7 +1017,7 @@ mod ex_field_1 {
 
 Field::new()
     .orientation(FieldOrientation::Horizontal)
-    .child(Checkbox::new().build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").build(theme))
     .child(field_label("Accept terms").build(theme))
     .build(theme)
         })
@@ -1026,7 +1033,7 @@ mod ex_field_2 {
 
 Field::new()
     .child(field_label("Email").build(theme))
-    .child(Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+    .child(Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
     .child(FieldError::new("Enter a valid email address.").build(theme))
     .build(theme)
         })
@@ -1067,7 +1074,7 @@ mod ex_input_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Input::new()
+Input::new().aria_label("Email")
     .value(&TextEdit::new("Hello"))
     .placeholder("Email")
     .on_edit(|s: &mut State| &mut s.text)
@@ -1083,7 +1090,7 @@ mod ex_input_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Input::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme)
+Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)
         })
     }
 }
@@ -1095,7 +1102,7 @@ mod ex_input_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
+Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme)
         })
     }
 }
@@ -1107,7 +1114,7 @@ mod ex_input_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Input::new()
+Input::new().aria_label("Email")
     .value(&TextEdit::new(""))
     .on_edit(|s: &mut State| &mut s.text)
     .on_change(|s: &mut State, _tx| s.count += 1)
@@ -1154,7 +1161,7 @@ mod ex_input_group_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-InputGroup::new().invalid(true).control(input_group_input().value(&TextEdit::new("oops")).build(theme)).build(theme)
+InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&TextEdit::new("oops")).build(theme)).build(theme)
         })
     }
 }
@@ -1307,7 +1314,7 @@ mod ex_label_1 {
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))
         })
     }
@@ -1427,6 +1434,7 @@ mod ex_popover_0 {
         Preview::preview({
 
 Popover::new("dimensions")
+    .aria_label("Dimensions")
     .open(true)
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
     .child(
@@ -1447,7 +1455,7 @@ mod ex_popover_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Popover::new("offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
+Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
         })
     }
 }
@@ -1473,7 +1481,7 @@ let item = |value: u32, label: &str| {
     row()
         .gap(12.0)
         .items_center()
-        .child(RadioGroupItem::new().checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
+        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
         .child(Label::new(label.to_string()).build(theme))
 };
 RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)
@@ -1487,7 +1495,7 @@ mod ex_radio_group_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-row().gap(12.0).child(RadioGroupItem::new().disabled(true).build(theme)).child(RadioGroupItem::new().invalid(true).build(theme))
+row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
         })
     }
 }
@@ -1653,6 +1661,7 @@ mod ex_sheet_0 {
         Preview::preview({
 
 Sheet::new("profile")
+    .aria_label("Edit profile")
     .open(true)
     .side(SheetSide::Right)
     .on_close(|s: &mut State| s.open = false)
@@ -1675,6 +1684,7 @@ mod ex_sheet_1 {
         Preview::preview({
 
 Sheet::new("left")
+    .aria_label("Navigation")
     .open(true)
     .side(SheetSide::Left)
     .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
@@ -1689,7 +1699,7 @@ mod ex_sheet_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Sheet::new("plain").open(true).show_close_button(false).build(theme, layer)
+Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)
         })
     }
 }
@@ -1768,7 +1778,7 @@ mod ex_slider_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Slider::new().value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
+Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
         })
     }
 }
@@ -1866,7 +1876,7 @@ mod ex_switch_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
         })
     }
 }
@@ -1877,7 +1887,7 @@ mod ex_switch_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Switch::new().size(SwitchSize::Sm).build(theme)
+Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
         })
     }
 }
@@ -1888,7 +1898,7 @@ mod ex_switch_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Switch::new().checked(true).disabled(true).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)
         })
     }
 }
@@ -1899,7 +1909,7 @@ mod ex_switch_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-row().gap(8.0).items_center().child(Switch::new().build(theme)).child(Label::new("Airplane Mode").build(theme))
+row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
         })
     }
 }
@@ -1980,7 +1990,7 @@ mod ex_textarea_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>) -> Option<El> {
         Preview::preview({
 
-Textarea::new()
+Textarea::new().aria_label("Message")
     .value(&TextEdit::new(""))
     .placeholder("Type your message here.")
     .on_edit(|s: &mut State| &mut s.text)
@@ -1998,8 +2008,8 @@ mod ex_textarea_1 {
 
 col()
     .gap(8.0)
-    .child(Textarea::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-    .child(Textarea::new().value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
         })
     }
 }
@@ -2148,6 +2158,7 @@ mod ex_getting_started_2 {
         Preview::preview({
 
 Dialog::new("hello")
+    .aria_label("Hello")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
@@ -2222,6 +2233,7 @@ Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build
         Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
 
 Dialog::new("hello")
+    .aria_label("Hello")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
@@ -2338,6 +2350,7 @@ Alert::new()
 };
 
 AlertDialog::new("delete-account")
+    .aria_label("Are you absolutely sure?")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -2359,6 +2372,7 @@ AlertDialog::new("delete-account")
         Block::Example(r####"use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
 
 AlertDialog::new("small")
+    .aria_label("Allow accessory to connect?")
     .open(true)
     .size(AlertDialogSize::Sm)
     .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
@@ -2368,7 +2382,7 @@ AlertDialog::new("small")
         Block::P(r####"A Dialog without the close button whose scrim does not dismiss it: the caller closes it from its Cancel and Action buttons (AlertDialog::on_close runs for Escape). sm: classes are taken as met (desktop widths); group-data-[size=…] styles are applied by hand from AlertDialogSize, so pass the same size to the header, title, description and footer."####, &[(2, 8, 0), (124, 145, 0), (164, 167, 0), (211, 232, 0), (265, 280, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"AlertDialog"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> AlertDialog"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"size(size: AlertDialogSize) -> Self"####,r####"The size prop."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> AlertDialog"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"size(size: AlertDialogSize) -> Self"####,r####"The size prop."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H3(r####"AlertDialogSize"####),
         Block::P(r####"Variants: Default, Sm."####, &[(10, 17, 0), (19, 21, 0)]),
         Block::H3(r####"AlertDialogHeader"####),
@@ -2825,27 +2839,27 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
         Block::Example(r####"use shadcn_rune::components::Checkbox;
 
-Checkbox::new().checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)"####, ex_checkbox_0::f),
+Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)"####, ex_checkbox_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Indeterminate"####),
         Block::Example(r####"use shadcn_rune::components::Checkbox;
 
-Checkbox::new().indeterminate(true).build(theme)"####, ex_checkbox_1::f),
+Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)"####, ex_checkbox_1::f),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_rune::components::Checkbox;
 
-Checkbox::new().disabled(true).build(theme)"####, ex_checkbox_2::f),
+Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)"####, ex_checkbox_2::f),
         Block::H3(r####"Invalid"####),
         Block::Example(r####"use shadcn_rune::components::Checkbox;
 
-Checkbox::new().invalid(true).build(theme)"####, ex_checkbox_3::f),
+Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)"####, ex_checkbox_3::f),
         Block::H3(r####"With a label"####),
         Block::Example(r####"use shadcn_rune::components::{Checkbox, Label};
 
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms and conditions").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms and conditions").build(theme))"####, ex_checkbox_4::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The class strings are the TSX file's, in the same order (base, checked, consumer), so tailwind-merge-lite resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(146, 150, 0)]),
@@ -2853,7 +2867,7 @@ row()
         Block::H3(r####"Checkbox"####),
         Block::P(r####"A shadcn Checkbox. Build it with Checkbox::build; the checked state lives in the builder, and on_toggle reports the state a press flipped to."####, &[(33, 48, 0), (94, 103, 0)]),
         Block::Code(r####"Checkbox::new().checked(s.forms.agree).on_toggle(|s: &mut State, checked| s.forms.agree = checked).build(&theme)"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Checkbox"####,r####"Creates it with shadcn's defaults."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"indeterminate(indeterminate: bool) -> Self"####,r####"Sets indeterminate."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Like on_toggle, with a Tx for scheduling work."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Checkbox"####,r####"Creates it with shadcn's defaults."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"indeterminate(indeterminate: bool) -> Self"####,r####"Sets indeterminate."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Like on_toggle, with a Tx for scheduling work."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
     ] },
     Page { slug: r####"collapsible"####, title: r####"Collapsible"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"An interactive component which expands and collapses a panel."####, &[]),
@@ -2992,6 +3006,7 @@ ContextMenu::new("context")
         Block::Example(r####"use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
 
 Dialog::new("profile")
+    .aria_label("Edit profile")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -3012,6 +3027,7 @@ Dialog::new("profile")
         Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
 
 Dialog::new("plain")
+    .aria_label("Plain dialog")
     .open(true)
     .show_close_button(false)
     .child(DialogHeader::new().child(DialogTitle::new("No close button").build(theme)).build(theme))
@@ -3020,6 +3036,7 @@ Dialog::new("plain")
         Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
 
 Dialog::new("sticky")
+    .aria_label("Pick an option")
     .open(true)
     .close_on_outside_press(false)
     .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
@@ -3028,7 +3045,7 @@ Dialog::new("sticky")
         Block::P(r####"open is the caller's state and Dialog::on_close runs for Escape, a press on the scrim and the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted. The TSX's sm: breakpoints are taken as met (desktop widths)."####, &[(0, 4, 0), (31, 47, 0), (261, 264, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Dialog"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Dialog"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"show_close_button(show: bool) -> Self"####,r####"Shows or hides the close (x) button."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"close_on_outside_press(close: bool) -> Self"####,r####"Sets close_on_outside_press."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Dialog"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"show_close_button(show: bool) -> Self"####,r####"Shows or hides the close (x) button."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"close_on_outside_press(close: bool) -> Self"####,r####"Sets close_on_outside_press."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H3(r####"DialogHeader"####),
         Block::P(r####"Base classes: flex flex-col gap-2 text-center sm:text-left."####, &[(14, 58, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3050,6 +3067,7 @@ Dialog::new("sticky")
         Block::Example(r####"use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
 
 Drawer::new("goal")
+    .aria_label("Move Goal")
     .open(true)
     .side(DrawerSide::Bottom)
     .on_close(|s: &mut State| s.open = false)
@@ -3071,6 +3089,7 @@ Drawer::new("goal")
         Block::Example(r####"use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle};
 
 Drawer::new("right")
+    .aria_label("Settings")
     .open(true)
     .side(DrawerSide::Right)
     .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))
@@ -3079,7 +3098,7 @@ Drawer::new("right")
         Block::P(r####"The same modal edge panel as super::Sheet, with rounded inner corners, a border on the side facing the page and, from the bottom, a grab handle. Dragging the panel toward its edge past a quarter of its size closes it, otherwise it springs back (vaul's gesture, minus the velocity flick). Gap: no max-h-[80vh] (Rune has no viewport units). md: classes are taken as met."####, &[(29, 41, 0), (73, 79, 0), (296, 308, 0), (339, 342, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Drawer"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Drawer"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: DrawerSide) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Drawer"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: DrawerSide) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H3(r####"DrawerHeader"####),
         Block::P(r####"Base classes: flex flex-col gap-1.5 p-4."####, &[(14, 39, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3227,7 +3246,7 @@ Field::new()
 
 Field::new()
     .orientation(FieldOrientation::Horizontal)
-    .child(Checkbox::new().build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").build(theme))
     .child(field_label("Accept terms").build(theme))
     .build(theme)"####, ex_field_1::f),
         Block::H3(r####"Error"####),
@@ -3236,7 +3255,7 @@ use shadcn_rune::components::{Field, FieldError, Input, field_label};
 
 Field::new()
     .child(field_label("Email").build(theme))
-    .child(Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+    .child(Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
     .child(FieldError::new("Enter a valid email address.").build(theme))
     .build(theme)"####, ex_field_2::f),
         Block::H3(r####"Field set"####),
@@ -3302,7 +3321,7 @@ HoverCard::new("nextjs")
         Block::Example(r####"use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new()
+Input::new().aria_label("Email")
     .value(&TextEdit::new("Hello"))
     .placeholder("Email")
     .on_edit(|s: &mut State| &mut s.text)
@@ -3312,17 +3331,17 @@ Input::new()
         Block::Example(r####"use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme)"####, ex_input_1::f),
+Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)"####, ex_input_1::f),
         Block::H3(r####"Invalid"####),
         Block::Example(r####"use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme)"####, ex_input_2::f),
+Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme)"####, ex_input_2::f),
         Block::H3(r####"Reacting to changes and Enter"####),
         Block::Example(r####"use rune::TextEdit;
 use shadcn_rune::components::Input;
 
-Input::new()
+Input::new().aria_label("Email")
     .value(&TextEdit::new(""))
     .on_edit(|s: &mut State| &mut s.text)
     .on_change(|s: &mut State, _tx| s.count += 1)
@@ -3330,13 +3349,13 @@ Input::new()
     .build(theme)"####, ex_input_3::f),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Input"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"value(edit: &TextEdit) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"on_submit<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called on Enter."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(edit: &TextEdit) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"on_submit<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called on Enter."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
     ] },
     Page { slug: r####"input-group"####, title: r####"Input Group"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Display additional information or actions to an input or textarea."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Input Group. Source: input_group.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
-        Block::P(r####"An InputGroup wraps one control and any number of addons. Build the control with input_group_input() so it drops its own border."####, &[(3, 13, 0), (81, 100, 0)]),
+        Block::P(r####"An InputGroup wraps one control and any number of addons. Build the control with input_group_input().aria_label("Search") so it drops its own border."####, &[(3, 13, 0), (81, 121, 0)]),
         Block::Example(r####"use rune::TextEdit;
 use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
 
@@ -3357,7 +3376,7 @@ InputGroup::new()
         Block::Example(r####"use rune::TextEdit;
 use shadcn_rune::components::{InputGroup, input_group_input};
 
-InputGroup::new().invalid(true).control(input_group_input().value(&TextEdit::new("oops")).build(theme)).build(theme)"####, ex_input_group_2::f),
+InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&TextEdit::new("oops")).build(theme)).build(theme)"####, ex_input_group_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The TSX styles the field from the group with has-[…] selectors; Rune has no parent selectors, so the group is told what it holds: InputGroup::control takes the field (built with input_group_input or input_group_textarea), InputGroup::addon the addons, and the group lays them out by align, pulls the field's padding in beside inline addons, and draws the focus ring when focus is anywhere inside (focus_within_ring). The ring colour changes, the border colour does not. ml-auto on an addon's child has no equivalent: give the addon justify-between. has-[>button]:ml-[-0.45rem] is left out: pass the margin as a class."####, &[(45, 54, 0), (132, 151, 0), (180, 197, 0), (201, 221, 0), (224, 241, 0), (285, 290, 0), (399, 416, 0), (472, 479, 0), (534, 549, 0), (551, 578, 0)]),
         Block::H2(r####"API reference"####),
@@ -3398,7 +3417,7 @@ InputOTP::new(4).disabled(true).build(theme)"####, ex_input_otp_2::f),
         Block::P(r####"The web component is one hidden <input> drawn as slots. Here each slot is a focusable box and the group handles keys while focus is inside it: typed text is appended (up to the length), Backspace removes the last character, and focus follows to the next empty slot. The value is the caller's state. Differences: no blinking caret in the active slot, and the active slot's border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops."####, &[(32, 39, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"InputOTP"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(length: usize) -> InputOTP"####,r####"Creates it with the given arguments."####],&[r####"value(value: impl Into<String>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"groups(groups: impl IntoIterator<Item = usize>) -> Self"####,r####"Sets groups."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(length: usize) -> InputOTP"####,r####"Creates it with the given arguments."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(value: impl Into<String>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"groups(groups: impl IntoIterator<Item = usize>) -> Self"####,r####"Sets groups."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
     ] },
     Page { slug: r####"item"####, title: r####"Item"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A versatile component for displaying content with media, title, description, and actions."####, &[]),
@@ -3520,7 +3539,7 @@ Label::new("Your email address").build(theme)"####, ex_label_0::f),
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))"####, ex_label_1::f),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_rune::components::Label;
@@ -3671,6 +3690,7 @@ Pagination::new()
         Block::Example(r####"use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
 
 Popover::new("dimensions")
+    .aria_label("Dimensions")
     .open(true)
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
     .child(
@@ -3685,12 +3705,12 @@ Popover::new("dimensions")
         Block::H3(r####"Offset"####),
         Block::Example(r####"use shadcn_rune::components::{Button, Popover};
 
-Popover::new("offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)"####, ex_popover_1::f),
+Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)"####, ex_popover_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"open is the caller's state; Popover::on_open_change reports the trigger's press, Escape and a press outside. The surface is a modal: focus moves into it and goes back to the trigger on close, and a press outside closes it but is swallowed, where Radix lets it through to the control it landed on. build returns the trigger for the page and pushes the surface into layer."####, &[(0, 4, 0), (28, 51, 0), (297, 302, 0), (364, 369, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Popover"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Popover"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: Side) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"side_offset(side_offset: f32) -> Self"####,r####"Gap between the trigger and the popup, in points."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Popover"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: Side) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"side_offset(side_offset: f32) -> Self"####,r####"Gap between the trigger and the popup, in points."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H3(r####"PopoverHeader"####),
         Block::P(r####"Base classes: flex flex-col gap-1 text-sm."####, &[(14, 41, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3727,7 +3747,7 @@ let item = |value: u32, label: &str| {
     row()
         .gap(12.0)
         .items_center()
-        .child(RadioGroupItem::new().checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
+        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
         .child(Label::new(label.to_string()).build(theme))
 };
 RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)"####, ex_radio_group_0::f),
@@ -3735,7 +3755,7 @@ RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(
         Block::H3(r####"Disabled and invalid"####),
         Block::Example(r####"use shadcn_rune::components::RadioGroupItem;
 
-row().gap(12.0).child(RadioGroupItem::new().disabled(true).build(theme)).child(RadioGroupItem::new().invalid(true).build(theme))"####, ex_radio_group_1::f),
+row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))"####, ex_radio_group_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The group is its grid gap-3 box; the selected value lives in the caller's state, and each RadioGroupItem is told whether it is the selected one and what selecting it does, as super::Checkbox is told its state. The indicator is Lucide's CircleIcon at size-2."####, &[(17, 27, 0), (90, 104, 0), (175, 190, 0), (236, 246, 0), (250, 256, 0)]),
         Block::H2(r####"API reference"####),
@@ -3743,7 +3763,7 @@ row().gap(12.0).child(RadioGroupItem::new().disabled(true).build(theme)).child(R
         Block::P(r####"grid gap-3; its items take arrow keys (Rune's focus group selects as it moves)."####, &[(0, 10, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"Applies a Style directly."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"RadioGroupItem"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> RadioGroupItem"####,r####"Creates it with shadcn's defaults."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Called when an entry is picked."####],&[r####"on_select_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Handler for select tx. Receives the app state."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> RadioGroupItem"####,r####"Creates it with shadcn's defaults."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Called when an entry is picked."####],&[r####"on_select_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Handler for select tx. Receives the app state."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
     ] },
     Page { slug: r####"resizable"####, title: r####"Resizable"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Accessible resizable panel groups and layouts with keyboard support."####, &[]),
@@ -3890,6 +3910,7 @@ row()
         Block::Example(r####"use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
 
 Sheet::new("profile")
+    .aria_label("Edit profile")
     .open(true)
     .side(SheetSide::Right)
     .on_close(|s: &mut State| s.open = false)
@@ -3907,6 +3928,7 @@ Sheet::new("profile")
         Block::Example(r####"use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle};
 
 Sheet::new("left")
+    .aria_label("Navigation")
     .open(true)
     .side(SheetSide::Left)
     .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
@@ -3914,12 +3936,12 @@ Sheet::new("left")
         Block::H3(r####"Without a close button"####),
         Block::Example(r####"use shadcn_rune::components::Sheet;
 
-Sheet::new("plain").open(true).show_close_button(false).build(theme, layer)"####, ex_sheet_2::f),
+Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)"####, ex_sheet_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"A super::Dialog-style modal panel docked to a window edge. open is the caller's state; Sheet::on_close runs for Escape, a press on the scrim and the close button. The edge border (border-l …) is a one-sided Rune border. sm:max-w-sm is taken as met (desktop widths), and the slide uses Rune's move-from-edge transition."####, &[(2, 15, 0), (59, 63, 0), (87, 102, 0), (180, 188, 0), (222, 233, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Sheet"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Sheet"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: SheetSide) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"show_close_button(show: bool) -> Self"####,r####"Shows or hides the close (x) button."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Sheet"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: SheetSide) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"show_close_button(show: bool) -> Self"####,r####"Shows or hides the close (x) button."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H3(r####"SheetHeader"####),
         Block::P(r####"Base classes: flex flex-col gap-1.5 p-4."####, &[(14, 39, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3989,7 +4011,7 @@ Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = fals
         Block::P(r####"Variants: Default, Sm, Lg."####, &[(10, 17, 0), (19, 21, 0), (23, 25, 0)]),
         Block::H3(r####"SidebarMenuButton"####),
         Block::P(r####"SidebarMenuButton: icons, labels and any other children in the order they are added."####, &[(0, 17, 0)]),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> SidebarMenuButton"####,r####"Creates it with shadcn's defaults."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"label(label: impl Into<String>) -> Self"####,r####"The text label."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"variant(variant: SidebarMenuVariant) -> Self"####,r####"The variant prop."####],&[r####"size(size: SidebarMenuSize) -> Self"####,r####"The size prop."####],&[r####"active(active: bool) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"collapsed(collapsed: bool) -> Self"####,r####"Whether the sidebar is collapsed to icons."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> SidebarMenuButton"####,r####"Creates it with shadcn's defaults."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"label(label: impl Into<String>) -> Self"####,r####"The text label."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"variant(variant: SidebarMenuVariant) -> Self"####,r####"The variant prop."####],&[r####"size(size: SidebarMenuSize) -> Self"####,r####"The size prop."####],&[r####"active(active: bool) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"collapsed(collapsed: bool) -> Self"####,r####"Whether the sidebar is collapsed to icons."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"SidebarMenuSubButton"####),
         Block::P(r####"SidebarMenuSubButton: h-7 gap-2 rounded-md px-2 text-sm, shifted 1 pt left."####, &[(0, 20, 0), (22, 55, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Self"####,r####"Creates it with the given arguments."####],&[r####"active(active: bool) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -4026,7 +4048,7 @@ row()
         Block::P(r####"The value is your state. min, max and step default to 0, 100 and 1."####, &[(25, 28, 0), (30, 33, 0), (38, 42, 0)]),
         Block::Example(r####"use shadcn_rune::components::Slider;
 
-Slider::new().value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)"####, ex_slider_0::f),
+Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)"####, ex_slider_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Range and step"####),
         Block::Example(r####"use shadcn_rune::components::Slider;
@@ -4038,7 +4060,7 @@ Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)"####, ex_slid
 Slider::new().value(50.0).disabled(true).build(theme)"####, ex_slider_2::f),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Slider"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"value(value: f32) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"min(min: f32) -> Self"####,r####"Sets min."####],&[r####"max(max: f32) -> Self"####,r####"Sets max."####],&[r####"step(step: f32) -> Self"####,r####"Sets step."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, f32) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(value: f32) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"min(min: f32) -> Self"####,r####"Sets min."####],&[r####"max(max: f32) -> Self"####,r####"Sets max."####],&[r####"step(step: f32) -> Self"####,r####"Sets step."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, f32) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"snap_value(raw: f32, min: f32, max: f32, step: f32) -> f32"####,r####"Sets snap_value."####],&[r####"value_from_pointer(x: f32, width: f32, min: f32, max: f32, step: f32) -> f32"####,r####"Sets value_from_pointer."####]]),
     ] },
@@ -4105,27 +4127,27 @@ Spinner::new().class("size-8 text-primary").build(theme)"####, ex_spinner_1::f),
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
         Block::Example(r####"use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_switch_0::f),
+Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_switch_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Small"####),
         Block::Example(r####"use shadcn_rune::components::{Switch, SwitchSize};
 
-Switch::new().size(SwitchSize::Sm).build(theme)"####, ex_switch_1::f),
+Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)"####, ex_switch_1::f),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).disabled(true).build(theme)"####, ex_switch_2::f),
+Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)"####, ex_switch_2::f),
         Block::H3(r####"With a label"####),
         Block::Example(r####"use shadcn_rune::components::{Label, Switch};
 
-row().gap(8.0).items_center().child(Switch::new().build(theme)).child(Label::new("Airplane Mode").build(theme))"####, ex_switch_3::f),
+row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))"####, ex_switch_3::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The class strings are the TSX file's, in the same order (base, checked, consumer). The track and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating calc(100% - 2px)) is Rune points 1:1 with CSS pixels, and the thumb springs on Spring::SNAPPY."####, &[(172, 188, 0), (251, 265, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Switch"####),
         Block::P(r####"A shadcn Switch. Build it with Switch::build; the checked state lives in the builder, and on_toggle reports the state a press flipped to."####, &[(31, 44, 0), (90, 99, 0)]),
         Block::Code(r####"Switch::new().checked(s.forms.dark_mode).on_toggle(|s: &mut State, checked: bool| s.forms.dark_mode = checked).build(&theme)"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Switch"####,r####"Creates it with shadcn's defaults."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"size(size: Size) -> Self"####,r####"The size prop."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Like on_toggle, with a Tx for scheduling work."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Switch"####,r####"Creates it with shadcn's defaults."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"size(size: Size) -> Self"####,r####"The size prop."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Like on_toggle, with a Tx for scheduling work."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Size"####),
         Block::P(r####"sm / default, the TSX size prop."####, &[(0, 2, 0), (5, 12, 0), (22, 26, 0)]),
         Block::P(r####"Variants: Default, Sm."####, &[(10, 17, 0), (19, 21, 0)]),
@@ -4211,7 +4233,7 @@ Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("
         Block::Example(r####"use rune::TextEdit;
 use shadcn_rune::components::Textarea;
 
-Textarea::new()
+Textarea::new().aria_label("Message")
     .value(&TextEdit::new(""))
     .placeholder("Type your message here.")
     .on_edit(|s: &mut State| &mut s.text)
@@ -4223,13 +4245,13 @@ use shadcn_rune::components::Textarea;
 
 col()
     .gap(8.0)
-    .child(Textarea::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-    .child(Textarea::new().value(&TextEdit::new("Invalid")).invalid(true).build(theme))"####, ex_textarea_1::f),
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
+    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))"####, ex_textarea_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"field-sizing-content is what Rune's multi-line text input does: it grows with its text."####, &[(0, 20, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Textarea"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"value(edit: &TextEdit) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"on_submit<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called on Enter."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(edit: &TextEdit) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"on_submit<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called on Enter."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
     ] },
     Page { slug: r####"toggle"####, title: r####"Toggle"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A two-state button that can be either on or off."####, &[]),

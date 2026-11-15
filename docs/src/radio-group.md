@@ -11,7 +11,7 @@ let item = |value: u32, label: &str| {
     row()
         .gap(12.0)
         .items_center()
-        .child(RadioGroupItem::new().checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
+        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
         .child(Label::new(label.to_string()).build(theme))
 };
 RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)
@@ -24,5 +24,5 @@ RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(
 ```rust
 use shadcn_rune::components::RadioGroupItem;
 
-row().gap(12.0).child(RadioGroupItem::new().disabled(true).build(theme)).child(RadioGroupItem::new().invalid(true).build(theme))
+row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
 ```

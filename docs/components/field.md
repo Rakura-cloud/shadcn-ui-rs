@@ -30,7 +30,7 @@ use shadcn_rune::components::{Checkbox, Field, FieldOrientation, field_label};
 
 Field::new()
     .orientation(FieldOrientation::Horizontal)
-    .child(Checkbox::new().build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").build(theme))
     .child(field_label("Accept terms").build(theme))
     .build(theme)
 ```
@@ -43,7 +43,7 @@ use shadcn_rune::components::{Field, FieldError, Input, field_label};
 
 Field::new()
     .child(field_label("Email").build(theme))
-    .child(Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+    .child(Input::new().aria_label("Email").value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
     .child(FieldError::new("Enter a valid email address.").build(theme))
     .build(theme)
 ```

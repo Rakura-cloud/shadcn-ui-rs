@@ -51,6 +51,7 @@ border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
 | Method | Description |
 |---|---|
 | `new(length: usize) -> InputOTP` | Creates it with the given arguments. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `value(value: impl Into<String>) -> Self` | The current value. The caller owns this state. |
 | `groups(groups: impl IntoIterator<Item = usize>) -> Self` | Sets `groups`. |
 | `disabled(disabled: bool) -> Self` | Disables it: 50% opacity and no pointer events. |

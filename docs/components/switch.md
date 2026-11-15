@@ -15,7 +15,7 @@ The checked state is yours. `on_toggle` reports the state a press flipped to.
 ```rust
 use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
 
 ## Examples
@@ -25,7 +25,7 @@ Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build
 ```rust
 use shadcn_rune::components::{Switch, SwitchSize};
 
-Switch::new().size(SwitchSize::Sm).build(theme)
+Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
 ```
 
 ### Disabled
@@ -33,7 +33,7 @@ Switch::new().size(SwitchSize::Sm).build(theme)
 ```rust
 use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).disabled(true).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)
 ```
 
 ### With a label
@@ -41,7 +41,7 @@ Switch::new().checked(true).disabled(true).build(theme)
 ```rust
 use shadcn_rune::components::{Label, Switch};
 
-row().gap(8.0).items_center().child(Switch::new().build(theme)).child(Label::new("Airplane Mode").build(theme))
+row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
 ```
 
 ## Differences from React
@@ -71,6 +71,7 @@ Switch::new().checked(s.forms.dark_mode).on_toggle(|s: &mut State, checked: bool
 | `on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when toggled, with the app state and the new state. |
 | `on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self` | Like `on_toggle`, with a `Tx` for scheduling work. |
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 

@@ -15,7 +15,7 @@ The checked state is yours. `on_toggle` reports the state a press flipped to.
 ```rust
 use shadcn_rune::components::Checkbox;
 
-Checkbox::new().checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
+Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
 ```
 
 ## Examples
@@ -25,7 +25,7 @@ Checkbox::new().checked(true).on_toggle(|s: &mut State, checked: bool| s.on = ch
 ```rust
 use shadcn_rune::components::Checkbox;
 
-Checkbox::new().indeterminate(true).build(theme)
+Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)
 ```
 
 ### Disabled
@@ -33,7 +33,7 @@ Checkbox::new().indeterminate(true).build(theme)
 ```rust
 use shadcn_rune::components::Checkbox;
 
-Checkbox::new().disabled(true).build(theme)
+Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)
 ```
 
 ### Invalid
@@ -41,7 +41,7 @@ Checkbox::new().disabled(true).build(theme)
 ```rust
 use shadcn_rune::components::Checkbox;
 
-Checkbox::new().invalid(true).build(theme)
+Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)
 ```
 
 ### With a label
@@ -52,7 +52,7 @@ use shadcn_rune::components::{Checkbox, Label};
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms and conditions").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms and conditions").build(theme))
 ```
 
@@ -84,5 +84,6 @@ Checkbox::new().checked(s.forms.agree).on_toggle(|s: &mut State, checked| s.form
 | `on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when toggled, with the app state and the new state. |
 | `on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self` | Like `on_toggle`, with a `Tx` for scheduling work. |
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |

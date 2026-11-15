@@ -10,6 +10,7 @@ use shadcn_rune::components::{
 };
 
 AlertDialog::new("delete-account")
+    .aria_label("Are you absolutely sure?")
     .open(true)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -37,6 +38,7 @@ The `sm` size is narrower and stacks the footer buttons in a grid.
 use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
 
 AlertDialog::new("small")
+    .aria_label("Allow accessory to connect?")
     .open(true)
     .size(AlertDialogSize::Sm)
     .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))

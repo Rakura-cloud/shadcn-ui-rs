@@ -123,6 +123,7 @@ Variants: `Default`, `Sm`, `Lg`.
 |---|---|
 | `new() -> SidebarMenuButton` | Creates it with shadcn's defaults. |
 | `icon(icon: &'static Icon) -> Self` | Adds an icon. |
+| `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `label(label: impl Into<String>) -> Self` | The text label. |
 | `child(child: El) -> Self` | Adds one child element. |
 | `variant(variant: SidebarMenuVariant) -> Self` | The `variant` prop. |

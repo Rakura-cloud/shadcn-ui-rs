@@ -7,7 +7,7 @@ The checked state is yours. `on_toggle` reports the state a press flipped to.
 ```rust
 use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
 
 ## Examples
@@ -17,7 +17,7 @@ Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build
 ```rust
 use shadcn_rune::components::{Switch, SwitchSize};
 
-Switch::new().size(SwitchSize::Sm).build(theme)
+Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
 ```
 
 ### Disabled
@@ -25,7 +25,7 @@ Switch::new().size(SwitchSize::Sm).build(theme)
 ```rust
 use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).disabled(true).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)
 ```
 
 ### With a label
@@ -33,5 +33,5 @@ Switch::new().checked(true).disabled(true).build(theme)
 ```rust
 use shadcn_rune::components::{Label, Switch};
 
-row().gap(8.0).items_center().child(Switch::new().build(theme)).child(Label::new("Airplane Mode").build(theme))
+row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
 ```
