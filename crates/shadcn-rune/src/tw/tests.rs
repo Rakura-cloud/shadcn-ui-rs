@@ -125,6 +125,13 @@ fn size_and_fractions() {
 }
 
 #[test]
+fn percent_in_brackets_is_a_fraction() {
+    let s = Style::parse("w-[60%] h-[24px]", &light());
+    assert_eq!(s.width, Some(Length::Fraction(0.6)));
+    assert_eq!(s.height, Some(Length::Px(24.0)));
+}
+
+#[test]
 fn layout_and_alignment() {
     let s = Style::parse("inline-flex flex-col items-center justify-between", &light());
     assert_eq!(s.display, Display::InlineFlex);

@@ -614,6 +614,10 @@ fn parse_length(spec: &str, allow_fraction: bool) -> Option<Length> {
         _ => {}
     }
     if let Some(inner) = bracket(spec) {
+        // `w-[60%]` is a share of the parent, like `w-3/5`.
+        if let (true, Some(percent)) = (allow_fraction, inner.strip_suffix('%')) {
+            return percent.parse::<f32>().ok().map(|p| Length::Fraction(p / 100.0));
+        }
         return parse_css_length(inner).map(Length::Px);
     }
     if allow_fraction {

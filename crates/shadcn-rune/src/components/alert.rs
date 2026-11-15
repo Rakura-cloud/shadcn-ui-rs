@@ -109,7 +109,7 @@ impl Alert {
         }
         let mut el = if let Some(glyph) = self.icon {
             let icon_el = icon(glyph, style.icon_size.unwrap_or(16.0)).a11y_hidden().color(text_color).mt(2.0);
-            row().items_start().gap(12.0).child(icon_el).child(content)
+            row().items_start().gap(12.0).child(icon_el).child(content.grow(1.0).min_w(0.0))
         } else {
             content
         };
@@ -215,7 +215,7 @@ impl AlertDescription {
         let color = self.color.unwrap_or_else(|| style.resolved_text_color(theme));
         let mut el = col().gap(4.0).items_start();
         if let Some(label) = self.label {
-            el = el.child(text(label).key("description").font(style.text_style()).color(color).wrap());
+            el = el.child(text(label).key("description").font(style.text_style()).color(color).wrap().w_full());
         }
         for child in self.children {
             el = el.child(child);

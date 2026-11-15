@@ -326,7 +326,7 @@ fn build_trigger(style: &Style, selected: &Option<String>, placeholder: &str, di
         Some(label) => (label.clone(), color),
         None => (placeholder.to_string(), theme.colors.muted_foreground),
     };
-    el = el.child(text(label).font(style.text_style()).color(label_color).single_line().grow(1.0).a11y_hidden());
+    el = el.child(text(label).font(style.text_style()).color(label_color).single_line().a11y_hidden());
     // `size-4 opacity-50`, over a muted-foreground stroke.
     let chevron = icon(&icons::CHEVRON_DOWN, 16.0).a11y_hidden().color(theme.colors.muted_foreground).layer_opacity(0.5);
     el = if native {
