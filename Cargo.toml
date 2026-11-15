@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/shadcn-rune"]
+members = ["crates/shadcn-rune", "examples/gallery"]
 # `ref/` is the read-only upstream checkout. It is a workspace of its own and is only used as a
 # path dependency (and patch source), so keep its packages and tests out of this workspace.
 exclude = ["ref"]
