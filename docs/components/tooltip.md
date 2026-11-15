@@ -1,38 +1,36 @@
 # Tooltip
 
+A popup that displays information related to an element when it receives keyboard focus or the mouse hovers over it.
+
 Rust port of the shadcn/ui Tooltip. Source: [`tooltip.rs`](../../crates/shadcn-rune/src/components/tooltip.rs).
 
 ![Tooltip](../screenshots/scenes/popups.png)
 
 _Shown in the `popups` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Tooltip};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/popups.rs`):
+Hover state is yours: set `open` in `on_open_change`.
 
 ```rust
-Tooltip::new("tip")
-    .open(state.tip)
+use shadcn_rune::components::{Button, Tooltip, Variant};
+
+Tooltip::new("add")
+    .open(true)
     .trigger(Button::new("Hover").variant(Variant::Outline).build(theme))
     .text("Add to library")
-    .on_open_change(|s: &mut App, open| s.popups.tip = open)
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
-## Notes
+## Differences from React
 
 Whether it shows is the caller's state: pass `open` and report hover through
 `Tooltip::on_open_change`, which also reports Escape (`false`) while the trigger has focus.
 Gap: Rune has no focus-change event, so focusing the trigger does not open it. The surface goes in the app's overlay layer; `build` returns the
 trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TSX draws it.
 
-## API
+## API reference
 
 ### `Tooltip`
 

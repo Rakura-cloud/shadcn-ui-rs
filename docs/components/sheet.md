@@ -1,54 +1,66 @@
 # Sheet
 
+Extends the Dialog component to display content that complements the main content of the screen.
+
 Rust port of the shadcn/ui Sheet. Source: [`sheet.rs`](../../crates/shadcn-rune/src/components/sheet.rs).
 
 ![Sheet](../screenshots/scenes/sheet-right.png)
 
 _The `sheet-right` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/sheets.rs`):
+Whether it is open is your state. It is pushed into the overlay `layer`.
 
 ```rust
-Sheet::new(format!("sheet-{side:?}"))
-    .open(state.sheet == Some(side))
-    .side(side)
-    .on_close(close)
+use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
+
+Sheet::new("profile")
+    .open(true)
+    .side(SheetSide::Right)
+    .on_close(|s: &mut State| s.open = false)
     .child(
         SheetHeader::new()
             .child(SheetTitle::new("Edit profile").build(theme))
-            .child(SheetDescription::new("Make changes to your profile here. Click save when you're done.").build(theme))
+            .child(SheetDescription::new("Make changes to your profile here.").build(theme))
             .build(theme),
     )
-    .child(
-        col().w_full().grow(1.0).gap(24.0).px(16.0)
-            .child(field(theme, "Name", &app.name, name))
-            .child(field(theme, "Username", &app.username, username)),
-    )
-    .child(
-        SheetFooter::new()
-            .child(Button::new("Save changes").on_press(close).build(theme))
-            .child(Button::new("Close").variant(Variant::Outline).on_press(close).build(theme))
-            .build(theme),
-    )
+    .child(SheetFooter::new().child(Button::new("Save changes").build(theme)).build(theme))
     .build(theme, layer)
 ```
 
-## Notes
+## Examples
+
+### Sides
+
+`SheetSide::Top`, `Right`, `Bottom` and `Left`.
+
+```rust
+use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle};
+
+Sheet::new("left")
+    .open(true)
+    .side(SheetSide::Left)
+    .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
+    .build(theme, layer)
+```
+
+### Without a close button
+
+```rust
+use shadcn_rune::components::Sheet;
+
+Sheet::new("plain").open(true).show_close_button(false).build(theme, layer)
+```
+
+## Differences from React
 
 A `super::Dialog`-style modal panel docked to a window edge. `open` is the caller's state;
 `Sheet::on_close` runs for Escape, a press on the scrim and the close button. The edge border
 (`border-l` …) is a one-sided Rune border. `sm:max-w-sm` is taken as met (desktop widths), and
 the slide uses Rune's move-from-edge transition.
 
-## API
+## API reference
 
 ### `Sheet`
 
@@ -62,6 +74,45 @@ the slide uses Rune's move-from-edge transition.
 | `child(child: El) -> Self` | Adds one child element. |
 | `on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self` | Called when it is dismissed. |
 | `build(theme: &Theme, layer: &mut Vec<El>)` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+### `SheetHeader`
+
+Base classes: `flex flex-col gap-1.5 p-4`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `SheetTitle`
+
+Base classes: `font-semibold text-foreground`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `SheetDescription`
+
+Base classes: `text-sm text-muted-foreground`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 
 ### `SheetFooter`
 

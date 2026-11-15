@@ -1,0 +1,49 @@
+A control that allows the user to toggle between checked and not checked.
+
+## Usage
+
+The checked state is yours. `on_toggle` reports the state a press flipped to.
+
+```rust
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
+```
+
+## Examples
+
+### Indeterminate
+
+```rust
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().indeterminate(true).build(theme)
+```
+
+### Disabled
+
+```rust
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().disabled(true).build(theme)
+```
+
+### Invalid
+
+```rust
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().invalid(true).build(theme)
+```
+
+### With a label
+
+```rust
+use shadcn_rune::components::{Checkbox, Label};
+
+row()
+    .gap(8.0)
+    .items_center()
+    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Label::new("Accept terms and conditions").build(theme))
+```

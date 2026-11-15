@@ -1,0 +1,45 @@
+A modal dialog that interrupts the user with important content and expects a response.
+
+## Usage
+
+An alert dialog is pushed into the app's overlay `layer`, which is drawn above the page. Whether it is open is your state.
+
+```rust
+use shadcn_rune::components::{
+    AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant,
+};
+
+AlertDialog::new("delete-account")
+    .open(true)
+    .on_close(|s: &mut State| s.open = false)
+    .child(
+        AlertDialogHeader::new()
+            .child(AlertDialogTitle::new("Are you absolutely sure?").build(theme))
+            .child(AlertDialogDescription::new("This action cannot be undone.").build(theme))
+            .build(theme),
+    )
+    .child(
+        AlertDialogFooter::new()
+            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
+            .child(Button::new("Continue").on_press(|s: &mut State| s.open = false).build(theme))
+            .build(theme),
+    )
+    .build(theme, layer)
+```
+
+## Examples
+
+### Small
+
+The `sm` size is narrower and stacks the footer buttons in a grid.
+
+```rust
+use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
+
+AlertDialog::new("small")
+    .open(true)
+    .size(AlertDialogSize::Sm)
+    .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
+    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).build(theme))
+    .build(theme, layer)
+```

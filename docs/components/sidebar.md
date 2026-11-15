@@ -1,26 +1,61 @@
 # Sidebar
 
+A composable, themeable and customizable sidebar component.
+
 Rust port of the shadcn/ui Sidebar. Source: [`sidebar.rs`](../../crates/shadcn-rune/src/components/sidebar.rs).
 
 ![Sidebar](../screenshots/scenes/sidebar.png)
 
 _The `sidebar` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Sidebar, SidebarColors, SidebarGroup, SidebarMenuButton, SidebarMenuSize, SidebarMenuSubButton, SidebarMenuVariant, SidebarVariant, sidebar_content, sidebar_inset, sidebar_inset_card, sidebar_menu, sidebar_menu_item, sidebar_menu_sub, sidebar_section, sidebar_separator, sidebar_trigger};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/extras.rs`):
+A sidebar is a column of groups of menu buttons. `collapsed` shrinks it to icons only. Pass the same flag to every part that takes it.
 
 ```rust
-Sidebar::new().variant(variant).collapsed(collapsed).child(header).child(sidebar_content(collapsed, [application.build(theme), sidebar_separator(theme), projects.build(theme)])).child(footer)
+use shadcn_rune::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
+
+let collapsed = false;
+let item = |label: &str, active: bool| {
+    sidebar_menu_item(
+        theme,
+        SidebarMenuButton::new().icon(&icons::HOUSE).label(label.to_string()).active(active).collapsed(collapsed).on_press(|s: &mut State| s.count += 1).build(theme),
+        None,
+        None,
+    )
+};
+Sidebar::new()
+    .collapsed(collapsed)
+    .child(sidebar_content(
+        collapsed,
+        [SidebarGroup::new().label("Application").collapsed(collapsed).child(sidebar_menu([item("Home", true), item("Inbox", false)])).build(theme)],
+    ))
+    .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Floating and inset
+
+`SidebarVariant::Floating` draws a bordered, rounded card; `Inset` puts the page in a card next to the sidebar (build the page with `sidebar_inset_card`).
+
+```rust
+use shadcn_rune::components::{Sidebar, SidebarVariant};
+
+Sidebar::new().variant(SidebarVariant::Floating).build(theme)
+```
+
+### On a phone
+
+On narrow screens shadcn shows the sidebar in a sheet. `build_sheet` does the same: it pushes it into the overlay `layer`.
+
+```rust
+use shadcn_rune::components::Sidebar;
+
+Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = false, layer)
+```
+
+## Differences from React
 
 A column laid out beside the page (`row().child(sidebar).child(SidebarInset…)`): the expanded
 width is 16rem and `collapsible="icon"`'s is 3rem (`Sidebar::collapsed`). Rune has no context,
@@ -32,7 +67,7 @@ caller's: `SidebarTrigger` only reports a press. The `--sidebar-*` colours are
 `Sheet` 18 rem wide; the caller decides when the window is mobile). Gaps: the `offcanvas`
 mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips.
 
-## API
+## API reference
 
 ### `Sidebar`
 

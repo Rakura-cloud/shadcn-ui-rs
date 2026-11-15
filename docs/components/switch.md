@@ -1,32 +1,56 @@
 # Switch
 
+A control that allows the user to toggle between checked and not checked.
+
 Rust port of the shadcn/ui Switch. Source: [`switch.rs`](../../crates/shadcn-rune/src/components/switch.rs).
 
 ![Switch](../screenshots/scenes/forms.png)
 
 _Shown in the `forms` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Switch};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/forms.rs`):
+The checked state is yours. `on_toggle` reports the state a press flipped to.
 
 ```rust
-Switch::new().checked(state.switch_on).on_toggle(toggle_switch).build(theme)
+use shadcn_rune::components::Switch;
+
+Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
 
-## Notes
+## Examples
+
+### Small
+
+```rust
+use shadcn_rune::components::{Switch, SwitchSize};
+
+Switch::new().size(SwitchSize::Sm).build(theme)
+```
+
+### Disabled
+
+```rust
+use shadcn_rune::components::Switch;
+
+Switch::new().checked(true).disabled(true).build(theme)
+```
+
+### With a label
+
+```rust
+use shadcn_rune::components::{Label, Switch};
+
+row().gap(8.0).items_center().child(Switch::new().build(theme)).child(Label::new("Airplane Mode").build(theme))
+```
+
+## Differences from React
 
 The class strings are the TSX file's, in the same order (base, checked, consumer). The track
 and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating `calc(100% - 2px)`)
 is Rune points 1:1 with CSS pixels, and the thumb springs on `Spring::SNAPPY`.
 
-## API
+## API reference
 
 ### `Switch`
 

@@ -1,31 +1,40 @@
 # Toggle Group
 
+A set of two-state buttons that can be toggled on or off.
+
 Rust port of the shadcn/ui Toggle Group. Source: [`toggle_group.rs`](../../crates/shadcn-rune/src/components/toggle_group.rs).
 
 ![Toggle Group](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{ToggleGroup};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/controls.rs`):
+Each item is a [`Toggle`](toggle.md); pass them unbuilt.
 
 ```rust
+use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
+
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
-    .item(Toggle::icon_only(&BOLD).aria_label("Toggle bold").pressed(state.bold).on_toggle(|s: &mut App, v| s.controls.bold = v))
-    .item(Toggle::icon_only(&ITALIC).aria_label("Toggle italic").pressed(state.italic).on_toggle(|s: &mut App, v| s.controls.italic = v))
-    .item(Toggle::icon_only(&UNDERLINE).aria_label("Toggle underline").pressed(state.underline).on_toggle(|s: &mut App, v| s.controls.underline = v))
+    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(true).on_toggle(|s: &mut State, v: bool| s.on = v))
+    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline"))
     .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Spacing
+
+`spacing` separates the items instead of joining them.
+
+```rust
+use shadcn_rune::components::{Toggle, ToggleGroup, ToggleVariant};
+
+ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)
+```
+
+## Differences from React
 
 The group gives every item its `variant` and `size` (the TSX's context) and, at `spacing` 0,
 joins them: inner corners square, shadow off, and for `outline` the shared border drawn once
@@ -33,7 +42,7 @@ joins them: inner corners square, shadow off, and for `outline` the shared borde
 on is the caller's state: pass each `Toggle` its `pressed`, and let `on_toggle` pick the
 single or multiple rule.
 
-## API
+## API reference
 
 ### `ToggleGroup`
 

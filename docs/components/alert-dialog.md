@@ -1,53 +1,65 @@
 # Alert Dialog
 
+A modal dialog that interrupts the user with important content and expects a response.
+
 Rust port of the shadcn/ui Alert Dialog. Source: [`alert_dialog.rs`](../../crates/shadcn-rune/src/components/alert_dialog.rs).
 
 ![Alert Dialog](../screenshots/scenes/alert.png)
 
 _The `alert` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogSize, AlertDialogTitle};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/sheets.rs`):
+An alert dialog is pushed into the app's overlay `layer`, which is drawn above the page. Whether it is open is your state.
 
 ```rust
-AlertDialog::new("alert")
-    .open(state.alert)
-    .on_close(|s: &mut App| s.sheets.alert = false)
+use shadcn_rune::components::{
+    AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant,
+};
+
+AlertDialog::new("delete-account")
+    .open(true)
+    .on_close(|s: &mut State| s.open = false)
     .child(
         AlertDialogHeader::new()
             .child(AlertDialogTitle::new("Are you absolutely sure?").build(theme))
-            .child(
-                AlertDialogDescription::new(
-                    "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
-                )
-                .build(theme),
-            )
+            .child(AlertDialogDescription::new("This action cannot be undone.").build(theme))
             .build(theme),
     )
     .child(
         AlertDialogFooter::new()
-            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut App| s.sheets.alert = false).build(theme))
-            .child(Button::new("Continue").on_press(|s: &mut App| s.sheets.alert = false).build(theme))
+            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
+            .child(Button::new("Continue").on_press(|s: &mut State| s.open = false).build(theme))
             .build(theme),
     )
     .build(theme, layer)
 ```
 
-## Notes
+## Examples
+
+### Small
+
+The `sm` size is narrower and stacks the footer buttons in a grid.
+
+```rust
+use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
+
+AlertDialog::new("small")
+    .open(true)
+    .size(AlertDialogSize::Sm)
+    .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
+    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).build(theme))
+    .build(theme, layer)
+```
+
+## Differences from React
 
 A `Dialog` without the close button whose scrim does not dismiss it: the caller closes it from
 its Cancel and Action buttons (`AlertDialog::on_close` runs for Escape). `sm:` classes are taken
 as met (desktop widths); `group-data-[size=…]` styles are applied by hand from `AlertDialogSize`,
 so pass the same size to the header, title, description and footer.
 
-## API
+## API reference
 
 ### `AlertDialog`
 
@@ -83,3 +95,44 @@ Variants: `Default`, `Sm`.
 | `size(size: AlertDialogSize) -> Self` | The `size` prop. |
 | `child(child: El) -> Self` | Adds one child element. |
 | `build(_theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `AlertDialogTitle`
+
+Base classes: `text-lg font-semibold`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+| `size(size: AlertDialogSize) -> Self` | The `size` prop. |
+
+### `AlertDialogDescription`
+
+Base classes: `text-sm text-muted-foreground`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+| `size(size: AlertDialogSize) -> Self` | The `size` prop. |
+
+### `AlertDialogMedia`
+
+Base classes: `mb-2 inline-flex size-16 items-center justify-center rounded-md bg-muted`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |

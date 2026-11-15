@@ -1,32 +1,37 @@
 # Skeleton
 
+Use to show a placeholder while content is loading.
+
 Rust port of the shadcn/ui Skeleton. Source: [`skeleton.rs`](../../crates/shadcn-rune/src/components/skeleton.rs).
 
 ![Skeleton](../screenshots/scenes/display.png)
 
 _Shown in the `display` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Skeleton};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/display.rs`):
-
 ```rust
-Skeleton::new().class("h-5 w-full").build(theme)
+use shadcn_rune::components::Skeleton;
+
+row()
+    .gap(16.0)
+    .items_center()
+    .child(Skeleton::new().class("size-12 rounded-full").build(theme))
+    .child(
+        col()
+            .gap(8.0)
+            .child(Skeleton::new().class("h-4 w-[250px]").build(theme))
+            .child(Skeleton::new().class("h-4 w-[200px]").build(theme)),
+    )
 ```
 
-## Notes
+## Differences from React
 
 `animate-pulse` is Tailwind's 2 s opacity keyframes (1 → 0.5 → 1). The parser drops the class and
 the component runs the same cycle through Rune's loop engine, which only requests frames while
 the skeleton is visible.
 
-## API
+## API reference
 
 ### `Skeleton`
 

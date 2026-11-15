@@ -1,32 +1,38 @@
 # Spinner
 
+An indicator that can be used to show a loading state.
+
 Rust port of the shadcn/ui Spinner. Source: [`spinner.rs`](../../crates/shadcn-rune/src/components/spinner.rs).
 
 ![Spinner](../screenshots/scenes/blocks.png)
 
 _Shown in the `blocks` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Spinner};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/blocks.rs`):
-
 ```rust
+use shadcn_rune::components::Spinner;
+
 Spinner::new().build(theme)
 ```
 
-## Notes
+## Examples
+
+### Size and color
+
+```rust
+use shadcn_rune::components::Spinner;
+
+Spinner::new().class("size-8 text-primary").build(theme)
+```
+
+## Differences from React
 
 `animate-spin` is Tailwind's linear one-second turn; Rune's rotation loop does the same and
 only requests frames while the spinner is on screen. Under the OS's reduced-motion setting
 Rune holds it still, where the CSS keeps spinning.
 
-## API
+## API reference
 
 ### `Spinner`
 

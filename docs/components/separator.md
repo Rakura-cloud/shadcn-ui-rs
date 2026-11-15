@@ -1,31 +1,45 @@
 # Separator
 
+Visually or semantically separates content.
+
 Rust port of the shadcn/ui Separator. Source: [`separator.rs`](../../crates/shadcn-rune/src/components/separator.rs).
 
 ![Separator](../screenshots/scenes/display.png)
 
 _Shown in the `display` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Separator, SeparatorOrientation};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/display.rs`):
-
 ```rust
+use shadcn_rune::components::Separator;
+
 Separator::new().build(theme)
 ```
 
-## Notes
+## Examples
+
+### Vertical
+
+Vertical separators need a height from their parent.
+
+```rust
+use shadcn_rune::components::{Separator, SeparatorOrientation};
+
+row()
+    .h(20.0)
+    .gap(16.0)
+    .items_center()
+    .child(text("Blog"))
+    .child(Separator::new().orientation(SeparatorOrientation::Vertical).build(theme))
+    .child(text("Docs"))
+```
+
+## Differences from React
 
 The TSX picks its size with `data-[orientation=…]` variants; this port takes the orientation as
 a builder argument instead, which is the same choice Rune's own `Divider` makes.
 
-## API
+## API reference
 
 ### `Separator`
 

@@ -228,6 +228,7 @@ pub use sonner::Toast;
 pub use sonner::ToastKind;
 pub use sonner::Toaster;
 pub use spinner::Spinner;
+pub use switch::Size as SwitchSize;
 pub use switch::Switch;
 pub use table::Column as TableColumn;
 pub use table::Table;

@@ -1,27 +1,25 @@
 # Command
 
+Fast, composable command menu: a search field over a grouped list.
+
 Rust port of the shadcn/ui Command. Source: [`command.rs`](../../crates/shadcn-rune/src/components/command.rs).
 
 ![Command](../screenshots/scenes/command.png)
 
 _The `command` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Command, CommandGroup, CommandItem};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/pickers.rs`):
+The search text and the highlighted item are your state. The list filters itself as the text changes.
 
 ```rust
+use rune::TextEdit;
+use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
+
 Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
     .placeholder("Type a command or search...")
-    .query(&state.command_query)
-    .active(state.command_active.as_deref())
+    .query(&TextEdit::new(""))
     .group(
         CommandGroup::new()
             .heading("Suggestions")
@@ -34,15 +32,31 @@ Command::new("command")
         CommandGroup::new()
             .heading("Settings")
             .item(CommandItem::new("Profile").icon(&icons::USER).shortcut("⌘P"))
-            .item(CommandItem::new("Billing").icon(&icons::CREDIT_CARD).shortcut("⌘B"))
-            .item(CommandItem::new("Settings").icon(&icons::SETTINGS).shortcut("⌘S")),
+            .item(CommandItem::new("Billing").icon(&icons::CREDIT_CARD).shortcut("⌘B")),
     )
-    .on_edit(|s: &mut App| &mut s.pickers.command_query)
-    .on_active(|s: &mut App, value| s.pickers.command_active = Some(value.to_string()))
-    .on_search(|s: &mut App| s.pickers.command_active = None)
+    .on_edit(|s: &mut State| &mut s.query)
+    .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+    .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Keywords
+
+`keywords` make an item match searches that its label doesn't contain.
+
+```rust
+use rune::TextEdit;
+use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+
+Command::new("keywords")
+    .query(&TextEdit::new(""))
+    .group(CommandGroup::new().item(CommandItem::new("Settings").keywords(["preferences", "config"])))
+    .on_edit(|s: &mut State| &mut s.query)
+    .build(theme)
+```
+
+## Differences from React
 
 The query (a `TextEdit`) and the active item are the caller's state, as with the other popups:
 `Command::on_edit` reaches the query, `Command::on_active` reports the item the pointer or the
@@ -52,7 +66,7 @@ ends. Items filter by their label (and keywords): a substring ranks above a subs
 results are sorted by that rank. Gaps: cmdk's exact scoring, `CommandDialog` (put a `Command`
 in a `super::Dialog` with `overflow-hidden p-0`), and scrolling to the active item.
 
-## API
+## API reference
 
 ### `Command`
 

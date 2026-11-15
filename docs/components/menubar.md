@@ -1,43 +1,36 @@
 # Menubar
 
+A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
+
 Rust port of the shadcn/ui Menubar. Source: [`menubar.rs`](../../crates/shadcn-rune/src/components/menubar.rs).
 
 ![Menubar](../screenshots/scenes/menubar.png)
 
 _The `menubar` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Menubar, MenubarMenu};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/menus.rs`):
+The open menu's value (`None` when all are closed) is your state. Each `MenubarMenu` takes a value, its label and a [`Menu`](menu.md).
 
 ```rust
+use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
+
 Menubar::new("menubar")
-    .value(state.menubar.as_deref())
-    .menu(MenubarMenu::new("file", "File", file))
-    .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z")).item(MenuItem::new("Redo").shortcut("⇧⌘Z"))))
-    .menu(MenubarMenu::new("view", "View", Menu::new().item(MenuItem::new("Reload").shortcut("⌘R"))))
-    .menu(MenubarMenu::new("profiles", "Profiles", Menu::new().item(MenuItem::new("Andy"))))
-    .on_change(|s: &mut App, value| {
-        s.menus.menubar = value.map(str::to_string);
-        s.menus.menubar_sub = false;
-    })
+    .value(None)
+    .menu(MenubarMenu::new("file", "File", Menu::new().item(MenuItem::new("New Tab").shortcut("⌘T")).separator().item(MenuItem::new("Print..."))))
+    .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z"))))
+    .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
     .build(theme, layer)
 ```
 
-## Notes
+## Differences from React
 
 The caller's state is which menu is open (`Some(value)`). `Menubar::on_change` reports a press
 on a trigger (it opens; pressing the open one keeps it open, as in Radix), hovering another trigger while a menu is
 open (switch), and Escape, a press outside or a chosen entry (`None`). The bar is the modal
 while a menu is open, so its triggers stay live. The entries are a `Menu`.
 
-## API
+## API reference
 
 ### `Menubar`
 

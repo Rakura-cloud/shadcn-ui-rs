@@ -1,35 +1,49 @@
 # Resizable
 
+Accessible resizable panel groups and layouts with keyboard support.
+
 Rust port of the shadcn/ui Resizable. Source: [`resizable.rs`](../../crates/shadcn-rune/src/components/resizable.rs).
 
 ![Resizable](../screenshots/scenes/resizable.png)
 
 _The `resizable` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{ResizablePanelGroup};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/extras.rs`):
+Panel sizes (percentages) are your state; `on_resize` reports the new ones while a handle is dragged. Give the group its `length` in points along its axis.
 
 ```rust
+use shadcn_rune::components::ResizablePanelGroup;
+
 ResizablePanelGroup::new()
-    .vertical(true)
-    .sizes(&state.inner)
-    .length(199.0)
-    .class("h-[200px]")
-    .panel(25.0, centered("Two"))
+    .sizes(&[50.0, 50.0])
+    .length(448.0)
+    .class("max-w-md rounded-lg border")
+    .panel(50.0, text("One"))
     .handle(true)
-    .panel(75.0, centered("Three"))
-    .on_resize(|s: &mut App, sizes| s.extras.inner = sizes)
+    .panel(50.0, text("Two"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.num = sizes[0])
     .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Vertical
+
+```rust
+use shadcn_rune::components::ResizablePanelGroup;
+
+ResizablePanelGroup::new()
+    .vertical(true)
+    .length(200.0)
+    .class("h-[200px]")
+    .panel(25.0, text("Header"))
+    .handle(false)
+    .panel(75.0, text("Content"))
+    .build(theme)
+```
+
+## Differences from React
 
 (react-resizable-panels).
 
@@ -40,7 +54,7 @@ Rune has no container queries, so the group needs its length along its axis
 Gaps: no keyboard resizing, no min/max or collapsible panels (a panel stops at 5%), no
 layout persistence.
 
-## API
+## API reference
 
 ### `ResizablePanelGroup`
 

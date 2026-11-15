@@ -1,38 +1,51 @@
 # Popover
 
+Displays rich content in a portal, triggered by a button.
+
 Rust port of the shadcn/ui Popover. Source: [`popover.rs`](../../crates/shadcn-rune/src/components/popover.rs).
 
 ![Popover](../screenshots/scenes/popups.png)
 
 _Shown in the `popups` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Popover, PopoverDescription, PopoverHeader, PopoverTitle};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/popups.rs`):
+Whether it is open is your state. It is pushed into the overlay `layer`.
 
 ```rust
-Popover::new("pop")
-    .open(state.pop)
+use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+
+Popover::new("dimensions")
+    .open(true)
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
-    .child(body)
-    .on_open_change(|s: &mut App, open| s.popups.pop = open)
+    .child(
+        PopoverHeader::new()
+            .child(PopoverTitle::new("Dimensions").build(theme))
+            .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
+            .build(theme),
+    )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
-## Notes
+## Examples
+
+### Offset
+
+```rust
+use shadcn_rune::components::{Button, Popover};
+
+Popover::new("offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
+```
+
+## Differences from React
 
 `open` is the caller's state; `Popover::on_open_change` reports the trigger's press, Escape and
 a press outside. The surface is a modal: focus moves into it and goes back to the trigger on
 close, and a press outside closes it but is swallowed, where Radix lets it through to the control
 it landed on. `build` returns the trigger for the page and pushes the surface into `layer`.
 
-## API
+## API reference
 
 ### `Popover`
 
@@ -48,3 +61,42 @@ it landed on. `build` returns the trigger for the page and pushes the surface in
 | `child(child: El) -> Self` | Adds one child element. |
 | `on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when it opens or closes (trigger press, Escape, outside press). |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+### `PopoverHeader`
+
+Base classes: `flex flex-col gap-1 text-sm`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `PopoverTitle`
+
+Base classes: `text-sm font-medium`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `PopoverDescription`
+
+Base classes: `text-sm text-muted-foreground`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |

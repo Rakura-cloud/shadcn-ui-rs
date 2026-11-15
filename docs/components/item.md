@@ -1,46 +1,72 @@
 # Item
 
+A versatile component for displaying content with media, title, description, and actions.
+
 Rust port of the shadcn/ui Item. Source: [`item.rs`](../../crates/shadcn-rune/src/components/item.rs).
 
 ![Item](../screenshots/scenes/blocks.png)
 
 _Shown in the `blocks` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemMedia, ItemMediaVariant, ItemSize, ItemTitle, ItemVariant, item_separator};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/blocks.rs`):
-
 ```rust
+use shadcn_rune::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+
 Item::new()
     .variant(ItemVariant::Outline)
-    .child(ItemMedia::new().variant(ItemMediaVariant::Icon).icon(&SHIELD_ALERT).top(true).build(theme))
+    .child(ItemMedia::new().variant(ItemMediaVariant::Icon).icon(&icons::INFO).build(theme))
     .child(
         ItemContent::new()
             .child(ItemTitle::new("Security Alert").build(theme))
             .child(ItemDescription::new("New login detected from unknown device.").build(theme))
             .build(theme),
     )
-    .child(
-        ItemActions::new()
-            .child(Button::new("Review").size(Size::Sm).variant(shadcn_rune::components::Variant::Outline).on_press(|_: &mut App| {}).build(theme))
-            .build(theme),
-    )
+    .child(ItemActions::new().child(Button::new("Review").build(theme)).build(theme))
     .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Variants
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemTitle, ItemVariant};
+
+col()
+    .gap(8.0)
+    .child(Item::new().child(ItemContent::new().child(ItemTitle::new("Default").build(theme)).build(theme)).build(theme))
+    .child(Item::new().variant(ItemVariant::Outline).child(ItemContent::new().child(ItemTitle::new("Outline").build(theme)).build(theme)).build(theme))
+    .child(Item::new().variant(ItemVariant::Muted).child(ItemContent::new().child(ItemTitle::new("Muted").build(theme)).build(theme)).build(theme))
+```
+
+### Small
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
+
+Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Compact item").build(theme)).build(theme)).build(theme)
+```
+
+### Group with separators
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
+
+ItemGroup::new()
+    .child(Item::new().child(ItemContent::new().child(ItemTitle::new("One").build(theme)).build(theme)).build(theme))
+    .child(item_separator(theme))
+    .child(Item::new().child(ItemContent::new().child(ItemTitle::new("Two").build(theme)).build(theme)).build(theme))
+    .build(theme)
+```
+
+## Differences from React
 
 The TSX's `group-has-[[data-slot=item-description]]/item:` classes top-align the media when the
 item has a description; Rune can't see a sibling, so call `ItemMedia::top` in that case.
 `[a]:hover:bg-accent/50` (a link item) is left out.
 
-## API
+## API reference
 
 ### `Item`
 
@@ -52,6 +78,97 @@ item has a description; Rune can't see a sibling, so call `ItemMedia::top` in th
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `ItemGroup`
+
+Base classes: `group/item-group flex flex-col`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `ItemContent`
+
+Base classes: `flex flex-1 flex-col gap-1`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `ItemTitle`
+
+Base classes: `flex w-fit items-center gap-2 text-sm leading-snug font-medium`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `ItemDescription`
+
+Base classes: `text-sm leading-normal font-normal text-balance text-muted-foreground`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `ItemActions`
+
+Base classes: `flex items-center gap-2`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `ItemHeader`
+
+Base classes: `flex basis-full items-center justify-between gap-2`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `ItemFooter`
+
+Base classes: `flex basis-full items-center justify-between gap-2`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 
 ### `Variant`

@@ -1,29 +1,53 @@
 # Calendar
 
+A date field component that allows users to enter and edit a date.
+
 Rust port of the shadcn/ui Calendar. Source: [`calendar.rs`](../../crates/shadcn-rune/src/components/calendar.rs).
 
 ![Calendar](../screenshots/scenes/calendar.png)
 
 _The `calendar` gallery scene, light theme._
 
-## Import
+## Usage
+
+`Calendar::new(month)` shows the month that holds this date. The shown month and the selected day are your state.
+
+```rust
+use shadcn_rune::components::{Calendar, Date};
+
+Calendar::new(Date::new(2026, 11, 1))
+    .today(Date::new(2026, 11, 15))
+    .selected(Some(Date::new(2026, 11, 20)))
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.count = day.weekday())
+    .on_month_change(|s: &mut State, month: Date| s.count = month.weekday())
+    .build(theme)
+```
+
+## Examples
+
+### Range
+
+Hold a `DateRange` in your state and let it work out what a pressed day does to it.
 
 ```rust
 use shadcn_rune::components::{Calendar, Date, DateRange};
+
+Calendar::new(Date::new(2026, 11, 1))
+    .range(DateRange { from: Some(Date::new(2026, 11, 10)), to: Some(Date::new(2026, 11, 14)) })
+    .on_select(|s: &mut State, day: Date| { let _ = DateRange { from: None, to: None }.pick(day); })
+    .build(theme)
 ```
 
-## Usage
-
-From the gallery (`examples/gallery/src/pickers.rs`):
+### Outside days
 
 ```rust
-Calendar::new(state.month)
-    .today(today())
-    .class("rounded-md border shadow-sm")
-    .on_month_change(|s: &mut App, month| s.pickers.month = month)
+use shadcn_rune::components::{Calendar, Date};
+
+Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)
 ```
 
-## Notes
+## Differences from React
 
 One month at a time, weeks starting on Sunday, outside days shown: `mode="single"` through
 `Calendar::selected` and `mode="range"` through `Calendar::range` (with `Range::pick`
@@ -33,7 +57,7 @@ Gaps: the `captionLayout="dropdown"` month and year selects, week numbers, multi
 disabled days, and keyboard movement beyond Rune's arrow-key focus group (it does not cross
 months).
 
-## API
+## API reference
 
 ### `Calendar`
 

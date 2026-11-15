@@ -1,32 +1,42 @@
 # Avatar
 
+An image element with a fallback for representing the user.
+
 Rust port of the shadcn/ui Avatar. Source: [`avatar.rs`](../../crates/shadcn-rune/src/components/avatar.rs).
 
 ![Avatar](../screenshots/scenes/display.png)
 
 _Shown in the `display` gallery scene (full page, click to open)._
 
-## Import
+## Usage
+
+```rust
+use shadcn_rune::components::{Avatar, AvatarFallback};
+
+Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
+```
+
+## Examples
+
+### Sizes
 
 ```rust
 use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
+
+row()
+    .gap(12.0)
+    .child(Avatar::new().size(AvatarSize::Sm).child(AvatarFallback::new("SM").build(theme)).build(theme))
+    .child(Avatar::new().size(AvatarSize::Default).child(AvatarFallback::new("MD").build(theme)).build(theme))
+    .child(Avatar::new().size(AvatarSize::Lg).child(AvatarFallback::new("LG").build(theme)).build(theme))
 ```
 
-## Usage
-
-From the gallery (`examples/gallery/src/display.rs`):
-
-```rust
-Avatar::new().child(AvatarFallback::new("JD").build(theme)).build(theme)
-```
-
-## Notes
+## Differences from React
 
 `AvatarImage` is not ported: Rune's image pipeline loads and decodes asynchronously and needs a
 bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback
 circle with initials, or an app's own child.
 
-## API
+## API reference
 
 ### `Avatar`
 

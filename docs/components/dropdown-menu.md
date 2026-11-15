@@ -1,43 +1,96 @@
 # Dropdown Menu
 
+Displays a menu to the user, such as a set of actions or functions, triggered by a button.
+
 Rust port of the shadcn/ui Dropdown Menu. Source: [`dropdown_menu.rs`](../../crates/shadcn-rune/src/components/dropdown_menu.rs).
 
 ![Dropdown Menu](../screenshots/scenes/dropdown.png)
 
 _The `dropdown` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{DropdownMenu};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/menus.rs`):
+Whether it is open is your state. The menu itself is a [`Menu`](menu.md). It is pushed into the overlay `layer`.
 
 ```rust
-DropdownMenu::new(if checks { "dropdown-checks" } else { "dropdown" })
-    .open(state.dropdown)
-    .align(rune::Align::Start)
+use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+
+DropdownMenu::new("account")
+    .open(true)
     .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
-    .menu(if checks { checks_menu(state) } else { account_menu(state) })
-    .on_open_change(|s: &mut App, open| {
-        s.menus.dropdown = open;
-        if !open {
-            s.menus.dropdown_sub = false;
-        }
-    })
+    .menu(
+        Menu::new()
+            .label("My Account")
+            .separator()
+            .item(MenuItem::new("Profile").shortcut("⇧⌘P"))
+            .item(MenuItem::new("Settings").shortcut("⌘,")),
+    )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
-## Notes
+## Examples
+
+### Checkboxes
+
+```rust
+use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
+
+DropdownMenu::new("checks")
+    .open(true)
+    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+    .menu(
+        Menu::new()
+            .label("Appearance")
+            .separator()
+            .checkbox(MenuCheckboxItem::new("Status Bar", true).on_press(|s: &mut State| s.on = !s.on))
+            .checkbox(MenuCheckboxItem::new("Activity Bar", false).disabled(true)),
+    )
+    .build(theme, layer)
+```
+
+### Radio group
+
+```rust
+use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
+
+DropdownMenu::new("radio")
+    .open(true)
+    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+    .menu(
+        Menu::new()
+            .label("Panel Position")
+            .radio(MenuRadioItem::new("Top", false).on_press(|s: &mut State| s.index = 0))
+            .radio(MenuRadioItem::new("Bottom", true).on_press(|s: &mut State| s.index = 1)),
+    )
+    .build(theme, layer)
+```
+
+### Submenu
+
+```rust
+use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
+
+DropdownMenu::new("sub")
+    .open(true)
+    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+    .menu(
+        Menu::new().sub(
+            MenuSub::new("Invite users", Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")))
+                .open(true)
+                .on_open_change(|s: &mut State, open: bool| s.on = open),
+        ),
+    )
+    .build(theme, layer)
+```
+
+## Differences from React
 
 `open` is the caller's state and `DropdownMenu::on_open_change` reports the trigger's press,
 Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a `Menu`; see `super::menu`.
 
-## API
+## API reference
 
 ### `DropdownMenu`
 

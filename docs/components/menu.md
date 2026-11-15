@@ -1,22 +1,38 @@
 # Menu
 
+The menu content shared by the dropdown menu, the context menu and the menubar.
+
 Rust port of the shadcn/ui Menu. Source: [`menu.rs`](../../crates/shadcn-rune/src/components/menu.rs).
-
-## Import
-
-```rust
-use shadcn_rune::components::{Menu, MenuCheckboxItem, MenuItem, MenuRadioItem, MenuSub};
-```
 
 ## Usage
 
-From the gallery (`examples/gallery/src/menus.rs`):
+Build a `Menu` once, then hand it to [`DropdownMenu`](dropdown-menu.md), [`ContextMenu`](context-menu.md) or [`MenubarMenu`](menubar.md).
 
 ```rust
-Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")).separator().item(MenuItem::new("More..."))
+use shadcn_rune::{components::{Menu, MenuItem}, icons};
+
+Menu::new()
+    .label("My Account")
+    .separator()
+    .item(MenuItem::new("Profile").icon(&icons::USER).shortcut("⇧⌘P").on_press(|s: &mut State| s.count += 1))
+    .item(MenuItem::new("Settings").icon(&icons::SETTINGS))
+    .separator()
+    .item(MenuItem::new("Log out").destructive())
 ```
 
-## Notes
+## Examples
+
+### Disabled and inset items
+
+`inset` lines an item up with items that have an icon.
+
+```rust
+use shadcn_rune::components::{Menu, MenuItem};
+
+Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("Inset").inset())
+```
+
+## Differences from React
 
 ported from the `*MenuContent`, `*Item`, `*CheckboxItem`, `*RadioItem`, `*Label`, `*Separator`,
 `*Shortcut` and `*Sub*` parts of the three TSX files (they differ in a few classes, see
@@ -27,7 +43,7 @@ a pressed entry runs its own handler, then closes the menu, as Radix does. A sub
 while its trigger is hovered (caller state plus `MenuSub::on_open_change`) and closes when the
 pointer moves to a sibling. Gaps: no keyboard movement, typeahead or scrolling.
 
-## API
+## API reference
 
 ### `Menu`
 

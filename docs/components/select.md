@@ -1,41 +1,78 @@
 # Select
 
+Displays a list of options for the user to pick from, triggered by a button.
+
 Rust port of the shadcn/ui Select. Source: [`select.rs`](../../crates/shadcn-rune/src/components/select.rs).
 
 ![Select](../screenshots/scenes/nativeselect.png)
 
 _The `nativeselect` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Select, SelectSize};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/extras.rs`):
+The chosen value and the open flag are your state. `on_change` takes two handlers: one for a picked value, one for open and close. It is pushed into the overlay `layer`.
 
 ```rust
-Select::new("ns-status")
-    .native(true)
-    .class("w-[220px]")
-    .value(Some(&state.native_value[0]))
-    .open(state.native_open[0])
-    .item("", "Select status")
-    .item("todo", "Todo")
-    .item("done", "Done")
-    .on_change(|s: &mut App, v| s.extras.native_value[0] = v.to_string(), |s: &mut App, open| s.extras.native_open[0] = open)
+use shadcn_rune::components::Select;
+
+Select::new("fruit")
+    .class("w-[180px]")
+    .value(Some("apple"))
+    .placeholder("Select a fruit")
+    .open(true)
+    .label("Fruits")
+    .item("apple", "Apple")
+    .item("banana", "Banana")
+    .separator()
+    .disabled_item("grapes", "Grapes")
+    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
-## Notes
+## Examples
+
+### Small
+
+```rust
+use shadcn_rune::components::{Select, SelectSize};
+
+Select::new("small").size(SelectSize::Sm).placeholder("Small").item("a", "A").build(theme, layer)
+```
+
+### Disabled and invalid
+
+```rust
+use shadcn_rune::components::Select;
+
+col()
+    .gap(8.0)
+    .child(Select::new("off").disabled(true).placeholder("Disabled").build(theme, layer))
+    .child(Select::new("bad").invalid(true).placeholder("Invalid").build(theme, layer))
+```
+
+### Native
+
+`native(true)` is shadcn's `NativeSelect`: a plain bordered box with a chevron.
+
+```rust
+use shadcn_rune::components::Select;
+
+Select::new("status")
+    .native(true)
+    .class("w-[220px]")
+    .item("", "Select status")
+    .item("todo", "Todo")
+    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+    .build(theme, layer)
+```
+
+## Differences from React
 
 The value and `open` are the caller's state. The list is `item-aligned` like the TSX's default:
 it opens over the trigger with the selected item (or the first) on the trigger's text. Arrow keys, Home/End and typeahead come from Rune's focus group. Gaps:
 a list taller than the window is not scrolled.
 
-## API
+## API reference
 
 ### `Select`
 
@@ -55,7 +92,7 @@ a list taller than the window is not scrolled.
 | `item(value: impl Into<String>, label: impl Into<String>) -> Self` | Adds one item. |
 | `disabled_item(value: impl Into<String>, label: impl Into<String>) -> Self` | Sets `disabled_item`. |
 | `separator() -> Self` | Adds a separator. |
-| `on_change<S: 'static>( self, on_change: impl Fn(&mut S, &str) + 'static, on_open_change: impl Fn(&mut S, bool) + 'static, ) -> Self` | Called when the value changes. Receives the app state and the new value. |
+| `on_change<S: 'static>(on_change: impl Fn(&mut S, &str) + 'static, on_open_change: impl Fn(&mut S, bool) + 'static) -> Self` | Called when the value changes. Receives the app state and the new value. |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
 
 ### `SelectSize`

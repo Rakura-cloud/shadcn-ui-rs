@@ -1,40 +1,63 @@
 # Tabs
 
+A set of layered sections of content, known as tab panels, that are displayed one at a time.
+
 Rust port of the shadcn/ui Tabs. Source: [`tabs.rs`](../../crates/shadcn-rune/src/components/tabs.rs).
 
 ![Tabs](../screenshots/scenes/layout.png)
 
 _Shown in the `layout` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Tabs, TabsOrientation, TabsVariant};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/layout.rs`):
+`Tabs::new(value)` takes the active tab. Report changes in `on_change`.
 
 ```rust
-Tabs::new(&state.tab)
-    .class("w-full")
+use shadcn_rune::components::Tabs;
+
+Tabs::new("account")
+    .class("w-[400px]")
     .trigger("account", "Account")
     .trigger("password", "Password")
-    .disabled_trigger("billing", "Billing")
-    .content("account", note(theme, "Make changes to your account here."))
-    .content("password", note(theme, "Change your password here."))
-    .on_change(|s: &mut App, value, _| s.layout.tab = value.to_string())
+    .content("account", text("Make changes to your account here."))
+    .content("password", text("Change your password here."))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
     .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Line variant
+
+```rust
+use shadcn_rune::components::{Tabs, TabsVariant};
+
+Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", "Analytics").content("a", text("Overview")).build(theme)
+```
+
+### Vertical
+
+```rust
+use shadcn_rune::components::{Tabs, TabsOrientation};
+
+Tabs::new("a").orientation(TabsOrientation::Vertical).trigger("a", "One").trigger("b", "Two").content("a", text("First")).build(theme)
+```
+
+### Disabled tab
+
+```rust
+use shadcn_rune::components::Tabs;
+
+Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)
+```
+
+## Differences from React
 
 The active value is the caller's state. The TSX styles through `group-data-[...]` and
 `data-[state=active]` variants that `crate::tw` doesn't read, so this file applies the same
 classes by hand for the active / variant / orientation it is building.
 
-## API
+## API reference
 
 ### `Tabs`
 

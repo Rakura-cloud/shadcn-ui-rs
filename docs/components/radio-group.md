@@ -1,32 +1,47 @@
 # Radio Group
 
+A set of checkable buttons where no more than one can be checked at a time.
+
 Rust port of the shadcn/ui Radio Group. Source: [`radio_group.rs`](../../crates/shadcn-rune/src/components/radio_group.rs).
 
 ![Radio Group](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{RadioGroup, RadioGroupItem};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/controls.rs`):
+Which item is checked is your state. Give each item `checked` and an `on_select` that stores its value.
 
 ```rust
-RadioGroupItem::new().checked(state.radio == value).on_select(move |s: &mut App| s.controls.radio = value).build(theme)
+use shadcn_rune::components::{Label, RadioGroup, RadioGroupItem};
+
+let item = |value: u32, label: &str| {
+    row()
+        .gap(12.0)
+        .items_center()
+        .child(RadioGroupItem::new().checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
+        .child(Label::new(label.to_string()).build(theme))
+};
+RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)
 ```
 
-## Notes
+## Examples
+
+### Disabled and invalid
+
+```rust
+use shadcn_rune::components::RadioGroupItem;
+
+row().gap(12.0).child(RadioGroupItem::new().disabled(true).build(theme)).child(RadioGroupItem::new().invalid(true).build(theme))
+```
+
+## Differences from React
 
 The group is its `grid gap-3` box; the selected value lives in the caller's state, and each
 `RadioGroupItem` is told whether it is the selected one and what selecting it does, as
 `super::Checkbox` is told its state. The indicator is Lucide's `CircleIcon` at `size-2`.
 
-## API
+## API reference
 
 ### `RadioGroup`
 

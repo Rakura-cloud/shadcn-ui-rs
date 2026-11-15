@@ -1,32 +1,64 @@
 # Toggle
 
+A two-state button that can be either on or off.
+
 Rust port of the shadcn/ui Toggle. Source: [`toggle.rs`](../../crates/shadcn-rune/src/components/toggle.rs).
 
 ![Toggle](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Toggle, ToggleSize, ToggleVariant};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/controls.rs`):
+Whether it is pressed is your state.
 
 ```rust
-Toggle::new("Italic").icon(&ITALIC).variant(ToggleVariant::Outline).pressed(m[1]).on_toggle(|s: &mut App, v| s.controls.more[1] = v).build(theme)
+use shadcn_rune::{components::Toggle, icons};
+
+Toggle::new("Italic").icon(&icons::BOLD).pressed(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
 
-## Notes
+## Examples
+
+### Outline
+
+```rust
+use shadcn_rune::components::{Toggle, ToggleVariant};
+
+Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
+```
+
+### Sizes
+
+```rust
+use shadcn_rune::components::{Toggle, ToggleSize};
+
+row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).child(Toggle::new("Large").size(ToggleSize::Lg).build(theme))
+```
+
+### Icon only
+
+```rust
+use shadcn_rune::{components::Toggle, icons};
+
+Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
+```
+
+### Disabled
+
+```rust
+use shadcn_rune::components::Toggle;
+
+Toggle::new("Disabled").disabled(true).build(theme)
+```
+
+## Differences from React
 
 The pressed state lives in the caller's state and comes in with `Toggle::pressed`;
 `Toggle::on_toggle` reports the state a press flipped it to. `data-[state=on]:` classes are
 applied as plain classes while pressed.
 
-## API
+## API reference
 
 ### `Toggle`
 

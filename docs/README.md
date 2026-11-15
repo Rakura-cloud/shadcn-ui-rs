@@ -1,5 +1,7 @@
 # Component docs
 
+New here? Start with [Getting started](getting-started.md).
+
 One page per component. Each has a screenshot, the import, a usage snippet taken from the gallery app, notes on how the port differs from the React version, and the full API.
 
 | Component |

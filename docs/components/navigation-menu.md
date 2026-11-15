@@ -1,32 +1,40 @@
 # Navigation Menu
 
+A collection of links for navigating websites.
+
 Rust port of the shadcn/ui Navigation Menu. Source: [`navigation_menu.rs`](../../crates/shadcn-rune/src/components/navigation_menu.rs).
 
 ![Navigation Menu](../screenshots/scenes/navmenu.png)
 
 _The `navmenu` gallery scene, light theme._
 
-## Import
+## Usage
+
+Each item is either a `trigger` (a label that opens a panel of content) or a plain `link`. The open item's value is your state.
 
 ```rust
 use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
-```
 
-## Usage
-
-From the gallery (`examples/gallery/src/menus.rs`):
-
-```rust
 NavigationMenu::new("nav")
-    .value(state.nav.as_deref())
-    .item(NavigationMenuItem::trigger("home", "Home", home))
-    .item(NavigationMenuItem::trigger("components", "Components", components))
-    .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs").font(TextStyle::new(14.0, 500.0).lh(20.0)).color(theme.colors.foreground).single_line()).build(theme)))
-    .on_change(|s: &mut App, value| s.menus.nav = value.map(str::to_string))
+    .value(None)
+    .item(NavigationMenuItem::trigger("home", "Home", text("Getting started")))
+    .item(NavigationMenuItem::trigger("components", "Components", text("Alert Dialog, Hover Card, ...")))
+    .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
+    .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
     .build(theme, layer)
 ```
 
-## Notes
+## Examples
+
+### Link with a handler
+
+```rust
+use shadcn_rune::components::NavigationMenuLink;
+
+NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s.count += 1).build(theme)
+```
+
+## Differences from React
 
 The caller's state is which item's content is open (`Some(value)`); `NavigationMenu::on_change`
 reports a press or hover on a trigger and the pointer leaving the menu (`None`). As in Radix,
@@ -36,7 +44,7 @@ areas, and a delayed close from one would race the other's enter. The content do
 between items. With the default viewport the content shows in one box under the list's left edge; with
 `.viewport(false)` it hangs under its own trigger.
 
-## API
+## API reference
 
 ### `NavigationMenu`
 

@@ -1,37 +1,69 @@
 # Field
 
+Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+
 Rust port of the shadcn/ui Field. Source: [`field.rs`](../../crates/shadcn-rune/src/components/field.rs).
 
 ![Field](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLegend, FieldOrientation, FieldSet, FieldTitle, field_label, field_legend_label, field_separator};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/controls.rs`):
-
 ```rust
+use rune::TextEdit;
+use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
+
 Field::new()
     .child(field_label("Full name").build(theme))
-    .child(Input::new().value(&name).placeholder("Evil Rabbit").build(theme))
+    .child(Input::new().value(&TextEdit::new("")).placeholder("Evil Rabbit").build(theme))
     .child(FieldDescription::new("Use your legal name.").build(theme))
     .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Horizontal
+
+```rust
+use shadcn_rune::components::{Checkbox, Field, FieldOrientation, field_label};
+
+Field::new()
+    .orientation(FieldOrientation::Horizontal)
+    .child(Checkbox::new().build(theme))
+    .child(field_label("Accept terms").build(theme))
+    .build(theme)
+```
+
+### Error
+
+```rust
+use rune::TextEdit;
+use shadcn_rune::components::{Field, FieldError, Input, field_label};
+
+Field::new()
+    .child(field_label("Email").build(theme))
+    .child(Input::new().value(&TextEdit::new("not-an-email")).invalid(true).build(theme))
+    .child(FieldError::new("Enter a valid email address.").build(theme))
+    .build(theme)
+```
+
+### Field set
+
+```rust
+use shadcn_rune::components::{FieldGroup, FieldSet, field_legend_label};
+
+FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGroup::new().build(theme)).build(theme)
+```
+
+## Differences from React
 
 `responsive` orientation switches at a 448 px container; Rune has no container queries, so it
 is laid out as `vertical` (use `horizontal` where the container is wide). `data-[invalid=true]:
 text-destructive` is inherited text colour in CSS; pass `text-destructive` to the label and
 description instead. The description's `nth-last-2:-mt-1` tightening is left out.
 
-## API
+## API reference
 
 ### `Field`
 
@@ -41,6 +73,84 @@ description instead. The description's `nth-last-2:-mt-1` tightening is left out
 | `orientation(orientation: Orientation) -> Self` | `horizontal` or `vertical`. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `FieldLegend`
+
+Base classes: `mb-3 font-medium text-base`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `FieldGroup`
+
+Base classes: `flex w-full flex-col gap-7`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `FieldContent`
+
+Base classes: `flex flex-1 flex-col gap-1.5 leading-snug`.
+
+| Method | Description |
+|---|---|
+| `new() -> Self` | Creates the container. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `FieldTitle`
+
+Base classes: `flex w-fit items-center gap-2 text-sm leading-snug font-medium`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `FieldDescription`
+
+Base classes: `text-sm leading-normal font-normal text-muted-foreground`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `FieldError`
+
+Base classes: `text-sm font-normal text-destructive`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 
 ### `FieldSet`

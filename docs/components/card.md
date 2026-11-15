@@ -1,37 +1,57 @@
 # Card
 
+Displays a card with header, content, and footer.
+
 Rust port of the shadcn/ui Card. Source: [`card.rs`](../../crates/shadcn-rune/src/components/card.rs).
 
 ![Card](../screenshots/scenes/carousel.png)
 
 _The `carousel` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/extras.rs`):
-
 ```rust
-Card::new().child(
-        CardContent::new()
-            .class("flex aspect-square items-center justify-center p-6")
-            .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+
+Card::new()
+    .class("w-[350px]")
+    .child(
+        CardHeader::new()
+            .child(CardTitle::new("Create project").build(theme))
+            .child(CardDescription::new("Deploy your new project in one click.").build(theme))
             .build(theme),
     )
+    .child(CardContent::new().child(text("Content")).build(theme))
+    .child(CardFooter::new().build(theme))
+    .build(theme)
 ```
 
-## Notes
+## Examples
+
+### With an action
+
+`CardAction` sits at the top right of the header.
+
+```rust
+use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
+
+Card::new()
+    .child(
+        CardHeader::new()
+            .child(CardTitle::new("Login to your account").build(theme))
+            .action(CardAction::new().child(Button::new("Sign Up").variant(Variant::Link).build(theme)).build(theme))
+            .build(theme),
+    )
+    .build(theme)
+```
+
+## Differences from React
 
 The class strings are the TSX file's. The web header is a CSS grid; Rune has no grid container,
 so `CardHeader` stacks its children in a column and parks `CardAction`s at the top right,
 which is where the grid's `1fr auto` columns put them.
 
-## API
+## API reference
 
 ### `Card`
 

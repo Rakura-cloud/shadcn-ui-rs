@@ -1,37 +1,59 @@
 # Alert
 
+Displays a callout for user attention.
+
 Rust port of the shadcn/ui Alert. Source: [`alert.rs`](../../crates/shadcn-rune/src/components/alert.rs).
 
 ![Alert](../screenshots/scenes/display.png)
 
 _Shown in the `display` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Alert, AlertDescription, AlertTitle, AlertVariant};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/display.rs`):
-
 ```rust
+use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle}, icons};
+
 Alert::new()
-    .icon(&INFO)
-    .child(AlertTitle::new("Heads up").color(theme.colors.card_foreground).build(theme))
-    .child(AlertDescription::new("Your trial ends in three days.").build(theme))
+    .icon(&icons::INFO)
+    .child(AlertTitle::new("Heads up!").build(theme))
+    .child(AlertDescription::new("You can add components to your app using the CLI.").build(theme))
     .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Destructive
+
+```rust
+use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
+
+Alert::new()
+    .variant(AlertVariant::Destructive)
+    .icon(&icons::OCTAGON_X)
+    .child(AlertTitle::new("Unable to process your payment.").build(theme))
+    .child(AlertDescription::new("Please verify your billing information and try again.").build(theme))
+    .build(theme)
+```
+
+### Without an icon
+
+```rust
+use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
+
+Alert::new()
+    .child(AlertTitle::new("Your trial ends in three days").build(theme))
+    .child(AlertDescription::new("Upgrade to keep your projects.").build(theme))
+    .build(theme)
+```
+
+## Differences from React
 
 The web alert is a two-column CSS grid: an icon column (0 wide without an icon, 16 pt with one)
 and the title/description column. This port uses a row for the icon case and a column without,
 with the same 12 pt icon gap. The destructive variant's description colour comes from a `*:`
 selector on the web; here `AlertDescription::color` sets it.
 
-## API
+## API reference
 
 ### `Alert`
 

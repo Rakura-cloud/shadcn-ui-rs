@@ -1,33 +1,31 @@
 # Progress
 
+Displays an indicator showing the completion progress of a task.
+
 Rust port of the shadcn/ui Progress. Source: [`progress.rs`](../../crates/shadcn-rune/src/components/progress.rs).
 
 ![Progress](../screenshots/scenes/display.png)
 
 _Shown in the `display` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Progress};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/display.rs`):
+`value` is a percentage from 0 to 100.
 
 ```rust
-Progress::new().value(60.0).build(theme)
+use shadcn_rune::components::Progress;
+
+Progress::new().value(60.0).class("w-[60%]").build(theme)
 ```
 
-## Notes
+## Differences from React
 
 The web indicator is a full-width bar translated left by the remaining percentage; Rune has no
 relative transform on a layout box, so the indicator takes the value's fraction of the track
 instead. The width change lands on Rune's layout spring, which is what `transition-all` does on
 the web.
 
-## API
+## API reference
 
 ### `Progress`
 

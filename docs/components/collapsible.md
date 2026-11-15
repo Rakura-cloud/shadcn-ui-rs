@@ -1,38 +1,42 @@
 # Collapsible
 
+An interactive component which expands and collapses a panel.
+
 Rust port of the shadcn/ui Collapsible. Source: [`collapsible.rs`](../../crates/shadcn-rune/src/components/collapsible.rs).
 
 ![Collapsible](../screenshots/scenes/layout.png)
 
 _Shown in the `layout` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Collapsible};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/layout.rs`):
+`Collapsible::new(open)` takes the open state. The first `child` is always visible (it is the header, with your trigger in it). Each `content` shows only while open.
 
 ```rust
-Collapsible::new(state.repos)
+use shadcn_rune::components::{Button, Collapsible, Variant};
+
+Collapsible::new(true)
     .class("flex w-[350px] flex-col gap-2")
-    .child(header)
-    .child(repo("@radix-ui/primitives"))
-    .content(repo("@radix-ui/colors"))
-    .content(repo("@stitches/react"))
+    .child(
+        row()
+            .items_center()
+            .justify_between()
+            .child(text("@peduarte starred 3 repositories"))
+            .child(Button::new("Toggle").variant(Variant::Ghost).on_press(|s: &mut State| s.open = !s.open).build(theme)),
+    )
+    .child(text("@radix-ui/primitives"))
+    .content(text("@radix-ui/colors"))
+    .content(text("@stitches/react"))
     .build(theme)
 ```
 
-## Notes
+## Differences from React
 
 The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass `open`, put
 the always-visible children (the trigger among them, wired by the caller) in `Collapsible::child`
 and what `CollapsibleContent` holds in `Collapsible::content`, which exists only while open.
 
-## API
+## API reference
 
 ### `Collapsible`
 

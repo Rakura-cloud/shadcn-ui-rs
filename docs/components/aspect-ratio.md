@@ -1,30 +1,42 @@
 # Aspect Ratio
 
+Displays content within a desired ratio.
+
 Rust port of the shadcn/ui Aspect Ratio. Source: [`aspect_ratio.rs`](../../crates/shadcn-rune/src/components/aspect_ratio.rs).
 
 ![Aspect Ratio](../screenshots/scenes/blocks.png)
 
 _Shown in the `blocks` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{AspectRatio};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/blocks.rs`):
+`AspectRatio::new(ratio)` takes width divided by height. It fills the width it is given and sets its own height.
 
 ```rust
-AspectRatio::new(16.0 / 9.0).child(fill).build().radius(theme.radius_lg()).fill(theme.colors.muted)
+use shadcn_rune::components::AspectRatio;
+
+AspectRatio::new(16.0 / 9.0)
+    .child(text("16:9"))
+    .build()
+    .radius(theme.radius_lg())
+    .fill(theme.colors.muted)
 ```
 
-## Notes
+## Examples
+
+### Square
+
+```rust
+use shadcn_rune::components::AspectRatio;
+
+AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)
+```
+
+## Differences from React
 
 (Radix's `AspectRatio`: a box whose height follows its width).
 
-## API
+## API reference
 
 ### `AspectRatio`
 

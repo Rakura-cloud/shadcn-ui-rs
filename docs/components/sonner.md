@@ -1,38 +1,54 @@
 # Sonner
 
+An opinionated toast component.
+
 Rust port of the shadcn/ui Sonner. Source: [`sonner.rs`](../../crates/shadcn-rune/src/components/sonner.rs).
 
 ![Sonner](../screenshots/scenes/sonner.png)
 
 _The `sonner` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Toast, ToastKind, Toaster};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/extras.rs`):
+The list of toasts is your state: add a `Toast` to show one, drop it to hide it. `Toaster` stacks them at the bottom right and shows at most three. Dropping a toast after 4 s is up to you, with a deadline checked in `AppSpec::poll`.
 
 ```rust
+use shadcn_rune::components::{Toast, Toaster};
+
 Toaster::new()
-    .toasts(state.toasts.iter().map(|t| {
-        let id = t.id;
-        let mut toast = Toast::new(format!("toast-{id}"), t.title).kind(t.kind);
-        if let Some(description) = t.description {
-            toast = toast.description(description);
-        }
-        if t.undo {
-            toast = toast.on_action("Undo", move |s: &mut App| s.extras.toasts.retain(|t| t.id != id));
-        }
-        toast
-    }))
+    .toasts([Toast::new("saved", "Event has been created").description("Sunday, December 03, 2023 at 9:00 AM")])
     .build(theme, layer)
 ```
 
-## Notes
+## Examples
+
+### Types
+
+`ToastKind::Success`, `Info`, `Warning`, `Error` and `Loading` (a spinning icon).
+
+```rust
+use shadcn_rune::components::{Toast, ToastKind, Toaster};
+
+Toaster::new()
+    .toasts([
+        Toast::new("a", "Event has been created").kind(ToastKind::Success),
+        Toast::new("b", "Be at the area 10 minutes before the event time").kind(ToastKind::Info),
+        Toast::new("c", "Uploading...").kind(ToastKind::Loading),
+    ])
+    .build(theme, layer)
+```
+
+### Action
+
+```rust
+use shadcn_rune::components::{Toast, Toaster};
+
+Toaster::new()
+    .toasts([Toast::new("undo", "Event has been created").on_action("Undo", |s: &mut State| s.count = 0)])
+    .build(theme, layer)
+```
+
+## Differences from React
 
 `shadcn\'s `sonner.tsx`` and sonner's own styles.
 
@@ -44,7 +60,7 @@ dismiss, pause on hover or enter animation. The 4 s timeout is the caller's (a d
 toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
 13 px in the app's font (sonner uses the system's).
 
-## API
+## API reference
 
 ### `ToastKind`
 

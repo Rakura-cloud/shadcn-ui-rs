@@ -1,0 +1,44 @@
+A set of layered sections of content, known as tab panels, that are displayed one at a time.
+
+## Usage
+
+`Tabs::new(value)` takes the active tab. Report changes in `on_change`.
+
+```rust
+use shadcn_rune::components::Tabs;
+
+Tabs::new("account")
+    .class("w-[400px]")
+    .trigger("account", "Account")
+    .trigger("password", "Password")
+    .content("account", text("Make changes to your account here."))
+    .content("password", text("Change your password here."))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
+    .build(theme)
+```
+
+## Examples
+
+### Line variant
+
+```rust
+use shadcn_rune::components::{Tabs, TabsVariant};
+
+Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", "Analytics").content("a", text("Overview")).build(theme)
+```
+
+### Vertical
+
+```rust
+use shadcn_rune::components::{Tabs, TabsOrientation};
+
+Tabs::new("a").orientation(TabsOrientation::Vertical).trigger("a", "One").trigger("b", "Two").content("a", text("First")).build(theme)
+```
+
+### Disabled tab
+
+```rust
+use shadcn_rune::components::Tabs;
+
+Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)
+```

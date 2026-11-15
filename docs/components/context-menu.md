@@ -1,37 +1,36 @@
 # Context Menu
 
+Displays a menu to the user, such as a set of actions or functions, triggered by a right click.
+
 Rust port of the shadcn/ui Context Menu. Source: [`context_menu.rs`](../../crates/shadcn-rune/src/components/context_menu.rs).
 
 ![Context Menu](../screenshots/scenes/context.png)
 
 _The `context` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{ContextMenu};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/menus.rs`):
+The menu position (`Some((x, y))` while open, `None` when closed) is your state. The menu itself is a [`Menu`](menu.md).
 
 ```rust
+use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
+
 ContextMenu::new("context")
-    .at(state.context)
+    .at(None)
     .class("w-52")
-    .trigger(area)
-    .menu(menu)
-    .on_open_change(|s: &mut App, at| {
-        s.menus.context = at;
-        if at.is_none() {
-            s.menus.context_sub = false;
-        }
-    })
+    .trigger(text("Right click here"))
+    .menu(
+        Menu::new()
+            .item(MenuItem::new("Back").shortcut("⌘["))
+            .item(MenuItem::new("Reload").shortcut("⌘R"))
+            .separator()
+            .item(MenuItem::new("Delete").destructive()),
+    )
+    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.open = at.is_some())
     .build(theme, layer)
 ```
 
-## Notes
+## Differences from React
 
 The caller's state is the point the menu was opened at (`None` while closed):
 `ContextMenu::on_open_change` gets `Some((x, y))` for a right-click on the trigger area, in
@@ -39,7 +38,7 @@ window points, and `None` for Escape, a press outside or a chosen entry. The men
 right of the point (Radix's `sideOffset`) and is not moved back inside the window when it
 would overflow.
 
-## API
+## API reference
 
 ### `ContextMenu`
 

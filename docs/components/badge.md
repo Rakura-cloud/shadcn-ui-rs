@@ -1,32 +1,63 @@
 # Badge
 
+Displays a badge or a component that looks like a badge.
+
 Rust port of the shadcn/ui Badge. Source: [`badge.rs`](../../crates/shadcn-rune/src/components/badge.rs).
 
 ![Badge](../screenshots/scenes/display.png)
 
 _Shown in the `display` gallery scene (full page, click to open)._
 
-## Import
+## Usage
+
+```rust
+use shadcn_rune::components::Badge;
+
+Badge::new("Badge").build(theme)
+```
+
+## Examples
+
+### Variants
 
 ```rust
 use shadcn_rune::components::{Badge, BadgeVariant};
+
+row()
+    .gap(8.0)
+    .child(Badge::new("Default").build(theme))
+    .child(Badge::new("Secondary").variant(BadgeVariant::Secondary).build(theme))
+    .child(Badge::new("Destructive").variant(BadgeVariant::Destructive).build(theme))
+    .child(Badge::new("Outline").variant(BadgeVariant::Outline).build(theme))
+    .child(Badge::new("Ghost").variant(BadgeVariant::Ghost).build(theme))
+    .child(Badge::new("Link").variant(BadgeVariant::Link).build(theme))
 ```
 
-## Usage
-
-From the gallery (`examples/gallery/src/display.rs`):
+### With an icon
 
 ```rust
-Badge::new(variant.name()).variant(variant).build(theme)
+use shadcn_rune::{components::{Badge, BadgeVariant}, icons};
+
+Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHECK).build(theme)
 ```
 
-## Notes
+### Custom colors
+
+Pass Tailwind classes with `class`. They are merged after the badge's own.
+
+```rust
+use shadcn_rune::components::Badge;
+
+Badge::new("8").class("h-5 min-w-5 rounded-full px-1 tabular-nums").build(theme)
+```
+
+## Differences from React
 
 The class string is the TSX file's, in order (base, variant, consumer), so
 `merge_classes` resolves overrides exactly as the web's `cn()` does. Layout uses Rune points
 1:1 with CSS pixels.
 
-## API
+## API reference
 
 ### `Badge`
 

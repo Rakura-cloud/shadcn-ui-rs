@@ -1,45 +1,65 @@
 # Accordion
 
+A vertically stacked set of interactive headings that each reveal a section of content.
+
 Rust port of the shadcn/ui Accordion. Source: [`accordion.rs`](../../crates/shadcn-rune/src/components/accordion.rs).
 
 ![Accordion](../screenshots/scenes/layout.png)
 
 _Shown in the `layout` gallery scene (full page, click to open)._
 
-## Import
+## Usage
+
+The list of open items is your state. Pass it to `open`, and update it in `on_toggle`.
 
 ```rust
 use shadcn_rune::components::{Accordion, AccordionItem};
-```
 
-## Usage
-
-From the gallery (`examples/gallery/src/layout.rs`):
-
-```rust
 Accordion::new()
     .class("w-full")
-    .open(state.open.iter().cloned())
-    .item(item("item-1", "Is it accessible?", "Yes. It adheres to the WAI-ARIA design pattern."))
-    .item(item("item-2", "Is it styled?", "Yes. It comes with default styles that match the other components."))
-    .item(item("item-3", "Is it animated?", "Yes. It is animated by default."))
-    .on_toggle(|s: &mut App, value, open, _| {
-        s.layout.open.retain(|v| v != value);
-        if open {
-            s.layout.open.push(value.to_string());
-        }
+    .open(["item-1"])
+    .item(AccordionItem::new("item-1", "Is it accessible?").child(text("Yes. It adheres to the WAI-ARIA design pattern.")))
+    .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles.")))
+    .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+        if open { s.tab = value.to_string() } else if s.tab == value { s.tab.clear() }
     })
     .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Several items open at once
+
+`open` takes any list of item values, so more than one section can be open.
+
+```rust
+use shadcn_rune::components::{Accordion, AccordionItem};
+
+Accordion::new()
+    .open(["a", "b"])
+    .item(AccordionItem::new("a", "First").child(text("One")))
+    .item(AccordionItem::new("b", "Second").child(text("Two")))
+    .build(theme)
+```
+
+### Disabled item
+
+```rust
+use shadcn_rune::components::{Accordion, AccordionItem};
+
+Accordion::new()
+    .item(AccordionItem::new("a", "Can't open this").disabled(true))
+    .build(theme)
+```
+
+## Differences from React
 
 Which items are open is the caller's state (pass the open values; `on_toggle` reports the value
 pressed and whether it should now be open, so "single" or "multiple" is the caller's rule).
 Gaps against the TSX: the trigger doesn't underline on hover, and content appears without the
 200 ms height animation.
 
-## API
+## API reference
 
 ### `Accordion`
 

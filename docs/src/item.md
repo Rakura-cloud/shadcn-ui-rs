@@ -1,0 +1,53 @@
+A versatile component for displaying content with media, title, description, and actions.
+
+## Usage
+
+```rust
+use shadcn_rune::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+
+Item::new()
+    .variant(ItemVariant::Outline)
+    .child(ItemMedia::new().variant(ItemMediaVariant::Icon).icon(&icons::INFO).build(theme))
+    .child(
+        ItemContent::new()
+            .child(ItemTitle::new("Security Alert").build(theme))
+            .child(ItemDescription::new("New login detected from unknown device.").build(theme))
+            .build(theme),
+    )
+    .child(ItemActions::new().child(Button::new("Review").build(theme)).build(theme))
+    .build(theme)
+```
+
+## Examples
+
+### Variants
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemTitle, ItemVariant};
+
+col()
+    .gap(8.0)
+    .child(Item::new().child(ItemContent::new().child(ItemTitle::new("Default").build(theme)).build(theme)).build(theme))
+    .child(Item::new().variant(ItemVariant::Outline).child(ItemContent::new().child(ItemTitle::new("Outline").build(theme)).build(theme)).build(theme))
+    .child(Item::new().variant(ItemVariant::Muted).child(ItemContent::new().child(ItemTitle::new("Muted").build(theme)).build(theme)).build(theme))
+```
+
+### Small
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
+
+Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Compact item").build(theme)).build(theme)).build(theme)
+```
+
+### Group with separators
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
+
+ItemGroup::new()
+    .child(Item::new().child(ItemContent::new().child(ItemTitle::new("One").build(theme)).build(theme)).build(theme))
+    .child(item_separator(theme))
+    .child(Item::new().child(ItemContent::new().child(ItemTitle::new("Two").build(theme)).build(theme)).build(theme))
+    .build(theme)
+```

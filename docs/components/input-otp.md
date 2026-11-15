@@ -1,26 +1,42 @@
 # Input Otp
 
+Accessible one-time password component with copy-paste functionality.
+
 Rust port of the shadcn/ui Input Otp. Source: [`input_otp.rs`](../../crates/shadcn-rune/src/components/input_otp.rs).
 
 ![Input Otp](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{InputOTP};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/controls.rs`):
+`InputOTP::new(length)` takes the number of slots. The value is your state.
 
 ```rust
-InputOTP::new(6).groups([3, 3]).value(state.otp.clone()).on_change(|s: &mut App, v| s.controls.otp = v).build(theme)
+use shadcn_rune::components::InputOTP;
+
+InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
 ```
 
-## Notes
+## Examples
+
+### Invalid
+
+```rust
+use shadcn_rune::components::InputOTP;
+
+InputOTP::new(4).value("12").invalid(true).build(theme)
+```
+
+### Disabled
+
+```rust
+use shadcn_rune::components::InputOTP;
+
+InputOTP::new(4).disabled(true).build(theme)
+```
+
+## Differences from React
 
 The web component is one hidden `<input>` drawn as slots. Here each slot is a focusable box and
 the group handles keys while focus is inside it: typed text is appended (up to the length),
@@ -28,7 +44,7 @@ Backspace removes the last character, and focus follows to the next empty slot. 
 the caller's state. Differences: no blinking caret in the active slot, and the active slot's
 border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
 
-## API
+## API reference
 
 ### `InputOTP`
 

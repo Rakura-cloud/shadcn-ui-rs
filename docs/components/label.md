@@ -1,32 +1,52 @@
 # Label
 
+Renders an accessible label associated with controls.
+
 Rust port of the shadcn/ui Label. Source: [`label.rs`](../../crates/shadcn-rune/src/components/label.rs).
 
 ![Label](../screenshots/scenes/forms.png)
 
 _Shown in the `forms` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Label};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/forms.rs`):
-
 ```rust
-Label::new("Toggle me").on_press(|s: &mut App| toggle_checkbox(s, false)).build(theme)
+use shadcn_rune::components::Label;
+
+Label::new("Your email address").build(theme)
 ```
 
-## Notes
+## Examples
+
+### Press to toggle a control
+
+`on_press` lets a label forward a press to its control, as clicking a `<label>` does.
+
+```rust
+use shadcn_rune::components::{Checkbox, Label};
+
+row()
+    .gap(8.0)
+    .items_center()
+    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Label::new("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))
+```
+
+### Disabled
+
+```rust
+use shadcn_rune::components::Label;
+
+Label::new("Disabled").disabled(true).build(theme)
+```
+
+## Differences from React
 
 Association with a control (clicking the label toggles/focuses it) is left to the app: Rune
 has no implicit label-control pairing, and wiring one up here would require a control handle
 this component does not own. Pass `htmlFor`-equivalent via the app's own press handler if needed.
 
-## API
+## API reference
 
 ### `Label`
 

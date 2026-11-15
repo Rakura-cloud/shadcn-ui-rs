@@ -1,31 +1,29 @@
 # Hover Card
 
+For sighted users to preview content available behind a link.
+
 Rust port of the shadcn/ui Hover Card. Source: [`hover_card.rs`](../../crates/shadcn-rune/src/components/hover_card.rs).
 
 ![Hover Card](../screenshots/scenes/hovercard.png)
 
 _The `hovercard` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{HoverCard};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/menus.rs`):
+Hover state is yours: set `open` in `on_open_change`. Put the card's content in `child`.
 
 ```rust
-HoverCard::new("hover")
-    .open(state.hover)
+use shadcn_rune::components::{Button, HoverCard, Variant};
+
+HoverCard::new("nextjs")
+    .open(true)
     .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
-    .child(body)
-    .on_open_change(|s: &mut App, open| s.menus.hover = open)
+    .child(text("The React Framework – created and maintained by @vercel."))
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
-## Notes
+## Differences from React
 
 `open` is the caller's state and `HoverCard::on_open_change` reports the pointer entering or
 leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once
@@ -33,7 +31,7 @@ rather than after 300 ms, since the trigger and the card are two hover areas and
 from one would race the other's enter. The card's area includes the gap to the trigger, so
 crossing it does not close the card.
 
-## API
+## API reference
 
 ### `HoverCard`
 

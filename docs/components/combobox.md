@@ -1,52 +1,37 @@
 # Combobox
 
+Autocomplete input and command palette with a list of suggestions.
+
 Rust port of the shadcn/ui Combobox. Source: [`combobox.rs`](../../crates/shadcn-rune/src/components/combobox.rs).
 
 ![Combobox](../screenshots/scenes/combobox.png)
 
 _The `combobox` gallery scene, light theme._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Combobox};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/pickers.rs`):
+A combobox is a button that opens a popover with a searchable list. You own the value, the open flag, the search text and the highlighted row. It is pushed into the overlay `layer`.
 
 ```rust
-Combobox::new("combobox")
-    .options(FRAMEWORKS)
-    .value(state.combo_value.as_deref())
+use rune::TextEdit;
+use shadcn_rune::components::Combobox;
+
+Combobox::new("framework")
+    .options([("next", "Next.js"), ("svelte", "SvelteKit"), ("nuxt", "Nuxt.js")])
+    .value(Some("next"))
     .placeholder("Select framework...")
     .search_placeholder("Search framework...")
     .empty("No framework found.")
-    .open(state.combo_open)
-    .query(&state.combo_query)
-    .active(state.combo_active.as_deref())
-    .on_open_change(|s: &mut App, open| {
-        s.pickers.combo_open = open;
-        // The popover unmounts its Command, so the search starts over.
-        s.pickers.combo_query = TextEdit::new("");
-        s.pickers.combo_active = None;
-    })
-    .on_edit(|s: &mut App| &mut s.pickers.combo_query)
-    .on_active(|s: &mut App, value| s.pickers.combo_active = Some(value.to_string()))
-    .on_search(|s: &mut App| s.pickers.combo_active = None)
-    // The demo clears the value when the chosen option is pressed again.
-    .on_select(|s: &mut App, value| {
-        let p = &mut s.pickers;
-        p.combo_value = if p.combo_value.as_deref() == Some(value) { None } else { Some(value.to_string()) };
-        p.combo_open = false;
-        p.combo_query = TextEdit::new("");
-        p.combo_active = None;
-    })
+    .open(true)
+    .query(&TextEdit::new(""))
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .on_edit(|s: &mut State| &mut s.query)
+    .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+    .on_select(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
     .build(theme, layer)
 ```
 
-## Notes
+## Differences from React
 
 outline `Button` that holds a `Command` list, with a trailing check on the chosen option.
 
@@ -56,7 +41,7 @@ pressed again: that is the caller's `if`) and `Combobox::on_open_change` the tri
 Escape and an outside press. The `@base-ui` `combobox.tsx` in the registry (multiple values,
 chips, a clear button) is not ported.
 
-## API
+## API reference
 
 ### `Combobox`
 

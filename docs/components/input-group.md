@@ -1,28 +1,51 @@
 # Input Group
 
+Display additional information or actions to an input or textarea.
+
 Rust port of the shadcn/ui Input Group. Source: [`input_group.rs`](../../crates/shadcn-rune/src/components/input_group.rs).
 
 ![Input Group](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{InputGroup, InputGroupAddon, InputGroupAlign, InputGroupButtonSize, InputGroupText, input_group_button, input_group_input, input_group_textarea};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/controls.rs`):
+An `InputGroup` wraps one control and any number of addons. Build the control with `input_group_input()` so it drops its own border.
 
 ```rust
+use rune::TextEdit;
+use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
+
 InputGroup::new()
-    .control(input_group_input().value(&state.search).placeholder("Search...").on_edit(|s: &mut App| &mut s.controls.search).build(theme))
-    .addon(InputGroupAddon::new().icon(&INFO, theme))
+    .control(input_group_input().value(&TextEdit::new("")).placeholder("Search...").on_edit(|s: &mut State| &mut s.query).build(theme))
+    .addon(InputGroupAddon::new().icon(&icons::SEARCH, theme))
+    .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Addon at the end
+
+```rust
+use rune::TextEdit;
+use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
+
+InputGroup::new()
+    .control(input_group_input().value(&TextEdit::new("")).placeholder("Enter your email").build(theme))
+    .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(&icons::CIRCLE_CHECK, theme))
+    .build(theme)
+```
+
+### Invalid
+
+```rust
+use rune::TextEdit;
+use shadcn_rune::components::{InputGroup, input_group_input};
+
+InputGroup::new().invalid(true).control(input_group_input().value(&TextEdit::new("oops")).build(theme)).build(theme)
+```
+
+## Differences from React
 
 The TSX styles the field from the group with `has-[…]` selectors; Rune has no parent
 selectors, so the group is told what it holds: `InputGroup::control` takes the field (built
@@ -32,7 +55,7 @@ draws the focus ring when focus is anywhere inside (`focus_within_ring`). The ri
 changes, the border colour does not. `ml-auto` on an addon's child has no equivalent: give the
 addon `justify-between`. `has-[>button]:ml-[-0.45rem]` is left out: pass the margin as a class.
 
-## API
+## API reference
 
 ### `InputGroup`
 
@@ -43,6 +66,19 @@ addon `justify-between`. `has-[>button]:ml-[-0.45rem]` is left out: pass the mar
 | `invalid(invalid: bool) -> Self` | Marks it `aria-invalid`: destructive border and ring. |
 | `control(control: El) -> Self` | Sets `control`. |
 | `addon(addon: InputGroupAddon) -> Self` | Sets `addon`. |
+| `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+### `InputGroupText`
+
+Base classes: `flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4`.
+
+| Method | Description |
+|---|---|
+| `new(label: impl Into<String>) -> Self` | Creates the text with this label. |
+| `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
+| `child(child: El) -> Self` | Adds one child element. |
+| `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 
 ### `Align`

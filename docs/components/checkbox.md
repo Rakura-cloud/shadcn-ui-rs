@@ -1,32 +1,68 @@
 # Checkbox
 
+A control that allows the user to toggle between checked and not checked.
+
 Rust port of the shadcn/ui Checkbox. Source: [`checkbox.rs`](../../crates/shadcn-rune/src/components/checkbox.rs).
 
 ![Checkbox](../screenshots/scenes/forms.png)
 
 _Shown in the `forms` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Checkbox};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/forms.rs`):
+The checked state is yours. `on_toggle` reports the state a press flipped to.
 
 ```rust
-Checkbox::new().checked(state.checkbox).on_toggle(toggle_checkbox).build(theme)
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
 ```
 
-## Notes
+## Examples
+
+### Indeterminate
+
+```rust
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().indeterminate(true).build(theme)
+```
+
+### Disabled
+
+```rust
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().disabled(true).build(theme)
+```
+
+### Invalid
+
+```rust
+use shadcn_rune::components::Checkbox;
+
+Checkbox::new().invalid(true).build(theme)
+```
+
+### With a label
+
+```rust
+use shadcn_rune::components::{Checkbox, Label};
+
+row()
+    .gap(8.0)
+    .items_center()
+    .child(Checkbox::new().checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Label::new("Accept terms and conditions").build(theme))
+```
+
+## Differences from React
 
 The class strings are the TSX file's, in the same order (base, checked, consumer), so
 tailwind-merge-lite resolves overrides exactly as the web's `cn()` does. Layout uses Rune
 points 1:1 with CSS pixels.
 
-## API
+## API reference
 
 ### `Checkbox`
 

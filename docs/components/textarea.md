@@ -1,30 +1,47 @@
 # Textarea
 
+Displays a form textarea or a component that looks like a textarea.
+
 Rust port of the shadcn/ui Textarea. Source: [`textarea.rs`](../../crates/shadcn-rune/src/components/textarea.rs).
 
 ![Textarea](../screenshots/scenes/controls.png)
 
 _Shown in the `controls` gallery scene (full page, click to open)._
 
-## Import
-
-```rust
-use shadcn_rune::components::{Textarea};
-```
-
 ## Usage
 
-From the gallery (`examples/gallery/src/controls.rs`):
+Like [`Input`](input.md), the text lives in a `TextEdit` in your state.
 
 ```rust
-Textarea::new().value(&state.message).placeholder("Type your message here.").on_edit(|s: &mut App| &mut s.controls.message).build(theme)
+use rune::TextEdit;
+use shadcn_rune::components::Textarea;
+
+Textarea::new()
+    .value(&TextEdit::new(""))
+    .placeholder("Type your message here.")
+    .on_edit(|s: &mut State| &mut s.text)
+    .build(theme)
 ```
 
-## Notes
+## Examples
+
+### Disabled and invalid
+
+```rust
+use rune::TextEdit;
+use shadcn_rune::components::Textarea;
+
+col()
+    .gap(8.0)
+    .child(Textarea::new().value(&TextEdit::new("Disabled")).disabled(true).build(theme))
+    .child(Textarea::new().value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+```
+
+## Differences from React
 
 `field-sizing-content` is what Rune's multi-line text input does: it grows with its text.
 
-## API
+## API reference
 
 ### `Textarea`
 

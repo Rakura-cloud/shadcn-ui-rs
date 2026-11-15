@@ -1,0 +1,45 @@
+A two-state button that can be either on or off.
+
+## Usage
+
+Whether it is pressed is your state.
+
+```rust
+use shadcn_rune::{components::Toggle, icons};
+
+Toggle::new("Italic").icon(&icons::BOLD).pressed(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+```
+
+## Examples
+
+### Outline
+
+```rust
+use shadcn_rune::components::{Toggle, ToggleVariant};
+
+Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
+```
+
+### Sizes
+
+```rust
+use shadcn_rune::components::{Toggle, ToggleSize};
+
+row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).child(Toggle::new("Large").size(ToggleSize::Lg).build(theme))
+```
+
+### Icon only
+
+```rust
+use shadcn_rune::{components::Toggle, icons};
+
+Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
+```
+
+### Disabled
+
+```rust
+use shadcn_rune::components::Toggle;
+
+Toggle::new("Disabled").disabled(true).build(theme)
+```

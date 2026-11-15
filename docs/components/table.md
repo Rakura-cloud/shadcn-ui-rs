@@ -1,35 +1,31 @@
 # Table
 
+A responsive table component.
+
 Rust port of the shadcn/ui Table. Source: [`table.rs`](../../crates/shadcn-rune/src/components/table.rs).
 
 ![Table](../screenshots/scenes/blocks.png)
 
 _Shown in the `blocks` gallery scene (full page, click to open)._
 
-## Import
+## Usage
+
+Rune has no table layout, so tell the table its columns: a fixed width in points (`Px`) or a share of the leftover space (`Flex`).
 
 ```rust
 use shadcn_rune::components::{Table, TableCell, TableColumn, TableHead, TableRow};
-```
 
-## Usage
-
-From the gallery (`examples/gallery/src/blocks.rs`):
-
-```rust
 Table::new()
-    .columns([TableColumn::Px(100.0), TableColumn::Flex(1.0), TableColumn::Flex(1.4), TableColumn::Flex(1.0)])
+    .columns([TableColumn::Px(100.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0)])
     .caption("A list of your recent invoices.")
-    .header(
-        TableRow::new()
-            .cell(TableHead::new("Invoice"))
-            .cell(TableHead::new("Status"))
-            .cell(TableHead::new("Method"))
-            .cell(TableHead::new("Amount").class("justify-end text-right")),
-    )
+    .header(TableRow::new().cell(TableHead::new("Invoice")).cell(TableHead::new("Status")).cell(TableHead::new("Amount").class("justify-end text-right")))
+    .row(TableRow::new().cell(TableCell::new("INV001")).cell(TableCell::new("Paid")).cell(TableCell::new("$250.00").class("justify-end text-right")))
+    .row(TableRow::new().selected(true).cell(TableCell::new("INV002")).cell(TableCell::new("Pending")).cell(TableCell::new("$150.00").class("justify-end text-right")))
+    .footer(TableRow::new().cell(TableCell::new("Total")).cell(TableCell::new("")).cell(TableCell::new("$400.00").class("justify-end text-right")))
+    .build(theme)
 ```
 
-## Notes
+## Differences from React
 
 Rune has no table layout, so a `Table` is told its `Column`s: a fixed width, or a share of
 the space left over, and every row lays its cells out the same way, which keeps columns
@@ -37,7 +33,7 @@ aligned. A browser sizes auto columns by content; here the shares are the caller
 There is no `colSpan`: fill the spanned columns with empty cells. `border-b` / `border-t` rules
 are drawn as 1 pt lines between rows, as the TSX's `tr` / `tfoot` borders appear.
 
-## API
+## API reference
 
 ### `Table`
 
