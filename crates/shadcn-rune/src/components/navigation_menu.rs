@@ -223,10 +223,10 @@ impl NavigationMenu {
                 trigger = trigger.fill(super::button::composite(theme.colors.accent.alpha(0.5), theme.colors.background));
             }
             // `ml-1 size-3 group-data-[state=open]:rotate-180`, one pt lower.
-            let chevron = icon(&icons::CHEVRON_DOWN, 12.0).a11y_hidden().color(color).ml(4.0).mt(2.0);
+            let chevron = icon(if is_open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 12.0).a11y_hidden().color(color).ml(4.0).mt(2.0);
             trigger = trigger
                 .child(text(item.label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden())
-                .child(if is_open { chevron.rotate(std::f32::consts::PI) } else { chevron });
+                .child(chevron);
             if let Some(change) = &self.change {
                 let delay = if self.value.is_some() { Duration::ZERO } else { Duration::from_millis(200) };
                 trigger = change(trigger, (!is_open).then(|| item.value.clone()), true, Duration::ZERO);
