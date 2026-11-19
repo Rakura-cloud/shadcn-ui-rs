@@ -300,8 +300,8 @@ def blocks_of(md,slug):
             if lang=='rust' and not api:
                 uses=re.findall(r'^use [^;]*;',code,re.M); body=re.sub(r'^use [^;]*;\n?','',code,flags=re.M)
                 name=f'ex_{slug.replace("-","_")}_{ex}'; ex+=1
-                # Each example gets its own open flag, so a trigger opens only its own popup.
-                body=re.sub(r'\b(s|state)\.open\b',lambda m:f'{m.group(1)}.open[{EXN[0]}]',body); EXN[0]+=1
+                # Each example gets its own state (see Per in the site), so examples on a page stay independent.
+                body=body if 'struct State' in body else re.sub(r'\b(s|state)\.(open|on|index|value|tab|count|num|pick|text|query|name|email|message|search)\b(?!\()',lambda m:f'{m.group(1)}.{m.group(2)}[{EXN[0]}]',body); EXN[0]+=1
                 mods.append(f'mod {name} {{\n    use super::*;\n'+''.join('    '+u.replace('\n','\n    ')+'\n' for u in uses)+f'    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {{\n        Preview::preview({{\n{body}\n        }})\n    }}\n}}\n')
                 out.append(f'Block::Example({rs(code)}, {name}::f)')
             else: out.append(f'Block::Code({rs(code)})')

@@ -54,21 +54,44 @@ pub struct State {
     search_active: Option<String>,
     /// Examples (page, block) showing their code instead of the preview.
     code_tabs: HashSet<(usize, usize)>,
-    pub count: u32,
-    pub on: bool,
-    pub open: [bool; pages::EXAMPLES],
-    pub value: String,
-    pub tab: String,
-    pub index: usize,
-    pub text: TextEdit,
-    pub query: TextEdit,
-    // One field per docs example: two inputs bound to the same TextEdit can't take focus.
-    pub name: TextEdit,
-    pub email: TextEdit,
-    pub message: TextEdit,
-    pub search: TextEdit,
-    pub num: f32,
-    pub pick: Option<String>,
+    // One value per docs example (indexed by the example's id), so two examples on a page never
+    // share a toggle, a text field (two inputs on one TextEdit can't take focus) or a popup.
+    pub count: Per<u32>,
+    pub on: Per<bool>,
+    pub open: Per<bool>,
+    pub value: Per<String>,
+    pub tab: Per<String>,
+    pub index: Per<usize>,
+    pub text: Per<TextEdit>,
+    pub query: Per<TextEdit>,
+    pub name: Per<TextEdit>,
+    pub email: Per<TextEdit>,
+    pub message: Per<TextEdit>,
+    pub search: Per<TextEdit>,
+    pub num: Per<f32>,
+    pub pick: Per<Option<String>>,
+}
+
+/// A value for each docs example, read as `state.field[id]`.
+pub struct Per<T>(Vec<T>);
+
+impl<T> Per<T> {
+    fn new(make: impl Fn() -> T) -> Per<T> {
+        Per((0..pages::EXAMPLES).map(|_| make()).collect())
+    }
+}
+
+impl<T> std::ops::Index<usize> for Per<T> {
+    type Output = T;
+    fn index(&self, i: usize) -> &T {
+        &self.0[i]
+    }
+}
+
+impl<T> std::ops::IndexMut<usize> for Per<T> {
+    fn index_mut(&mut self, i: usize) -> &mut T {
+        &mut self.0[i]
+    }
 }
 
 impl State {
@@ -85,20 +108,20 @@ impl State {
             search_q: TextEdit::new(""),
             search_active: None,
             code_tabs: HashSet::new(),
-            count: 0,
-            on: false,
-            open: [false; pages::EXAMPLES],
-            value: String::new(),
-            tab: String::new(),
-            index: 0,
-            text: TextEdit::new(""),
-            query: TextEdit::new(""),
-            name: TextEdit::new(""),
-            email: TextEdit::new(""),
-            message: TextEdit::new(""),
-            search: TextEdit::new(""),
-            num: 0.0,
-            pick: None,
+            count: Per::new(|| 0),
+            on: Per::new(|| false),
+            open: Per::new(|| false),
+            value: Per::new(String::new),
+            tab: Per::new(String::new),
+            index: Per::new(|| 0),
+            text: Per::new(|| TextEdit::new("")),
+            query: Per::new(|| TextEdit::new("")),
+            name: Per::new(|| TextEdit::new("")),
+            email: Per::new(|| TextEdit::new("")),
+            message: Per::new(|| TextEdit::new("")),
+            search: Per::new(|| TextEdit::new("")),
+            num: Per::new(|| 0.0),
+            pick: Per::new(|| None),
         }
     }
 }
