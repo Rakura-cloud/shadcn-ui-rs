@@ -50,6 +50,8 @@ pub struct State {
     dark: Option<bool>,
     menu_open: bool,
     search_open: bool,
+    /// The sidebar should scroll the current page's entry into view (on load and when the page changes).
+    reveal: bool,
     search_q: TextEdit,
     search_active: Option<String>,
     /// Examples (page, block) showing their code instead of the preview.
@@ -113,6 +115,7 @@ impl State {
             dark: None,
             menu_open: false,
             search_open: false,
+            reveal: true,
             search_q: TextEdit::new(""),
             search_active: None,
             code_tabs: HashSet::new(),
@@ -174,6 +177,7 @@ fn title_of(route: Route) -> String {
 fn go(route: Route) -> impl Fn(&mut State) + Clone + 'static {
     move |s: &mut State| {
         s.route = route;
+        s.reveal = true;
         s.synced = hash_of(route);
         web::push(&s.synced);
         web::title(&title_of(route));
@@ -191,7 +195,7 @@ fn heading(theme: &Theme, level: u32, label: &str, size: f32, weight: f32, lh: f
 /// element with an `href` does not run its handler, and the sheet has no hidden link copy to click.
 fn nav_item(theme: &Theme, label: &str, route: Route, current: Route, link: bool) -> El {
     let variant = if route == current { Variant::Secondary } else { Variant::Ghost };
-    let item = Button::new(label.to_string()).variant(variant).size(Size::Sm).class("w-full justify-start font-normal").on_press(go(route)).build(theme).focus_selected(route == current);
+    let item = Button::new(label.to_string()).variant(variant).size(Size::Sm).class("w-full justify-start font-normal").on_press(go(route)).build(theme).key(format!("nav-{}", route.id())).focus_selected(route == current);
     if link { item.href(hash_of(route)) } else { item }
 }
 
@@ -456,7 +460,11 @@ fn setup(_: &mut State, wake: Waker) {
 }
 
 /// Follows the back and forward buttons: the address changed under us, so show that page.
-fn poll(s: &mut State, clock: f64, _: &mut Tx) -> bool {
+fn poll(s: &mut State, clock: f64, tx: &mut Tx) -> bool {
+    // The sidebar keeps the current page's entry in view, whatever page the address opened on.
+    if std::mem::take(&mut s.reveal) {
+        tx.scroll_into_view(format!("nav-{}", s.route.id()));
+    }
     // A toast closes itself once the deadline its button set (`due`) has passed.
     let mut changed = false;
     for i in 0..pages::EXAMPLES {
@@ -475,6 +483,7 @@ fn poll(s: &mut State, clock: f64, _: &mut Tx) -> bool {
     web::title(&title_of(route));
     s.menu_open = false;
     s.search_open = false;
+    s.reveal = true;
     std::mem::replace(&mut s.route, route) != route || changed
 }
 
