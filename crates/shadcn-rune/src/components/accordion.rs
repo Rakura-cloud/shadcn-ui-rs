@@ -145,8 +145,9 @@ fn build_item(item: AccordionItem, open: bool, last: bool, toggle: Option<Toggle
     }
     // The title takes the row so the chevron sits at its right edge, as `flex-1` + `justify-between` does.
     trigger = trigger.child(text(item.title.clone()).font(style.text_style()).color(color).wrap().grow(1.0).a11y_hidden());
-    let chevron = icon(&icons::CHEVRON_DOWN, 16.0).a11y_hidden().color(theme.colors.muted_foreground).mt(2.0);
-    trigger = trigger.child(chevron.rotate(if open { std::f32::consts::PI } else { 0.0 }));
+    // `rotate-180` when open: the up chevron is the down one turned half a circle, and a swapped icon needs no turned layer.
+    let chevron = icon(if open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 16.0).a11y_hidden().color(theme.colors.muted_foreground).mt(2.0);
+    trigger = trigger.child(chevron);
     if item.disabled {
         trigger = trigger.disabled(true).layer_opacity(0.5);
     } else if let Some(toggle) = toggle {
