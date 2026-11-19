@@ -16,7 +16,7 @@ Each item is either a `trigger` (a label that opens a panel of content) or a pla
 use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
 
 NavigationMenu::new("nav")
-    .value(None)
+    .value(state.pick.as_deref())
     .item(NavigationMenuItem::trigger("home", "Home", text("Getting started")))
     .item(NavigationMenuItem::trigger("components", "Components", text("Alert Dialog, Hover Card, ...")))
     .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
