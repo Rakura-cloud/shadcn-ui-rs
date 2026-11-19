@@ -151,9 +151,8 @@ impl ResizablePanelGroup {
                     let mut line = line.fill(theme.colors.border).items_center().justify_center().role("separator").focusable(true).child(hit);
                     if grip {
                         let box_style = Style::parse(GRIP_CLASSES, theme);
-                        let dots = icon(&icons::GRIP_VERTICAL, 10.0).a11y_hidden().color(theme.colors.foreground);
-                        // `[&[aria-orientation=horizontal]>div]:rotate-90`.
-                        let dots = if self.vertical { dots.rotate(std::f32::consts::FRAC_PI_2) } else { dots };
+                        // `[&[aria-orientation=horizontal]>div]:rotate-90`: the horizontal grip is the vertical one turned a quarter.
+                        let dots = icon(if self.vertical { &icons::GRIP_HORIZONTAL } else { &icons::GRIP_VERTICAL }, 10.0).a11y_hidden().color(theme.colors.foreground);
                         let grip_box = box_style.apply(row(), theme).w(12.0).h(16.0).items_center().justify_center().child(dots);
                         let grip_box = if self.vertical { grip_box.w(16.0).h(12.0) } else { grip_box };
                         line = line.child(grip_box);
