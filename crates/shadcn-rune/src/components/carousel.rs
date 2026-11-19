@@ -131,16 +131,17 @@ impl Carousel {
         }
 
         // `CarouselPrevious` / `CarouselNext`: `size-8 rounded-full`, 48 pt outside the viewport.
-        let button = |glyph, name: &str, to: Option<usize>, turn: f32| {
+        let button = |glyph, name: &str, to: Option<usize>| {
             let mut el = Button::icon_only(glyph).variant(Variant::Outline).size(Size::Icon).class("size-8 rounded-full").aria_label(name).disabled(to.is_none()).build(theme);
             if let (Some(to), Some(press)) = (to, &self.press) {
                 el = press(el, to);
             }
-            if turn != 0.0 { el.rotate(turn) } else { el }
+            el
         };
-        let turn = if self.vertical { std::f32::consts::FRAC_PI_2 } else { 0.0 };
-        let prev = button(&icons::ARROW_LEFT, "Previous slide", index.checked_sub(1), turn);
-        let next = button(&icons::ARROW_RIGHT, "Next slide", (index + 1 < count).then_some(index + 1), turn);
+        // Vertical: `rotate-90` on the arrows, which turns left into up and right into down; swapped icons need no turned layer.
+        let (back, forward) = if self.vertical { (&icons::ARROW_UP, &icons::ARROW_DOWN) } else { (&icons::ARROW_LEFT, &icons::ARROW_RIGHT) };
+        let prev = button(back, "Previous slide", index.checked_sub(1));
+        let next = button(forward, "Next slide", (index + 1 < count).then_some(index + 1));
         let buttons = if self.vertical {
             col().absolute(0.0, 0.0).w_full().h_full().items_center().justify_between().child(prev.mt(-48.0)).child(next.mb(-48.0))
         } else {
