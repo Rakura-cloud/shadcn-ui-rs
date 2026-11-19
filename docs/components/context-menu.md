@@ -16,9 +16,19 @@ The menu position (`Some((x, y))` while open, `None` when closed) is your state.
 use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
 
 ContextMenu::new("context")
-    .at(None)
+    .at(state.at)
     .class("w-52")
-    .trigger(text("Right click here"))
+    .trigger(
+        row()
+            .w(300.0)
+            .h(150.0)
+            .items_center()
+            .justify_center()
+            .border(1.0, theme.colors.border)
+            .border_layout()
+            .radius(theme.radius_md())
+            .child(text("Right click here").color(theme.colors.muted_foreground)),
+    )
     .menu(
         Menu::new()
             .item(MenuItem::new("Back").shortcut("⌘["))
@@ -26,7 +36,7 @@ ContextMenu::new("context")
             .separator()
             .item(MenuItem::new("Delete").destructive()),
     )
-    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.open = at.is_some())
+    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at = at)
     .build(theme, layer)
 ```
 
