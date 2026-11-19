@@ -5,9 +5,10 @@
 //! Gap: Rune has no focus-change event, so focusing the trigger does not open it. The surface goes in the app's overlay layer; `build` returns the
 //! trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TSX draws it.
 
-use rune::{Align, El, Side, col, el, row, text};
+use rune::{Align, El, Side, col, el, icon, row, text};
 
 use super::overlay;
+use crate::icons;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
 
@@ -121,7 +122,8 @@ impl Tooltip {
         content = content.children(self.content);
         // `size-2.5 rotate-45 rounded-[2px]`, centred 2 pt inside the edge it hangs from, so 5 pt
         // of the diamond shows; Radix adds the arrow's 10 pt height to `sideOffset`.
-        let arrow = el().w(10.0).h(10.0).radius(2.0).fill(theme.colors.foreground).rotate(std::f32::consts::FRAC_PI_4);
+        // Drawn as a shape (TOOLTIP_ARROW): a turned element needs the GPU. The 14.14 pt diamond sits in a 10 pt box.
+        let arrow = el().w(10.0).h(10.0).child(icon(&icons::TOOLTIP_ARROW, 14.142).a11y_hidden().color(theme.colors.foreground).absolute(-2.071, -2.071));
         let overhang = match self.side {
             Side::Top => col().absolute(0.0, 0.0).w_full().h_full().justify_end().items_center().child(arrow.mb(-3.0)),
             Side::Bottom => col().absolute(0.0, 0.0).w_full().h_full().items_center().child(arrow.mt(-3.0)),
