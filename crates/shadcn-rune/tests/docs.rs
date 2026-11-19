@@ -643,7 +643,7 @@ mod checkbox_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
+            Checkbox::new().aria_label("Accept terms").checked(state.on).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)
             
         };
     }
@@ -694,7 +694,7 @@ mod checkbox_4 {
             row()
                 .gap(8.0)
                 .items_center()
-                .child(Checkbox::new().aria_label("Accept terms and conditions").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+                .child(Checkbox::new().aria_label("Accept terms and conditions").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
                 .child(Label::new("Accept terms and conditions").build(theme))
             
         };
@@ -703,22 +703,35 @@ mod checkbox_4 {
 
 mod collapsible_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Collapsible, Variant};
+    use shadcn_rune::components::{Button, Collapsible, Size, Variant};
+    use shadcn_rune::icons;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Collapsible::new(true)
+            let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
+            Collapsible::new(state.open)
                 .class("flex w-[350px] flex-col gap-2")
                 .child(
                     row()
+                        .w_full()
                         .items_center()
                         .justify_between()
+                        .gap(16.0)
+                        .px(16.0)
                         .child(text("@peduarte starred 3 repositories"))
-                        .child(Button::new("Toggle").variant(Variant::Ghost).on_press(|s: &mut State| s.open = !s.open).build(theme)),
+                        .child(
+                            Button::icon_only(&icons::CHEVRONS_UP_DOWN)
+                                .aria_label("Toggle")
+                                .variant(Variant::Ghost)
+                                .size(Size::Icon)
+                                .class("size-8")
+                                .on_press(|s: &mut State| s.open = !s.open)
+                                .build(theme),
+                        ),
                 )
-                .child(text("@radix-ui/primitives"))
-                .content(text("@radix-ui/colors"))
-                .content(text("@stitches/react"))
+                .child(item("@radix-ui/primitives"))
+                .content(item("@radix-ui/colors"))
+                .content(item("@stitches/react"))
                 .build(theme)
             
         };
@@ -1570,14 +1583,14 @@ mod radio_group_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            let item = |value: u32, label: &str| {
+            let item = |value: usize, label: &str| {
                 row()
                     .gap(12.0)
                     .items_center()
-                    .child(RadioGroupItem::new().aria_label(label.to_string()).checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
+                    .child(RadioGroupItem::new().aria_label(label.to_string()).checked(state.index == value).on_select(move |s: &mut State| s.index = value).build(theme))
                     .child(Label::new(label.to_string()).build(theme))
             };
-            RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)
+            RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(item(2, "Compact")).build(theme)
             
         };
     }

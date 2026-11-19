@@ -606,7 +606,7 @@ mod ex_checkbox_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on[38] = checked).build(theme)
+Checkbox::new().aria_label("Accept terms").checked(state.on[38]).on_toggle(|s: &mut State, checked: bool| s.on[38] = checked).build(theme)
         })
     }
 }
@@ -653,7 +653,7 @@ mod ex_checkbox_4 {
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().aria_label("Accept terms and conditions").checked(true).on_toggle(|s: &mut State, c: bool| s.on[42] = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms and conditions").checked(state.on[42]).on_toggle(|s: &mut State, c: bool| s.on[42] = c).build(theme))
     .child(Label::new("Accept terms and conditions").build(theme))
         })
     }
@@ -661,22 +661,35 @@ row()
 
 mod ex_collapsible_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Collapsible, Variant};
+    use shadcn_rune::components::{Button, Collapsible, Size, Variant};
+    use shadcn_rune::icons;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Collapsible::new(true)
+let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
+Collapsible::new(state.open[43])
     .class("flex w-[350px] flex-col gap-2")
     .child(
         row()
+            .w_full()
             .items_center()
             .justify_between()
+            .gap(16.0)
+            .px(16.0)
             .child(text("@peduarte starred 3 repositories"))
-            .child(Button::new("Toggle").variant(Variant::Ghost).on_press(|s: &mut State| s.open[43] = !s.open[43]).build(theme)),
+            .child(
+                Button::icon_only(&icons::CHEVRONS_UP_DOWN)
+                    .aria_label("Toggle")
+                    .variant(Variant::Ghost)
+                    .size(Size::Icon)
+                    .class("size-8")
+                    .on_press(|s: &mut State| s.open[43] = !s.open[43])
+                    .build(theme),
+            ),
     )
-    .child(text("@radix-ui/primitives"))
-    .content(text("@radix-ui/colors"))
-    .content(text("@stitches/react"))
+    .child(item("@radix-ui/primitives"))
+    .content(item("@radix-ui/colors"))
+    .content(item("@stitches/react"))
     .build(theme)
         })
     }
@@ -1478,14 +1491,14 @@ mod ex_radio_group_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-let item = |value: u32, label: &str| {
+let item = |value: usize, label: &str| {
     row()
         .gap(12.0)
         .items_center()
-        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(true).on_select(move |s: &mut State| s.index[93] = value as usize).build(theme))
+        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(state.index[93] == value).on_select(move |s: &mut State| s.index[93] = value).build(theme))
         .child(Label::new(label.to_string()).build(theme))
 };
-RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)
+RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(item(2, "Compact")).build(theme)
         })
     }
 }
@@ -2848,7 +2861,7 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
         Block::Example(r####"use shadcn_rune::components::Checkbox;
 
-Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)"####, ex_checkbox_0::f),
+Checkbox::new().aria_label("Accept terms").checked(state.on).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)"####, ex_checkbox_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Indeterminate"####),
         Block::Example(r####"use shadcn_rune::components::Checkbox;
@@ -2868,7 +2881,7 @@ Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)"####, ex_c
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().aria_label("Accept terms and conditions").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms and conditions").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms and conditions").build(theme))"####, ex_checkbox_4::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The class strings are the TSX file's, in the same order (base, checked, consumer), so tailwind-merge-lite resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(146, 150, 0)]),
@@ -2883,20 +2896,33 @@ row()
         Block::P(r####"Rust port of the shadcn/ui Collapsible. Source: collapsible.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Collapsible::new(open) takes the open state. The first child is always visible (it is the header, with your trigger in it). Each content shows only while open."####, &[(0, 22, 0), (55, 60, 0), (129, 136, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Collapsible, Variant};
+        Block::Example(r####"use shadcn_rune::components::{Button, Collapsible, Size, Variant};
+use shadcn_rune::icons;
 
-Collapsible::new(true)
+let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
+Collapsible::new(state.open)
     .class("flex w-[350px] flex-col gap-2")
     .child(
         row()
+            .w_full()
             .items_center()
             .justify_between()
+            .gap(16.0)
+            .px(16.0)
             .child(text("@peduarte starred 3 repositories"))
-            .child(Button::new("Toggle").variant(Variant::Ghost).on_press(|s: &mut State| s.open = !s.open).build(theme)),
+            .child(
+                Button::icon_only(&icons::CHEVRONS_UP_DOWN)
+                    .aria_label("Toggle")
+                    .variant(Variant::Ghost)
+                    .size(Size::Icon)
+                    .class("size-8")
+                    .on_press(|s: &mut State| s.open = !s.open)
+                    .build(theme),
+            ),
     )
-    .child(text("@radix-ui/primitives"))
-    .content(text("@radix-ui/colors"))
-    .content(text("@stitches/react"))
+    .child(item("@radix-ui/primitives"))
+    .content(item("@radix-ui/colors"))
+    .content(item("@stitches/react"))
     .build(theme)"####, ex_collapsible_0::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass open, put the always-visible children (the trigger among them, wired by the caller) in Collapsible::child and what CollapsibleContent holds in Collapsible::content, which exists only while open."####, &[(84, 88, 0), (171, 189, 0), (199, 217, 0), (227, 247, 0)]),
@@ -3751,14 +3777,14 @@ Progress::new().value(60.0).class("w-[60%]").build(theme)"####, ex_progress_0::f
         Block::P(r####"Which item is checked is your state. Give each item checked and an on_select that stores its value."####, &[(52, 59, 0), (67, 76, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Label, RadioGroup, RadioGroupItem};
 
-let item = |value: u32, label: &str| {
+let item = |value: usize, label: &str| {
     row()
         .gap(12.0)
         .items_center()
-        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(true).on_select(move |s: &mut State| s.index = value as usize).build(theme))
+        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(state.index == value).on_select(move |s: &mut State| s.index = value).build(theme))
         .child(Label::new(label.to_string()).build(theme))
 };
-RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).build(theme)"####, ex_radio_group_0::f),
+RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(item(2, "Compact")).build(theme)"####, ex_radio_group_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Disabled and invalid"####),
         Block::Example(r####"use shadcn_rune::components::RadioGroupItem;
