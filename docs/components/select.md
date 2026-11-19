@@ -17,14 +17,18 @@ use shadcn_rune::components::Select;
 
 Select::new("fruit")
     .class("w-[180px]")
-    .value(Some("apple"))
+    .value(state.pick.as_deref())
     .placeholder("Select a fruit")
-    .open(true)
+    .open(state.open)
     .label("Fruits")
     .item("apple", "Apple")
     .item("banana", "Banana")
-    .separator()
+    .item("blueberry", "Blueberry")
     .disabled_item("grapes", "Grapes")
+    .separator()
+    .label("Vegetables")
+    .item("carrot", "Carrot")
+    .item("potato", "Potato")
     .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
@@ -36,7 +40,16 @@ Select::new("fruit")
 ```rust
 use shadcn_rune::components::{Select, SelectSize};
 
-Select::new("small").size(SelectSize::Sm).placeholder("Small").item("a", "A").build(theme, layer)
+Select::new("small")
+    .size(SelectSize::Sm)
+    .class("w-[140px]")
+    .placeholder("Small")
+    .value(state.pick.as_deref())
+    .open(state.open)
+    .item("a", "Apple")
+    .item("b", "Banana")
+    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+    .build(theme, layer)
 ```
 
 ### Disabled and invalid
@@ -60,8 +73,11 @@ use shadcn_rune::components::Select;
 Select::new("status")
     .native(true)
     .class("w-[220px]")
+    .value(state.pick.as_deref())
     .item("", "Select status")
     .item("todo", "Todo")
+    .item("in-progress", "In Progress")
+    .item("done", "Done")
     .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
