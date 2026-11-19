@@ -5,7 +5,7 @@ use shadcn_rune::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
 use shadcn_rune::components::{Date, DateRange};
 
-pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange }
+pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String> }
 
 mod accordion_0 {
     use super::*;
@@ -15,11 +15,13 @@ mod accordion_0 {
             
             Accordion::new()
                 .class("w-full")
-                .open(["item-1"])
+                .open(state.list.clone())
                 .item(AccordionItem::new("item-1", "Is it accessible?").child(text("Yes. It adheres to the WAI-ARIA design pattern.")))
-                .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles.")))
+                .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles that match the other components' aesthetic.")))
+                .item(AccordionItem::new("item-3", "Is it animated?").child(text("Yes. It's animated by default, but you can disable it if you prefer.")))
                 .on_toggle(|s: &mut State, value: &str, open: bool, _| {
-                    if open { s.tab = value.to_string() } else if s.tab == value { s.tab.clear() }
+                    // One item at a time, like `type="single" collapsible`.
+                    s.list = if open { vec![value.to_string()] } else { Vec::new() };
                 })
                 .build(theme)
             
@@ -35,9 +37,12 @@ mod accordion_1 {
             
             Accordion::new()
                 .class("w-full")
-                .open(["a", "b"])
+                .open(state.list.clone())
                 .item(AccordionItem::new("a", "First").child(text("One")))
                 .item(AccordionItem::new("b", "Second").child(text("Two")))
+                .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+                    if open { s.list.push(value.to_string()) } else { s.list.retain(|v| v != value) }
+                })
                 .build(theme)
             
         };
@@ -783,17 +788,21 @@ mod combobox_0 {
         let _ = {
             
             Combobox::new("framework")
-                .options([("next", "Next.js"), ("svelte", "SvelteKit"), ("nuxt", "Nuxt.js")])
-                .value(Some("next"))
+                .options([("next.js", "Next.js"), ("sveltekit", "SvelteKit"), ("nuxt.js", "Nuxt.js"), ("remix", "Remix"), ("astro", "Astro")])
+                .value(state.pick.as_deref())
                 .placeholder("Select framework...")
                 .search_placeholder("Search framework...")
                 .empty("No framework found.")
-                .open(true)
+                .open(state.open)
                 .query(&state.query)
+                .active(Some(state.value.as_str()))
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .on_edit(|s: &mut State| &mut s.query)
-                .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
-                .on_select(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+                .on_active(|s: &mut State, value: &str| s.value = value.to_string())
+                .on_select(|s: &mut State, value: &str| {
+                    s.pick = Some(value.to_string());
+                    s.open = false;
+                })
                 .build(theme, layer)
             
         };
@@ -855,9 +864,19 @@ mod context_menu_0 {
         let _ = {
             
             ContextMenu::new("context")
-                .at(None)
+                .at(state.at)
                 .class("w-52")
-                .trigger(text("Right click here"))
+                .trigger(
+                    row()
+                        .w(300.0)
+                        .h(150.0)
+                        .items_center()
+                        .justify_center()
+                        .border(1.0, theme.colors.border)
+                        .border_layout()
+                        .radius(theme.radius_md())
+                        .child(text("Right click here").color(theme.colors.muted_foreground)),
+                )
                 .menu(
                     Menu::new()
                         .item(MenuItem::new("Back").shortcut("⌘["))
@@ -865,7 +884,7 @@ mod context_menu_0 {
                         .separator()
                         .item(MenuItem::new("Delete").destructive()),
                 )
-                .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.open = at.is_some())
+                .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at = at)
                 .build(theme, layer)
             
         };
@@ -997,7 +1016,7 @@ mod dropdown_menu_0 {
         let _ = {
             
             DropdownMenu::new("account")
-                .open(true)
+                .open(state.open)
                 .class("w-56")
                 .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
                 .menu(
@@ -1021,15 +1040,17 @@ mod dropdown_menu_1 {
         let _ = {
             
             DropdownMenu::new("checks")
-                .open(true)
+                .open(state.open)
+                .class("w-56")
                 .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
                 .menu(
                     Menu::new()
                         .label("Appearance")
                         .separator()
-                        .checkbox(MenuCheckboxItem::new("Status Bar", true).on_press(|s: &mut State| s.on = !s.on))
+                        .checkbox(MenuCheckboxItem::new("Status Bar", state.on).on_press(|s: &mut State| s.on = !s.on))
                         .checkbox(MenuCheckboxItem::new("Activity Bar", false).disabled(true)),
                 )
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
             
         };
@@ -1043,14 +1064,18 @@ mod dropdown_menu_2 {
         let _ = {
             
             DropdownMenu::new("radio")
-                .open(true)
+                .open(state.open)
+                .class("w-56")
                 .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
                 .menu(
                     Menu::new()
                         .label("Panel Position")
-                        .radio(MenuRadioItem::new("Top", false).on_press(|s: &mut State| s.index = 0))
-                        .radio(MenuRadioItem::new("Bottom", true).on_press(|s: &mut State| s.index = 1)),
+                        .separator()
+                        .radio(MenuRadioItem::new("Top", state.index == 0).on_press(|s: &mut State| s.index = 0))
+                        .radio(MenuRadioItem::new("Bottom", state.index == 1).on_press(|s: &mut State| s.index = 1))
+                        .radio(MenuRadioItem::new("Right", state.index == 2).on_press(|s: &mut State| s.index = 2)),
                 )
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
             
         };
@@ -1064,15 +1089,17 @@ mod dropdown_menu_3 {
         let _ = {
             
             DropdownMenu::new("sub")
-                .open(true)
+                .open(state.open)
+                .class("w-56")
                 .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
                 .menu(
-                    Menu::new().sub(
+                    Menu::new().item(MenuItem::new("Team")).sub(
                         MenuSub::new("Invite users", Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")))
-                            .open(true)
+                            .open(state.on)
                             .on_open_change(|s: &mut State, open: bool| s.on = open),
                     ),
                 )
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
             
         };
@@ -1178,7 +1205,7 @@ mod hover_card_0 {
         let _ = {
             
             HoverCard::new("nextjs")
-                .open(true)
+                .open(state.open)
                 .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
                 .child(text("The React Framework – created and maintained by @vercel."))
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
@@ -1503,7 +1530,7 @@ mod menubar_0 {
         let _ = {
             
             Menubar::new("menubar")
-                .value(None)
+                .value(state.pick.as_deref())
                 .menu(MenubarMenu::new("file", "File", Menu::new().item(MenuItem::new("New Tab").shortcut("⌘T")).separator().item(MenuItem::new("Print..."))))
                 .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z"))))
                 .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
@@ -1520,7 +1547,7 @@ mod navigation_menu_0 {
         let _ = {
             
             NavigationMenu::new("nav")
-                .value(None)
+                .value(state.pick.as_deref())
                 .item(NavigationMenuItem::trigger("home", "Home", text("Getting started")))
                 .item(NavigationMenuItem::trigger("components", "Components", text("Alert Dialog, Hover Card, ...")))
                 .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
@@ -1570,19 +1597,32 @@ mod pagination_0 {
 
 mod popover_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+    use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
             Popover::new("dimensions")
                 .aria_label("Dimensions")
-                .open(true)
+                .open(state.open)
                 .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
                 .child(
-                    PopoverHeader::new()
-                        .child(PopoverTitle::new("Dimensions").build(theme))
-                        .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
-                        .build(theme),
+                    col()
+                        .w_full()
+                        .child(
+                            PopoverHeader::new()
+                                .child(PopoverTitle::new("Dimensions").build(theme))
+                                .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
+                                .build(theme),
+                        )
+                        .child(
+                            row()
+                                .w_full()
+                                .mt(12.0)
+                                .items_center()
+                                .gap(16.0)
+                                .child(Label::new("Width").build(theme))
+                                .child(Input::new().aria_label("Width").value(&state.name).class("h-8 min-w-0 flex-1").on_edit(|s: &mut State| &mut s.name).build(theme)),
+                        ),
                 )
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
@@ -1597,7 +1637,14 @@ mod popover_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
+            Popover::new("offset")
+                .aria_label("Offset")
+                .open(state.open)
+                .side_offset(12.0)
+                .trigger(Button::new("Open").build(theme))
+                .child(text("Further away"))
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
             
         };
     }
@@ -1720,14 +1767,18 @@ mod select_0 {
             
             Select::new("fruit")
                 .class("w-[180px]")
-                .value(Some("apple"))
+                .value(state.pick.as_deref())
                 .placeholder("Select a fruit")
-                .open(true)
+                .open(state.open)
                 .label("Fruits")
                 .item("apple", "Apple")
                 .item("banana", "Banana")
-                .separator()
+                .item("blueberry", "Blueberry")
                 .disabled_item("grapes", "Grapes")
+                .separator()
+                .label("Vegetables")
+                .item("carrot", "Carrot")
+                .item("potato", "Potato")
                 .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
             
@@ -1741,7 +1792,16 @@ mod select_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Select::new("small").size(SelectSize::Sm).placeholder("Small").item("a", "A").build(theme, layer)
+            Select::new("small")
+                .size(SelectSize::Sm)
+                .class("w-[140px]")
+                .placeholder("Small")
+                .value(state.pick.as_deref())
+                .open(state.open)
+                .item("a", "Apple")
+                .item("b", "Banana")
+                .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
             
         };
     }
@@ -1771,8 +1831,11 @@ mod select_3 {
             Select::new("status")
                 .native(true)
                 .class("w-[220px]")
+                .value(state.pick.as_deref())
                 .item("", "Select status")
                 .item("todo", "Todo")
+                .item("in-progress", "In Progress")
+                .item("done", "Done")
                 .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
             
@@ -2296,7 +2359,7 @@ mod tooltip_0 {
         let _ = {
             
             Tooltip::new("add")
-                .open(true)
+                .open(state.open)
                 .trigger(Button::new("Hover").variant(Variant::Outline).build(theme))
                 .text("Add to library")
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
@@ -2394,7 +2457,7 @@ mod getting_started_4 {
 fn docs_snippets_build() {
     let theme = Theme::light();
     let mut layer = Vec::new();
-    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 0.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default() };
+    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 0.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new() };
     accordion_0::f(&theme, &mut layer, &state);
     accordion_1::f(&theme, &mut layer, &state);
     accordion_2::f(&theme, &mut layer, &state);

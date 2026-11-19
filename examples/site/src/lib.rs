@@ -73,6 +73,8 @@ pub struct State {
     pub month: Per<Date>,
     pub day: Per<Option<Date>>,
     pub range: Per<DateRange>,
+    pub at: Per<Option<(f32, f32)>>,
+    pub list: Per<Vec<String>>,
 }
 
 /// A value for each docs example, read as `state.field[id]`.
@@ -128,6 +130,8 @@ impl State {
             month: Per::new(|| Date::new(2026, 11, 1)),
             day: Per::new(|| None),
             range: Per::new(DateRange::default),
+            at: Per::new(|| None),
+            list: Per::new(Vec::new),
         }
     }
 }

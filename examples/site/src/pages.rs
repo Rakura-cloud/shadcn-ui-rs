@@ -16,11 +16,13 @@ mod ex_accordion_0 {
 
 Accordion::new()
     .class("w-full")
-    .open(["item-1"])
+    .open(state.list[0].clone())
     .item(AccordionItem::new("item-1", "Is it accessible?").child(text("Yes. It adheres to the WAI-ARIA design pattern.")))
-    .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles.")))
+    .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles that match the other components' aesthetic.")))
+    .item(AccordionItem::new("item-3", "Is it animated?").child(text("Yes. It's animated by default, but you can disable it if you prefer.")))
     .on_toggle(|s: &mut State, value: &str, open: bool, _| {
-        if open { s.tab[0] = value.to_string() } else if s.tab[0] == value { s.tab[0].clear() }
+        // One item at a time, like `type="single" collapsible`.
+        s.list[0] = if open { vec![value.to_string()] } else { Vec::new() };
     })
     .build(theme)
         })
@@ -35,9 +37,12 @@ mod ex_accordion_1 {
 
 Accordion::new()
     .class("w-full")
-    .open(["a", "b"])
+    .open(state.list[1].clone())
     .item(AccordionItem::new("a", "First").child(text("One")))
     .item(AccordionItem::new("b", "Second").child(text("Two")))
+    .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+        if open { s.list[1].push(value.to_string()) } else { s.list[1].retain(|v| v != value) }
+    })
     .build(theme)
         })
     }
@@ -740,17 +745,21 @@ mod ex_combobox_0 {
         Preview::preview({
 
 Combobox::new("framework")
-    .options([("next", "Next.js"), ("svelte", "SvelteKit"), ("nuxt", "Nuxt.js")])
-    .value(Some("next"))
+    .options([("next.js", "Next.js"), ("sveltekit", "SvelteKit"), ("nuxt.js", "Nuxt.js"), ("remix", "Remix"), ("astro", "Astro")])
+    .value(state.pick[44].as_deref())
     .placeholder("Select framework...")
     .search_placeholder("Search framework...")
     .empty("No framework found.")
-    .open(true)
+    .open(state.open[44])
     .query(&state.query[44])
+    .active(Some(state.value[44].as_str()))
     .on_open_change(|s: &mut State, open: bool| s.open[44] = open)
     .on_edit(|s: &mut State| &mut s.query[44])
-    .on_active(|s: &mut State, value: &str| s.pick[44] = Some(value.to_string()))
-    .on_select(|s: &mut State, value: &str| s.pick[44] = Some(value.to_string()))
+    .on_active(|s: &mut State, value: &str| s.value[44] = value.to_string())
+    .on_select(|s: &mut State, value: &str| {
+        s.pick[44] = Some(value.to_string());
+        s.open[44] = false;
+    })
     .build(theme, layer)
         })
     }
@@ -809,9 +818,19 @@ mod ex_context_menu_0 {
         Preview::preview({
 
 ContextMenu::new("context")
-    .at(None)
+    .at(state.at[47])
     .class("w-52")
-    .trigger(text("Right click here"))
+    .trigger(
+        row()
+            .w(300.0)
+            .h(150.0)
+            .items_center()
+            .justify_center()
+            .border(1.0, theme.colors.border)
+            .border_layout()
+            .radius(theme.radius_md())
+            .child(text("Right click here").color(theme.colors.muted_foreground)),
+    )
     .menu(
         Menu::new()
             .item(MenuItem::new("Back").shortcut("⌘["))
@@ -819,7 +838,7 @@ ContextMenu::new("context")
             .separator()
             .item(MenuItem::new("Delete").destructive()),
     )
-    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.open[47] = at.is_some())
+    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at[47] = at)
     .build(theme, layer)
         })
     }
@@ -945,7 +964,7 @@ mod ex_dropdown_menu_0 {
         Preview::preview({
 
 DropdownMenu::new("account")
-    .open(true)
+    .open(state.open[53])
     .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
@@ -968,15 +987,17 @@ mod ex_dropdown_menu_1 {
         Preview::preview({
 
 DropdownMenu::new("checks")
-    .open(true)
+    .open(state.open[54])
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
         Menu::new()
             .label("Appearance")
             .separator()
-            .checkbox(MenuCheckboxItem::new("Status Bar", true).on_press(|s: &mut State| s.on[54] = !s.on[54]))
+            .checkbox(MenuCheckboxItem::new("Status Bar", state.on[54]).on_press(|s: &mut State| s.on[54] = !s.on[54]))
             .checkbox(MenuCheckboxItem::new("Activity Bar", false).disabled(true)),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open[54] = open)
     .build(theme, layer)
         })
     }
@@ -989,14 +1010,18 @@ mod ex_dropdown_menu_2 {
         Preview::preview({
 
 DropdownMenu::new("radio")
-    .open(true)
+    .open(state.open[55])
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
         Menu::new()
             .label("Panel Position")
-            .radio(MenuRadioItem::new("Top", false).on_press(|s: &mut State| s.index[55] = 0))
-            .radio(MenuRadioItem::new("Bottom", true).on_press(|s: &mut State| s.index[55] = 1)),
+            .separator()
+            .radio(MenuRadioItem::new("Top", state.index[55] == 0).on_press(|s: &mut State| s.index[55] = 0))
+            .radio(MenuRadioItem::new("Bottom", state.index[55] == 1).on_press(|s: &mut State| s.index[55] = 1))
+            .radio(MenuRadioItem::new("Right", state.index[55] == 2).on_press(|s: &mut State| s.index[55] = 2)),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open[55] = open)
     .build(theme, layer)
         })
     }
@@ -1009,15 +1034,17 @@ mod ex_dropdown_menu_3 {
         Preview::preview({
 
 DropdownMenu::new("sub")
-    .open(true)
+    .open(state.open[56])
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
-        Menu::new().sub(
+        Menu::new().item(MenuItem::new("Team")).sub(
             MenuSub::new("Invite users", Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")))
-                .open(true)
+                .open(state.on[56])
                 .on_open_change(|s: &mut State, open: bool| s.on[56] = open),
         ),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open[56] = open)
     .build(theme, layer)
         })
     }
@@ -1116,7 +1143,7 @@ mod ex_hover_card_0 {
         Preview::preview({
 
 HoverCard::new("nextjs")
-    .open(true)
+    .open(state.open[63])
     .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
     .child(text("The React Framework – created and maintained by @vercel."))
     .on_open_change(|s: &mut State, open: bool| s.open[63] = open)
@@ -1418,7 +1445,7 @@ mod ex_menubar_0 {
         Preview::preview({
 
 Menubar::new("menubar")
-    .value(None)
+    .value(state.pick[86].as_deref())
     .menu(MenubarMenu::new("file", "File", Menu::new().item(MenuItem::new("New Tab").shortcut("⌘T")).separator().item(MenuItem::new("Print..."))))
     .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z"))))
     .on_change(|s: &mut State, value: Option<&str>| s.pick[86] = value.map(str::to_string))
@@ -1434,7 +1461,7 @@ mod ex_navigation_menu_0 {
         Preview::preview({
 
 NavigationMenu::new("nav")
-    .value(None)
+    .value(state.pick[87].as_deref())
     .item(NavigationMenuItem::trigger("home", "Home", text("Getting started")))
     .item(NavigationMenuItem::trigger("components", "Components", text("Alert Dialog, Hover Card, ...")))
     .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
@@ -1481,19 +1508,32 @@ Pagination::new()
 
 mod ex_popover_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+    use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Popover::new("dimensions")
     .aria_label("Dimensions")
-    .open(true)
+    .open(state.open[90])
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
     .child(
-        PopoverHeader::new()
-            .child(PopoverTitle::new("Dimensions").build(theme))
-            .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
-            .build(theme),
+        col()
+            .w_full()
+            .child(
+                PopoverHeader::new()
+                    .child(PopoverTitle::new("Dimensions").build(theme))
+                    .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
+                    .build(theme),
+            )
+            .child(
+                row()
+                    .w_full()
+                    .mt(12.0)
+                    .items_center()
+                    .gap(16.0)
+                    .child(Label::new("Width").build(theme))
+                    .child(Input::new().aria_label("Width").value(&state.name[90]).class("h-8 min-w-0 flex-1").on_edit(|s: &mut State| &mut s.name[90]).build(theme)),
+            ),
     )
     .on_open_change(|s: &mut State, open: bool| s.open[90] = open)
     .build(theme, layer)
@@ -1507,7 +1547,14 @@ mod ex_popover_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)
+Popover::new("offset")
+    .aria_label("Offset")
+    .open(state.open[91])
+    .side_offset(12.0)
+    .trigger(Button::new("Open").build(theme))
+    .child(text("Further away"))
+    .on_open_change(|s: &mut State, open: bool| s.open[91] = open)
+    .build(theme, layer)
         })
     }
 }
@@ -1622,14 +1669,18 @@ mod ex_select_0 {
 
 Select::new("fruit")
     .class("w-[180px]")
-    .value(Some("apple"))
+    .value(state.pick[99].as_deref())
     .placeholder("Select a fruit")
-    .open(true)
+    .open(state.open[99])
     .label("Fruits")
     .item("apple", "Apple")
     .item("banana", "Banana")
-    .separator()
+    .item("blueberry", "Blueberry")
     .disabled_item("grapes", "Grapes")
+    .separator()
+    .label("Vegetables")
+    .item("carrot", "Carrot")
+    .item("potato", "Potato")
     .on_change(|s: &mut State, v: &str| s.pick[99] = Some(v.to_string()), |s: &mut State, open: bool| s.open[99] = open)
     .build(theme, layer)
         })
@@ -1642,7 +1693,16 @@ mod ex_select_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Select::new("small").size(SelectSize::Sm).placeholder("Small").item("a", "A").build(theme, layer)
+Select::new("small")
+    .size(SelectSize::Sm)
+    .class("w-[140px]")
+    .placeholder("Small")
+    .value(state.pick[100].as_deref())
+    .open(state.open[100])
+    .item("a", "Apple")
+    .item("b", "Banana")
+    .on_change(|s: &mut State, v: &str| s.pick[100] = Some(v.to_string()), |s: &mut State, open: bool| s.open[100] = open)
+    .build(theme, layer)
         })
     }
 }
@@ -1670,8 +1730,11 @@ mod ex_select_3 {
 Select::new("status")
     .native(true)
     .class("w-[220px]")
+    .value(state.pick[102].as_deref())
     .item("", "Select status")
     .item("todo", "Todo")
+    .item("in-progress", "In Progress")
+    .item("done", "Done")
     .on_change(|s: &mut State, v: &str| s.pick[102] = Some(v.to_string()), |s: &mut State, open: bool| s.open[102] = open)
     .build(theme, layer)
         })
@@ -2159,7 +2222,7 @@ mod ex_tooltip_0 {
         Preview::preview({
 
 Tooltip::new("add")
-    .open(true)
+    .open(state.open[138])
     .trigger(Button::new("Hover").variant(Variant::Outline).build(theme))
     .text("Add to library")
     .on_open_change(|s: &mut State, open: bool| s.open[138] = open)
@@ -2320,11 +2383,13 @@ Button::new("Full width").class("w-full rounded-full").build(theme)"####, ex_get
 
 Accordion::new()
     .class("w-full")
-    .open(["item-1"])
+    .open(state.list.clone())
     .item(AccordionItem::new("item-1", "Is it accessible?").child(text("Yes. It adheres to the WAI-ARIA design pattern.")))
-    .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles.")))
+    .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles that match the other components' aesthetic.")))
+    .item(AccordionItem::new("item-3", "Is it animated?").child(text("Yes. It's animated by default, but you can disable it if you prefer.")))
     .on_toggle(|s: &mut State, value: &str, open: bool, _| {
-        if open { s.tab = value.to_string() } else if s.tab == value { s.tab.clear() }
+        // One item at a time, like `type="single" collapsible`.
+        s.list = if open { vec![value.to_string()] } else { Vec::new() };
     })
     .build(theme)"####, ex_accordion_0::f),
         Block::H2(r####"Examples"####),
@@ -2334,9 +2399,12 @@ Accordion::new()
 
 Accordion::new()
     .class("w-full")
-    .open(["a", "b"])
+    .open(state.list.clone())
     .item(AccordionItem::new("a", "First").child(text("One")))
     .item(AccordionItem::new("b", "Second").child(text("Two")))
+    .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+        if open { s.list.push(value.to_string()) } else { s.list.retain(|v| v != value) }
+    })
     .build(theme)"####, ex_accordion_1::f),
         Block::H3(r####"Disabled item"####),
         Block::Example(r####"use shadcn_rune::components::{Accordion, AccordionItem};
@@ -3013,17 +3081,21 @@ Collapsible::new(state.open)
         Block::Example(r####"use shadcn_rune::components::Combobox;
 
 Combobox::new("framework")
-    .options([("next", "Next.js"), ("svelte", "SvelteKit"), ("nuxt", "Nuxt.js")])
-    .value(Some("next"))
+    .options([("next.js", "Next.js"), ("sveltekit", "SvelteKit"), ("nuxt.js", "Nuxt.js"), ("remix", "Remix"), ("astro", "Astro")])
+    .value(state.pick.as_deref())
     .placeholder("Select framework...")
     .search_placeholder("Search framework...")
     .empty("No framework found.")
-    .open(true)
+    .open(state.open)
     .query(&state.query)
+    .active(Some(state.value.as_str()))
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .on_edit(|s: &mut State| &mut s.query)
-    .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
-    .on_select(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+    .on_active(|s: &mut State, value: &str| s.value = value.to_string())
+    .on_select(|s: &mut State, value: &str| {
+        s.pick = Some(value.to_string());
+        s.open = false;
+    })
     .build(theme, layer)"####, ex_combobox_0::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The value, open, the query and the active option are the caller's state. Combobox::on_select gets the pressed option's value (the demo clears the value when it is pressed again: that is the caller's if) and Combobox::on_open_change the trigger's toggle, Escape and an outside press. The @base-ui combobox.tsx in the registry (multiple values, chips, a clear button) is not ported."####, &[(11, 15, 0), (73, 92, 0), (199, 201, 0), (207, 231, 0), (287, 295, 0), (296, 308, 0)]),
@@ -3087,9 +3159,19 @@ Command::new("keywords")
         Block::Example(r####"use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
 
 ContextMenu::new("context")
-    .at(None)
+    .at(state.at)
     .class("w-52")
-    .trigger(text("Right click here"))
+    .trigger(
+        row()
+            .w(300.0)
+            .h(150.0)
+            .items_center()
+            .justify_center()
+            .border(1.0, theme.colors.border)
+            .border_layout()
+            .radius(theme.radius_md())
+            .child(text("Right click here").color(theme.colors.muted_foreground)),
+    )
     .menu(
         Menu::new()
             .item(MenuItem::new("Back").shortcut("⌘["))
@@ -3097,7 +3179,7 @@ ContextMenu::new("context")
             .separator()
             .item(MenuItem::new("Delete").destructive()),
     )
-    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.open = at.is_some())
+    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at = at)
     .build(theme, layer)"####, ex_context_menu_0::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The caller's state is the point the menu was opened at (None while closed): ContextMenu::on_open_change gets Some((x, y)) for a right-click on the trigger area, in window points, and None for Escape, a press outside or a chosen entry. The menu sits 2 pt right of the point (Radix's sideOffset) and is not moved back inside the window when it would overflow."####, &[(56, 60, 0), (76, 103, 0), (109, 121, 0), (183, 187, 0), (282, 292, 0)]),
@@ -3239,7 +3321,7 @@ Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
 DropdownMenu::new("account")
-    .open(true)
+    .open(state.open)
     .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
@@ -3256,42 +3338,50 @@ DropdownMenu::new("account")
         Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
 
 DropdownMenu::new("checks")
-    .open(true)
+    .open(state.open)
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
         Menu::new()
             .label("Appearance")
             .separator()
-            .checkbox(MenuCheckboxItem::new("Status Bar", true).on_press(|s: &mut State| s.on = !s.on))
+            .checkbox(MenuCheckboxItem::new("Status Bar", state.on).on_press(|s: &mut State| s.on = !s.on))
             .checkbox(MenuCheckboxItem::new("Activity Bar", false).disabled(true)),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_dropdown_menu_1::f),
         Block::H3(r####"Radio group"####),
         Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
 
 DropdownMenu::new("radio")
-    .open(true)
+    .open(state.open)
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
         Menu::new()
             .label("Panel Position")
-            .radio(MenuRadioItem::new("Top", false).on_press(|s: &mut State| s.index = 0))
-            .radio(MenuRadioItem::new("Bottom", true).on_press(|s: &mut State| s.index = 1)),
+            .separator()
+            .radio(MenuRadioItem::new("Top", state.index == 0).on_press(|s: &mut State| s.index = 0))
+            .radio(MenuRadioItem::new("Bottom", state.index == 1).on_press(|s: &mut State| s.index = 1))
+            .radio(MenuRadioItem::new("Right", state.index == 2).on_press(|s: &mut State| s.index = 2)),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_dropdown_menu_2::f),
         Block::H3(r####"Submenu"####),
         Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
 
 DropdownMenu::new("sub")
-    .open(true)
+    .open(state.open)
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
-        Menu::new().sub(
+        Menu::new().item(MenuItem::new("Team")).sub(
             MenuSub::new("Invite users", Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")))
-                .open(true)
+                .open(state.on)
                 .on_open_change(|s: &mut State, open: bool| s.on = open),
         ),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_dropdown_menu_3::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"open is the caller's state and DropdownMenu::on_open_change reports the trigger's press, Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a Menu; see super::menu."####, &[(0, 4, 0), (31, 59, 0), (198, 202, 0), (208, 219, 0)]),
@@ -3417,7 +3507,7 @@ FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGr
         Block::Example(r####"use shadcn_rune::components::{Button, HoverCard, Variant};
 
 HoverCard::new("nextjs")
-    .open(true)
+    .open(state.open)
     .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
     .child(text("The React Framework – created and maintained by @vercel."))
     .on_open_change(|s: &mut State, open: bool| s.open = open)
@@ -3712,7 +3802,7 @@ Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("I
         Block::Example(r####"use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
 
 Menubar::new("menubar")
-    .value(None)
+    .value(state.pick.as_deref())
     .menu(MenubarMenu::new("file", "File", Menu::new().item(MenuItem::new("New Tab").shortcut("⌘T")).separator().item(MenuItem::new("Print..."))))
     .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z"))))
     .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
@@ -3734,7 +3824,7 @@ Menubar::new("menubar")
         Block::Example(r####"use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
 
 NavigationMenu::new("nav")
-    .value(None)
+    .value(state.pick.as_deref())
     .item(NavigationMenuItem::trigger("home", "Home", text("Getting started")))
     .item(NavigationMenuItem::trigger("components", "Components", text("Alert Dialog, Hover Card, ...")))
     .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
@@ -3796,17 +3886,30 @@ Pagination::new()
         Block::P(r####"Rust port of the shadcn/ui Popover. Source: popover.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer."####, &[(64, 69, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+        Block::Example(r####"use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
 
 Popover::new("dimensions")
     .aria_label("Dimensions")
-    .open(true)
+    .open(state.open)
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
     .child(
-        PopoverHeader::new()
-            .child(PopoverTitle::new("Dimensions").build(theme))
-            .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
-            .build(theme),
+        col()
+            .w_full()
+            .child(
+                PopoverHeader::new()
+                    .child(PopoverTitle::new("Dimensions").build(theme))
+                    .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
+                    .build(theme),
+            )
+            .child(
+                row()
+                    .w_full()
+                    .mt(12.0)
+                    .items_center()
+                    .gap(16.0)
+                    .child(Label::new("Width").build(theme))
+                    .child(Input::new().aria_label("Width").value(&state.name).class("h-8 min-w-0 flex-1").on_edit(|s: &mut State| &mut s.name).build(theme)),
+            ),
     )
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_popover_0::f),
@@ -3814,7 +3917,14 @@ Popover::new("dimensions")
         Block::H3(r####"Offset"####),
         Block::Example(r####"use shadcn_rune::components::{Button, Popover};
 
-Popover::new("offset").aria_label("Offset").open(true).side_offset(12.0).trigger(Button::new("Open").build(theme)).child(text("Further away")).build(theme, layer)"####, ex_popover_1::f),
+Popover::new("offset")
+    .aria_label("Offset")
+    .open(state.open)
+    .side_offset(12.0)
+    .trigger(Button::new("Open").build(theme))
+    .child(text("Further away"))
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .build(theme, layer)"####, ex_popover_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"open is the caller's state; Popover::on_open_change reports the trigger's press, Escape and a press outside. The surface is a modal: focus moves into it and goes back to the trigger on close, and a press outside closes it but is swallowed, where Radix lets it through to the control it landed on. build returns the trigger for the page and pushes the surface into layer."####, &[(0, 4, 0), (28, 51, 0), (297, 302, 0), (364, 369, 0)]),
         Block::H2(r####"API reference"####),
@@ -3939,21 +4049,34 @@ ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().g
 
 Select::new("fruit")
     .class("w-[180px]")
-    .value(Some("apple"))
+    .value(state.pick.as_deref())
     .placeholder("Select a fruit")
-    .open(true)
+    .open(state.open)
     .label("Fruits")
     .item("apple", "Apple")
     .item("banana", "Banana")
-    .separator()
+    .item("blueberry", "Blueberry")
     .disabled_item("grapes", "Grapes")
+    .separator()
+    .label("Vegetables")
+    .item("carrot", "Carrot")
+    .item("potato", "Potato")
     .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_select_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Small"####),
         Block::Example(r####"use shadcn_rune::components::{Select, SelectSize};
 
-Select::new("small").size(SelectSize::Sm).placeholder("Small").item("a", "A").build(theme, layer)"####, ex_select_1::f),
+Select::new("small")
+    .size(SelectSize::Sm)
+    .class("w-[140px]")
+    .placeholder("Small")
+    .value(state.pick.as_deref())
+    .open(state.open)
+    .item("a", "Apple")
+    .item("b", "Banana")
+    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+    .build(theme, layer)"####, ex_select_1::f),
         Block::H3(r####"Disabled and invalid"####),
         Block::Example(r####"use shadcn_rune::components::Select;
 
@@ -3968,8 +4091,11 @@ col()
 Select::new("status")
     .native(true)
     .class("w-[220px]")
+    .value(state.pick.as_deref())
     .item("", "Select status")
     .item("todo", "Todo")
+    .item("in-progress", "In Progress")
+    .item("done", "Done")
     .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_select_3::f),
         Block::H2(r####"Differences from React"####),
@@ -4436,7 +4562,7 @@ ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new
         Block::Example(r####"use shadcn_rune::components::{Button, Tooltip, Variant};
 
 Tooltip::new("add")
-    .open(true)
+    .open(state.open)
     .trigger(Button::new("Hover").variant(Variant::Outline).build(theme))
     .text("Add to library")
     .on_open_change(|s: &mut State, open: bool| s.open = open)
