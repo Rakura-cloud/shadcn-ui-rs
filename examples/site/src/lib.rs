@@ -231,10 +231,17 @@ fn table(theme: &Theme, head: &[&str], rows: &[&[&str]]) -> El {
 }
 
 /// A live example over its code, in tabs, like shadcn's `ComponentPreview`.
-fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, build: fn(&Theme, &mut Vec<El>, &State) -> Option<El>) -> El {
+/// Pages whose popups are modal: the window goes inert while one is open, so it must be drawn over
+/// the whole window (as in shadcn), not inside the small preview box where it can sit off screen.
+const MODAL: &[&str] = &["alert-dialog", "dialog", "sheet", "drawer"];
+
+fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, build: fn(&Theme, &mut Vec<El>, &State) -> Option<El>, app_layer: &mut Vec<El>) -> El {
     let c = &theme.colors;
     let mut layer = Vec::new();
     let live = build(theme, &mut layer, s);
+    if MODAL.contains(&PAGES[at.0].slug) {
+        app_layer.append(&mut layer);
+    }
     // A popup builds into the layer and returns nothing; its stage shows the layer alone.
     if live.is_none() && layer.is_empty() {
         return code_box(theme, src);
@@ -265,14 +272,14 @@ fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, buil
     col().w_full().border(1.0, c.border).border_layout().radius(theme.radius_lg()).clip_rounded(theme.radius_lg()).child(tabs)
 }
 
-fn block(theme: &Theme, s: &State, pi: usize, bi: usize, b: &'static Block) -> El {
+fn block(theme: &Theme, s: &State, pi: usize, bi: usize, b: &'static Block, layer: &mut Vec<El>) -> El {
     match b {
         Block::Lead(t, spans) => paragraph(theme, t, spans, true).mt(8.0),
         Block::P(t, spans) => paragraph(theme, t, spans, false).mt(20.0),
         Block::H2(t) => heading(theme, 2, t, 20.0, 600.0, 28.0).mt(40.0),
         Block::H3(t) => heading(theme, 3, t, 17.0, 600.0, 24.0).mt(32.0),
         Block::Code(src) => code_box(theme, src).mt(20.0),
-        Block::Example(src, build) => example(theme, s, (pi, bi), src, *build).mt(20.0),
+        Block::Example(src, build) => example(theme, s, (pi, bi), src, *build, layer).mt(20.0),
         Block::Table(head, rows) => table(theme, head, rows).mt(20.0),
     }
 }
@@ -282,10 +289,12 @@ fn page_shell(wide: bool, children: Vec<El>) -> El {
     row().w_full().justify_center().child(col().w_full().max_w(640.0 + pad * 2.0).px(pad).pt(40.0).pb(96.0).children(children))
 }
 
-fn doc_page(theme: &Theme, s: &State, wide: bool, i: usize) -> El {
+fn doc_page(theme: &Theme, s: &State, wide: bool, i: usize, layer: &mut Vec<El>) -> El {
     let page: &'static Page = &PAGES[i];
     let mut body = vec![heading(theme, 1, page.title, 30.0, 600.0, 36.0)];
-    body.extend(page.blocks.iter().enumerate().map(|(bi, b)| block(theme, s, i, bi, b)));
+    for (bi, b) in page.blocks.iter().enumerate() {
+        body.push(block(theme, s, i, bi, b, layer));
+    }
     page_shell(wide, body)
 }
 
@@ -313,7 +322,7 @@ fn components_page(theme: &Theme, wide: bool) -> El {
     page_shell(wide, body)
 }
 
-fn home_page(theme: &Theme, s: &State, wide: bool) -> El {
+fn home_page(theme: &Theme, s: &State, wide: bool, layer: &mut Vec<El>) -> El {
     let c = &theme.colors;
     let mut body = vec![
         text("The Foundation for your Design System".to_string()).font(TextStyle::new(if wide { 48.0 } else { 34.0 }, 700.0).lh(if wide { 52.0 } else { 38.0 })).color(c.foreground).wrap().w_full().mt(24.0).role("heading").level(1),
@@ -332,7 +341,7 @@ fn home_page(theme: &Theme, s: &State, wide: bool) -> El {
     for slug in ["card", "tabs", "alert", "badge"] {
         let Route::Doc(pi) = find(slug) else { continue };
         if let Some((bi, Block::Example(src, build))) = PAGES[pi].blocks.iter().enumerate().find(|(_, b)| matches!(b, Block::Example(..))) {
-            body.push(example(theme, s, (pi, bi), src, *build).mt(32.0));
+            body.push(example(theme, s, (pi, bi), src, *build, layer).mt(32.0));
         }
     }
     page_shell(wide, body)
@@ -371,9 +380,9 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     let mut layer = Vec::new();
 
     let main = match s.route {
-        Route::Home => home_page(&theme, s, wide),
+        Route::Home => home_page(&theme, s, wide, &mut layer),
         Route::Components => components_page(&theme, wide),
-        Route::Doc(i) => doc_page(&theme, s, wide, i),
+        Route::Doc(i) => doc_page(&theme, s, wide, i, &mut layer),
     };
     let main = col().key(format!("main-{}", s.route.id())).role("main").grow(1.0).min_w(0.0).h_full().scroll(SCROLL).child(main);
     let mut body = row().w_full().grow(1.0).min_h(0.0);
