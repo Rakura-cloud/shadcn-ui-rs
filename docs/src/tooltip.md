@@ -8,7 +8,7 @@ Hover state is yours: set `open` in `on_open_change`.
 use shadcn_rune::components::{Button, Tooltip, Variant};
 
 Tooltip::new("add")
-    .open(true)
+    .open(state.open)
     .trigger(Button::new("Hover").variant(Variant::Outline).build(theme))
     .text("Add to library")
     .on_open_change(|s: &mut State, open: bool| s.open = open)
