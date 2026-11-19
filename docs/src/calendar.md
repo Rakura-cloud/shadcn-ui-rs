@@ -7,12 +7,12 @@ A date field component that allows users to enter and edit a date.
 ```rust
 use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(Date::new(2026, 11, 1))
+Calendar::new(state.month)
     .today(Date::new(2026, 11, 15))
-    .selected(Some(Date::new(2026, 11, 20)))
+    .selected(state.day)
     .class("rounded-md border shadow-sm")
-    .on_select(|s: &mut State, day: Date| s.count = day.weekday())
-    .on_month_change(|s: &mut State, month: Date| s.count = month.weekday())
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build(theme)
 ```
 
@@ -25,9 +25,11 @@ Hold a `DateRange` in your state and let it work out what a pressed day does to 
 ```rust
 use shadcn_rune::components::{Calendar, Date, DateRange};
 
-Calendar::new(Date::new(2026, 11, 1))
-    .range(DateRange { from: Some(Date::new(2026, 11, 10)), to: Some(Date::new(2026, 11, 14)) })
-    .on_select(|s: &mut State, day: Date| { let _ = DateRange { from: None, to: None }.pick(day); })
+Calendar::new(state.month)
+    .range(state.range)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.range = s.range.pick(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build(theme)
 ```
 
@@ -36,5 +38,11 @@ Calendar::new(Date::new(2026, 11, 1))
 ```rust
 use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)
+Calendar::new(state.month)
+    .show_outside_days(false)
+    .selected(state.day)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
+    .build(theme)
 ```

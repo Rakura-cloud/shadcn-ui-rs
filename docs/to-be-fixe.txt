@@ -1,0 +1,20 @@
+1. Acortion page dont load
+2. Calendar dont flip month with arrows 
+3. Carrousel preview is proken just showind one element
+4. Checkbox dont work
+5. collabsible is not working canot colabse items also i think its different comapre to the react version
+6. Combobox is broken and not interactive also freezez the website
+7. Context menu dont work 
+8. Drop down menu i shod be able to open and close also froze the website
+9. OTP input is all broken 
+10. Menubar dont have any interaction 
+11. Navigation menu the items with dropdown dont work 
+12. Popover shod be interactive freezez website
+13. Radio group dont have interactions 
+14. Resazible dont wowork also broken exampels 
+15. Select in preview dont select the actual item freezez website 
+16. Sooner shoud be also a button so its pop up from bottom not just preview 
+
+18. Overall focus on interactivity on the website 
+19. fix scrolling on the component page and on docs and on selection of thecomponent in the left 
+ 

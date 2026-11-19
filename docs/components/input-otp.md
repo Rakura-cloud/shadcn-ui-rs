@@ -15,7 +15,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 ```rust
 use shadcn_rune::components::InputOTP;
 
-InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
+InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
 ```
 
 ## Examples
@@ -25,7 +25,7 @@ InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v
 ```rust
 use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).value("12").invalid(true).build(theme)
+InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
 ```
 
 ### Disabled
@@ -33,7 +33,7 @@ InputOTP::new(4).value("12").invalid(true).build(theme)
 ```rust
 use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).disabled(true).build(theme)
+InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
 ```
 
 ## Differences from React

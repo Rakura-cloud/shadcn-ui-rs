@@ -3,8 +3,9 @@
 
 use shadcn_rune::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
+use shadcn_rune::components::{Date, DateRange};
 
-pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String> }
+pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange }
 
 mod accordion_0 {
     use super::*;
@@ -468,12 +469,12 @@ mod calendar_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(Date::new(2026, 11, 1))
+            Calendar::new(state.month)
                 .today(Date::new(2026, 11, 15))
-                .selected(Some(Date::new(2026, 11, 20)))
+                .selected(state.day)
                 .class("rounded-md border shadow-sm")
-                .on_select(|s: &mut State, day: Date| s.count = day.weekday())
-                .on_month_change(|s: &mut State, month: Date| s.count = month.weekday())
+                .on_select(|s: &mut State, day: Date| s.day = Some(day))
+                .on_month_change(|s: &mut State, month: Date| s.month = month)
                 .build(theme)
             
         };
@@ -486,9 +487,11 @@ mod calendar_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(Date::new(2026, 11, 1))
-                .range(DateRange { from: Some(Date::new(2026, 11, 10)), to: Some(Date::new(2026, 11, 14)) })
-                .on_select(|s: &mut State, day: Date| { let _ = DateRange { from: None, to: None }.pick(day); })
+            Calendar::new(state.month)
+                .range(state.range)
+                .class("rounded-md border shadow-sm")
+                .on_select(|s: &mut State, day: Date| s.range = s.range.pick(day))
+                .on_month_change(|s: &mut State, month: Date| s.month = month)
                 .build(theme)
             
         };
@@ -501,7 +504,13 @@ mod calendar_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)
+            Calendar::new(state.month)
+                .show_outside_days(false)
+                .selected(state.day)
+                .class("rounded-md border shadow-sm")
+                .on_select(|s: &mut State, day: Date| s.day = Some(day))
+                .on_month_change(|s: &mut State, month: Date| s.month = month)
+                .build(theme)
             
         };
     }
@@ -551,17 +560,28 @@ mod card_1 {
 
 mod carousel_0 {
     use super::*;
+    use rune::TextStyle;
     use shadcn_rune::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let slide = |n: u32| {
+                Card::new().class("w-full").child(
+                    CardContent::new()
+                        .class("flex h-64 items-center justify-center p-6")
+                        .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+                        .build(theme),
+                ).build(theme)
+            };
             Carousel::new()
                 .class("w-full max-w-xs")
                 .length(320.0)
-                .index(0)
-                .item(Card::new().child(CardContent::new().child(text("1")).build(theme)).build(theme))
-                .item(Card::new().child(CardContent::new().child(text("2")).build(theme)).build(theme))
-                .item(Card::new().child(CardContent::new().child(text("3")).build(theme)).build(theme))
+                .index(state.index)
+                .item(slide(1))
+                .item(slide(2))
+                .item(slide(3))
+                .item(slide(4))
+                .item(slide(5))
                 .on_change(|s: &mut State, i: usize| s.index = i)
                 .build(theme)
             
@@ -571,11 +591,29 @@ mod carousel_0 {
 
 mod carousel_1 {
     use super::*;
-    use shadcn_rune::components::Carousel;
+    use rune::TextStyle;
+    use shadcn_rune::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Carousel::new().vertical(true).length(200.0).item(text("1")).item(text("2")).build(theme)
+            let slide = |n: u32| {
+                Card::new().class("w-full").child(
+                    CardContent::new()
+                        .class("flex h-32 items-center justify-center p-6")
+                        .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+                        .build(theme),
+                ).build(theme)
+            };
+            Carousel::new()
+                .class("w-full max-w-xs")
+                .vertical(true)
+                .length(160.0)
+                .index(state.index)
+                .item(slide(1))
+                .item(slide(2))
+                .item(slide(3))
+                .on_change(|s: &mut State, i: usize| s.index = i)
+                .build(theme)
             
         };
     }
@@ -1256,7 +1294,7 @@ mod input_otp_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
+            InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
             
         };
     }
@@ -1268,7 +1306,7 @@ mod input_otp_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputOTP::new(4).value("12").invalid(true).build(theme)
+            InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
             
         };
     }
@@ -1280,7 +1318,7 @@ mod input_otp_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputOTP::new(4).disabled(true).build(theme)
+            InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
             
         };
     }
@@ -2356,7 +2394,7 @@ mod getting_started_4 {
 fn docs_snippets_build() {
     let theme = Theme::light();
     let mut layer = Vec::new();
-    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 0.0, pick: None };
+    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 0.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default() };
     accordion_0::f(&theme, &mut layer, &state);
     accordion_1::f(&theme, &mut layer, &state);
     accordion_2::f(&theme, &mut layer, &state);

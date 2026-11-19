@@ -10,18 +10,29 @@ _The `carousel` gallery scene, light theme._
 
 ## Usage
 
-The current slide index is your state. Give the carousel its `length` in points along the scroll axis.
+The current slide index is your state. Give the carousel its `length` in points along the scroll axis. The arrows move one slide; so does a swipe or a drag.
 
 ```rust
+use rune::TextStyle;
 use shadcn_rune::components::{Card, CardContent, Carousel};
 
+let slide = |n: u32| {
+    Card::new().class("w-full").child(
+        CardContent::new()
+            .class("flex h-64 items-center justify-center p-6")
+            .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+            .build(theme),
+    ).build(theme)
+};
 Carousel::new()
     .class("w-full max-w-xs")
     .length(320.0)
-    .index(0)
-    .item(Card::new().child(CardContent::new().child(text("1")).build(theme)).build(theme))
-    .item(Card::new().child(CardContent::new().child(text("2")).build(theme)).build(theme))
-    .item(Card::new().child(CardContent::new().child(text("3")).build(theme)).build(theme))
+    .index(state.index)
+    .item(slide(1))
+    .item(slide(2))
+    .item(slide(3))
+    .item(slide(4))
+    .item(slide(5))
     .on_change(|s: &mut State, i: usize| s.index = i)
     .build(theme)
 ```
@@ -31,9 +42,27 @@ Carousel::new()
 ### Vertical
 
 ```rust
-use shadcn_rune::components::Carousel;
+use rune::TextStyle;
+use shadcn_rune::components::{Card, CardContent, Carousel};
 
-Carousel::new().vertical(true).length(200.0).item(text("1")).item(text("2")).build(theme)
+let slide = |n: u32| {
+    Card::new().class("w-full").child(
+        CardContent::new()
+            .class("flex h-32 items-center justify-center p-6")
+            .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+            .build(theme),
+    ).build(theme)
+};
+Carousel::new()
+    .class("w-full max-w-xs")
+    .vertical(true)
+    .length(160.0)
+    .index(state.index)
+    .item(slide(1))
+    .item(slide(2))
+    .item(slide(3))
+    .on_change(|s: &mut State, i: usize| s.index = i)
+    .build(theme)
 ```
 
 ## Differences from React

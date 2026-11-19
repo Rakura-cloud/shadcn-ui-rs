@@ -3,6 +3,7 @@
 
 use rune::{El, col, row, text, TextEdit};
 use shadcn_rune::{Theme, icons};
+use shadcn_rune::components::{Date, DateRange};
 
 use crate::page::{Block, Page, Preview};
 use crate::State;
@@ -441,12 +442,12 @@ mod ex_calendar_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(Date::new(2026, 11, 1))
+Calendar::new(state.month[28])
     .today(Date::new(2026, 11, 15))
-    .selected(Some(Date::new(2026, 11, 20)))
+    .selected(state.day[28])
     .class("rounded-md border shadow-sm")
-    .on_select(|s: &mut State, day: Date| s.count[28] = day.weekday())
-    .on_month_change(|s: &mut State, month: Date| s.count[28] = month.weekday())
+    .on_select(|s: &mut State, day: Date| s.day[28] = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month[28] = month)
     .build(theme)
         })
     }
@@ -458,9 +459,11 @@ mod ex_calendar_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(Date::new(2026, 11, 1))
-    .range(DateRange { from: Some(Date::new(2026, 11, 10)), to: Some(Date::new(2026, 11, 14)) })
-    .on_select(|s: &mut State, day: Date| { let _ = DateRange { from: None, to: None }.pick(day); })
+Calendar::new(state.month[29])
+    .range(state.range[29])
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.range[29] = s.range[29].pick(day))
+    .on_month_change(|s: &mut State, month: Date| s.month[29] = month)
     .build(theme)
         })
     }
@@ -472,7 +475,13 @@ mod ex_calendar_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)
+Calendar::new(state.month[30])
+    .show_outside_days(false)
+    .selected(state.day[30])
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day[30] = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month[30] = month)
+    .build(theme)
         })
     }
 }
@@ -519,17 +528,28 @@ Card::new()
 
 mod ex_carousel_0 {
     use super::*;
+    use rune::TextStyle;
     use shadcn_rune::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
+let slide = |n: u32| {
+    Card::new().class("w-full").child(
+        CardContent::new()
+            .class("flex h-64 items-center justify-center p-6")
+            .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+            .build(theme),
+    ).build(theme)
+};
 Carousel::new()
     .class("w-full max-w-xs")
     .length(320.0)
-    .index(0)
-    .item(Card::new().child(CardContent::new().child(text("1")).build(theme)).build(theme))
-    .item(Card::new().child(CardContent::new().child(text("2")).build(theme)).build(theme))
-    .item(Card::new().child(CardContent::new().child(text("3")).build(theme)).build(theme))
+    .index(state.index[33])
+    .item(slide(1))
+    .item(slide(2))
+    .item(slide(3))
+    .item(slide(4))
+    .item(slide(5))
     .on_change(|s: &mut State, i: usize| s.index[33] = i)
     .build(theme)
         })
@@ -538,11 +558,29 @@ Carousel::new()
 
 mod ex_carousel_1 {
     use super::*;
-    use shadcn_rune::components::Carousel;
+    use rune::TextStyle;
+    use shadcn_rune::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Carousel::new().vertical(true).length(200.0).item(text("1")).item(text("2")).build(theme)
+let slide = |n: u32| {
+    Card::new().class("w-full").child(
+        CardContent::new()
+            .class("flex h-32 items-center justify-center p-6")
+            .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+            .build(theme),
+    ).build(theme)
+};
+Carousel::new()
+    .class("w-full max-w-xs")
+    .vertical(true)
+    .length(160.0)
+    .index(state.index[34])
+    .item(slide(1))
+    .item(slide(2))
+    .item(slide(3))
+    .on_change(|s: &mut State, i: usize| s.index[34] = i)
+    .build(theme)
         })
     }
 }
@@ -1186,7 +1224,7 @@ mod ex_input_otp_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v: String| s.value[71] = v).build(theme)
+InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value[71].clone()).on_change(|s: &mut State, v: String| s.value[71] = v).build(theme)
         })
     }
 }
@@ -1197,7 +1235,7 @@ mod ex_input_otp_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-InputOTP::new(4).value("12").invalid(true).build(theme)
+InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
         })
     }
 }
@@ -1208,7 +1246,7 @@ mod ex_input_otp_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-InputOTP::new(4).disabled(true).build(theme)
+InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
         })
     }
 }
@@ -2689,26 +2727,34 @@ ButtonGroup::new()
         Block::P(r####"Calendar::new(month) shows the month that holds this date. The shown month and the selected day are your state."####, &[(0, 20, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(Date::new(2026, 11, 1))
+Calendar::new(state.month)
     .today(Date::new(2026, 11, 15))
-    .selected(Some(Date::new(2026, 11, 20)))
+    .selected(state.day)
     .class("rounded-md border shadow-sm")
-    .on_select(|s: &mut State, day: Date| s.count = day.weekday())
-    .on_month_change(|s: &mut State, month: Date| s.count = month.weekday())
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build(theme)"####, ex_calendar_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Range"####),
         Block::P(r####"Hold a DateRange in your state and let it work out what a pressed day does to it."####, &[(7, 16, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date, DateRange};
 
-Calendar::new(Date::new(2026, 11, 1))
-    .range(DateRange { from: Some(Date::new(2026, 11, 10)), to: Some(Date::new(2026, 11, 14)) })
-    .on_select(|s: &mut State, day: Date| { let _ = DateRange { from: None, to: None }.pick(day); })
+Calendar::new(state.month)
+    .range(state.range)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.range = s.range.pick(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build(theme)"####, ex_calendar_1::f),
         Block::H3(r####"Outside days"####),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(Date::new(2026, 11, 1)).show_outside_days(false).build(theme)"####, ex_calendar_2::f),
+Calendar::new(state.month)
+    .show_outside_days(false)
+    .selected(state.day)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
+    .build(theme)"####, ex_calendar_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"One month at a time, weeks starting on Sunday, outside days shown: mode="single" through Calendar::selected and mode="range" through Calendar::range (with Range::pick applying react-day-picker's rules to a pressed day). The shown month, the selection and today are the caller's state: Rune has no clock on every target, so today is passed in. Gaps: the captionLayout="dropdown" month and year selects, week numbers, multiple months, disabled days, and keyboard movement beyond Rune's arrow-key focus group (it does not cross months)."####, &[(67, 80, 0), (89, 107, 0), (112, 124, 0), (133, 148, 0), (155, 166, 0), (255, 260, 0), (323, 328, 0), (353, 377, 0)]),
         Block::H2(r####"API reference"####),
@@ -2783,23 +2829,52 @@ Card::new()
         Block::Lead(r####"A carousel with motion and swipe built on a scrolling track."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Carousel. Source: carousel.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
-        Block::P(r####"The current slide index is your state. Give the carousel its length in points along the scroll axis."####, &[(61, 67, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Card, CardContent, Carousel};
+        Block::P(r####"The current slide index is your state. Give the carousel its length in points along the scroll axis. The arrows move one slide; so does a swipe or a drag."####, &[(61, 67, 0)]),
+        Block::Example(r####"use rune::TextStyle;
+use shadcn_rune::components::{Card, CardContent, Carousel};
 
+let slide = |n: u32| {
+    Card::new().class("w-full").child(
+        CardContent::new()
+            .class("flex h-64 items-center justify-center p-6")
+            .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+            .build(theme),
+    ).build(theme)
+};
 Carousel::new()
     .class("w-full max-w-xs")
     .length(320.0)
-    .index(0)
-    .item(Card::new().child(CardContent::new().child(text("1")).build(theme)).build(theme))
-    .item(Card::new().child(CardContent::new().child(text("2")).build(theme)).build(theme))
-    .item(Card::new().child(CardContent::new().child(text("3")).build(theme)).build(theme))
+    .index(state.index)
+    .item(slide(1))
+    .item(slide(2))
+    .item(slide(3))
+    .item(slide(4))
+    .item(slide(5))
     .on_change(|s: &mut State, i: usize| s.index = i)
     .build(theme)"####, ex_carousel_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Vertical"####),
-        Block::Example(r####"use shadcn_rune::components::Carousel;
+        Block::Example(r####"use rune::TextStyle;
+use shadcn_rune::components::{Card, CardContent, Carousel};
 
-Carousel::new().vertical(true).length(200.0).item(text("1")).item(text("2")).build(theme)"####, ex_carousel_1::f),
+let slide = |n: u32| {
+    Card::new().class("w-full").child(
+        CardContent::new()
+            .class("flex h-32 items-center justify-center p-6")
+            .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
+            .build(theme),
+    ).build(theme)
+};
+Carousel::new()
+    .class("w-full max-w-xs")
+    .vertical(true)
+    .length(160.0)
+    .index(state.index)
+    .item(slide(1))
+    .item(slide(2))
+    .item(slide(3))
+    .on_change(|s: &mut State, i: usize| s.index = i)
+    .build(theme)"####, ex_carousel_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The shown slide is the caller's state (Carousel::index, reported by Carousel::on_change for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport and the track slides on Rune's offset spring. Rune has no container queries, so the slide length along the axis (Carousel::length, 320 for max-w-xs) is passed in. Gaps: slides are always full width (no basis-1/2), no finger-following drag, no looping, no autoplay."####, &[(39, 54, 0), (68, 87, 0), (293, 309, 0), (319, 327, 0), (382, 391, 0)]),
         Block::H2(r####"API reference"####),
@@ -3437,16 +3512,16 @@ InputGroup::new().invalid(true).control(input_group_input().aria_label("Search")
         Block::P(r####"InputOTP::new(length) takes the number of slots. The value is your state."####, &[(0, 21, 0)]),
         Block::Example(r####"use shadcn_rune::components::InputOTP;
 
-InputOTP::new(6).groups([3, 3]).value(String::new()).on_change(|s: &mut State, v: String| s.value = v).build(theme)"####, ex_input_otp_0::f),
+InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)"####, ex_input_otp_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Invalid"####),
         Block::Example(r####"use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).value("12").invalid(true).build(theme)"####, ex_input_otp_1::f),
+InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)"####, ex_input_otp_1::f),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).disabled(true).build(theme)"####, ex_input_otp_2::f),
+InputOTP::new(4).aria_label("Code").disabled(true).build(theme)"####, ex_input_otp_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The web component is one hidden <input> drawn as slots. Here each slot is a focusable box and the group handles keys while focus is inside it: typed text is appended (up to the length), Backspace removes the last character, and focus follows to the next empty slot. The value is the caller's state. Differences: no blinking caret in the active slot, and the active slot's border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops."####, &[(32, 39, 0)]),
         Block::H2(r####"API reference"####),

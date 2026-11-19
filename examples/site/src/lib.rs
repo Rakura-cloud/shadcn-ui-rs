@@ -70,6 +70,9 @@ pub struct State {
     pub search: Per<TextEdit>,
     pub num: Per<f32>,
     pub pick: Per<Option<String>>,
+    pub month: Per<Date>,
+    pub day: Per<Option<Date>>,
+    pub range: Per<DateRange>,
 }
 
 /// A value for each docs example, read as `state.field[id]`.
@@ -122,6 +125,9 @@ impl State {
             search: Per::new(|| TextEdit::new("")),
             num: Per::new(|| 0.0),
             pick: Per::new(|| None),
+            month: Per::new(|| Date::new(2026, 11, 1)),
+            day: Per::new(|| None),
+            range: Per::new(DateRange::default),
         }
     }
 }
