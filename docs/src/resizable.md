@@ -2,19 +2,40 @@ Accessible resizable panel groups and layouts with keyboard support.
 
 ## Usage
 
-Panel sizes (percentages) are your state; `on_resize` reports the new ones while a handle is dragged. Give the group its `length` in points along its axis.
+Panel sizes (percentages) are your state; `on_resize` reports the new ones while a handle is dragged, and a focused handle moves with the arrow keys. Give the group its `length` in points along its axis. Groups nest: here a vertical group is the second panel of a horizontal one.
 
 ```rust
+use rune::TextStyle;
 use shadcn_rune::components::ResizablePanelGroup;
 
+let pane = |label: &str, height: f32| {
+    row()
+        .w_full()
+        .h(height)
+        .items_center()
+        .justify_center()
+        .padding(24.0)
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
 ResizablePanelGroup::new()
-    .sizes(&[50.0, 50.0])
-    .length(448.0)
+    .sizes(&state.sizes)
+    .length(446.0)
     .class("max-w-md rounded-lg border")
-    .panel(50.0, text("One"))
-    .handle(true)
-    .panel(50.0, text("Two"))
-    .on_resize(|s: &mut State, sizes: Vec<f32>| s.num = sizes[0])
+    .panel(50.0, pane("One", 200.0))
+    .handle(false)
+    .panel(
+        50.0,
+        ResizablePanelGroup::new()
+            .vertical(true)
+            .sizes(&state.sizes2)
+            .length(200.0)
+            .panel(25.0, pane("Two", 50.0))
+            .handle(false)
+            .panel(75.0, pane("Three", 150.0))
+            .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes2 = sizes)
+            .build(theme),
+    )
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
     .build(theme)
 ```
 
@@ -23,14 +44,53 @@ ResizablePanelGroup::new()
 ### Vertical
 
 ```rust
+use rune::TextStyle;
 use shadcn_rune::components::ResizablePanelGroup;
 
+let pane = |label: &str| {
+    row()
+        .w_full()
+        .h_full()
+        .items_center()
+        .justify_center()
+        .padding(24.0)
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
 ResizablePanelGroup::new()
     .vertical(true)
+    .sizes(&state.sizes)
     .length(200.0)
-    .class("h-[200px]")
-    .panel(25.0, text("Header"))
+    .class("h-[200px] max-w-md rounded-lg border")
+    .panel(25.0, pane("Header"))
     .handle(false)
-    .panel(75.0, text("Content"))
+    .panel(75.0, pane("Content"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
+    .build(theme)
+```
+
+### Handle
+
+`handle(true)` draws the grip, as `withHandle` does.
+
+```rust
+use rune::TextStyle;
+use shadcn_rune::components::ResizablePanelGroup;
+
+let pane = |label: &str| {
+    row()
+        .w_full()
+        .h(200.0)
+        .items_center()
+        .justify_center()
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
+ResizablePanelGroup::new()
+    .sizes(&state.sizes)
+    .length(446.0)
+    .class("max-w-md rounded-lg border")
+    .panel(25.0, pane("Sidebar"))
+    .handle(true)
+    .panel(75.0, pane("Content"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
     .build(theme)
 ```
