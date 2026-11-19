@@ -16,7 +16,7 @@ Whether it is open is your state. The menu itself is a [`Menu`](menu.md). It is 
 use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
 DropdownMenu::new("account")
-    .open(true)
+    .open(state.open)
     .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
@@ -38,15 +38,17 @@ DropdownMenu::new("account")
 use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
 
 DropdownMenu::new("checks")
-    .open(true)
+    .open(state.open)
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
         Menu::new()
             .label("Appearance")
             .separator()
-            .checkbox(MenuCheckboxItem::new("Status Bar", true).on_press(|s: &mut State| s.on = !s.on))
+            .checkbox(MenuCheckboxItem::new("Status Bar", state.on).on_press(|s: &mut State| s.on = !s.on))
             .checkbox(MenuCheckboxItem::new("Activity Bar", false).disabled(true)),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
@@ -56,14 +58,18 @@ DropdownMenu::new("checks")
 use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
 
 DropdownMenu::new("radio")
-    .open(true)
+    .open(state.open)
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
         Menu::new()
             .label("Panel Position")
-            .radio(MenuRadioItem::new("Top", false).on_press(|s: &mut State| s.index = 0))
-            .radio(MenuRadioItem::new("Bottom", true).on_press(|s: &mut State| s.index = 1)),
+            .separator()
+            .radio(MenuRadioItem::new("Top", state.index == 0).on_press(|s: &mut State| s.index = 0))
+            .radio(MenuRadioItem::new("Bottom", state.index == 1).on_press(|s: &mut State| s.index = 1))
+            .radio(MenuRadioItem::new("Right", state.index == 2).on_press(|s: &mut State| s.index = 2)),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
@@ -73,15 +79,17 @@ DropdownMenu::new("radio")
 use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
 
 DropdownMenu::new("sub")
-    .open(true)
+    .open(state.open)
+    .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
     .menu(
-        Menu::new().sub(
+        Menu::new().item(MenuItem::new("Team")).sub(
             MenuSub::new("Invite users", Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")))
-                .open(true)
+                .open(state.on)
                 .on_open_change(|s: &mut State, open: bool| s.on = open),
         ),
     )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
 
