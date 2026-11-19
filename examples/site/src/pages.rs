@@ -1601,18 +1601,39 @@ row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).
 
 mod ex_resizable_0 {
     use super::*;
+    use rune::TextStyle;
     use shadcn_rune::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
+let pane = |label: &str, height: f32| {
+    row()
+        .w_full()
+        .h(height)
+        .items_center()
+        .justify_center()
+        .padding(24.0)
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
 ResizablePanelGroup::new()
-    .sizes(&[50.0, 50.0])
-    .length(448.0)
+    .sizes(&state.sizes[95])
+    .length(446.0)
     .class("max-w-md rounded-lg border")
-    .panel(50.0, text("One"))
-    .handle(true)
-    .panel(50.0, text("Two"))
-    .on_resize(|s: &mut State, sizes: Vec<f32>| s.num[95] = sizes[0])
+    .panel(50.0, pane("One", 200.0))
+    .handle(false)
+    .panel(
+        50.0,
+        ResizablePanelGroup::new()
+            .vertical(true)
+            .sizes(&state.sizes2[95])
+            .length(200.0)
+            .panel(25.0, pane("Two", 50.0))
+            .handle(false)
+            .panel(75.0, pane("Three", 150.0))
+            .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes2[95] = sizes)
+            .build(theme),
+    )
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[95] = sizes)
     .build(theme)
         })
     }
@@ -1620,17 +1641,57 @@ ResizablePanelGroup::new()
 
 mod ex_resizable_1 {
     use super::*;
+    use rune::TextStyle;
     use shadcn_rune::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
+let pane = |label: &str| {
+    row()
+        .w_full()
+        .h_full()
+        .items_center()
+        .justify_center()
+        .padding(24.0)
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
 ResizablePanelGroup::new()
     .vertical(true)
+    .sizes(&state.sizes[96])
     .length(200.0)
-    .class("h-[200px]")
-    .panel(25.0, text("Header"))
+    .class("h-[200px] max-w-md rounded-lg border")
+    .panel(25.0, pane("Header"))
     .handle(false)
-    .panel(75.0, text("Content"))
+    .panel(75.0, pane("Content"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[96] = sizes)
+    .build(theme)
+        })
+    }
+}
+
+mod ex_resizable_2 {
+    use super::*;
+    use rune::TextStyle;
+    use shadcn_rune::components::ResizablePanelGroup;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let pane = |label: &str| {
+    row()
+        .w_full()
+        .h(200.0)
+        .items_center()
+        .justify_center()
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
+ResizablePanelGroup::new()
+    .sizes(&state.sizes[97])
+    .length(446.0)
+    .class("max-w-md rounded-lg border")
+    .panel(25.0, pane("Sidebar"))
+    .handle(true)
+    .panel(75.0, pane("Content"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[97] = sizes)
     .build(theme)
         })
     }
@@ -1669,9 +1730,9 @@ mod ex_select_0 {
 
 Select::new("fruit")
     .class("w-[180px]")
-    .value(state.pick[99].as_deref())
+    .value(state.pick[100].as_deref())
     .placeholder("Select a fruit")
-    .open(state.open[99])
+    .open(state.open[100])
     .label("Fruits")
     .item("apple", "Apple")
     .item("banana", "Banana")
@@ -1681,7 +1742,7 @@ Select::new("fruit")
     .label("Vegetables")
     .item("carrot", "Carrot")
     .item("potato", "Potato")
-    .on_change(|s: &mut State, v: &str| s.pick[99] = Some(v.to_string()), |s: &mut State, open: bool| s.open[99] = open)
+    .on_change(|s: &mut State, v: &str| s.pick[100] = Some(v.to_string()), |s: &mut State, open: bool| s.open[100] = open)
     .build(theme, layer)
         })
     }
@@ -1697,11 +1758,11 @@ Select::new("small")
     .size(SelectSize::Sm)
     .class("w-[140px]")
     .placeholder("Small")
-    .value(state.pick[100].as_deref())
-    .open(state.open[100])
+    .value(state.pick[101].as_deref())
+    .open(state.open[101])
     .item("a", "Apple")
     .item("b", "Banana")
-    .on_change(|s: &mut State, v: &str| s.pick[100] = Some(v.to_string()), |s: &mut State, open: bool| s.open[100] = open)
+    .on_change(|s: &mut State, v: &str| s.pick[101] = Some(v.to_string()), |s: &mut State, open: bool| s.open[101] = open)
     .build(theme, layer)
         })
     }
@@ -1730,12 +1791,12 @@ mod ex_select_3 {
 Select::new("status")
     .native(true)
     .class("w-[220px]")
-    .value(state.pick[102].as_deref())
+    .value(state.pick[103].as_deref())
     .item("", "Select status")
     .item("todo", "Todo")
     .item("in-progress", "In Progress")
     .item("done", "Done")
-    .on_change(|s: &mut State, v: &str| s.pick[102] = Some(v.to_string()), |s: &mut State, open: bool| s.open[102] = open)
+    .on_change(|s: &mut State, v: &str| s.pick[103] = Some(v.to_string()), |s: &mut State, open: bool| s.open[103] = open)
     .build(theme, layer)
         })
     }
@@ -1777,19 +1838,19 @@ mod ex_sheet_0 {
 
 Sheet::new("profile")
     .aria_label("Edit profile")
-    .open(state.open[105])
+    .open(state.open[106])
     .side(SheetSide::Right)
-    .on_close(|s: &mut State| s.open[105] = false)
+    .on_close(|s: &mut State| s.open[106] = false)
     .child(
         SheetHeader::new()
             .child(SheetTitle::new("Edit profile").build(theme))
             .child(SheetDescription::new("Make changes to your profile here.").build(theme))
             .build(theme),
     )
-    .child(SheetFooter::new().child(Button::new("Save changes").on_press(|s: &mut State| s.open[105] = false).build(theme)).build(theme))
+    .child(SheetFooter::new().child(Button::new("Save changes").on_press(|s: &mut State| s.open[106] = false).build(theme)).build(theme))
     .build(theme, layer);
 
-Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[105] = true).build(theme)
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[106] = true).build(theme)
         })
     }
 }
@@ -1802,12 +1863,12 @@ mod ex_sheet_1 {
 
 Sheet::new("left")
     .aria_label("Navigation")
-    .open(state.open[106]).on_close(|s: &mut State| s.open[106] = false)
+    .open(state.open[107]).on_close(|s: &mut State| s.open[107] = false)
     .side(SheetSide::Left)
     .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
     .build(theme, layer);
 
-Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[106] = true).build(theme)
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[107] = true).build(theme)
         })
     }
 }
@@ -1818,9 +1879,9 @@ mod ex_sheet_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Sheet::new("plain").aria_label("Plain sheet").open(state.open[107]).on_close(|s: &mut State| s.open[107] = false).show_close_button(false).build(theme, layer);
+Sheet::new("plain").aria_label("Plain sheet").open(state.open[108]).on_close(|s: &mut State| s.open[108] = false).show_close_button(false).build(theme, layer);
 
-Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[107] = true).build(theme)
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[108] = true).build(theme)
         })
     }
 }
@@ -1835,7 +1896,7 @@ let collapsed = false;
 let item = |label: &str, active: bool| {
     sidebar_menu_item(
         theme,
-        SidebarMenuButton::new().icon(&icons::HOUSE).label(label.to_string()).active(active).collapsed(collapsed).on_press(|s: &mut State| s.count[108] += 1).build(theme),
+        SidebarMenuButton::new().icon(&icons::HOUSE).label(label.to_string()).active(active).collapsed(collapsed).on_press(|s: &mut State| s.count[109] += 1).build(theme),
         None,
         None,
     )
@@ -1868,7 +1929,7 @@ mod ex_sidebar_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open[110] = false, layer)
+Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open[111] = false, layer)
         })
     }
 }
@@ -1899,7 +1960,7 @@ mod ex_slider_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[112] = v).build(theme)
+Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[113] = v).build(theme)
         })
     }
 }
@@ -1928,43 +1989,50 @@ Slider::new().value(50.0).disabled(true).build(theme)
 
 mod ex_sonner_0 {
     use super::*;
-    use shadcn_rune::components::{Toast, Toaster};
+    use shadcn_rune::components::{Button, Toast, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toaster::new()
-    .toasts([Toast::new("saved", "Event has been created").description("Sunday, December 03, 2023 at 9:00 AM")])
-    .build(theme, layer)
+    .toasts(state.open[116].then(|| {
+        Toast::new("saved", "Event has been created")
+            .description("Sunday, December 03, 2023 at 9:00 AM")
+            .on_action("Undo", |s: &mut State| s.open[116] = false)
+    }))
+    .build(theme, layer);
+
+Button::new("Show Toast")
+    .variant(Variant::Outline)
+    .on_press_tx(|s: &mut State, tx| {
+        s.open[116] = true;
+        s.due[116] = (tx.clock() + 4.0) as f32;
+        tx.wake_at(tx.clock() + 4.0);
+    })
+    .build(theme)
         })
     }
 }
 
 mod ex_sonner_1 {
     use super::*;
-    use shadcn_rune::components::{Toast, ToastKind, Toaster};
+    use shadcn_rune::components::{Button, Toast, ToastKind, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Toaster::new()
-    .toasts([
-        Toast::new("a", "Event has been created").kind(ToastKind::Success),
-        Toast::new("b", "Be at the area 10 minutes before the event time").kind(ToastKind::Info),
-        Toast::new("c", "Uploading...").kind(ToastKind::Loading),
-    ])
-    .build(theme, layer)
-        })
-    }
-}
+    .toasts(state.open[117].then(|| Toast::new("success", "Event has been created").kind(ToastKind::Success)).into_iter().chain(
+        state.open[117].then(|| Toast::new("info", "Be at the area 10 minutes before the event time").kind(ToastKind::Info)),
+    ).chain(state.open[117].then(|| Toast::new("loading", "Uploading...").kind(ToastKind::Loading))))
+    .build(theme, layer);
 
-mod ex_sonner_2 {
-    use super::*;
-    use shadcn_rune::components::{Toast, Toaster};
-    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
-        Preview::preview({
-
-Toaster::new()
-    .toasts([Toast::new("undo", "Event has been created").on_action("Undo", |s: &mut State| s.count[117] = 0)])
-    .build(theme, layer)
+Button::new("Show Toasts")
+    .variant(Variant::Outline)
+    .on_press_tx(|s: &mut State, tx| {
+        s.open[117] = true;
+        s.due[117] = (tx.clock() + 4.0) as f32;
+        tx.wake_at(tx.clock() + 4.0);
+    })
+    .build(theme)
         })
     }
 }
@@ -3988,30 +4056,85 @@ row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).
         Block::Lead(r####"Accessible resizable panel groups and layouts with keyboard support."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Resizable. Source: resizable.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
-        Block::P(r####"Panel sizes (percentages) are your state; on_resize reports the new ones while a handle is dragged. Give the group its length in points along its axis."####, &[(42, 51, 0), (119, 125, 0)]),
-        Block::Example(r####"use shadcn_rune::components::ResizablePanelGroup;
+        Block::P(r####"Panel sizes (percentages) are your state; on_resize reports the new ones while a handle is dragged, and a focused handle moves with the arrow keys. Give the group its length in points along its axis. Groups nest: here a vertical group is the second panel of a horizontal one."####, &[(42, 51, 0), (167, 173, 0)]),
+        Block::Example(r####"use rune::TextStyle;
+use shadcn_rune::components::ResizablePanelGroup;
 
+let pane = |label: &str, height: f32| {
+    row()
+        .w_full()
+        .h(height)
+        .items_center()
+        .justify_center()
+        .padding(24.0)
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
 ResizablePanelGroup::new()
-    .sizes(&[50.0, 50.0])
-    .length(448.0)
+    .sizes(&state.sizes)
+    .length(446.0)
     .class("max-w-md rounded-lg border")
-    .panel(50.0, text("One"))
-    .handle(true)
-    .panel(50.0, text("Two"))
-    .on_resize(|s: &mut State, sizes: Vec<f32>| s.num = sizes[0])
+    .panel(50.0, pane("One", 200.0))
+    .handle(false)
+    .panel(
+        50.0,
+        ResizablePanelGroup::new()
+            .vertical(true)
+            .sizes(&state.sizes2)
+            .length(200.0)
+            .panel(25.0, pane("Two", 50.0))
+            .handle(false)
+            .panel(75.0, pane("Three", 150.0))
+            .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes2 = sizes)
+            .build(theme),
+    )
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
     .build(theme)"####, ex_resizable_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Vertical"####),
-        Block::Example(r####"use shadcn_rune::components::ResizablePanelGroup;
+        Block::Example(r####"use rune::TextStyle;
+use shadcn_rune::components::ResizablePanelGroup;
 
+let pane = |label: &str| {
+    row()
+        .w_full()
+        .h_full()
+        .items_center()
+        .justify_center()
+        .padding(24.0)
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
 ResizablePanelGroup::new()
     .vertical(true)
+    .sizes(&state.sizes)
     .length(200.0)
-    .class("h-[200px]")
-    .panel(25.0, text("Header"))
+    .class("h-[200px] max-w-md rounded-lg border")
+    .panel(25.0, pane("Header"))
     .handle(false)
-    .panel(75.0, text("Content"))
+    .panel(75.0, pane("Content"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
     .build(theme)"####, ex_resizable_1::f),
+        Block::H3(r####"Handle"####),
+        Block::P(r####"handle(true) draws the grip, as withHandle does."####, &[(0, 12, 0), (32, 42, 0)]),
+        Block::Example(r####"use rune::TextStyle;
+use shadcn_rune::components::ResizablePanelGroup;
+
+let pane = |label: &str| {
+    row()
+        .w_full()
+        .h(200.0)
+        .items_center()
+        .justify_center()
+        .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
+ResizablePanelGroup::new()
+    .sizes(&state.sizes)
+    .length(446.0)
+    .class("max-w-md rounded-lg border")
+    .panel(25.0, pane("Sidebar"))
+    .handle(true)
+    .panel(75.0, pane("Content"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
+    .build(theme)"####, ex_resizable_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The panel sizes (percentages that add up to 100) are the caller's state: pass them with ResizablePanelGroup::sizes and take dragged ones from ResizablePanelGroup::on_resize. Rune has no container queries, so the group needs its length along its axis (ResizablePanelGroup::length, in points) to turn a drag distance into a percentage. Gaps: no keyboard resizing, no min/max or collapsible panels (a panel stops at 5%), no layout persistence."####, &[(88, 114, 0), (142, 172, 0), (251, 278, 0)]),
         Block::H2(r####"API reference"####),
@@ -4309,30 +4432,44 @@ Slider::new().value(50.0).disabled(true).build(theme)"####, ex_slider_2::f),
         Block::Lead(r####"An opinionated toast component."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Sonner. Source: sonner.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
-        Block::P(r####"The list of toasts is your state: add a Toast to show one, drop it to hide it. Toaster stacks them at the bottom right and shows at most three. Dropping a toast after 4 s is up to you, with a deadline checked in AppSpec::poll."####, &[(40, 45, 0), (79, 86, 0), (212, 225, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Toast, Toaster};
+        Block::P(r####"The list of toasts is your state: add a Toast to show one, drop it to hide it. Toaster stacks them at the bottom right of the window and shows at most three. The button below also sets a deadline with tx.wake_at; the site's AppSpec::poll drops the toast when it passes."####, &[(40, 45, 0), (79, 86, 0), (201, 211, 0), (224, 237, 0)]),
+        Block::Example(r####"use shadcn_rune::components::{Button, Toast, Toaster, Variant};
 
 Toaster::new()
-    .toasts([Toast::new("saved", "Event has been created").description("Sunday, December 03, 2023 at 9:00 AM")])
-    .build(theme, layer)"####, ex_sonner_0::f),
+    .toasts(state.open.then(|| {
+        Toast::new("saved", "Event has been created")
+            .description("Sunday, December 03, 2023 at 9:00 AM")
+            .on_action("Undo", |s: &mut State| s.open = false)
+    }))
+    .build(theme, layer);
+
+Button::new("Show Toast")
+    .variant(Variant::Outline)
+    .on_press_tx(|s: &mut State, tx| {
+        s.open = true;
+        s.due = (tx.clock() + 4.0) as f32;
+        tx.wake_at(tx.clock() + 4.0);
+    })
+    .build(theme)"####, ex_sonner_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Types"####),
         Block::P(r####"ToastKind::Success, Info, Warning, Error and Loading (a spinning icon)."####, &[(0, 18, 0), (20, 24, 0), (26, 33, 0), (35, 40, 0), (45, 52, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Toast, ToastKind, Toaster};
+        Block::Example(r####"use shadcn_rune::components::{Button, Toast, ToastKind, Toaster, Variant};
 
 Toaster::new()
-    .toasts([
-        Toast::new("a", "Event has been created").kind(ToastKind::Success),
-        Toast::new("b", "Be at the area 10 minutes before the event time").kind(ToastKind::Info),
-        Toast::new("c", "Uploading...").kind(ToastKind::Loading),
-    ])
-    .build(theme, layer)"####, ex_sonner_1::f),
-        Block::H3(r####"Action"####),
-        Block::Example(r####"use shadcn_rune::components::{Toast, Toaster};
+    .toasts(state.open.then(|| Toast::new("success", "Event has been created").kind(ToastKind::Success)).into_iter().chain(
+        state.open.then(|| Toast::new("info", "Be at the area 10 minutes before the event time").kind(ToastKind::Info)),
+    ).chain(state.open.then(|| Toast::new("loading", "Uploading...").kind(ToastKind::Loading))))
+    .build(theme, layer);
 
-Toaster::new()
-    .toasts([Toast::new("undo", "Event has been created").on_action("Undo", |s: &mut State| s.count = 0)])
-    .build(theme, layer)"####, ex_sonner_2::f),
+Button::new("Show Toasts")
+    .variant(Variant::Outline)
+    .on_press_tx(|s: &mut State, tx| {
+        s.open = true;
+        s.due = (tx.clock() + 4.0) as f32;
+        tx.wake_at(tx.clock() + 4.0);
+    })
+    .build(theme)"####, ex_sonner_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The list of toasts is the caller's state: push a Toast to show one, drop it (from Toast::on_action or its own timer) to hide it. Toaster::build pushes the stack into layer, bottom right, newest last, like <Toaster expand />: sonner's default stack (older toasts peeking behind the newest, expanding on hover) is not drawn, and there is no swipe to dismiss, pause on hover or enter animation. The 4 s timeout is the caller's (a deadline on its toast data, fired from AppSpec::poll). Like sonner, it shows at most three. The toast's font is sonner's 13 px in the app's font (sonner uses the system's)."####, &[(49, 54, 0), (82, 98, 0), (129, 143, 0), (166, 171, 0), (205, 223, 0), (466, 479, 0)]),
         Block::H2(r####"API reference"####),

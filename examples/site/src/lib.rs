@@ -75,6 +75,9 @@ pub struct State {
     pub range: Per<DateRange>,
     pub at: Per<Option<(f32, f32)>>,
     pub list: Per<Vec<String>>,
+    pub sizes: Per<Vec<f32>>,
+    pub sizes2: Per<Vec<f32>>,
+    pub due: Per<f32>,
 }
 
 /// A value for each docs example, read as `state.field[id]`.
@@ -132,6 +135,9 @@ impl State {
             range: Per::new(DateRange::default),
             at: Per::new(|| None),
             list: Per::new(Vec::new),
+            sizes: Per::new(Vec::new),
+            sizes2: Per::new(Vec::new),
+            due: Per::new(|| 0.0),
         }
     }
 }
@@ -264,9 +270,10 @@ fn table(theme: &Theme, head: &[&str], rows: &[&[&str]]) -> El {
 }
 
 /// A live example over its code, in tabs, like shadcn's `ComponentPreview`.
-/// Pages whose popups are modal: the window goes inert while one is open, so it must be drawn over
-/// the whole window (as in shadcn), not inside the small preview box where it can sit off screen.
-const MODAL: &[&str] = &["alert-dialog", "dialog", "sheet", "drawer"];
+/// Pages whose popups belong to the whole window: a modal makes the window inert, so it is drawn
+/// over everything (as in shadcn), not inside the small preview box where it can sit off screen,
+/// and toasts appear at the window's corner.
+const MODAL: &[&str] = &["alert-dialog", "dialog", "sheet", "drawer", "sonner"];
 
 fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, build: fn(&Theme, &mut Vec<El>, &State) -> Option<El>, app_layer: &mut Vec<El>) -> El {
     let c = &theme.colors;
@@ -449,17 +456,26 @@ fn setup(_: &mut State, wake: Waker) {
 }
 
 /// Follows the back and forward buttons: the address changed under us, so show that page.
-fn poll(s: &mut State, _: f64, _: &mut Tx) -> bool {
-    let Some(hash) = web::hash() else { return false };
+fn poll(s: &mut State, clock: f64, _: &mut Tx) -> bool {
+    // A toast closes itself once the deadline its button set (`due`) has passed.
+    let mut changed = false;
+    for i in 0..pages::EXAMPLES {
+        if s.due[i] > 0.0 && clock as f32 >= s.due[i] {
+            s.due[i] = 0.0;
+            s.open[i] = false;
+            changed = true;
+        }
+    }
+    let Some(hash) = web::hash() else { return changed };
     if hash == s.synced {
-        return false;
+        return changed;
     }
     s.synced = hash.clone();
     let route = route_of(&hash);
     web::title(&title_of(route));
     s.menu_open = false;
     s.search_open = false;
-    std::mem::replace(&mut s.route, route) != route
+    std::mem::replace(&mut s.route, route) != route || changed
 }
 
 pub fn spec() -> AppSpec<State> {
