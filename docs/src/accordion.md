@@ -9,11 +9,13 @@ use shadcn_rune::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
-    .open(["item-1"])
+    .open(state.list.clone())
     .item(AccordionItem::new("item-1", "Is it accessible?").child(text("Yes. It adheres to the WAI-ARIA design pattern.")))
-    .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles.")))
+    .item(AccordionItem::new("item-2", "Is it styled?").child(text("Yes. It comes with default styles that match the other components' aesthetic.")))
+    .item(AccordionItem::new("item-3", "Is it animated?").child(text("Yes. It's animated by default, but you can disable it if you prefer.")))
     .on_toggle(|s: &mut State, value: &str, open: bool, _| {
-        if open { s.tab = value.to_string() } else if s.tab == value { s.tab.clear() }
+        // One item at a time, like `type="single" collapsible`.
+        s.list = if open { vec![value.to_string()] } else { Vec::new() };
     })
     .build(theme)
 ```
@@ -29,9 +31,12 @@ use shadcn_rune::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
-    .open(["a", "b"])
+    .open(state.list.clone())
     .item(AccordionItem::new("a", "First").child(text("One")))
     .item(AccordionItem::new("b", "Second").child(text("Two")))
+    .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+        if open { s.list.push(value.to_string()) } else { s.list.retain(|v| v != value) }
+    })
     .build(theme)
 ```
 
