@@ -103,16 +103,14 @@ Alert::new()
 
 mod ex_alert_dialog_0 {
     use super::*;
-    use shadcn_rune::components::{
-        AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant,
-    };
+    use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 AlertDialog::new("delete-account")
     .aria_label("Are you absolutely sure?")
-    .open(true)
-    .on_close(|s: &mut State| s.open = false)
+    .open(state.open[6])
+    .on_close(|s: &mut State| s.open[6] = false)
     .child(
         AlertDialogHeader::new()
             .child(AlertDialogTitle::new("Are you absolutely sure?").build(theme))
@@ -121,28 +119,32 @@ AlertDialog::new("delete-account")
     )
     .child(
         AlertDialogFooter::new()
-            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
-            .child(Button::new("Continue").on_press(|s: &mut State| s.open = false).build(theme))
+            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open[6] = false).build(theme))
+            .child(Button::new("Continue").on_press(|s: &mut State| s.open[6] = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open[6] = true).build(theme)
         })
     }
 }
 
 mod ex_alert_dialog_1 {
     use super::*;
-    use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
+    use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 AlertDialog::new("small")
     .aria_label("Allow accessory to connect?")
-    .open(true)
+    .open(state.open[7]).on_close(|s: &mut State| s.open[7] = false)
     .size(AlertDialogSize::Sm)
     .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
-    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).build(theme))
-    .build(theme, layer)
+    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open[7] = false).build(theme)).build(theme))
+    .build(theme, layer);
+
+Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open[7] = true).build(theme)
         })
     }
 }
@@ -670,7 +672,7 @@ Collapsible::new(true)
             .items_center()
             .justify_between()
             .child(text("@peduarte starred 3 repositories"))
-            .child(Button::new("Toggle").variant(Variant::Ghost).on_press(|s: &mut State| s.open = !s.open).build(theme)),
+            .child(Button::new("Toggle").variant(Variant::Ghost).on_press(|s: &mut State| s.open[43] = !s.open[43]).build(theme)),
     )
     .child(text("@radix-ui/primitives"))
     .content(text("@radix-ui/colors"))
@@ -694,7 +696,7 @@ Combobox::new("framework")
     .empty("No framework found.")
     .open(true)
     .query(&state.query)
-    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[44] = open)
     .on_edit(|s: &mut State| &mut s.query)
     .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
     .on_select(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
@@ -766,7 +768,7 @@ ContextMenu::new("context")
             .separator()
             .item(MenuItem::new("Delete").destructive()),
     )
-    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.open = at.is_some())
+    .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.open[47] = at.is_some())
     .build(theme, layer)
         })
     }
@@ -780,8 +782,8 @@ mod ex_dialog_0 {
 
 Dialog::new("profile")
     .aria_label("Edit profile")
-    .open(true)
-    .on_close(|s: &mut State| s.open = false)
+    .open(state.open[48])
+    .on_close(|s: &mut State| s.open[48] = false)
     .child(
         DialogHeader::new()
             .child(DialogTitle::new("Edit profile").build(theme))
@@ -790,43 +792,49 @@ Dialog::new("profile")
     )
     .child(
         DialogFooter::new()
-            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
-            .child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme))
+            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open[48] = false).build(theme))
+            .child(Button::new("Save changes").on_press(|s: &mut State| s.open[48] = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open[48] = true).build(theme)
         })
     }
 }
 
 mod ex_dialog_1 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Dialog::new("plain")
     .aria_label("Plain dialog")
-    .open(true)
+    .open(state.open[49]).on_close(|s: &mut State| s.open[49] = false)
     .show_close_button(false)
     .child(DialogHeader::new().child(DialogTitle::new("No close button").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open[49] = true).build(theme)
         })
     }
 }
 
 mod ex_dialog_2 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Dialog::new("sticky")
     .aria_label("Pick an option")
-    .open(true)
+    .open(state.open[50]).on_close(|s: &mut State| s.open[50] = false)
     .close_on_outside_press(false)
     .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open[50] = true).build(theme)
         })
     }
 }
@@ -839,9 +847,9 @@ mod ex_drawer_0 {
 
 Drawer::new("goal")
     .aria_label("Move Goal")
-    .open(true)
+    .open(state.open[51])
     .side(DrawerSide::Bottom)
-    .on_close(|s: &mut State| s.open = false)
+    .on_close(|s: &mut State| s.open[51] = false)
     .child(
         DrawerHeader::new()
             .child(DrawerTitle::new("Move Goal").side(DrawerSide::Bottom).build(theme))
@@ -850,27 +858,31 @@ Drawer::new("goal")
     )
     .child(
         DrawerFooter::new()
-            .child(Button::new("Submit").on_press(|s: &mut State| s.open = false).build(theme))
-            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
+            .child(Button::new("Submit").on_press(|s: &mut State| s.open[51] = false).build(theme))
+            .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open[51] = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open[51] = true).build(theme)
         })
     }
 }
 
 mod ex_drawer_1 {
     use super::*;
-    use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle};
+    use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Drawer::new("right")
     .aria_label("Settings")
-    .open(true)
+    .open(state.open[52]).on_close(|s: &mut State| s.open[52] = false)
     .side(DrawerSide::Right)
     .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open[52] = true).build(theme)
         })
     }
 }
@@ -892,7 +904,7 @@ DropdownMenu::new("account")
             .item(MenuItem::new("Profile").shortcut("⇧⌘P"))
             .item(MenuItem::new("Settings").shortcut("⌘,")),
     )
-    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[53] = open)
     .build(theme, layer)
         })
     }
@@ -1056,7 +1068,7 @@ HoverCard::new("nextjs")
     .open(true)
     .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
     .child(text("The React Framework – created and maintained by @vercel."))
-    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[63] = open)
     .build(theme, layer)
         })
     }
@@ -1432,7 +1444,7 @@ Popover::new("dimensions")
             .child(PopoverDescription::new("Set the dimensions for the layer.").build(theme))
             .build(theme),
     )
-    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[90] = open)
     .build(theme, layer)
         })
     }
@@ -1567,7 +1579,7 @@ Select::new("fruit")
     .item("banana", "Banana")
     .separator()
     .disabled_item("grapes", "Grapes")
-    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open[99] = open)
     .build(theme, layer)
         })
     }
@@ -1609,7 +1621,7 @@ Select::new("status")
     .class("w-[220px]")
     .item("", "Select status")
     .item("todo", "Todo")
-    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open[102] = open)
     .build(theme, layer)
         })
     }
@@ -1645,50 +1657,56 @@ row()
 
 mod ex_sheet_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
+    use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Sheet::new("profile")
     .aria_label("Edit profile")
-    .open(true)
+    .open(state.open[105])
     .side(SheetSide::Right)
-    .on_close(|s: &mut State| s.open = false)
+    .on_close(|s: &mut State| s.open[105] = false)
     .child(
         SheetHeader::new()
             .child(SheetTitle::new("Edit profile").build(theme))
             .child(SheetDescription::new("Make changes to your profile here.").build(theme))
             .build(theme),
     )
-    .child(SheetFooter::new().child(Button::new("Save changes").build(theme)).build(theme))
-    .build(theme, layer)
+    .child(SheetFooter::new().child(Button::new("Save changes").on_press(|s: &mut State| s.open[105] = false).build(theme)).build(theme))
+    .build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[105] = true).build(theme)
         })
     }
 }
 
 mod ex_sheet_1 {
     use super::*;
-    use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle};
+    use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Sheet::new("left")
     .aria_label("Navigation")
-    .open(true)
+    .open(state.open[106]).on_close(|s: &mut State| s.open[106] = false)
     .side(SheetSide::Left)
     .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[106] = true).build(theme)
         })
     }
 }
 
 mod ex_sheet_2 {
     use super::*;
-    use shadcn_rune::components::Sheet;
+    use shadcn_rune::components::{Sheet, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)
+Sheet::new("plain").aria_label("Plain sheet").open(state.open[107]).on_close(|s: &mut State| s.open[107] = false).show_close_button(false).build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[107] = true).build(theme)
         })
     }
 }
@@ -1736,7 +1754,7 @@ mod ex_sidebar_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = false, layer)
+Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open[110] = false, layer)
         })
     }
 }
@@ -2093,7 +2111,7 @@ Tooltip::new("add")
     .open(true)
     .trigger(Button::new("Hover").variant(Variant::Outline).build(theme))
     .text("Add to library")
-    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[138] = open)
     .build(theme, layer)
         })
     }
@@ -2148,7 +2166,7 @@ mod ex_getting_started_2 {
 Dialog::new("hello")
     .aria_label("Hello")
     .open(true)
-    .on_close(|s: &mut State| s.open = false)
+    .on_close(|s: &mut State| s.open[141] = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
     .build(theme, layer)
         })
@@ -2178,6 +2196,7 @@ Button::new("Full width").class("w-full rounded-full").build(theme)
     }
 }
 
+pub const EXAMPLES: usize = 144;
 pub static PAGES: &[Page] = &[
     Page { slug: r####"getting-started"####, title: r####"Getting started"####, group: r####"Get started"####, blocks: &[
         Block::P(r####"shadcn-rune is the shadcn/ui component set for Rune, a Rust UI framework that draws with wgpu on desktop and in a browser canvas. The components are plain Rust builders. You keep the state; they draw it."####, &[]),
@@ -2333,13 +2352,11 @@ Alert::new()
         Block::P(r####"Rust port of the shadcn/ui Alert Dialog. Source: alert_dialog.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"An alert dialog is pushed into the app's overlay layer, which is drawn above the page. Whether it is open is your state."####, &[(49, 54, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{
-    AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant,
-};
+        Block::Example(r####"use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("delete-account")
     .aria_label("Are you absolutely sure?")
-    .open(true)
+    .open(state.open)
     .on_close(|s: &mut State| s.open = false)
     .child(
         AlertDialogHeader::new()
@@ -2353,19 +2370,23 @@ AlertDialog::new("delete-account")
             .child(Button::new("Continue").on_press(|s: &mut State| s.open = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)"####, ex_alert_dialog_0::f),
+    .build(theme, layer);
+
+Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_alert_dialog_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Small"####),
         Block::P(r####"The sm size is narrower and stacks the footer buttons in a grid."####, &[(4, 6, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
+        Block::Example(r####"use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("small")
     .aria_label("Allow accessory to connect?")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .size(AlertDialogSize::Sm)
     .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
-    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).build(theme))
-    .build(theme, layer)"####, ex_alert_dialog_1::f),
+    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
+    .build(theme, layer);
+
+Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_alert_dialog_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"A Dialog without the close button whose scrim does not dismiss it: the caller closes it from its Cancel and Action buttons (AlertDialog::on_close runs for Escape). sm: classes are taken as met (desktop widths); group-data-[size=…] styles are applied by hand from AlertDialogSize, so pass the same size to the header, title, description and footer."####, &[(2, 8, 0), (124, 145, 0), (164, 167, 0), (211, 232, 0), (265, 280, 0)]),
         Block::H2(r####"API reference"####),
@@ -2992,7 +3013,7 @@ ContextMenu::new("context")
 
 Dialog::new("profile")
     .aria_label("Edit profile")
-    .open(true)
+    .open(state.open)
     .on_close(|s: &mut State| s.open = false)
     .child(
         DialogHeader::new()
@@ -3006,26 +3027,32 @@ Dialog::new("profile")
             .child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)"####, ex_dialog_0::f),
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_dialog_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Without a close button"####),
-        Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+        Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("plain")
     .aria_label("Plain dialog")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .show_close_button(false)
     .child(DialogHeader::new().child(DialogTitle::new("No close button").build(theme)).build(theme))
-    .build(theme, layer)"####, ex_dialog_1::f),
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_dialog_1::f),
         Block::H3(r####"Only the buttons close it"####),
-        Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+        Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("sticky")
     .aria_label("Pick an option")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .close_on_outside_press(false)
     .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
-    .build(theme, layer)"####, ex_dialog_2::f),
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_dialog_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"open is the caller's state and Dialog::on_close runs for Escape, a press on the scrim and the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted. The TSX's sm: breakpoints are taken as met (desktop widths)."####, &[(0, 4, 0), (31, 47, 0), (261, 264, 0)]),
         Block::H2(r####"API reference"####),
@@ -3053,7 +3080,7 @@ Dialog::new("sticky")
 
 Drawer::new("goal")
     .aria_label("Move Goal")
-    .open(true)
+    .open(state.open)
     .side(DrawerSide::Bottom)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -3068,17 +3095,21 @@ Drawer::new("goal")
             .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)"####, ex_drawer_0::f),
+    .build(theme, layer);
+
+Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_drawer_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Right side"####),
-        Block::Example(r####"use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle};
+        Block::Example(r####"use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
 
 Drawer::new("right")
     .aria_label("Settings")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .side(DrawerSide::Right)
     .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))
-    .build(theme, layer)"####, ex_drawer_1::f),
+    .build(theme, layer);
+
+Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_drawer_1::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The same modal edge panel as super::Sheet, with rounded inner corners, a border on the side facing the page and, from the bottom, a grab handle. Dragging the panel toward its edge past a quarter of its size closes it, otherwise it springs back (vaul's gesture, minus the velocity flick). Gap: no max-h-[80vh] (Rune has no viewport units). md: classes are taken as met."####, &[(29, 41, 0), (73, 79, 0), (296, 308, 0), (339, 342, 0)]),
         Block::H2(r####"API reference"####),
@@ -3884,11 +3915,11 @@ row()
         Block::P(r####"Rust port of the shadcn/ui Sheet. Source: sheet.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer."####, &[(64, 69, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
+        Block::Example(r####"use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
 
 Sheet::new("profile")
     .aria_label("Edit profile")
-    .open(true)
+    .open(state.open)
     .side(SheetSide::Right)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -3897,23 +3928,29 @@ Sheet::new("profile")
             .child(SheetDescription::new("Make changes to your profile here.").build(theme))
             .build(theme),
     )
-    .child(SheetFooter::new().child(Button::new("Save changes").build(theme)).build(theme))
-    .build(theme, layer)"####, ex_sheet_0::f),
+    .child(SheetFooter::new().child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
+    .build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_sheet_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Sides"####),
         Block::P(r####"SheetSide::Top, Right, Bottom and Left."####, &[(0, 14, 0), (16, 21, 0), (23, 29, 0), (34, 38, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle};
+        Block::Example(r####"use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
 
 Sheet::new("left")
     .aria_label("Navigation")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .side(SheetSide::Left)
     .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
-    .build(theme, layer)"####, ex_sheet_1::f),
-        Block::H3(r####"Without a close button"####),
-        Block::Example(r####"use shadcn_rune::components::Sheet;
+    .build(theme, layer);
 
-Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)"####, ex_sheet_2::f),
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_sheet_1::f),
+        Block::H3(r####"Without a close button"####),
+        Block::Example(r####"use shadcn_rune::components::{Sheet, Button, Variant};
+
+Sheet::new("plain").aria_label("Plain sheet").open(state.open).on_close(|s: &mut State| s.open = false).show_close_button(false).build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_sheet_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"A super::Dialog-style modal panel docked to a window edge. open is the caller's state; Sheet::on_close runs for Escape, a press on the scrim and the close button. The edge border (border-l …) is a one-sided Rune border. sm:max-w-sm is taken as met (desktop widths), and the slide uses Rune's move-from-edge transition."####, &[(2, 15, 0), (59, 63, 0), (87, 102, 0), (180, 188, 0), (222, 233, 0)]),
         Block::H2(r####"API reference"####),

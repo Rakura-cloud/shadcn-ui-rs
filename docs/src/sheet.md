@@ -5,11 +5,11 @@ Extends the Dialog component to display content that complements the main conten
 Whether it is open is your state. It is pushed into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle};
+use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
 
 Sheet::new("profile")
     .aria_label("Edit profile")
-    .open(true)
+    .open(state.open)
     .side(SheetSide::Right)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -18,8 +18,10 @@ Sheet::new("profile")
             .child(SheetDescription::new("Make changes to your profile here.").build(theme))
             .build(theme),
     )
-    .child(SheetFooter::new().child(Button::new("Save changes").build(theme)).build(theme))
-    .build(theme, layer)
+    .child(SheetFooter::new().child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
+    .build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Examples
@@ -29,20 +31,24 @@ Sheet::new("profile")
 `SheetSide::Top`, `Right`, `Bottom` and `Left`.
 
 ```rust
-use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle};
+use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
 
 Sheet::new("left")
     .aria_label("Navigation")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .side(SheetSide::Left)
     .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ### Without a close button
 
 ```rust
-use shadcn_rune::components::Sheet;
+use shadcn_rune::components::{Sheet, Button, Variant};
 
-Sheet::new("plain").aria_label("Plain sheet").open(true).show_close_button(false).build(theme, layer)
+Sheet::new("plain").aria_label("Plain sheet").open(state.open).on_close(|s: &mut State| s.open = false).show_close_button(false).build(theme, layer);
+
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```

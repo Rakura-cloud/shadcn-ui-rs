@@ -9,7 +9,7 @@ use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, D
 
 Dialog::new("profile")
     .aria_label("Edit profile")
-    .open(true)
+    .open(state.open)
     .on_close(|s: &mut State| s.open = false)
     .child(
         DialogHeader::new()
@@ -23,7 +23,9 @@ Dialog::new("profile")
             .child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Examples
@@ -31,25 +33,29 @@ Dialog::new("profile")
 ### Without a close button
 
 ```rust
-use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("plain")
     .aria_label("Plain dialog")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .show_close_button(false)
     .child(DialogHeader::new().child(DialogTitle::new("No close button").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ### Only the buttons close it
 
 ```rust
-use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("sticky")
     .aria_label("Pick an option")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .close_on_outside_press(false)
     .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```

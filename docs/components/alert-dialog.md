@@ -13,13 +13,11 @@ _The `alert` gallery scene, light theme._
 An alert dialog is pushed into the app's overlay `layer`, which is drawn above the page. Whether it is open is your state.
 
 ```rust
-use shadcn_rune::components::{
-    AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant,
-};
+use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("delete-account")
     .aria_label("Are you absolutely sure?")
-    .open(true)
+    .open(state.open)
     .on_close(|s: &mut State| s.open = false)
     .child(
         AlertDialogHeader::new()
@@ -33,7 +31,9 @@ AlertDialog::new("delete-account")
             .child(Button::new("Continue").on_press(|s: &mut State| s.open = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Examples
@@ -43,15 +43,17 @@ AlertDialog::new("delete-account")
 The `sm` size is narrower and stacks the footer buttons in a grid.
 
 ```rust
-use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle};
+use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("small")
     .aria_label("Allow accessory to connect?")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .size(AlertDialogSize::Sm)
     .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
-    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).build(theme))
-    .build(theme, layer)
+    .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
+    .build(theme, layer);
+
+Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Differences from React

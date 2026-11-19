@@ -17,7 +17,7 @@ use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, D
 
 Drawer::new("goal")
     .aria_label("Move Goal")
-    .open(true)
+    .open(state.open)
     .side(DrawerSide::Bottom)
     .on_close(|s: &mut State| s.open = false)
     .child(
@@ -32,7 +32,9 @@ Drawer::new("goal")
             .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
             .build(theme),
     )
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Examples
@@ -40,14 +42,16 @@ Drawer::new("goal")
 ### Right side
 
 ```rust
-use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle};
+use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
 
 Drawer::new("right")
     .aria_label("Settings")
-    .open(true)
+    .open(state.open).on_close(|s: &mut State| s.open = false)
     .side(DrawerSide::Right)
     .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Differences from React
