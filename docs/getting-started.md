@@ -59,14 +59,16 @@ Text fields keep their text in a `rune::TextEdit` held in your state. Pass it to
 Dialogs, sheets, menus, popovers, selects and toasts draw above the page. Their `build` takes a `layer`, a `Vec<El>` that you add after the page content:
 
 ```rust
-use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+use shadcn_rune::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
 
 Dialog::new("hello")
     .aria_label("Hello")
-    .open(true)
+    .open(state.open)
     .on_close(|s: &mut State| s.open = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Theming

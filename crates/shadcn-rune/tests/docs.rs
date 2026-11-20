@@ -2076,11 +2076,13 @@ mod sidebar_1 {
 
 mod sidebar_2 {
     use super::*;
-    use shadcn_rune::components::Sidebar;
+    use shadcn_rune::components::{Button, Sidebar, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = false, layer)
+            Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
+            
+            Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
             
         };
     }
@@ -2536,16 +2538,18 @@ mod getting_started_1 {
 
 mod getting_started_2 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+    use shadcn_rune::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
             Dialog::new("hello")
                 .aria_label("Hello")
-                .open(true)
+                .open(state.open)
                 .on_close(|s: &mut State| s.open = false)
                 .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
-                .build(theme, layer)
+                .build(theme, layer);
+            
+            Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
             
         };
     }

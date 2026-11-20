@@ -50,9 +50,11 @@ Sidebar::new().variant(SidebarVariant::Floating).build(theme)
 On narrow screens shadcn shows the sidebar in a sheet. `build_sheet` does the same: it pushes it into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::Sidebar;
+use shadcn_rune::components::{Button, Sidebar, Variant};
 
-Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = false, layer)
+Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
+
+Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
 ## Differences from React

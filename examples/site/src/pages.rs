@@ -1966,11 +1966,13 @@ Sidebar::new().variant(SidebarVariant::Floating).build(theme)
 
 mod ex_sidebar_2 {
     use super::*;
-    use shadcn_rune::components::Sidebar;
+    use shadcn_rune::components::{Button, Sidebar, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open[111] = false, layer)
+Sidebar::new().build_sheet(theme, "sidebar", state.open[111], |s: &mut State| s.open[111] = false, layer);
+
+Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s.open[111] = true).build(theme)
         })
     }
 }
@@ -2396,16 +2398,18 @@ Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on[140] = on).
 
 mod ex_getting_started_2 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+    use shadcn_rune::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 Dialog::new("hello")
     .aria_label("Hello")
-    .open(true)
+    .open(state.open[141])
     .on_close(|s: &mut State| s.open[141] = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
-    .build(theme, layer)
+    .build(theme, layer);
+
+Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open[141] = true).build(theme)
         })
     }
 }
@@ -2474,14 +2478,16 @@ Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build
         Block::P(r####"Text fields keep their text in a rune::TextEdit held in your state. Pass it to value, and tell the field where to find it again with on_edit."####, &[(33, 47, 0), (79, 84, 0), (133, 140, 0)]),
         Block::H2(r####"Popups"####),
         Block::P(r####"Dialogs, sheets, menus, popovers, selects and toasts draw above the page. Their build takes a layer, a Vec<El> that you add after the page content:"####, &[(80, 85, 0), (94, 99, 0), (103, 110, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle};
+        Block::Example(r####"use shadcn_rune::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
 
 Dialog::new("hello")
     .aria_label("Hello")
-    .open(true)
+    .open(state.open)
     .on_close(|s: &mut State| s.open = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
-    .build(theme, layer)"####, ex_getting_started_2::f),
+    .build(theme, layer);
+
+Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_getting_started_2::f),
         Block::H2(r####"Theming"####),
         Block::P(r####"Theme holds the same tokens as shadcn's globals.css (primary, muted_foreground, ring and so on) and the --radius scale. Theme::light() and Theme::dark() are shadcn's own values. Change a token with the builder of the same name."####, &[(0, 5, 0), (40, 51, 0), (53, 60, 0), (62, 78, 0), (80, 84, 0), (104, 112, 0), (120, 134, 0), (139, 152, 0)]),
         Block::Example(r####"use rune::oklch;
@@ -4448,9 +4454,11 @@ Sidebar::new()
 Sidebar::new().variant(SidebarVariant::Floating).build(theme)"####, ex_sidebar_1::f),
         Block::H3(r####"On a phone"####),
         Block::P(r####"On narrow screens shadcn shows the sidebar in a sheet. build_sheet does the same: it pushes it into the overlay layer."####, &[(55, 66, 0), (112, 117, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Sidebar;
+        Block::Example(r####"use shadcn_rune::components::{Button, Sidebar, Variant};
 
-Sidebar::new().build_sheet(theme, "sidebar", true, |s: &mut State| s.open = false, layer)"####, ex_sidebar_2::f),
+Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
+
+Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_sidebar_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"A column laid out beside the page (row().child(sidebar).child(SidebarInset…)): the expanded width is 16rem and collapsible="icon"'s is 3rem (Sidebar::collapsed). Rune has no context, so the collapsed flag is passed to the parts that change with it (SidebarGroup::collapsed, SidebarMenuButton::collapsed, SidebarMenuSub::collapsed), and the open state is the caller's: SidebarTrigger only reports a press. The --sidebar-* colours are SidebarColors. The floating and inset variants are Sidebar::variant with sidebar_inset_card for the page, and the mobile sidebar is Sidebar::build_sheet (a left Sheet 18 rem wide; the caller decides when the window is mobile). Gaps: the offcanvas mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips."####, &[(35, 78, 0), (113, 131, 0), (143, 161, 0), (251, 274, 0), (276, 304, 0), (306, 331, 0), (370, 384, 0), (411, 422, 0), (435, 448, 0), (454, 462, 0), (467, 472, 0), (486, 502, 0), (508, 526, 0), (567, 587, 0), (596, 601, 0), (672, 681, 0)]),
         Block::H2(r####"API reference"####),
