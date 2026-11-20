@@ -219,9 +219,11 @@ impl NavigationMenu {
                 .cursor(Cursor::Pointer)
                 .focusable(true)
                 .hover(theme.colors.accent);
-            if is_open {
-                trigger = trigger.fill(super::button::composite(theme.colors.accent.alpha(0.5), theme.colors.background));
-            }
+            trigger = trigger.fill(if is_open {
+                super::button::composite(theme.colors.accent.alpha(0.5), theme.colors.background)
+            } else {
+                rune::Color::TRANSPARENT
+            });
             // `ml-1 size-3 group-data-[state=open]:rotate-180`, one pt lower.
             let chevron = icon(if is_open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 12.0).a11y_hidden().color(color).ml(4.0).mt(2.0);
             trigger = trigger
