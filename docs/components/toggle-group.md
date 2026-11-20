@@ -17,8 +17,8 @@ use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
 
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
-    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(true).on_toggle(|s: &mut State, v: bool| s.on = v))
-    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline"))
+    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on).on_toggle(|s: &mut State, v: bool| s.on = v))
+    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline").pressed(state.open).on_toggle(|s: &mut State, v: bool| s.open = v))
     .build(theme)
 ```
 
