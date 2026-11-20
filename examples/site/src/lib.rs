@@ -276,8 +276,8 @@ fn table(theme: &Theme, head: &[&str], rows: &[&[&str]]) -> El {
 /// A live example over its code, in tabs, like shadcn's `ComponentPreview`.
 /// Pages whose popups belong to the whole window: a modal makes the window inert, so it is drawn
 /// over everything (as in shadcn), not inside the small preview box where it can sit off screen,
-/// and toasts appear at the window's corner.
-const MODAL: &[&str] = &["alert-dialog", "dialog", "sheet", "drawer", "sonner", "getting-started", "sidebar"];
+/// and toasts appear at the window's corner. A context menu opens at the pointer, in window coordinates.
+const MODAL: &[&str] = &["alert-dialog", "dialog", "sheet", "drawer", "sonner", "getting-started", "sidebar", "context-menu"];
 
 fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, build: fn(&Theme, &mut Vec<El>, &State) -> Option<El>, app_layer: &mut Vec<El>) -> El {
     let c = &theme.colors;
