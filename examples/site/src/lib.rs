@@ -191,25 +191,23 @@ fn heading(theme: &Theme, level: u32, label: &str, size: f32, weight: f32, lh: f
     text(label.to_string()).font(TextStyle::new(size, weight).lh(lh)).color(theme.colors.foreground).wrap().w_full().role("heading").level(level)
 }
 
-/// `link`: a real `<a href>` for the sidebar. The menu sheet's items are plain buttons: a pointer press on an
-/// element with an `href` does not run its handler, and the sheet has no hidden link copy to click.
-fn nav_item(theme: &Theme, label: &str, route: Route, current: Route, link: bool) -> El {
+/// Plain buttons, not `<a href>`: a web link takes the wheel from the canvas, so a sidebar of links would not scroll.
+fn nav_item(theme: &Theme, label: &str, route: Route, current: Route) -> El {
     let variant = if route == current { Variant::Secondary } else { Variant::Ghost };
-    let item = Button::new(label.to_string()).variant(variant).size(Size::Sm).class("w-full justify-start font-normal").on_press(go(route)).build(theme).key(format!("nav-{}", route.id())).focus_selected(route == current);
-    if link { item.href(hash_of(route)) } else { item }
+    Button::new(label.to_string()).variant(variant).size(Size::Sm).class("w-full justify-start font-normal").on_press(go(route)).build(theme).key(format!("nav-{}", route.id())).focus_selected(route == current)
 }
 
 /// The sidebar's list: "Get Started", then every component.
-fn nav(theme: &Theme, current: Route, link: bool) -> El {
+fn nav(theme: &Theme, current: Route) -> El {
     let c = &theme.colors;
     let label = |t: &str| text(t.to_string()).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.muted_foreground).px(8.0).pt(16.0).pb(6.0);
     let mut list = col().role("navigation").label("Documentation").w_full().gap(2.0).padding(12.0).child(label("Get Started"));
-    list = list.child(nav_item(theme, "Introduction", Route::Home, current, link)).child(nav_item(theme, "Components", Route::Components, current, link));
+    list = list.child(nav_item(theme, "Introduction", Route::Home, current)).child(nav_item(theme, "Components", Route::Components, current));
     for (i, p) in PAGES.iter().enumerate() {
         if i == 1 {
             list = list.child(label("Components"));
         }
-        list = list.child(nav_item(theme, p.title, Route::Doc(i), current, link));
+        list = list.child(nav_item(theme, p.title, Route::Doc(i), current));
     }
     list
 }
@@ -434,14 +432,14 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     let main = col().key(format!("main-{}", s.route.id())).role("main").grow(1.0).min_w(0.0).h_full().scroll(SCROLL).child(main);
     let mut body = row().w_full().grow(1.0).min_h(0.0);
     if wide {
-        body = body.child(col().key("sidebar").w(256.0).h_full().scroll(SCROLL).child(nav(&theme, s.route, true)));
+        body = body.child(col().key("sidebar").w(256.0).h_full().scroll(SCROLL).child(nav(&theme, s.route)));
     } else {
         Sheet::new("nav")
             .aria_label("Navigation menu")
             .open(s.menu_open)
             .side(SheetSide::Left)
             .on_close(|s: &mut State| s.menu_open = false)
-            .child(col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).child(nav(&theme, s.route, false)))
+            .child(col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).child(nav(&theme, s.route)))
             .build(&theme, &mut layer);
     }
     body = body.child(main);
