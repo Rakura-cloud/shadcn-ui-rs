@@ -7,7 +7,7 @@ The checked state is yours. `on_toggle` reports the state a press flipped to.
 ```rust
 use shadcn_rune::components::Switch;
 
-Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
 
 ## Examples
