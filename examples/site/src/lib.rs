@@ -291,11 +291,14 @@ fn example(theme: &Theme, s: &State, at: (usize, usize), src: &'static str, buil
         return code_box(theme, src);
     }
     let live = live.unwrap_or_else(el);
-    // A popup's layer fills the box it is in, so the stage is tall enough to hold it.
-    let height = if layer.is_empty() { 260.0 } else { 460.0 };
+    // An anchored popup (a menu, a select) opens below its trigger inside the box, so the box is as
+    // tall for the closed state as for the open one and nothing below it jumps when it opens.
+    let popup = !MODAL.contains(&PAGES[at.0].slug) && src.contains("theme, layer)");
+    let open_layer = !layer.is_empty();
+    let height = if popup || open_layer { 440.0 } else { 260.0 };
     // min_h: a tall example (a calendar) grows the box instead of spilling out of it.
     let mut stage = col().w_full().min_h(height).items_center().padding(24.0);
-    stage = if layer.is_empty() { stage.justify_center() } else { stage.justify_start().pt(48.0) };
+    stage = if popup || open_layer { stage.justify_start().pt(48.0) } else { stage.justify_center() };
     // In a row, so a field that grows (an Input) fills the width, not the stage's height.
     let stage = stage.child(row().w_full().max_w(560.0).justify_center().items_center().child(live)).children(layer);
     let value = if s.code_tabs.contains(&at) { "code" } else { "preview" };
