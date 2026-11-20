@@ -15,7 +15,7 @@ _Shown in the `layout` gallery scene (full page, click to open)._
 ```rust
 use shadcn_rune::components::Tabs;
 
-Tabs::new("account")
+Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
     .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
@@ -32,7 +32,14 @@ Tabs::new("account")
 ```rust
 use shadcn_rune::components::{Tabs, TabsVariant};
 
-Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", "Analytics").content("a", text("Overview")).build(theme)
+Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
+    .variant(TabsVariant::Line)
+    .trigger("a", "Overview")
+    .trigger("b", "Analytics")
+    .content("a", text("Overview"))
+    .content("b", text("Analytics"))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
+    .build(theme)
 ```
 
 ### Vertical
@@ -40,7 +47,14 @@ Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", 
 ```rust
 use shadcn_rune::components::{Tabs, TabsOrientation};
 
-Tabs::new("a").orientation(TabsOrientation::Vertical).trigger("a", "One").trigger("b", "Two").content("a", text("First")).build(theme)
+Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
+    .orientation(TabsOrientation::Vertical)
+    .trigger("a", "One")
+    .trigger("b", "Two")
+    .content("a", text("First"))
+    .content("b", text("Second"))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
+    .build(theme)
 ```
 
 ### Disabled tab
