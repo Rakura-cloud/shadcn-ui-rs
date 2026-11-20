@@ -15,7 +15,7 @@ The value is your state. `min`, `max` and `step` default to 0, 100 and 1.
 ```rust
 use shadcn_rune::components::Slider;
 
-Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
+Slider::new().aria_label("Volume").value(state.num).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
 ```
 
 ## Examples
@@ -33,7 +33,7 @@ Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)
 ```rust
 use shadcn_rune::components::Slider;
 
-Slider::new().value(50.0).disabled(true).build(theme)
+Slider::new().value(state.num).disabled(true).build(theme)
 ```
 
 ## API reference
