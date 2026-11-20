@@ -28,7 +28,7 @@ Run `git log --oneline 5a3fafe..HEAD` for the commits.
 | 4 | Checkbox | Fixed (cause 3). Checked natively and in Firefox. |
 | 5 | Collapsible | Fixed, and rewritten like the React example (header with a chevrons button, bordered items). Checked natively and in Firefox. |
 | 6 | Combobox | Fixed (cause 2). Opens, picks, closes, no freeze. Firefox. |
-| 7 | Context menu | Docs now closed by default with a 300x150 target area. Works natively (secondary click). **Not confirmed in a browser**: a scripted right click in headless Firefox does not open it (the event order there is pointerdown, contextmenu, pointerup). Please try a real right click. |
+| 7 | Context menu | Docs now closed by default with a 300x150 target area. The menu was drawn offset by the preview box, off screen; it now opens at the pointer (native screenshot checked). **Not confirmed in a browser**: a scripted right click in headless Firefox does not open it (the event order there is pointerdown, contextmenu, pointerup). Please try a real right click. |
 | 8 | Dropdown menu | Fixed (cause 2). Opens, closes (Escape, outside), checkbox, radio and submenu items hold state. Firefox. |
 | 9 | Input OTP | Typing works (native and Firefox). |
 | 10 | Menubar | Opens, switches menus, closes. Firefox. |
@@ -40,7 +40,7 @@ Run `git log --oneline 5a3fafe..HEAD` for the commits.
 | 16 | Sonner | Now a "Show Toast" button; the toast rises at the bottom right of the window and closes itself after 4 s. Firefox. |
 | 17 | (missing from the list) | — |
 | 18 | Interactivity overall | Also switched to state: Switch, Label, Toggle, Toggle Group, Slider, Tabs, Pagination. |
-| 19 | Scrolling | The sidebar scrolls the current page's entry into view when a page opens (deep links like `#/tooltip` showed it below the fold). A page opens at the top. Wheel scrolling works in Firefox. |
+| 19 | Scrolling | The sidebar did not scroll with the wheel in a browser: its items were real links, and a link takes the wheel from the canvas. They are plain buttons now (the phone sheet already was). The sidebar scrolls the current page's entry into view when a page opens (deep links like `#/tooltip` showed it below the fold). A page opens at the top. Wheel scrolling works in Firefox. |
 
 Also: Alert Dialog, Dialog, Sheet and Drawer draw over the whole window (their modal makes the window inert, so a preview box could leave the buttons off screen), and anchored popups keep one preview-box height open or closed.
 
