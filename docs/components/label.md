@@ -28,7 +28,7 @@ use shadcn_rune::components::{Checkbox, Label};
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))
 ```
 
