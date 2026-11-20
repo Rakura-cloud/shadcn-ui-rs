@@ -15,7 +15,7 @@ Whether it is pressed is your state.
 ```rust
 use shadcn_rune::{components::Toggle, icons};
 
-Toggle::new("Italic").icon(&icons::BOLD).pressed(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
 
 ## Examples
