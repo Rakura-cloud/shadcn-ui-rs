@@ -1138,14 +1138,30 @@ FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGr
 
 mod ex_hover_card_0 {
     use super::*;
-    use shadcn_rune::components::{Button, HoverCard, Variant};
+    use rune::TextStyle;
+    use shadcn_rune::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
 HoverCard::new("nextjs")
     .open(state.open[63])
     .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
-    .child(text("The React Framework – created and maintained by @vercel."))
+    .child(
+        row()
+            .w_full()
+            .justify_between()
+            .items_start()
+            .gap(16.0)
+            .child(Avatar::new().child(AvatarFallback::new("VC").build(theme)).build(theme))
+            .child(
+                col()
+                    .grow(1.0)
+                    .gap(4.0)
+                    .child(text("@nextjs").font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+                    .child(text("The React Framework – created and maintained by @vercel.").wrap().w_full().font(TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.foreground))
+                    .child(text("Joined December 2021").font(TextStyle::new(12.0, 400.0).lh(16.0)).color(theme.colors.muted_foreground)),
+            ),
+    )
     .on_open_change(|s: &mut State, open: bool| s.open[63] = open)
     .build(theme, layer)
         })
@@ -1393,7 +1409,7 @@ mod ex_label_1 {
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, c: bool| s.on[82] = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").checked(state.on[82]).on_toggle(|s: &mut State, c: bool| s.on[82] = c).build(theme))
     .child(Label::new("Accept terms").on_press(|s: &mut State| s.on[82] = !s.on[82]).build(theme))
         })
     }
@@ -1456,14 +1472,39 @@ Menubar::new("menubar")
 
 mod ex_navigation_menu_0 {
     use super::*;
+    use rune::TextStyle;
     use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
+let entry = |title: &str, description: &str| {
+    NavigationMenuLink::new()
+        .child(text(title.to_string()).font(TextStyle::new(14.0, 500.0).lh(14.0)).color(theme.colors.foreground).single_line())
+        .child(text(description.to_string()).wrap().w_full().font(TextStyle::new(14.0, 400.0).lh(18.9)).color(theme.colors.muted_foreground))
+        .build(theme)
+};
+let components = row()
+    .w(500.0)
+    .gap(8.0)
+    .child(
+        col()
+            .w(246.0)
+            .gap(8.0)
+            .child(entry("Alert Dialog", "A modal dialog that interrupts the user with important content."))
+            .child(entry("Progress", "Displays an indicator showing the completion progress of a task.")),
+    )
+    .child(
+        col()
+            .w(246.0)
+            .gap(8.0)
+            .child(entry("Hover Card", "For sighted users to preview content available behind a link."))
+            .child(entry("Scroll Area", "Visually or semantically separates content.")),
+    );
+let home = row().w(200.0).padding(8.0).child(text("Welcome").font(TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.foreground));
 NavigationMenu::new("nav")
     .value(state.pick[87].as_deref())
-    .item(NavigationMenuItem::trigger("home", "Home", text("Getting started")))
-    .item(NavigationMenuItem::trigger("components", "Components", text("Alert Dialog, Hover Card, ...")))
+    .item(NavigationMenuItem::trigger("home", "Home", home))
+    .item(NavigationMenuItem::trigger("components", "Components", components))
     .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
     .on_change(|s: &mut State, value: Option<&str>| s.pick[87] = value.map(str::to_string))
     .build(theme, layer)
@@ -1494,11 +1535,11 @@ let item = |content| PaginationItem::new().child(content).build(theme);
 Pagination::new()
     .child(
         PaginationContent::new()
-            .child(item(pagination_previous().on_press(|s: &mut State| s.index[89] -= 1).build(theme)))
-            .child(item(pagination_link("1", false).on_press(|s: &mut State| s.index[89] = 1).build(theme)))
-            .child(item(pagination_link("2", true).on_press(|s: &mut State| s.index[89] = 2).build(theme)))
+            .child(item(pagination_previous().on_press(|s: &mut State| s.index[89] = 1).build(theme)))
+            .child(item(pagination_link("1", state.index[89] <= 1).on_press(|s: &mut State| s.index[89] = 1).build(theme)))
+            .child(item(pagination_link("2", state.index[89] == 2).on_press(|s: &mut State| s.index[89] = 2).build(theme)))
             .child(item(pagination_ellipsis(theme)))
-            .child(item(pagination_next(theme).on_press(|s: &mut State| s.index[89] += 1).build(theme)))
+            .child(item(pagination_next(theme).on_press(|s: &mut State| s.index[89] = 2).build(theme)))
             .build(theme),
     )
     .build(theme)
@@ -1960,7 +2001,7 @@ mod ex_slider_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[113] = v).build(theme)
+Slider::new().aria_label("Volume").value(state.num[113]).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[113] = v).build(theme)
         })
     }
 }
@@ -1982,7 +2023,7 @@ mod ex_slider_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Slider::new().value(50.0).disabled(true).build(theme)
+Slider::new().value(state.num[115]).disabled(true).build(theme)
         })
     }
 }
@@ -2065,7 +2106,7 @@ mod ex_switch_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on[120] = on).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(state.on[120]).on_toggle(|s: &mut State, on: bool| s.on[120] = on).build(theme)
         })
     }
 }
@@ -2127,7 +2168,7 @@ mod ex_tabs_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Tabs::new("account")
+Tabs::new(if state.tab[125].is_empty() { "account" } else { state.tab[125].as_str() })
     .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
@@ -2145,7 +2186,14 @@ mod ex_tabs_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", "Analytics").content("a", text("Overview")).build(theme)
+Tabs::new(if state.tab[126].is_empty() { "a" } else { state.tab[126].as_str() })
+    .variant(TabsVariant::Line)
+    .trigger("a", "Overview")
+    .trigger("b", "Analytics")
+    .content("a", text("Overview"))
+    .content("b", text("Analytics"))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab[126] = value.to_string())
+    .build(theme)
         })
     }
 }
@@ -2156,7 +2204,14 @@ mod ex_tabs_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Tabs::new("a").orientation(TabsOrientation::Vertical).trigger("a", "One").trigger("b", "Two").content("a", text("First")).build(theme)
+Tabs::new(if state.tab[127].is_empty() { "a" } else { state.tab[127].as_str() })
+    .orientation(TabsOrientation::Vertical)
+    .trigger("a", "One")
+    .trigger("b", "Two")
+    .content("a", text("First"))
+    .content("b", text("Second"))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab[127] = value.to_string())
+    .build(theme)
         })
     }
 }
@@ -2208,7 +2263,7 @@ mod ex_toggle_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Toggle::new("Italic").icon(&icons::BOLD).pressed(true).on_toggle(|s: &mut State, on: bool| s.on[131] = on).build(theme)
+Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on[131]).on_toggle(|s: &mut State, on: bool| s.on[131] = on).build(theme)
         })
     }
 }
@@ -2265,8 +2320,8 @@ mod ex_toggle_group_0 {
 
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
-    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(true).on_toggle(|s: &mut State, v: bool| s.on[136] = v))
-    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline"))
+    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on[136]).on_toggle(|s: &mut State, v: bool| s.on[136] = v))
+    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline").pressed(state.open[136]).on_toggle(|s: &mut State, v: bool| s.open[136] = v))
     .build(theme)
         })
     }
@@ -3572,12 +3627,28 @@ FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGr
         Block::P(r####"Rust port of the shadcn/ui Hover Card. Source: hover_card.rs."####, &[(47, 60, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Hover state is yours: set open in on_open_change. Put the card's content in child."####, &[(26, 30, 0), (34, 48, 0), (76, 81, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, HoverCard, Variant};
+        Block::Example(r####"use rune::TextStyle;
+use shadcn_rune::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
 
 HoverCard::new("nextjs")
     .open(state.open)
     .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
-    .child(text("The React Framework – created and maintained by @vercel."))
+    .child(
+        row()
+            .w_full()
+            .justify_between()
+            .items_start()
+            .gap(16.0)
+            .child(Avatar::new().child(AvatarFallback::new("VC").build(theme)).build(theme))
+            .child(
+                col()
+                    .grow(1.0)
+                    .gap(4.0)
+                    .child(text("@nextjs").font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+                    .child(text("The React Framework – created and maintained by @vercel.").wrap().w_full().font(TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.foreground))
+                    .child(text("Joined December 2021").font(TextStyle::new(12.0, 400.0).lh(16.0)).color(theme.colors.muted_foreground)),
+            ),
+    )
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_hover_card_0::f),
         Block::H2(r####"Differences from React"####),
@@ -3806,7 +3877,7 @@ Label::new("Your email address").build(theme)"####, ex_label_0::f),
 row()
     .gap(8.0)
     .items_center()
-    .child(Checkbox::new().aria_label("Accept terms").checked(true).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+    .child(Checkbox::new().aria_label("Accept terms").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))"####, ex_label_1::f),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_rune::components::Label;
@@ -3889,12 +3960,37 @@ Menubar::new("menubar")
         Block::P(r####"Rust port of the shadcn/ui Navigation Menu. Source: navigation_menu.rs."####, &[(52, 70, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Each item is either a trigger (a label that opens a panel of content) or a plain link. The open item's value is your state."####, &[(22, 29, 0), (81, 85, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
+        Block::Example(r####"use rune::TextStyle;
+use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
 
+let entry = |title: &str, description: &str| {
+    NavigationMenuLink::new()
+        .child(text(title.to_string()).font(TextStyle::new(14.0, 500.0).lh(14.0)).color(theme.colors.foreground).single_line())
+        .child(text(description.to_string()).wrap().w_full().font(TextStyle::new(14.0, 400.0).lh(18.9)).color(theme.colors.muted_foreground))
+        .build(theme)
+};
+let components = row()
+    .w(500.0)
+    .gap(8.0)
+    .child(
+        col()
+            .w(246.0)
+            .gap(8.0)
+            .child(entry("Alert Dialog", "A modal dialog that interrupts the user with important content."))
+            .child(entry("Progress", "Displays an indicator showing the completion progress of a task.")),
+    )
+    .child(
+        col()
+            .w(246.0)
+            .gap(8.0)
+            .child(entry("Hover Card", "For sighted users to preview content available behind a link."))
+            .child(entry("Scroll Area", "Visually or semantically separates content.")),
+    );
+let home = row().w(200.0).padding(8.0).child(text("Welcome").font(TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.foreground));
 NavigationMenu::new("nav")
     .value(state.pick.as_deref())
-    .item(NavigationMenuItem::trigger("home", "Home", text("Getting started")))
-    .item(NavigationMenuItem::trigger("components", "Components", text("Alert Dialog, Hover Card, ...")))
+    .item(NavigationMenuItem::trigger("home", "Home", home))
+    .item(NavigationMenuItem::trigger("components", "Components", components))
     .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
     .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
     .build(theme, layer)"####, ex_navigation_menu_0::f),
@@ -3927,11 +4023,11 @@ let item = |content| PaginationItem::new().child(content).build(theme);
 Pagination::new()
     .child(
         PaginationContent::new()
-            .child(item(pagination_previous().on_press(|s: &mut State| s.index -= 1).build(theme)))
-            .child(item(pagination_link("1", false).on_press(|s: &mut State| s.index = 1).build(theme)))
-            .child(item(pagination_link("2", true).on_press(|s: &mut State| s.index = 2).build(theme)))
+            .child(item(pagination_previous().on_press(|s: &mut State| s.index = 1).build(theme)))
+            .child(item(pagination_link("1", state.index <= 1).on_press(|s: &mut State| s.index = 1).build(theme)))
+            .child(item(pagination_link("2", state.index == 2).on_press(|s: &mut State| s.index = 2).build(theme)))
             .child(item(pagination_ellipsis(theme)))
-            .child(item(pagination_next(theme).on_press(|s: &mut State| s.index += 1).build(theme)))
+            .child(item(pagination_next(theme).on_press(|s: &mut State| s.index = 2).build(theme)))
             .build(theme),
     )
     .build(theme)"####, ex_pagination_0::f),
@@ -4412,7 +4508,7 @@ row()
         Block::P(r####"The value is your state. min, max and step default to 0, 100 and 1."####, &[(25, 28, 0), (30, 33, 0), (38, 42, 0)]),
         Block::Example(r####"use shadcn_rune::components::Slider;
 
-Slider::new().aria_label("Volume").value(50.0).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)"####, ex_slider_0::f),
+Slider::new().aria_label("Volume").value(state.num).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)"####, ex_slider_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Range and step"####),
         Block::Example(r####"use shadcn_rune::components::Slider;
@@ -4421,7 +4517,7 @@ Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)"####, ex_slid
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_rune::components::Slider;
 
-Slider::new().value(50.0).disabled(true).build(theme)"####, ex_slider_2::f),
+Slider::new().value(state.num).disabled(true).build(theme)"####, ex_slider_2::f),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Slider"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(value: f32) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"min(min: f32) -> Self"####,r####"Sets min."####],&[r####"max(max: f32) -> Self"####,r####"Sets max."####],&[r####"step(step: f32) -> Self"####,r####"Sets step."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, f32) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -4505,7 +4601,7 @@ Spinner::new().class("size-8 text-primary").build(theme)"####, ex_spinner_1::f),
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
         Block::Example(r####"use shadcn_rune::components::Switch;
 
-Switch::new().aria_label("Airplane Mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_switch_0::f),
+Switch::new().aria_label("Airplane Mode").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_switch_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Small"####),
         Block::Example(r####"use shadcn_rune::components::{Switch, SwitchSize};
@@ -4571,7 +4667,7 @@ Table::new()
         Block::P(r####"Tabs::new(value) takes the active tab. Report changes in on_change."####, &[(0, 16, 0), (57, 66, 0)]),
         Block::Example(r####"use shadcn_rune::components::Tabs;
 
-Tabs::new("account")
+Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
     .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
@@ -4583,11 +4679,25 @@ Tabs::new("account")
         Block::H3(r####"Line variant"####),
         Block::Example(r####"use shadcn_rune::components::{Tabs, TabsVariant};
 
-Tabs::new("a").variant(TabsVariant::Line).trigger("a", "Overview").trigger("b", "Analytics").content("a", text("Overview")).build(theme)"####, ex_tabs_1::f),
+Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
+    .variant(TabsVariant::Line)
+    .trigger("a", "Overview")
+    .trigger("b", "Analytics")
+    .content("a", text("Overview"))
+    .content("b", text("Analytics"))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
+    .build(theme)"####, ex_tabs_1::f),
         Block::H3(r####"Vertical"####),
         Block::Example(r####"use shadcn_rune::components::{Tabs, TabsOrientation};
 
-Tabs::new("a").orientation(TabsOrientation::Vertical).trigger("a", "One").trigger("b", "Two").content("a", text("First")).build(theme)"####, ex_tabs_2::f),
+Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
+    .orientation(TabsOrientation::Vertical)
+    .trigger("a", "One")
+    .trigger("b", "Two")
+    .content("a", text("First"))
+    .content("b", text("Second"))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
+    .build(theme)"####, ex_tabs_2::f),
         Block::H3(r####"Disabled tab"####),
         Block::Example(r####"use shadcn_rune::components::Tabs;
 
@@ -4637,7 +4747,7 @@ col()
         Block::P(r####"Whether it is pressed is your state."####, &[]),
         Block::Example(r####"use shadcn_rune::{components::Toggle, icons};
 
-Toggle::new("Italic").icon(&icons::BOLD).pressed(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_toggle_0::f),
+Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_toggle_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Outline"####),
         Block::Example(r####"use shadcn_rune::components::{Toggle, ToggleVariant};
@@ -4676,8 +4786,8 @@ Toggle::new("Disabled").disabled(true).build(theme)"####, ex_toggle_4::f),
 
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
-    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(true).on_toggle(|s: &mut State, v: bool| s.on = v))
-    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline"))
+    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on).on_toggle(|s: &mut State, v: bool| s.on = v))
+    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline").pressed(state.open).on_toggle(|s: &mut State, v: bool| s.open = v))
     .build(theme)"####, ex_toggle_group_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Spacing"####),

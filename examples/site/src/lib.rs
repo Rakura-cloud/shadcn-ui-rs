@@ -131,7 +131,7 @@ impl State {
             email: Per::new(|| TextEdit::new("")),
             message: Per::new(|| TextEdit::new("")),
             search: Per::new(|| TextEdit::new("")),
-            num: Per::new(|| 0.0),
+            num: Per::new(|| 50.0),
             pick: Per::new(|| None),
             month: Per::new(|| Date::new(2026, 11, 1)),
             day: Per::new(|| None),
