@@ -819,6 +819,7 @@ mod command_0 {
                 .class("rounded-lg border shadow-md md:min-w-[450px]")
                 .placeholder("Type a command or search...")
                 .query(&state.query)
+                .active(state.pick.as_deref())
                 .group(
                     CommandGroup::new()
                         .heading("Suggestions")
@@ -835,6 +836,7 @@ mod command_0 {
                 )
                 .on_edit(|s: &mut State| &mut s.query)
                 .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+                .on_search(|s: &mut State| s.pick = None)
                 .build(theme)
             
         };

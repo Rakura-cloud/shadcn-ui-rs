@@ -775,6 +775,7 @@ Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
     .placeholder("Type a command or search...")
     .query(&state.query[45])
+    .active(state.pick[45].as_deref())
     .group(
         CommandGroup::new()
             .heading("Suggestions")
@@ -791,6 +792,7 @@ Command::new("command")
     )
     .on_edit(|s: &mut State| &mut s.query[45])
     .on_active(|s: &mut State, value: &str| s.pick[45] = Some(value.to_string()))
+    .on_search(|s: &mut State| s.pick[45] = None)
     .build(theme)
         })
     }
@@ -3245,6 +3247,7 @@ Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
     .placeholder("Type a command or search...")
     .query(&state.query)
+    .active(state.pick.as_deref())
     .group(
         CommandGroup::new()
             .heading("Suggestions")
@@ -3261,6 +3264,7 @@ Command::new("command")
     )
     .on_edit(|s: &mut State| &mut s.query)
     .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+    .on_search(|s: &mut State| s.pick = None)
     .build(theme)"####, ex_command_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Keywords"####),
@@ -3273,7 +3277,7 @@ Command::new("keywords")
     .on_edit(|s: &mut State| &mut s.search)
     .build(theme)"####, ex_command_1::f),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"The query (a TextEdit) and the active item are the caller's state, as with the other popups: Command::on_edit reaches the query, Command::on_active reports the item the pointer or the arrow keys moved to, and each CommandItem::on_select runs on a press or Enter. Focus stays in the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and results are sorted by that rank. Gaps: cmdk's exact scoring, CommandDialog (put a Command in a super::Dialog with overflow-hidden p-0), and scrolling to the active item."####, &[(13, 21, 0), (93, 109, 0), (129, 147, 0), (214, 236, 0), (525, 538, 0), (546, 553, 0), (559, 572, 0), (578, 597, 0)]),
+        Block::P(r####"The query (a TextEdit) and the active item are the caller's state, as with the other popups: Command::on_edit reaches the query, Command::on_active reports the item the pointer or the arrow keys moved to, and each CommandItem::on_select runs on a press or Enter. Focus stays in the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and results are sorted by that rank. Gaps: cmdk's exact scoring, CommandDialog (put a Command in a super::Dialog with overflow-hidden p-0). The arrows scroll the active item into view."####, &[(13, 21, 0), (93, 109, 0), (129, 147, 0), (214, 236, 0), (525, 538, 0), (546, 553, 0), (559, 572, 0), (578, 597, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Command"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Command"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"input_class(class: impl AsRef<str>) -> Self"####,r####"Sets input_class."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"query(query: &TextEdit) -> Self"####,r####"The current search query."####],&[r####"active(active: Option<&str>) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"empty(empty: impl Into<String>) -> Self"####,r####"Sets empty."####],&[r####"group(group: CommandGroup) -> Self"####,r####"Sets group."####],&[r####"separator() -> Self"####,r####"Adds a separator."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_search<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Called when the search text changes."####],&[r####"on_active<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Self"####,r####"Called when the active item changes (hover or arrow keys)."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),

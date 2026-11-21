@@ -6,7 +6,7 @@
 //! the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the
 //! ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and
 //! results are sorted by that rank. Gaps: cmdk's exact scoring, `CommandDialog` (put a [`Command`]
-//! in a [`super::Dialog`] with `overflow-hidden p-0`), and scrolling to the active item.
+//! in a [`super::Dialog`] with `overflow-hidden p-0`). The arrows scroll the active item into view.
 
 use std::rc::Rc;
 
@@ -127,10 +127,10 @@ impl CommandItem {
 }
 
 /// The input's keys: Up / Down / Home / End move the active item (through `report`), Enter runs it.
-fn keys<S: 'static>(report: Option<Rc<dyn Fn(&mut S, &str)>>) -> KeyWire {
+fn keys<S: 'static>(report: Option<Rc<dyn Fn(&mut S, &str)>>, scope: String) -> KeyWire {
     Rc::new(move |el, items, active| {
-        let report = report.clone();
-        el.on_input_key(move |s: &mut S, key, _| {
+        let (report, scope) = (report.clone(), scope.clone());
+        el.on_input_key(move |s: &mut S, key, tx| {
             if items.is_empty() {
                 return false;
             }
@@ -151,6 +151,8 @@ fn keys<S: 'static>(report: Option<Rc<dyn Fn(&mut S, &str)>>) -> KeyWire {
             if let Some(report) = &report {
                 report(s, &items[to].0);
             }
+            // `scroll-py-1`: cmdk scrolls the active item into view.
+            tx.scroll_into_view_in(format!("{scope}-list"), format!("{scope}-item-{}", items[to].0));
             true
         })
     })
@@ -295,7 +297,7 @@ impl Command {
         self.input = Some(Box::new(move |el| el.on_edit(f)));
         // Enter works without `on_active`; only the arrows need it.
         if self.key_wire.is_none() {
-            self.key_wire = Some(keys::<S>(None));
+            self.key_wire = Some(keys::<S>(None, self.key.clone()));
         }
         self
     }
@@ -319,7 +321,7 @@ impl Command {
                 }
             })
         }));
-        self.key_wire = Some(keys::<S>(Some(f)));
+        self.key_wire = Some(keys::<S>(Some(f), self.key.clone()));
         self
     }
 
