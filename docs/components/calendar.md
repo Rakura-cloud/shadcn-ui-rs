@@ -55,6 +55,22 @@ Calendar::new(state.month)
     .build(theme)
 ```
 
+### Multiple months
+
+`numberOfMonths`: months side by side; the arrows move all of them.
+
+```rust
+use shadcn_rune::components::{Calendar, Date};
+
+Calendar::new(state.month)
+    .months(2)
+    .selected(state.day)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
+    .build(theme)
+```
+
 ### Dropdowns
 
 `captionLayout="dropdown"`: month and year selects in the caption. Their lists go into the layer, so build with `build_in`.
@@ -97,6 +113,7 @@ months).
 |---|---|
 | `new(month: Date) -> Calendar` | Creates it with the given arguments. |
 | `caption_dropdowns<S: 'static>(years: RangeInclusive<i32>, open: Option<CaptionMenu>, on_open: impl Fn(&mut S, Option<CaptionMenu>) + 'static, on_month: impl Fn(&mut S, Date) + 'static) -> Self` | Sets `caption_dropdowns`. |
+| `months(months: u32) -> Self` | Sets `months`. |
 | `disabled(off: impl Fn(Date) -> bool + 'static) -> Self` | Disables it: 50% opacity and no pointer events. |
 | `today(today: Date) -> Self` | Sets `today`. |
 | `selected(selected: Option<Date>) -> Self` | Which entry is selected. |

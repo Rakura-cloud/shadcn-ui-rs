@@ -155,12 +155,13 @@ pub struct Calendar {
     off: Option<Rc<dyn Fn(Date) -> bool>>,
     dropdowns: Option<Dropdowns>,
     open_menu: Option<CaptionMenu>,
+    months: u32,
 }
 
 impl Calendar {
     /// Shows the month containing `month`.
     pub fn new(month: Date) -> Calendar {
-        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None, dropdowns: None, open_menu: None }
+        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None, dropdowns: None, open_menu: None, months: 1 }
     }
 
     /// `captionLayout="dropdown"` over `years`: `open` is the list that is showing (the caller's state), `on_open` asks to
@@ -201,6 +202,13 @@ impl Calendar {
                 .child(select(CaptionMenu::Month, "calendar-month", month.month.to_string(), months, layer))
                 .child(select(CaptionMenu::Year, "calendar-year", month.year.to_string(), all_years, layer))
         }));
+        self
+    }
+
+    /// `numberOfMonths`: this many months side by side from the shown one (outside days are hidden, and the
+    /// caption dropdowns only show on a single month). The arrows move all of them by one month.
+    pub fn months(mut self, months: u32) -> Self {
+        self.months = months.max(1);
         self
     }
 
@@ -283,12 +291,6 @@ impl Calendar {
         let root_style = Style::parse(&merge_classes([ROOT_CLASSES, &self.class]), theme);
         let root = root_style.apply(col(), theme).key("calendar").role("group");
 
-        // `month_caption`: `h-8 px-8` around the centred label; `nav`: the two buttons at its ends.
-        let label = format!("{} {}", MONTHS[self.month.month as usize - 1], self.month.year);
-        let caption = match &self.dropdowns {
-            Some(dropdowns) => dropdowns(theme, layer, self.month, self.open_menu),
-            None => row().w_full().h(CELL).items_center().justify_center().child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line()),
-        };
         let step = |delta: i32, glyph, name: &str| {
             let button = Button::icon_only(glyph).variant(Variant::Ghost).size(Size::Icon).class("size-8 p-0").aria_label(name).build(theme);
             match &self.nav {
@@ -304,36 +306,52 @@ impl Calendar {
             .child(step(-1, &icons::CHEVRON_LEFT, "Go to the Previous Month"))
             .child(step(1, &icons::CHEVRON_RIGHT, "Go to the Next Month"));
 
+        // `months`: `flex flex-col gap-4 md:flex-row`.
+        let many = self.months > 1;
+        let mut months = row().gap(16.0);
+        for i in 0..self.months as i32 {
+            months = months.child(self.month_panel(theme, layer, self.month.add_months(i), many));
+        }
+        // The nav comes first in the tree so Tab reaches it before the days, as in react-day-picker.
+        root.child(col().w_full().gap(16.0).child(nav).child(months))
+    }
+
+    /// One month: its caption, the weekday row and the weeks.
+    fn month_panel(&self, theme: &Theme, layer: &mut Vec<El>, month: Date, many: bool) -> El {
+        // `month_caption`: `h-8 px-8` around the centred label.
+        let label = format!("{} {}", MONTHS[month.month as usize - 1], month.year);
+        let caption = match (&self.dropdowns, many) {
+            (Some(dropdowns), false) => dropdowns(theme, layer, month, self.open_menu),
+            _ => row().w_full().h(CELL).items_center().justify_center().child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line()),
+        };
+
         // `weekday`: `flex-1 text-[0.8rem] font-normal text-muted-foreground` at a 1.5 line height.
         let mut weekdays = row().w_full();
         for name in WEEKDAYS {
             weekdays = weekdays.child(row().w(CELL).justify_center().child(text(name).font(TextStyle::new(12.8, 400.0).lh(19.2)).color(theme.colors.muted_foreground).single_line().a11y_hidden()));
         }
 
-        let lead = self.month.weekday();
-        let weeks = week_count(self.month);
-        let start = self.month.plus_days(-i64::from(lead));
+        let lead = month.weekday();
+        let weeks = week_count(month);
+        let start = month.plus_days(-i64::from(lead));
         let mut grid = col().role("grid").focus_group();
         for w in 0..weeks {
             let mut week = row().mt(8.0);
             for d in 0..7 {
                 let day = start.plus_days(i64::from(w * 7 + d));
-                week = week.child(if day.month == self.month.month || self.show_outside_days {
-                    self.cell(theme, day, d)
+                week = week.child(if day.month == month.month || (self.show_outside_days && !many) {
+                    self.cell(theme, day, d, month)
                 } else {
                     el().w(CELL).h(CELL)
                 });
             }
             grid = grid.child(week);
         }
-
-        root.child(
-            // The nav comes first in the tree so Tab reaches it before the days, as in react-day-picker.
-        col().w_full().gap(16.0).child(nav).child(caption).child(col().child(weekdays).child(grid)))
+        col().gap(16.0).child(caption).child(col().child(weekdays).child(grid))
     }
 
-    fn cell(&self, theme: &Theme, day: Date, column: u32) -> El {
-        let outside = day.month != self.month.month;
+    fn cell(&self, theme: &Theme, day: Date, column: u32, month: Date) -> El {
+        let outside = day.month != month.month;
         let today = self.today == Some(day);
         let (single, start, end, middle) = match &self.selection {
             Selection::Single(selected) => (*selected == Some(day), false, false, false),

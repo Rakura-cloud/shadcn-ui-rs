@@ -47,6 +47,22 @@ Calendar::new(state.month)
     .build(theme)
 ```
 
+### Multiple months
+
+`numberOfMonths`: months side by side; the arrows move all of them.
+
+```rust
+use shadcn_rune::components::{Calendar, Date};
+
+Calendar::new(state.month)
+    .months(2)
+    .selected(state.day)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
+    .build(theme)
+```
+
 ### Dropdowns
 
 `captionLayout="dropdown"`: month and year selects in the caption. Their lists go into the layer, so build with `build_in`.

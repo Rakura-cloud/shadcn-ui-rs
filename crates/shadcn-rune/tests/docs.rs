@@ -523,6 +523,24 @@ mod calendar_2 {
 
 mod calendar_3 {
     use super::*;
+    use shadcn_rune::components::{Calendar, Date};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Calendar::new(state.month)
+                .months(2)
+                .selected(state.day)
+                .class("rounded-md border shadow-sm")
+                .on_select(|s: &mut State, day: Date| s.day = Some(day))
+                .on_month_change(|s: &mut State, month: Date| s.month = month)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod calendar_4 {
+    use super::*;
     use shadcn_rune::components::{Calendar, CaptionMenu, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
@@ -2642,6 +2660,7 @@ fn docs_snippets_build() {
     calendar_1::f(&theme, &mut layer, &state);
     calendar_2::f(&theme, &mut layer, &state);
     calendar_3::f(&theme, &mut layer, &state);
+    calendar_4::f(&theme, &mut layer, &state);
     card_0::f(&theme, &mut layer, &state);
     card_1::f(&theme, &mut layer, &state);
     carousel_0::f(&theme, &mut layer, &state);
