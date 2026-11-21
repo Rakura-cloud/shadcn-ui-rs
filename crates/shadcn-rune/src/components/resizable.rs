@@ -124,7 +124,8 @@ impl ResizablePanelGroup {
 
     pub fn build(self, theme: &Theme) -> El {
         let style = Style::parse(&merge_classes([GROUP_CLASSES, &self.class]), theme);
-        let mut group = style.apply(if self.vertical { col() } else { row() }, theme).role("group");
+        // react-resizable-panels sets the sizes as the handle moves, with no transition.
+        let mut group = style.apply(if self.vertical { col() } else { row() }, theme).role("group").motion(rune::Spring::NONE);
         let defaults: Vec<f32> = self.items.iter().filter_map(|i| if let Item::Panel { default, .. } = i { Some(*default) } else { None }).collect();
         let sizes = self.sizes.filter(|s| s.len() == defaults.len()).unwrap_or(defaults);
         let (mut panel, mut handle) = (0, 0);
