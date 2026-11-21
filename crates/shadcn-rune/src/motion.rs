@@ -6,7 +6,7 @@
 //! `ease` passes them at 0.10, 0.29 and 0.62 D: so the CSS duration is the spring's duration.
 //! `scripts/motion-probe.py` measures what a component really does.
 
-use rune::{El, Side, Spring, SpringPair, Transition, Vec2, col};
+use rune::{Anim, Curve, Easing, El, Side, Spring, SpringPair, Transition, Vec2, col};
 
 /// A CSS duration, in seconds, as the spring that moves like `ease` over it.
 pub const fn css(seconds: f32) -> Spring {
@@ -57,4 +57,23 @@ pub const ACCORDION: Spring = css(0.24);
 pub fn collapse(content: El, open: bool) -> El {
     let region = col().w_full().clip_rounded(0.0).child(content);
     if open { region } else { region.max_h(0.0).inert() }
+}
+
+/// Tailwind's `transition`, `transition-all`, `transition-colors`, `transition-transform` and the
+/// like: 150 ms on `cubic-bezier(0.4, 0, 0.2, 1)`, which passes 50 and 90 % at 0.35 and 0.63 of it,
+/// as a 0.17 s spring does. A control's `motion` makes its colour, size and position changes run on it.
+pub const TRANSITION: Spring = css(0.17);
+
+/// Tailwind's `transition-*` as the CSS curve itself: 150 ms on `cubic-bezier(0.4, 0, 0.2, 1)`.
+/// Rune's hover and fill tracks take a timed curve, so these are exact, not the spring's look.
+pub const TRANSITION_CURVE: Curve = Curve::Tween { duration: 0.15, easing: Easing::cubic(0.4, 0.0, 0.2, 1.0) };
+
+/// `hover:` colours on `transition-*`: the hover overlay fades in and out over 150 ms.
+pub fn hover_transition(el: El) -> El {
+    el.hover_motion(TRANSITION_CURVE, TRANSITION_CURVE)
+}
+
+/// `hover:` colours on a control with no `transition-*` class: the overlay lands and leaves in the frame.
+pub fn hover_instant(el: El) -> El {
+    el.hover_motion(Anim::INSTANT, Anim::INSTANT)
 }

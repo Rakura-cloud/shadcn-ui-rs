@@ -318,7 +318,7 @@ fn build_trigger(style: &Style, selected: &Option<String>, placeholder: &str, di
     }
     if let Some(hover) = style.hover_background_over(theme.colors.background) {
         if !disabled {
-            el = el.hover(hover);
+            el = crate::motion::hover_transition(el.hover(hover));
         }
     }
     // `data-[placeholder]:text-muted-foreground`.

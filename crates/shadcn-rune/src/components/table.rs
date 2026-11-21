@@ -111,7 +111,7 @@ impl TableRow {
         }
         // The hover tint is the CSS `bg-muted/50` over the page.
         if let Some(hover) = style.hover_background_over(theme.colors.background) {
-            outer = outer.hover(hover);
+            outer = crate::motion::hover_transition(outer.hover(hover));
         }
         outer = outer.child(cells);
         if rule {

@@ -313,6 +313,8 @@ impl Calendar {
             None if !middle => button = button.hover(if theme.dark { super::button::composite(c.accent.alpha(0.5), c.background) } else { c.accent }),
             None => {}
         }
+        // The day is a ghost `Button`: `transition-all`.
+        button = crate::motion::hover_transition(button.motion(crate::motion::TRANSITION));
         button = button.child(text(day.day.to_string()).font(TextStyle::new(14.0, 400.0).lh(14.0)).color(color).single_line().a11y_hidden());
         if let Some(press) = &self.press {
             button = press(button, day);

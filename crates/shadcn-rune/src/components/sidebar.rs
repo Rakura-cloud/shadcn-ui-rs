@@ -311,7 +311,7 @@ impl SidebarMenuButton {
         if self.active {
             button = button.fill(c.accent);
         } else {
-            button = button.hover(c.accent);
+            button = crate::motion::hover_instant(button.hover(c.accent));
         }
         if self.variant == SidebarMenuVariant::Outline {
             // `bg-background shadow-[0_0_0_1px_var(--sidebar-border)]`.
@@ -400,7 +400,7 @@ impl SidebarMenuSubButton {
     pub fn build(self, theme: &Theme) -> El {
         let c = SidebarColors::of(theme);
         let mut button = row().role("link").w_full().h(28.0).px(8.0).ml(-1.0).items_center().radius(theme.radius_md()).cursor(Cursor::Pointer).focusable(true);
-        button = if self.active { button.fill(c.accent) } else { button.hover(c.accent) };
+        button = if self.active { button.fill(c.accent) } else { crate::motion::hover_instant(button.hover(c.accent)) };
         let color = if self.active { c.accent_foreground } else { c.foreground };
         button = button.label(self.label.clone()).child(text(self.label).font(TextStyle::new(14.0, 400.0).lh(20.0)).color(color).single_line().a11y_hidden());
         match self.press {

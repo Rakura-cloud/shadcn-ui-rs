@@ -197,6 +197,8 @@ fn build_trigger(trigger: &Trigger, active: bool, line: bool, vertical: bool, he
     if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {
         el = el.focus_ring(width, 0.0, color);
     }
+    // `transition-all`: the hover colour and the active tab's fill and shadow change over 150 ms.
+    el = crate::motion::hover_transition(el.motion(crate::motion::TRANSITION));
     if hover_text.is_some() {
         el = el.hover_group();
     }

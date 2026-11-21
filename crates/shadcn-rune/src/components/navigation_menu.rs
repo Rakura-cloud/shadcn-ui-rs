@@ -80,7 +80,7 @@ impl NavigationMenuLink {
             link = link.fill(super::button::composite(theme.colors.accent.alpha(0.5), backdrop));
         }
         if let Some(hover) = style.hover_background_over(backdrop) {
-            link = link.hover(hover);
+            link = crate::motion::hover_transition(link.hover(hover));
         }
         link = link.children(self.children);
         match self.press {
@@ -219,6 +219,7 @@ impl NavigationMenu {
                 .cursor(Cursor::Pointer)
                 .focusable(true)
                 .hover(theme.colors.accent);
+            trigger = crate::motion::hover_transition(trigger);
             trigger = trigger.fill(if is_open {
                 super::button::composite(theme.colors.accent.alpha(0.5), theme.colors.background)
             } else {

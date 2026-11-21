@@ -53,7 +53,7 @@ impl BreadcrumbLink {
             .single_line();
         let mut el = row().role("link");
         if let Some(hover) = style.hover.foreground {
-            el = el.hover_group();
+            el = crate::motion::hover_transition(el).hover_group();
             label = label.group_color(hover);
         }
         el = el.child(label);
