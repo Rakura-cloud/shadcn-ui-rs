@@ -6,7 +6,7 @@
 //! `ease` passes them at 0.10, 0.29 and 0.62 D: so the CSS duration is the spring's duration.
 //! `scripts/motion-probe.py` measures what a component really does.
 
-use rune::{Side, Spring, SpringPair, Transition, Vec2};
+use rune::{El, Side, Spring, SpringPair, Transition, Vec2, col};
 
 /// A CSS duration, in seconds, as the spring that moves like `ease` over it.
 pub const fn css(seconds: f32) -> Spring {
@@ -45,4 +45,16 @@ pub fn popup(side: Side, origin: Vec2) -> Transition {
 /// mounted for as long as the longest of them runs.
 pub fn holder(enter: f32, exit: f32) -> Transition {
     Transition::identity().springs(pair(enter, exit))
+}
+
+/// `animate-accordion-down` and `animate-accordion-up`: the height goes between 0 and the content's
+/// on `.2s ease-out`, which passes 50 and 90 % at 0.34 and 0.74 of it, as a 0.24 s spring does.
+/// Set it as the `motion` of what holds the items so the items below follow in step.
+pub const ACCORDION: Spring = css(0.24);
+
+/// The region that opens and closes: always mounted, clipped to a height that is 0 while closed
+/// (and inert then, as Radix's `hidden` content is), so the height change springs.
+pub fn collapse(content: El, open: bool) -> El {
+    let region = col().w_full().clip_rounded(0.0).child(content);
+    if open { region } else { region.max_h(0.0).inert() }
 }

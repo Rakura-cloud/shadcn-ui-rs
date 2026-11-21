@@ -2,12 +2,12 @@
 //!
 //! Which items are open is the caller's state (pass the open values; `on_toggle` reports the value
 //! pressed and whether it should now be open, so "single" or "multiple" is the caller's rule).
-//! Gaps against the TSX: the trigger doesn't underline on hover, and content appears without the
-//! 200 ms height animation.
+//! Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its
+//! up twin where the web turns it (a turned layer blanks the CPU painter).
 
 use std::rc::Rc;
 
-use rune::{Cursor, El, Tx, col, icon, row, text};
+use rune::{Cursor, El, Transition, Tx, col, icon, row, text};
 
 use crate::icons;
 use crate::theme::Theme;
@@ -112,7 +112,7 @@ impl Accordion {
     }
 
     pub fn build(self, theme: &Theme) -> El {
-        let mut root = Style::parse(&self.class, theme).apply(col(), theme);
+        let mut root = Style::parse(&self.class, theme).apply(col(), theme).motion(crate::motion::ACCORDION);
         let last = self.items.len().saturating_sub(1);
         for (i, item) in self.items.into_iter().enumerate() {
             let open = self.open.contains(&item.value);
@@ -146,7 +146,13 @@ fn build_item(item: AccordionItem, open: bool, last: bool, toggle: Option<Toggle
     // The title takes the row so the chevron sits at its right edge, as `flex-1` + `justify-between` does.
     trigger = trigger.child(text(item.title.clone()).font(style.text_style()).color(color).wrap().grow(1.0).a11y_hidden());
     // `rotate-180` when open: the up chevron is the down one turned half a circle, and a swapped icon needs no turned layer.
-    let chevron = icon(if open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 16.0).a11y_hidden().color(theme.colors.muted_foreground).mt(2.0);
+    // `transition-transform duration-200`: the two chevrons cross-fade over 200 ms where the web turns one.
+    let chevron = icon(if open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 16.0)
+        .key(if open { "chevron-up" } else { "chevron-down" })
+        .transition(Transition::opacity().springs(crate::motion::pair(0.2, 0.2)))
+        .a11y_hidden()
+        .color(theme.colors.muted_foreground)
+        .mt(2.0);
     trigger = trigger.child(chevron);
     if item.disabled {
         trigger = trigger.disabled(true).layer_opacity(0.5);
@@ -154,10 +160,8 @@ fn build_item(item: AccordionItem, open: bool, last: bool, toggle: Option<Toggle
         trigger = toggle(trigger, &item.value, !open);
     }
     let mut el = col().w_full().child(trigger);
-    if open {
-        let inner = Style::parse(&merge_classes([CONTENT_INNER_CLASSES, &item.content_class]), theme);
-        el = el.child(inner.apply(col().w_full(), theme).children(item.content));
-    }
+    let inner = Style::parse(&merge_classes([CONTENT_INNER_CLASSES, &item.content_class]), theme);
+    el = el.child(crate::motion::collapse(inner.apply(col().w_full(), theme).children(item.content), open).key("content"));
     // `border-b`: a 1 pt rule under every item but the last.
     if !last {
         el = el.child(rune::el().w_full().h(1.0).fill(theme.colors.border));
