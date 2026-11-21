@@ -70,8 +70,10 @@ Carousel::new()
 The shown slide is the caller's state (`Carousel::index`, reported by `Carousel::on_change`
 for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport and
 the track slides on Rune's offset spring. Rune has no container queries, so the slide length
-along the axis (`Carousel::length`, 320 for `max-w-xs`) is passed in. Gaps: slides are always
-full width (no `basis-1/2`), no finger-following drag, no looping, no autoplay.
+along the axis (`Carousel::length`, 320 for `max-w-xs`) is passed in. `opts={{ loop: true }}` is
+`Carousel::wrap`: past the last slide the track runs back to the first (Embla keeps cloned
+slides, so it keeps moving forward). Gaps: slides are always full width (no `basis-1/2`), no
+finger-following drag, no autoplay.
 
 ## API reference
 
@@ -84,6 +86,7 @@ full width (no `basis-1/2`), no finger-following drag, no looping, no autoplay.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `length(length: f32) -> Self` | How many slots or characters. |
 | `index(index: usize) -> Self` | Sets `index`. |
+| `wrap(wrap: bool) -> Self` | Sets `wrap`. |
 | `item(item: El) -> Self` | Adds one item. |
 | `on_change<S: 'static>(f: impl Fn(&mut S, usize) + 'static) -> Self` | Called when the value changes. Receives the app state and the new value. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |

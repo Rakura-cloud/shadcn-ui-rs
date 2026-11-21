@@ -3,8 +3,10 @@
 //! The shown slide is the caller's state ([`Carousel::index`], reported by [`Carousel::on_change`]
 //! for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport and
 //! the track slides on Rune's offset spring. Rune has no container queries, so the slide length
-//! along the axis ([`Carousel::length`], 320 for `max-w-xs`) is passed in. Gaps: slides are always
-//! full width (no `basis-1/2`), no finger-following drag, no looping, no autoplay.
+//! along the axis ([`Carousel::length`], 320 for `max-w-xs`) is passed in. `opts={{ loop: true }}` is
+//! [`Carousel::wrap`]: past the last slide the track runs back to the first (Embla keeps cloned
+//! slides, so it keeps moving forward). Gaps: slides are always full width (no `basis-1/2`), no
+//! finger-following drag, no autoplay.
 
 use std::rc::Rc;
 
@@ -21,14 +23,25 @@ const GAP: f32 = 16.0;
 const SWIPE: f32 = 0.2;
 
 type Change = Rc<dyn Fn(El, usize) -> El>;
-type Keys = Rc<dyn Fn(El, usize, usize, bool) -> El>;
-type Swipe = Rc<dyn Fn(El, usize, usize, f32, bool) -> El>;
+type Keys = Rc<dyn Fn(El, usize, usize, bool, bool) -> El>;
+type Swipe = Rc<dyn Fn(El, usize, usize, f32, bool, bool) -> El>;
+
+/// The slide before `index`: none at the start unless the carousel wraps.
+fn before(index: usize, count: usize, wrap: bool) -> Option<usize> {
+    if index > 0 { Some(index - 1) } else if wrap && count > 1 { Some(count - 1) } else { None }
+}
+
+/// The slide after `index`: none at the end unless the carousel wraps.
+fn after(index: usize, count: usize, wrap: bool) -> Option<usize> {
+    if index + 1 < count { Some(index + 1) } else if wrap && count > 1 { Some(0) } else { None }
+}
 
 pub struct Carousel {
     vertical: bool,
     class: String,
     length: f32,
     index: usize,
+    wrap: bool,
     items: Vec<El>,
     press: Option<Change>,
     keys: Option<Keys>,
@@ -37,7 +50,7 @@ pub struct Carousel {
 
 impl Carousel {
     pub fn new() -> Carousel {
-        Carousel { vertical: false, class: String::new(), length: 320.0, index: 0, items: Vec::new(), press: None, keys: None, swipe: None }
+        Carousel { vertical: false, class: String::new(), length: 320.0, index: 0, wrap: false, items: Vec::new(), press: None, keys: None, swipe: None }
     }
 
     /// `orientation="vertical"`.
@@ -63,6 +76,12 @@ impl Carousel {
         self
     }
 
+    /// `opts={{ loop: true }}`: the arrows, keys and swipes wrap around, and neither button is ever disabled.
+    pub fn wrap(mut self, wrap: bool) -> Self {
+        self.wrap = wrap;
+        self
+    }
+
     /// `CarouselItem`'s content.
     pub fn item(mut self, item: El) -> Self {
         self.items.push(item);
@@ -78,32 +97,27 @@ impl Carousel {
             el.on_press(move |s: &mut S| press(s, to))
         }));
         let key = f.clone();
-        self.keys = Some(Rc::new(move |el, index, count, vertical| {
+        self.keys = Some(Rc::new(move |el, index, count, vertical, wrap| {
             let key = key.clone();
             let (back, forth) = if vertical { (Key::Up, Key::Down) } else { (Key::Left, Key::Right) };
             el.on_key(move |s: &mut S, ev, _| {
-                if ev.key == back && index > 0 {
-                    key(s, index - 1);
-                    true
-                } else if ev.key == forth && index + 1 < count {
-                    key(s, index + 1);
-                    true
-                } else {
-                    false
+                let to = if ev.key == back { before(index, count, wrap) } else if ev.key == forth { after(index, count, wrap) } else { None };
+                match to {
+                    Some(to) => { key(s, to); true }
+                    None => false,
                 }
             })
         }));
-        self.swipe = Some(Rc::new(move |el, index, count, step, vertical| {
+        self.swipe = Some(Rc::new(move |el, index, count, step, vertical, wrap| {
             let f = f.clone();
             el.on_drag(move |s: &mut S, d, _| {
                 if d.phase != Phase::Up || d.cancelled() {
                     return;
                 }
                 let along = if vertical { d.dy } else { d.dx };
-                if along < -step * SWIPE && index + 1 < count {
-                    f(s, index + 1);
-                } else if along > step * SWIPE && index > 0 {
-                    f(s, index - 1);
+                let to = if along < -step * SWIPE { after(index, count, wrap) } else if along > step * SWIPE { before(index, count, wrap) } else { None };
+                if let Some(to) = to {
+                    f(s, to);
                 }
             })
         }));
@@ -129,7 +143,7 @@ impl Carousel {
         let mut viewport = if self.vertical { col().w_full().h(self.length) } else { row().w_full() };
         viewport = viewport.clip_rounded(0.0).child(track);
         if let Some(swipe) = &self.swipe {
-            viewport = swipe(viewport, index, count, step, self.vertical);
+            viewport = swipe(viewport, index, count, step, self.vertical, self.wrap);
         }
 
         // `CarouselPrevious` / `CarouselNext`: `size-8 rounded-full`, 48 pt outside the viewport.
@@ -142,8 +156,8 @@ impl Carousel {
         };
         // Vertical: `rotate-90` on the arrows, which turns left into up and right into down; swapped icons need no turned layer.
         let (back, forward) = if self.vertical { (&icons::ARROW_UP, &icons::ARROW_DOWN) } else { (&icons::ARROW_LEFT, &icons::ARROW_RIGHT) };
-        let prev = button(back, "Previous slide", index.checked_sub(1));
-        let next = button(forward, "Next slide", (index + 1 < count).then_some(index + 1));
+        let prev = button(back, "Previous slide", before(index, count, self.wrap));
+        let next = button(forward, "Next slide", after(index, count, self.wrap));
         let buttons = if self.vertical {
             col().absolute(0.0, 0.0).w_full().h_full().items_center().justify_between().child(prev.mt(-48.0)).child(next.mb(-48.0))
         } else {
@@ -152,7 +166,7 @@ impl Carousel {
 
         let root = root_style.apply(col(), theme).role("region").child(viewport).child(buttons);
         match &self.keys {
-            Some(keys) => keys(root, index, count, self.vertical),
+            Some(keys) => keys(root, index, count, self.vertical, self.wrap),
             None => root,
         }
     }
@@ -167,6 +181,15 @@ impl Default for Carousel {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn neighbours_wrap_only_when_asked() {
+        assert_eq!((before(0, 3, false), after(2, 3, false)), (None, None));
+        assert_eq!((before(0, 3, true), after(2, 3, true)), (Some(2), Some(0)));
+        assert_eq!((before(1, 3, true), after(1, 3, true)), (Some(0), Some(2)));
+        // A single slide has nowhere to go.
+        assert_eq!((before(0, 1, true), after(0, 1, true)), (None, None));
+    }
 
     #[test]
     fn builds_both_orientations_with_an_out_of_range_index() {
