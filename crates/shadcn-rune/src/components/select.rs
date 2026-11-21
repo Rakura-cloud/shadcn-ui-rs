@@ -2,7 +2,7 @@
 //!
 //! The value and `open` are the caller's state. The list is `item-aligned` like the TSX's default:
 //! it opens over the trigger with the selected item (or the first) on the trigger's text. Arrow keys, Home/End and typeahead come from Rune's focus group. Gaps:
-//! a list taller than the window is not scrolled.
+//! a list taller than `MAX_H` scrolls (from the top: it does not start at the selected item).
 
 use std::rc::Rc;
 
@@ -18,6 +18,8 @@ pub const TRIGGER_CLASSES: &str = "flex w-fit items-center justify-between gap-2
 pub const NATIVE_CLASSES: &str = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 pr-9 text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:hover:bg-input/50";
 pub const CONTENT_CLASSES: &str = "relative z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md";
 pub const VIEWPORT_CLASSES: &str = "p-1";
+/// The tallest the list grows before it scrolls, in points.
+const MAX_H: f32 = 320.0;
 pub const LABEL_CLASSES: &str = "px-2 py-1.5 text-xs text-muted-foreground";
 pub const ITEM_CLASSES: &str = "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground";
 pub const SEPARATOR_CLASSES: &str = "pointer-events-none -mx-1 my-1 h-px bg-border";
@@ -265,9 +267,16 @@ impl Select {
         }
         let border = content_style.border_width.unwrap_or(1.0);
         let pad = viewport.padding[0].unwrap_or(4.0);
-        let gap = -(trigger_h / 2.0) - border - pad - offset - item_h / 2.0;
+        // Radix caps the content at the room the window leaves (`max-h-(--radix-select-content-available-height)`);
+        // Rune has no such variable, so a list past `MAX_H` scrolls, and sits just under the trigger instead of aligned.
+        let total: f32 = self.entries.iter().map(|e| match e { Entry::Label(_) => label_h, Entry::Separator => rule_h, Entry::Item { .. } => item_h }).sum::<f32>() + 2.0 * (pad + border);
+        let scrolls = total > MAX_H;
+        let gap = if scrolls { 4.0 } else { -(trigger_h / 2.0) - border - pad - offset - item_h / 2.0 };
 
         let mut list = viewport.apply(col(), theme).w_full();
+        if scrolls {
+            list = list.max_h(MAX_H - 2.0 * border).scroll(rune::ScrollSpec { stick_bottom: false });
+        }
         for entry in self.entries {
             list = list.child(match entry {
                 Entry::Label(label) => {

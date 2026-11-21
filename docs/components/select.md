@@ -86,7 +86,7 @@ Select::new("status")
 
 The value and `open` are the caller's state. The list is `item-aligned` like the TSX's default:
 it opens over the trigger with the selected item (or the first) on the trigger's text. Arrow keys, Home/End and typeahead come from Rune's focus group. Gaps:
-a list taller than the window is not scrolled.
+a list taller than `MAX_H` scrolls (from the top: it does not start at the selected item).
 
 ## API reference
 
