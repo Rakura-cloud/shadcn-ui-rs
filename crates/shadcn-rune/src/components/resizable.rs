@@ -5,12 +5,13 @@
 //! [`ResizablePanelGroup::sizes`] and take dragged ones from [`ResizablePanelGroup::on_resize`].
 //! Rune has no container queries, so the group needs its length along its axis
 //! ([`ResizablePanelGroup::length`], in points) to turn a drag distance into a percentage.
-//! Gaps: no keyboard resizing, no min/max or collapsible panels (a panel stops at 5%), no
-//! layout persistence.
+//! A focused handle moves with the arrow keys (10 % a press, as react-resizable-panels does) and
+//! [`ResizablePanelGroup::limits`] sets a panel's `minSize` and `maxSize`. Gaps: no collapsible
+//! panels, no layout persistence.
 
 use std::rc::Rc;
 
-use rune::{Cursor, El, Phase, col, el, icon, row};
+use rune::{Cursor, El, Key, Phase, Tx, col, el, icon, row};
 
 use crate::icons;
 use crate::theme::Theme;
@@ -26,23 +27,30 @@ const MIN_SIZE: f32 = 5.0;
 /// The handle's drag area: `after:w-1`, centred on its 1 pt line.
 const HIT: f32 = 4.0;
 
-type Resize = Rc<dyn Fn(El, usize, Vec<f32>, f32, bool) -> El>;
+/// `(hit area, handle line, handle index, sizes, limits, group length, vertical)` -> the same two, wired.
+type Resize = Rc<dyn Fn(El, El, usize, Vec<f32>, Vec<(f32, f32)>, f32, bool) -> (El, El)>;
+/// A key press moves a handle this many percent.
+const KEY_STEP: f32 = 10.0;
 
 enum Item {
-    Panel { content: El, default: f32 },
+    Panel { content: El, default: f32, min: f32, max: f32 },
     Handle { grip: bool },
 }
 
 /// The sizes after the handle between panels `index` and `index + 1` moved `along` points from where
 /// the first panel was `base` percent: the pair keeps its total, and neither shrinks below
-/// [`MIN_SIZE`] (or half the total when that is smaller).
-fn dragged(sizes: &[f32], index: usize, base: f32, along: f32, length: f32) -> Option<Vec<f32>> {
+/// its `limits` (`minSize`, `maxSize`; [`MIN_SIZE`] and 100 by default, half the total when the minimum is larger).
+fn dragged(sizes: &[f32], limits: &[(f32, f32)], index: usize, base: f32, along: f32, length: f32) -> Option<Vec<f32>> {
     if length <= 0.0 || index + 1 >= sizes.len() {
         return None;
     }
     let total = sizes[index] + sizes[index + 1];
-    let lo = MIN_SIZE.min(total / 2.0);
-    let first = (base + along / length * 100.0).clamp(lo, total - lo);
+    let (min_a, max_a) = limits.get(index).copied().unwrap_or((MIN_SIZE, 100.0));
+    let (min_b, max_b) = limits.get(index + 1).copied().unwrap_or((MIN_SIZE, 100.0));
+    let half = total / 2.0;
+    let lo = min_a.min(half).max(total - max_b.max(half)).max(0.0);
+    let hi = (total - min_b.min(half)).min(max_a.max(half)).max(lo);
+    let first = (base + along / length * 100.0).clamp(lo, hi);
     let mut next = sizes.to_vec();
     next[index] = first;
     next[index + 1] = total - first;
@@ -78,7 +86,15 @@ impl ResizablePanelGroup {
 
     /// `<ResizablePanel defaultSize>`: the panel's share in percent until the caller passes `sizes`.
     pub fn panel(mut self, default_size: f32, content: El) -> Self {
-        self.items.push(Item::Panel { content, default: default_size });
+        self.items.push(Item::Panel { content, default: default_size, min: MIN_SIZE, max: 100.0 });
+        self
+    }
+
+    /// `minSize` and `maxSize` of the panel added last, in percent.
+    pub fn limits(mut self, min: f32, max: f32) -> Self {
+        if let Some(Item::Panel { min: lo, max: hi, .. }) = self.items.iter_mut().rev().find(|i| matches!(i, Item::Panel { .. })) {
+            (*lo, *hi) = (min, max);
+        }
         self
     }
 
@@ -103,21 +119,35 @@ impl ResizablePanelGroup {
     /// Called with the new sizes while a handle is dragged.
     pub fn on_resize<S: 'static>(mut self, f: impl Fn(&mut S, Vec<f32>) + 'static) -> Self {
         let f = Rc::new(f);
-        self.resize = Some(Rc::new(move |el, index, sizes, length, vertical| {
-            let f = f.clone();
-            el.on_drag(move |s: &mut S, d, _| {
+        self.resize = Some(Rc::new(move |hit, line, index, sizes, limits, length, vertical| {
+            let (drag, keys) = (f.clone(), f.clone());
+            let (drag_sizes, drag_limits) = (sizes.clone(), limits.clone());
+            let hit = hit.on_drag(move |s: &mut S, d, _| {
                 let along = if vertical { d.dy } else { d.dx };
                 match d.phase {
-                    Phase::Down => d.data = sizes[index],
+                    Phase::Down => d.data = drag_sizes[index],
                     // A press released without moving reports nothing.
                     Phase::Move if !d.cancelled() => {
-                        if let Some(next) = dragged(&sizes, index, d.data, along, length) {
-                            f(s, next);
+                        if let Some(next) = dragged(&drag_sizes, &drag_limits, index, d.data, along, length) {
+                            drag(s, next);
                         }
                     }
                     _ => {}
                 }
-            })
+            });
+            // The arrows along the group's axis move the handle; the other pair does too, as the library lets them.
+            let line = line.on_key(move |s: &mut S, key, _: &mut Tx| {
+                let step = match key.key {
+                    Key::Left | Key::Up => -KEY_STEP,
+                    Key::Right | Key::Down => KEY_STEP,
+                    _ => return false,
+                };
+                match dragged(&sizes, &limits, index, sizes[index], step / 100.0 * length, length) {
+                    Some(next) => { keys(s, next); true }
+                    None => false,
+                }
+            });
+            (hit, line)
         }));
         self
     }
@@ -127,11 +157,12 @@ impl ResizablePanelGroup {
         // react-resizable-panels sets the sizes as the handle moves, with no transition.
         let mut group = style.apply(if self.vertical { col() } else { row() }, theme).role("group").motion(rune::Spring::NONE);
         let defaults: Vec<f32> = self.items.iter().filter_map(|i| if let Item::Panel { default, .. } = i { Some(*default) } else { None }).collect();
+        let limits: Vec<(f32, f32)> = self.items.iter().filter_map(|i| if let Item::Panel { min, max, .. } = i { Some((*min, *max)) } else { None }).collect();
         let sizes = self.sizes.filter(|s| s.len() == defaults.len()).unwrap_or(defaults);
         let (mut panel, mut handle) = (0, 0);
         for item in self.items {
             match item {
-                Item::Panel { content, default: _ } => {
+                Item::Panel { content, default: _, .. } => {
                     // `flex: size 1 0`: the share of the room the handles leave.
                     let share = sizes[panel];
                     panel += 1;
@@ -142,14 +173,15 @@ impl ResizablePanelGroup {
                     let mut hit = el().absolute(if self.vertical { 0.0 } else { -(HIT - 1.0) / 2.0 }, if self.vertical { -(HIT - 1.0) / 2.0 } else { 0.0 });
                     hit = if self.vertical { hit.w_full().h(HIT) } else { hit.h_full().w(HIT) };
                     hit = hit.cursor(if self.vertical { Cursor::ResizeRow } else { Cursor::ResizeColumn });
+                    // `relative flex w-px items-center justify-center bg-border` (`h-px w-full` when vertical).
+                    let mut line = if self.vertical { row().w_full().h(1.0) } else { col().h_full().w(1.0) };
+                    line = line.fill(theme.colors.border).items_center().justify_center().role("separator").focusable(true);
                     // A handle with no panel after it has nothing to resize.
                     if let (Some(resize), true) = (&self.resize, handle + 1 < sizes.len()) {
-                        hit = resize(hit, handle, sizes.clone(), self.length, self.vertical);
+                        (hit, line) = resize(hit, line, handle, sizes.clone(), limits.clone(), self.length, self.vertical);
                     }
                     handle += 1;
-                    // `relative flex w-px items-center justify-center bg-border` (`h-px w-full` when vertical).
-                    let line = if self.vertical { row().w_full().h(1.0) } else { col().h_full().w(1.0) };
-                    let mut line = line.fill(theme.colors.border).items_center().justify_center().role("separator").focusable(true).child(hit);
+                    line = line.child(hit);
                     if grip {
                         let box_style = Style::parse(GRIP_CLASSES, theme);
                         // `[&[aria-orientation=horizontal]>div]:rotate-90`: the horizontal grip is the vertical one turned a quarter.
@@ -179,15 +211,25 @@ mod tests {
     #[test]
     fn dragging_moves_the_boundary_and_keeps_the_pair_total() {
         let sizes = [50.0, 50.0, 0.0];
-        assert_eq!(dragged(&sizes, 0, 50.0, 100.0, 400.0), Some(vec![75.0, 25.0, 0.0]));
+        assert_eq!(dragged(&sizes, &[], 0, 50.0, 100.0, 400.0), Some(vec![75.0, 25.0, 0.0]));
         // Clamped at the minimum, either way.
-        assert_eq!(dragged(&sizes, 0, 50.0, 10_000.0, 400.0), Some(vec![95.0, 5.0, 0.0]));
-        assert_eq!(dragged(&sizes, 0, 50.0, -10_000.0, 400.0), Some(vec![5.0, 95.0, 0.0]));
+        assert_eq!(dragged(&sizes, &[], 0, 50.0, 10_000.0, 400.0), Some(vec![95.0, 5.0, 0.0]));
+        assert_eq!(dragged(&sizes, &[], 0, 50.0, -10_000.0, 400.0), Some(vec![5.0, 95.0, 0.0]));
         // Two small panels: no inverted clamp.
-        assert!(dragged(&[4.0, 4.0, 92.0], 0, 4.0, 10.0, 400.0).is_some());
+        assert!(dragged(&[4.0, 4.0, 92.0], &[], 0, 4.0, 10.0, 400.0).is_some());
         // No panel after the last handle, and no length yet.
-        assert_eq!(dragged(&sizes, 2, 0.0, 10.0, 400.0), None);
-        assert_eq!(dragged(&sizes, 0, 50.0, 10.0, 0.0), None);
+        assert_eq!(dragged(&sizes, &[], 2, 0.0, 10.0, 400.0), None);
+        assert_eq!(dragged(&sizes, &[], 0, 50.0, 10.0, 0.0), None);
+    }
+
+    #[test]
+    fn limits_bound_the_pair() {
+        let sizes = [50.0, 50.0];
+        let limits = [(20.0, 70.0), (10.0, 100.0)];
+        assert_eq!(dragged(&sizes, &limits, 0, 50.0, 10_000.0, 400.0), Some(vec![70.0, 30.0]));
+        assert_eq!(dragged(&sizes, &limits, 0, 50.0, -10_000.0, 400.0), Some(vec![20.0, 80.0]));
+        // The neighbour's maximum holds the first panel up.
+        assert_eq!(dragged(&sizes, &[(5.0, 100.0), (5.0, 60.0)], 0, 50.0, -10_000.0, 400.0), Some(vec![40.0, 60.0]));
     }
 
     #[test]

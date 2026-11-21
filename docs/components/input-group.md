@@ -67,7 +67,7 @@ addon `justify-between`. `has-[>button]:ml-[-0.45rem]` is left out: pass the mar
 
 ### `InputGroupText`
 
-Base classes: `flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4`.
+Base classes: `flex items-center gap-2 text-sm font-medium text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4`.
 
 | Method | Description |
 |---|---|
@@ -102,6 +102,7 @@ Variants: `Xs`, `Sm`, `IconXs`, `IconSm`.
 | `align(align: Align) -> Self` | Alignment against the trigger (`start`, `center`, `end`). |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |
+| `button(button: El) -> Self` | Sets `button`. |
 | `icon(glyph: &'static Icon, theme: &Theme) -> Self` | Adds an icon. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 

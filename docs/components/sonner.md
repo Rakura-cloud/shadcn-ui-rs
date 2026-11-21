@@ -64,7 +64,7 @@ The list of toasts is the caller's state: push a `Toast` to show one, drop it (f
 `Toast::on_action` or its own timer) to hide it. `Toaster::build` pushes the stack into
 `layer`, bottom right, newest last, like `<Toaster expand />`: sonner's default stack (older
 toasts peeking behind the newest, expanding on hover) is not drawn, and there is no swipe to
-dismiss, pause on hover or enter animation. The 4 s timeout is the caller's (a deadline on its
+dismiss or pause on hover. The 4 s timeout is the caller's (a deadline on its
 toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
 13 px in the app's font (sonner uses the system's).
 

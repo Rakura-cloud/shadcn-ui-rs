@@ -6,7 +6,7 @@
 //! Handlers are stored type-erased and wired when the owning menu gets its `on_open_change`:
 //! a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens
 //! while its trigger is hovered (caller state plus [`MenuSub::on_open_change`]) and closes when the
-//! pointer moves to a sibling. Gaps: no keyboard movement, typeahead or scrolling.
+//! pointer moves to a sibling. Arrow keys move through the items (Rune's focus group). Gaps: no typeahead, no scrolling.
 
 use std::any::Any;
 use std::rc::Rc;

@@ -41,7 +41,7 @@ InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
 The web component is one hidden `<input>` drawn as slots. Here each slot is a focusable box and
 the group handles keys while focus is inside it: typed text is appended (up to the length),
 Backspace removes the last character, and focus follows to the next empty slot. The value is
-the caller's state. Differences: no blinking caret in the active slot, and the active slot's
+the caller's state. Differences: the active slot's
 border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
 
 ## API reference

@@ -2530,7 +2530,7 @@ mod getting_started_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+            Switch::new().aria_label("Airplane mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
             
         };
     }

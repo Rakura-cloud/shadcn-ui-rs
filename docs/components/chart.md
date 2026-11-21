@@ -63,7 +63,7 @@ category (the tooltip's index) is the caller's state: hovering a category report
 `Chart::on_active`. Layout follows recharts: no margins but `margin_top` and `margin_x`, a
 30 pt axis, a 28 pt legend; bars split a band 10% / 80% / 10% with a 4 pt gap, lines and areas
 put the first point on the left margin and the last on the right. Gaps: no pie or radar, Y
-axis, stacked series or animation; ticks are rounded as recharts' default ticks are, and
+axis or stacked series, and bars, lines and areas animate in over recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and
 negative bars draw nothing.
 
 ## API reference

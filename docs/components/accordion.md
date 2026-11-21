@@ -63,8 +63,8 @@ Accordion::new()
 
 Which items are open is the caller's state (pass the open values; `on_toggle` reports the value
 pressed and whether it should now be open, so "single" or "multiple" is the caller's rule).
-Gaps against the TSX: the trigger doesn't underline on hover, and content appears without the
-200 ms height animation.
+Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its
+up twin where the web turns it (a turned layer blanks the CPU painter).
 
 ## API reference
 

@@ -109,8 +109,9 @@ The panel sizes (percentages that add up to 100) are the caller's state: pass th
 `ResizablePanelGroup::sizes` and take dragged ones from `ResizablePanelGroup::on_resize`.
 Rune has no container queries, so the group needs its length along its axis
 (`ResizablePanelGroup::length`, in points) to turn a drag distance into a percentage.
-Gaps: no keyboard resizing, no min/max or collapsible panels (a panel stops at 5%), no
-layout persistence.
+A focused handle moves with the arrow keys (10 % a press, as react-resizable-panels does) and
+`ResizablePanelGroup::limits` sets a panel's `minSize` and `maxSize`. Gaps: no collapsible
+panels, no layout persistence.
 
 ## API reference
 
@@ -122,6 +123,7 @@ layout persistence.
 | `vertical(vertical: bool) -> Self` | Lays it out vertically. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `panel(default_size: f32, content: El) -> Self` | Sets `panel`. |
+| `limits(min: f32, max: f32) -> Self` | Sets `limits`. |
 | `handle(grip: bool) -> Self` | Sets `handle`. |
 | `sizes(sizes: &[f32]) -> Self` | Sets `sizes`. |
 | `length(length: f32) -> Self` | How many slots or characters. |
