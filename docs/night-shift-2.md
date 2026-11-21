@@ -24,31 +24,34 @@ Opus reviewed the animation work and the new commits; its findings (OTP caret on
 - Static comparison with the React gallery (all scenes, light): at close parity. The differences left are font widths (Rune text is about 1 % wider) and one 2.5 pt offset in the Card header badge, which comes from React's inline-flex baseline.
 - Select and the menus move with the arrow keys, Enter picks.
 
-## Not done, and how I'd do it
+## Second pass (the six items)
 
-Each item says what is needed. "Rune" means the change is in `ref/rune`, which this repo does not own.
+| # | Item | Result |
+|---|---|---|
+| 1 | Select, menus, Command | Typeahead and arrow keys already worked (Rune's focus group); added: Command scrolls the active item into view, Select and menus scroll past 320 / 384 pt, the Command docs example reads and clears its active item (its arrows did nothing before) |
+| 2 | Sonner | `Toaster::stack` (the collapsed stack opening on hover, `hovered` / `on_hover` from the caller), `Toast::on_dismiss` (swipe right past 45 pt, does not follow the finger). Pause on hover is the caller's: it stops its timer while `hovered` |
+| 3 | Calendar | `caption_dropdowns` (month and year selects, `build_in`), `months(n)` side by side |
+| 4 | Chart | `y_axis`, `stacked` bars, `ChartKind::Pie` with `donut` (no tooltip on a pie) |
+| 5 | Carousel | `per_view(n)` (`basis-1/n`), `carousel_next_slide` for the caller's autoplay timer |
+| 6 | Item, Textarea | `Item::on_press` is the link item with the 100 ms hover fill. The Textarea resize grip is left out on purpose: shadcn's `field-sizing-content` grows the box in Chrome and shows no grip (the one in the Firefox screenshot is the browser's default) |
 
-1. **Input focus ring timing** (150 ms in React, 3 frames here). Rune: a `focus_ring` that takes an `Anim`, or drawing the ring through `outline` whose colour already animates. Port side: pass the pair from `motion.rs`.
-2. **OTP caret restart.** The caret blinks on the wall clock, so it can start hidden when focus arrives. Rune: a cycle that restarts when its element mounts.
-3. **Navigation Menu content slide** between items (208 pt, `data-motion`). Needs the viewport to keep both contents mounted for one transition: Rune must keep the outgoing child while the incoming one enters. About a day in the port once that exists.
-4. **Sonner** stacking (scale and offset of the toasts behind), swipe to dismiss, pause on hover. Port only, no Rune change: a stack of up to 3 toasts with `offset` and `scale` per depth, a drag handler, hover pause by the caller's timer. About a day.
-5. **Slider halo growth** (React's ring also grows 0 to 4 pt): needs an animated outline width, Rune.
-6. **Item as a link** with `[a]:hover:bg-accent/50` (100 ms): add `Item::on_press` and a hover fill. A few hours.
-7. **Interaction depth, port only:**
-   - Select and menus: typeahead and scroll to the active item.
-   - Command: scroll to the active item, cmdk's scoring.
-   - Calendar: caption dropdowns, week numbers, multiple months, arrow keys across months.
-   - Chart: pie, radar, Y axis, stacked series, animation on data change.
-   - Carousel: `basis-1/2` (several slides visible), finger-following drag, autoplay.
-   - Resizable: collapsible panels.
-   My order: Select/Command scrolling, Calendar dropdowns, Chart Y axis, Carousel basis.
-8. **Textarea resize handle** (React shows the corner grip). Rune has no resizable text area; draw the grip only.
-9. **Performance.** Opening a dialog costs about 0.5 s of main thread on the CPU painter (full-window redraw under the backdrop). The painter is in Rune. Option on the port side: draw the backdrop as one layer.
-10. **Screen readers with an open modal**: Rune's hidden copy of the page is empty (Rune web shell).
+Checked natively with screenshots: Command scrolling (a 14-item list), Select and menu scrolling, the collapsed Sonner stack, both calendar variants (picking Oct from the month list works), the Chart variants, two carousel slides and a Next press, the Item hover. Unit tests cover the index logic and that each builds.
+
+## Still not done
+
+1. **Input focus ring timing** (150 ms in React, 3 frames here). Rune: a `focus_ring` that takes an `Anim`.
+2. **OTP caret restart** (the caret blinks on the wall clock): Rune cycle that restarts on mount.
+3. **Navigation Menu content slide** between items: Rune must keep the outgoing content mounted while the incoming one enters.
+4. **Slider halo growth**: an animated outline width, Rune.
+5. **Sonner:** the stack does not animate between collapsed and open (the elements are different), and the toast does not follow the finger on a swipe.
+6. **Select** opens a long list from the top, not at the selected item.
+7. **Pie** has no tooltip, no radar chart, no stacked areas.
+8. **Performance:** opening a dialog costs about 0.5 s of main thread on the CPU painter (Rune).
+9. **Screen readers with an open modal**: Rune's hidden copy of the page is empty (Rune web shell).
 
 ## Not verified (needs you)
 
 - A real iPhone: the keyboard fix, back swipe.
 - Zen / Helium / Safari, and real WebGPU in a visible window.
 - A real right click on the Context Menu in a browser.
-- New this shift, only checked natively or by unit test: Carousel `wrap`, Calendar `disabled`, the sidebar label fade (the demo has no collapse toggle).
+- Only checked natively or by unit test: Carousel `wrap`, Calendar `disabled`, the sidebar label fade (the demo has no collapse toggle), the Sonner hover expansion and swipe, the Calendar dropdowns in a browser (only on the native build).
