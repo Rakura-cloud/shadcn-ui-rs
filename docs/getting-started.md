@@ -49,7 +49,7 @@ A component never keeps state of its own. Whether a dialog is open, which tab is
 ```rust
 use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+Switch::new().aria_label("Airplane mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
 
 Text fields keep their text in a `rune::TextEdit` held in your state. Pass it to `value`, and tell the field where to find it again with `on_edit`.

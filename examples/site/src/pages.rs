@@ -2391,7 +2391,7 @@ mod ex_getting_started_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on[140] = on).build(theme)
+Switch::new().aria_label("Airplane mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on[140] = on).build(theme)
         })
     }
 }
@@ -2474,7 +2474,7 @@ fn main() {
         Block::P(r####"A component never keeps state of its own. Whether a dialog is open, which tab is active and what is typed in an input are all fields in your state, passed in with a builder call and updated in a handler. It is the same idea as a controlled component in React."####, &[]),
         Block::Example(r####"use shadcn_rune::components::Switch;
 
-Switch::new().checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_getting_started_1::f),
+Switch::new().aria_label("Airplane mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_getting_started_1::f),
         Block::P(r####"Text fields keep their text in a rune::TextEdit held in your state. Pass it to value, and tell the field where to find it again with on_edit."####, &[(33, 47, 0), (79, 84, 0), (133, 140, 0)]),
         Block::H2(r####"Popups"####),
         Block::P(r####"Dialogs, sheets, menus, popovers, selects and toasts draw above the page. Their build takes a layer, a Vec<El> that you add after the page content:"####, &[(80, 85, 0), (94, 99, 0), (103, 110, 0)]),
