@@ -15,7 +15,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Component | React | Port |
 |---|---|---|
 | Accordion | content height 0 ↔ auto, 200 ms ease-out; chevron `rotate-180` 200 ms | Height clips and springs on 0.24 s with the items below following; the chevrons cross-fade over 200 ms (a turned layer blanks the CPU painter) |
-| Alert Dialog, Dialog | backdrop 150 ms fade; panel 200 ms fade + zoom 95 %; close button `opacity-70` → 100 % on hover, 150 ms | Same; the wrapper layer holds instead of fading, which doubled the fade |
+| Alert Dialog, Dialog | backdrop 150 ms fade; panel 200 ms fade + zoom 95 %; close button `opacity-70` → 100 % on hover, 150 ms | Same. Rune plays an exit only on the node that is removed, so the dialog's layer carries the zoom-out and holds while the panel zooms in |
 | Badge, Card, Alert, Avatar, Aspect Ratio, Empty, Field, Kbd, Label, Separator, Pagination, Table (apart from the row hover), Textarea, Input Group | no animation beyond colour `transition-*` | n/a |
 | Breadcrumb | link colour `transition-colors` | 150 ms hover tween |
 | Button, Button Group | `transition-all` | Hover fill tweens 150 ms (it landed at once) |
@@ -25,19 +25,21 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Checkbox | indicator `transition-none`; shadow transition | Check shows in the frame |
 | Collapsible | no animation classes | Content shows and hides in the frame |
 | Combobox, Command | Popover animation; list filter instant | Popover (150 ms) |
-| Context Menu, Dropdown Menu, Menubar, Popover, Hover Card, Select | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2` 150 ms; out is fade + zoom only; zoom about `--radix-*-transform-origin` | `motion::popup`: same, slide 8 pt on entry only (measured 90 % at 83 ms, CSS: 93 ms). Item check marks and radio dots show in the frame |
+| Context Menu, Dropdown Menu, Menubar, Popover, Hover Card | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2` 150 ms; out is fade + zoom only; zoom about `--radix-*-transform-origin` | `motion::popup`: same, slide 8 pt on entry only (measured 90 % at 83 ms, CSS: 93 ms). Item check marks and radio dots show in the frame |
+| Select | `position="item-aligned"` by default: Radix sets no side, so no slide and the zoom is about the centre; check marks instant | Fade + zoom 95 % about the centre, 150 ms; check marks show in the frame |
 | Drawer | Vaul `transform 0.5s cubic-bezier(.32,.72,0,1)`, backdrop 150 ms | 0.3 s spring (passes 50 / 90 % where that curve does) |
 | Input, Textarea | `transition-[color,box-shadow]` focus ring | Ring appears within ~3 frames, not 150 ms (**gap**: Rune has no ring timing) |
-| Navigation Menu | viewport `zoom-in-90` in, `zoom-out-95` out, no fade; chevron `duration-300` rotate; content slides 208 pt between items | Viewport zoom; chevrons cross-fade 300 ms; the slide between items is **not** done |
+| Navigation Menu | viewport `zoom-in-90` in, `zoom-out-95` out, no fade (Tailwind v4 has no `origin-top-center`: the origin is the centre); without a viewport `duration-200` fade + zoom 95 %; chevron `duration-300` rotate; content slides 208 pt between items | Viewport zoom (Rune fades every exit); chevrons cross-fade 300 ms; the slide between items is **not** done |
 | Input OTP | fake caret `animate-caret-blink` 1.25 s | **Not done**: Rune has no way to show an element only while a slot is focused |
 | Progress | indicator `transition-all` | Width follows over 150 ms |
 | Radio Group | indicator has no animation | Dot shows in the frame |
 | Resizable | none | Pane sizes follow the handle in the frame |
-| Sheet | slide 500 ms in / 300 ms out `ease-in-out`, no fade on the panel; backdrop 150 ms | Springs 0.65 / 0.4 s; the panel still fades out (Rune forces it) |
-| Sidebar | `transition-[width] duration-200 ease-linear`; menu buttons have no colour transition | 0.3 s spring; hover switches at once |
+| Sheet | slide 500 ms in / 300 ms out `ease-in-out`, no fade on the panel; backdrop 150 ms | Springs 0.65 / 0.4 s. Left and right panels are pinned into the layer so their slide-out plays; top and bottom slide out with a full-window layer (farther than the panel is tall). Rune also fades every exit, which the web version does not |
+| Sidebar | `transition-[width] duration-200 ease-linear`; menu buttons have no colour transition; group labels `transition-[margin,opacity] duration-200` | 0.3 s spring; hover switches at once. The group label still uses Rune's default fade (**gap**) |
+| Item | `[a]:transition-colors duration-100` hover | **Not done**: the port's Item has no hover |
 | Skeleton | `animate-pulse`: 2 s `cubic-bezier(.4,0,.6,1)` per half | 2 s, 12 stops per half, 60 fps |
 | Slider | no transition on range and thumb | Follow the value in the frame (**gap**: thumb `hover:ring-4`) |
-| Sonner | 400 ms `cubic-bezier(.21,1.02,.73,1)` in from and out to the edge; others close the gap | Move + fade 0.3 s; stack closes the gap on 0.3 s. Stacking, swipe and pause on hover are not drawn |
+| Sonner | `transform 400ms, opacity 400ms, height 400ms` on the default `ease` in from and out to the edge; others close the gap | Move + fade 0.4 s; the stack closes the gap on 0.4 s. Stacking, swipe and pause on hover are not drawn |
 | Spinner | `animate-spin` 1 s linear | Unchanged (already a 1 s rotation loop) |
 | Switch | thumb `transition-transform`, track `transition-all` | 150 ms on both |
 | Tabs | trigger `transition-all`; panel swaps instantly; line variant underline fades | Same |
