@@ -115,7 +115,8 @@ impl Chart {
         let band = if bars { plot_w / n as f32 } else { plot_w / (n.max(2) - 1) as f32 };
         let center = |i: usize| if bars { (i as f32 + 0.5) * band } else if n == 1 { left + plot_w / 2.0 } else { left + i as f32 * band };
         let y_of = |v: f32| self.margin_top + plot_h * (1.0 - v.max(0.0) / max);
-        let mut chart = el().w(w).h(h).role("img").label(match self.kind {
+        // The root holds: a node that rides a fading parent would not play its own draw-on.
+        let mut chart = el().w(w).h(h).transition(Transition::none()).role("img").label(match self.kind {
             ChartKind::Bar => "Bar chart",
             ChartKind::Line => "Line chart",
             ChartKind::Area => "Area chart",
