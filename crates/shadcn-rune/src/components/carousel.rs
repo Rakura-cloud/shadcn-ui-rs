@@ -1,7 +1,7 @@
 //! shadcn/ui `Carousel` (Embla), ported from `ref/ui/apps/v4/registry/new-york-v4/ui/carousel.tsx`.
 //!
 //! The shown slide is the caller's state ([`Carousel::index`], reported by [`Carousel::on_change`]
-//! for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport and
+//! for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport (or `1/n` of it, see [`Carousel::per_view`]) and
 //! the track slides on Rune's offset spring. Rune has no container queries, so the slide length
 //! along the axis ([`Carousel::length`], 320 for `max-w-xs`) is passed in. `opts={{ loop: true }}` is
 //! [`Carousel::wrap`]: past the last slide the track runs back to the first (Embla keeps cloned

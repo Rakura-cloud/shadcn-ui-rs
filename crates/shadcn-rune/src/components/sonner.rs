@@ -162,13 +162,14 @@ impl Toaster {
             let mut toasts: Vec<Toast> = self.toasts.into_iter().skip(skip).collect();
             let front = toasts.pop().expect("not empty");
             let behind = toasts.len();
-            let mut pile = col().key("pile").w(WIDTH);
+            // The front toast stays a direct child of the stack, as when it is open, so hovering never remounts it: the
+            // shapes are absolute and fill the stack, which is as big as the front toast.
             for n in (1..=behind).rev() {
                 let c = &theme.colors;
-                pile = pile.child(el().key(format!("behind-{n}")).absolute(0.0, 0.0).w_full().h_full().fill(c.popover).border(1.0, c.border).border_layout().radius(theme.radius)
+                stack = stack.child(el().key(format!("behind-{n}")).absolute(0.0, 0.0).w_full().h_full().fill(c.popover).border(1.0, c.border).border_layout().radius(theme.radius)
                     .shadow(4.0, 12.0, Color::BLACK.alpha(0.1)).scale(1.0 - STEP * n as f32).offset(0.0, -GAP * n as f32).transition(Transition::none()));
             }
-            stack = stack.child(pile.child(toast_el(theme, front)));
+            stack = stack.child(toast_el(theme, front));
         } else {
             for toast in self.toasts.into_iter().skip(skip) {
                 stack = stack.child(toast_el(theme, toast));

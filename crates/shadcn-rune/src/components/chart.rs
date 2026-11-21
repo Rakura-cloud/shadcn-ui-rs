@@ -141,7 +141,8 @@ impl Chart {
         let plot_h = h - self.margin_top - AXIS - if self.legend { LEGEND } else { 0.0 };
         let bars = self.kind == ChartKind::Bar;
         let stacked = bars && self.stacked;
-        let top = |v: &Vec<f32>| if stacked { v.iter().map(|x| x.max(0.0)).sum() } else { v.iter().copied().fold(0.0, f32::max) };
+        let shown = self.series.len();
+        let top = |v: &Vec<f32>| if stacked { v.iter().take(shown).map(|x| x.max(0.0)).sum() } else { v.iter().take(shown).copied().fold(0.0, f32::max) };
         let (step, max) = nice_scale(self.data.iter().map(|(_, v)| top(v)).fold(0.0, f32::max));
         let n = self.data.len().max(1);
         let y_w = if self.y_axis { Y_AXIS } else { 0.0 };
@@ -286,7 +287,8 @@ impl Chart {
                 };
                 let path = if inner > 0.0 { arc(path, cx, cy, inner, end, start).close() } else { path.close() };
                 let color = self.series.get(i % self.series.len().max(1)).map_or(c.primary, |s| s.color);
-                shape = shape.fill_path(&path, color).stroke_path(&path, 1.0, LineCap::Butt, c.background);
+                // `[&_.recharts-sector[stroke='#fff']]:stroke-transparent`: shadcn's container hides recharts' white outline.
+                shape = shape.fill_path(&path, color);
                 start = end;
             }
         }

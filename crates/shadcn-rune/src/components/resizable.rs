@@ -47,9 +47,9 @@ fn dragged(sizes: &[f32], limits: &[(f32, f32)], index: usize, base: f32, along:
     let total = sizes[index] + sizes[index + 1];
     let (min_a, max_a) = limits.get(index).copied().unwrap_or((MIN_SIZE, 100.0));
     let (min_b, max_b) = limits.get(index + 1).copied().unwrap_or((MIN_SIZE, 100.0));
-    let half = total / 2.0;
-    let lo = min_a.min(half).max(total - max_b.max(half)).max(0.0);
-    let hi = (total - min_b.min(half)).min(max_a.max(half)).max(lo);
+    let (lo, hi) = (min_a.max(total - max_b).max(0.0), max_a.min(total - min_b));
+    // Limits that leave no room (two big minimums): the pair splits evenly rather than inverting the clamp.
+    let (lo, hi) = if lo <= hi { (lo, hi) } else { (total / 2.0, total / 2.0) };
     let first = (base + along / length * 100.0).clamp(lo, hi);
     let mut next = sizes.to_vec();
     next[index] = first;
@@ -228,6 +228,9 @@ mod tests {
         let limits = [(20.0, 70.0), (10.0, 100.0)];
         assert_eq!(dragged(&sizes, &limits, 0, 50.0, 10_000.0, 400.0), Some(vec![70.0, 30.0]));
         assert_eq!(dragged(&sizes, &limits, 0, 50.0, -10_000.0, 400.0), Some(vec![20.0, 80.0]));
+        // A maximum below half the pair holds, and so does a minimum above it.
+        assert_eq!(dragged(&[30.0, 70.0], &[(10.0, 40.0), (5.0, 100.0)], 0, 30.0, 10_000.0, 400.0), Some(vec![40.0, 60.0]));
+        assert_eq!(dragged(&[60.0, 40.0], &[(60.0, 100.0), (5.0, 100.0)], 0, 60.0, -10_000.0, 400.0), Some(vec![60.0, 40.0]));
         // The neighbour's maximum holds the first panel up.
         assert_eq!(dragged(&sizes, &[(5.0, 100.0), (5.0, 60.0)], 0, 50.0, -10_000.0, 400.0), Some(vec![40.0, 60.0]));
     }

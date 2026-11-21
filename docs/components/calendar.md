@@ -94,14 +94,14 @@ Calendar::new(state.month)
 
 ## Differences from React
 
-One month at a time, weeks starting on Sunday, outside days shown: `mode="single"` through
+Weeks start on Sunday and outside days show (one month by default, `Calendar::months` for several): `mode="single"` through
 `Calendar::selected` and `mode="range"` through `Calendar::range` (with `Range::pick`
 applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
 are the caller's state: Rune has no clock on every target, so `today` is passed in.
 `Calendar::disabled` is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
 `captionLayout="dropdown"` is `Calendar::caption_dropdowns`: month and year `super::Select`s
 in place of the label, which push their lists into the layer, so build with `Calendar::build_in`.
-Gaps: week numbers, multiple months,
+Gaps: week numbers,
 and keyboard movement beyond Rune's arrow-key focus group (it does not cross
 months).
 

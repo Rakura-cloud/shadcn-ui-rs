@@ -1,13 +1,13 @@
 //! shadcn/ui `Calendar` (react-day-picker), ported from `ref/ui/apps/v4/registry/new-york-v4/ui/calendar.tsx`.
 //!
-//! One month at a time, weeks starting on Sunday, outside days shown: `mode="single"` through
+//! Weeks start on Sunday and outside days show (one month by default, [`Calendar::months`] for several): `mode="single"` through
 //! [`Calendar::selected`] and `mode="range"` through [`Calendar::range`] (with [`Range::pick`]
 //! applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
 //! are the caller's state: Rune has no clock on every target, so `today` is passed in.
 //! [`Calendar::disabled`] is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
 //! `captionLayout="dropdown"` is [`Calendar::caption_dropdowns`]: month and year [`super::Select`]s
 //! in place of the label, which push their lists into the layer, so build with [`Calendar::build_in`].
-//! Gaps: week numbers, multiple months,
+//! Gaps: week numbers,
 //! and keyboard movement beyond Rune's arrow-key focus group (it does not cross
 //! months).
 
@@ -197,7 +197,8 @@ impl Calendar {
                     .build(theme, layer)
             };
             let months = (1..=12).map(|m| (m.to_string(), MONTHS[m as usize - 1][..3].to_string())).collect();
-            let all_years = years.clone().map(|y| (y.to_string(), y.to_string())).collect();
+            // The arrows can leave `years`; the shown year stays in the list so the select never goes blank.
+            let all_years = (*years.start().min(&month.year)..=*years.end().max(&month.year)).map(|y| (y.to_string(), y.to_string())).collect();
             row().w_full().h(CELL).items_center().justify_center().gap(6.0)
                 .child(select(CaptionMenu::Month, "calendar-month", month.month.to_string(), months, layer))
                 .child(select(CaptionMenu::Year, "calendar-year", month.year.to_string(), all_years, layer))
