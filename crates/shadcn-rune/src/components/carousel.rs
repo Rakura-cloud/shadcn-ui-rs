@@ -5,8 +5,9 @@
 //! the track slides on Rune's offset spring. Rune has no container queries, so the slide length
 //! along the axis ([`Carousel::length`], 320 for `max-w-xs`) is passed in. `opts={{ loop: true }}` is
 //! [`Carousel::wrap`]: past the last slide the track runs back to the first (Embla keeps cloned
-//! slides, so it keeps moving forward). Gaps: slides are always full width (no `basis-1/2`), no
-//! finger-following drag, no autoplay.
+//! slides, so it keeps moving forward). [`Carousel::per_view`] is `basis-1/n`: several slides show at once and the last
+//! position leaves the final slides in view. Autoplay is the caller's timer (`AppSpec::poll`), which calls
+//! [`next_slide`] and its own handler. Gap: no finger-following drag.
 
 use std::rc::Rc;
 
@@ -23,17 +24,29 @@ const GAP: f32 = 16.0;
 const SWIPE: f32 = 0.2;
 
 type Change = Rc<dyn Fn(El, usize) -> El>;
-type Keys = Rc<dyn Fn(El, usize, usize, bool, bool) -> El>;
-type Swipe = Rc<dyn Fn(El, usize, usize, f32, bool, bool) -> El>;
+type Keys = Rc<dyn Fn(El, usize, usize, usize, bool, bool) -> El>;
+type Swipe = Rc<dyn Fn(El, usize, usize, usize, f32, bool, bool) -> El>;
 
-/// The slide before `index`: none at the start unless the carousel wraps.
-fn before(index: usize, count: usize, wrap: bool) -> Option<usize> {
-    if index > 0 { Some(index - 1) } else if wrap && count > 1 { Some(count - 1) } else { None }
+/// The last position: with `per_view` slides showing, the one that ends on the last slide.
+fn last(count: usize, per_view: usize) -> usize {
+    count.saturating_sub(per_view.max(1))
 }
 
-/// The slide after `index`: none at the end unless the carousel wraps.
-fn after(index: usize, count: usize, wrap: bool) -> Option<usize> {
-    if index + 1 < count { Some(index + 1) } else if wrap && count > 1 { Some(0) } else { None }
+/// The position before `index`: none at the start unless the carousel wraps.
+fn before(index: usize, count: usize, per_view: usize, wrap: bool) -> Option<usize> {
+    let end = last(count, per_view);
+    if index > 0 { Some(index - 1) } else if wrap && end > 0 { Some(end) } else { None }
+}
+
+/// The position after `index`: none at the end unless the carousel wraps.
+fn after(index: usize, count: usize, per_view: usize, wrap: bool) -> Option<usize> {
+    let end = last(count, per_view);
+    if index < end { Some(index + 1) } else if wrap && end > 0 { Some(0) } else { None }
+}
+
+/// Embla Autoplay's step for a timer the caller runs: the next position, back to the first after the last.
+pub fn next_slide(index: usize, count: usize, per_view: usize) -> usize {
+    after(index, count, per_view, true).unwrap_or(0)
 }
 
 pub struct Carousel {
@@ -42,6 +55,7 @@ pub struct Carousel {
     length: f32,
     index: usize,
     wrap: bool,
+    per_view: usize,
     items: Vec<El>,
     press: Option<Change>,
     keys: Option<Keys>,
@@ -50,7 +64,7 @@ pub struct Carousel {
 
 impl Carousel {
     pub fn new() -> Carousel {
-        Carousel { vertical: false, class: String::new(), length: 320.0, index: 0, wrap: false, items: Vec::new(), press: None, keys: None, swipe: None }
+        Carousel { vertical: false, class: String::new(), length: 320.0, index: 0, wrap: false, per_view: 1, items: Vec::new(), press: None, keys: None, swipe: None }
     }
 
     /// `orientation="vertical"`.
@@ -82,6 +96,12 @@ impl Carousel {
         self
     }
 
+    /// `basis-1/n` on every item: `n` slides show at once. The length is the whole viewport's.
+    pub fn per_view(mut self, n: usize) -> Self {
+        self.per_view = n.max(1);
+        self
+    }
+
     /// `CarouselItem`'s content.
     pub fn item(mut self, item: El) -> Self {
         self.items.push(item);
@@ -97,25 +117,25 @@ impl Carousel {
             el.on_press(move |s: &mut S| press(s, to))
         }));
         let key = f.clone();
-        self.keys = Some(Rc::new(move |el, index, count, vertical, wrap| {
+        self.keys = Some(Rc::new(move |el, index, count, view, vertical, wrap| {
             let key = key.clone();
             let (back, forth) = if vertical { (Key::Up, Key::Down) } else { (Key::Left, Key::Right) };
             el.on_key(move |s: &mut S, ev, _| {
-                let to = if ev.key == back { before(index, count, wrap) } else if ev.key == forth { after(index, count, wrap) } else { None };
+                let to = if ev.key == back { before(index, count, view, wrap) } else if ev.key == forth { after(index, count, view, wrap) } else { None };
                 match to {
                     Some(to) => { key(s, to); true }
                     None => false,
                 }
             })
         }));
-        self.swipe = Some(Rc::new(move |el, index, count, step, vertical, wrap| {
+        self.swipe = Some(Rc::new(move |el, index, count, view, step, vertical, wrap| {
             let f = f.clone();
             el.on_drag(move |s: &mut S, d, _| {
                 if d.phase != Phase::Up || d.cancelled() {
                     return;
                 }
                 let along = if vertical { d.dy } else { d.dx };
-                let to = if along < -step * SWIPE { after(index, count, wrap) } else if along > step * SWIPE { before(index, count, wrap) } else { None };
+                let to = if along < -step * SWIPE { after(index, count, view, wrap) } else if along > step * SWIPE { before(index, count, view, wrap) } else { None };
                 if let Some(to) = to {
                     f(s, to);
                 }
@@ -126,14 +146,17 @@ impl Carousel {
 
     pub fn build(self, theme: &Theme) -> El {
         let count = self.items.len();
-        let index = self.index.min(count.saturating_sub(1));
-        let step = self.length + GAP;
+        let view = self.per_view;
+        let index = self.index.min(last(count, view));
+        // `basis-1/n` of the content, which is `-ml-4` wider than the viewport, minus each item's `pl-4`.
+        let step = (self.length + GAP) / view as f32;
+        let slide = step - GAP;
         let root_style = Style::parse(&merge_classes(["relative", &self.class]), theme);
 
         // `CarouselContent`: the track, shifted a slide at a time under an `overflow-hidden` viewport.
         let mut track = if self.vertical { col() } else { row() };
         for item in self.items {
-            let slot = if self.vertical { col().h(self.length).mb(GAP) } else { row().w(self.length).mr(GAP) };
+            let slot = if self.vertical { col().h(slide).mb(GAP) } else { row().w(slide).mr(GAP) };
             track = track.child(slot.role("group").child(item));
         }
         let shift = -(index as f32) * step;
@@ -143,7 +166,7 @@ impl Carousel {
         let mut viewport = if self.vertical { col().w_full().h(self.length) } else { row().w_full() };
         viewport = viewport.clip_rounded(0.0).child(track);
         if let Some(swipe) = &self.swipe {
-            viewport = swipe(viewport, index, count, step, self.vertical, self.wrap);
+            viewport = swipe(viewport, index, count, view, step, self.vertical, self.wrap);
         }
 
         // `CarouselPrevious` / `CarouselNext`: `size-8 rounded-full`, 48 pt outside the viewport.
@@ -156,8 +179,8 @@ impl Carousel {
         };
         // Vertical: `rotate-90` on the arrows, which turns left into up and right into down; swapped icons need no turned layer.
         let (back, forward) = if self.vertical { (&icons::ARROW_UP, &icons::ARROW_DOWN) } else { (&icons::ARROW_LEFT, &icons::ARROW_RIGHT) };
-        let prev = button(back, "Previous slide", before(index, count, self.wrap));
-        let next = button(forward, "Next slide", after(index, count, self.wrap));
+        let prev = button(back, "Previous slide", before(index, count, view, self.wrap));
+        let next = button(forward, "Next slide", after(index, count, view, self.wrap));
         let buttons = if self.vertical {
             col().absolute(0.0, 0.0).w_full().h_full().items_center().justify_between().child(prev.mt(-48.0)).child(next.mb(-48.0))
         } else {
@@ -166,7 +189,7 @@ impl Carousel {
 
         let root = root_style.apply(col(), theme).role("region").child(viewport).child(buttons);
         match &self.keys {
-            Some(keys) => keys(root, index, count, self.vertical, self.wrap),
+            Some(keys) => keys(root, index, count, view, self.vertical, self.wrap),
             None => root,
         }
     }
@@ -184,18 +207,30 @@ mod tests {
 
     #[test]
     fn neighbours_wrap_only_when_asked() {
-        assert_eq!((before(0, 3, false), after(2, 3, false)), (None, None));
-        assert_eq!((before(0, 3, true), after(2, 3, true)), (Some(2), Some(0)));
-        assert_eq!((before(1, 3, true), after(1, 3, true)), (Some(0), Some(2)));
+        assert_eq!((before(0, 3, 1, false), after(2, 3, 1, false)), (None, None));
+        assert_eq!((before(0, 3, 1, true), after(2, 3, 1, true)), (Some(2), Some(0)));
+        assert_eq!((before(1, 3, 1, true), after(1, 3, 1, true)), (Some(0), Some(2)));
         // A single slide has nowhere to go.
-        assert_eq!((before(0, 1, true), after(0, 1, true)), (None, None));
+        assert_eq!((before(0, 1, 1, true), after(0, 1, 1, true)), (None, None));
+    }
+
+    #[test]
+    fn several_slides_in_view_stop_at_the_last_full_view() {
+        // 5 slides, 2 showing: positions 0 to 3.
+        assert_eq!(after(2, 5, 2, false), Some(3));
+        assert_eq!(after(3, 5, 2, false), None);
+        assert_eq!(after(3, 5, 2, true), Some(0));
+        assert_eq!(before(0, 5, 2, true), Some(3));
+        // As many slides as show at once: nothing to move.
+        assert_eq!((before(0, 2, 2, true), after(0, 2, 2, true)), (None, None));
+        assert_eq!((next_slide(0, 5, 2), next_slide(3, 5, 2)), (1, 0));
     }
 
     #[test]
     fn builds_both_orientations_with_an_out_of_range_index() {
         for theme in [Theme::light(), Theme::dark()] {
             for vertical in [false, true] {
-                let _ = Carousel::new().vertical(vertical).index(9).item(rune::el()).item(rune::el()).on_change(|_: &mut (), _| {}).build(&theme);
+                let _ = Carousel::new().vertical(vertical).per_view(2).index(9).item(rune::el()).item(rune::el()).on_change(|_: &mut (), _| {}).build(&theme);
             }
         }
     }

@@ -646,6 +646,39 @@ mod carousel_1 {
                 Card::new().class("w-full").child(
                     CardContent::new()
                         .class("flex h-32 items-center justify-center p-6")
+                        .child(text(n.to_string()).font(TextStyle::new(30.0, 600.0).lh(36.0)).color(theme.colors.foreground))
+                        .build(theme),
+                ).build(theme)
+            };
+            Carousel::new()
+                .class("w-full max-w-sm")
+                .length(384.0)
+                .per_view(2)
+                .wrap(true)
+                .index(state.index)
+                .item(slide(1))
+                .item(slide(2))
+                .item(slide(3))
+                .item(slide(4))
+                .item(slide(5))
+                .on_change(|s: &mut State, i: usize| s.index = i)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod carousel_2 {
+    use super::*;
+    use rune::TextStyle;
+    use shadcn_rune::components::{Card, CardContent, Carousel};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let slide = |n: u32| {
+                Card::new().class("w-full").child(
+                    CardContent::new()
+                        .class("flex h-32 items-center justify-center p-6")
                         .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
                         .build(theme),
                 ).build(theme)
@@ -2706,6 +2739,7 @@ fn docs_snippets_build() {
     card_1::f(&theme, &mut layer, &state);
     carousel_0::f(&theme, &mut layer, &state);
     carousel_1::f(&theme, &mut layer, &state);
+    carousel_2::f(&theme, &mut layer, &state);
     chart_0::f(&theme, &mut layer, &state);
     chart_1::f(&theme, &mut layer, &state);
     chart_2::f(&theme, &mut layer, &state);

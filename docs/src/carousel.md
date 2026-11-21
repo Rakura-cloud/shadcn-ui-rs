@@ -31,6 +31,37 @@ Carousel::new()
 
 ## Examples
 
+### Sizes
+
+`basis-1/2` on every item: `per_view(2)`. `wrap(true)` is `opts.loop`. Autoplay is your timer: call `carousel_next_slide(index, count, per_view)` from it.
+
+```rust
+use rune::TextStyle;
+use shadcn_rune::components::{Card, CardContent, Carousel};
+
+let slide = |n: u32| {
+    Card::new().class("w-full").child(
+        CardContent::new()
+            .class("flex h-32 items-center justify-center p-6")
+            .child(text(n.to_string()).font(TextStyle::new(30.0, 600.0).lh(36.0)).color(theme.colors.foreground))
+            .build(theme),
+    ).build(theme)
+};
+Carousel::new()
+    .class("w-full max-w-sm")
+    .length(384.0)
+    .per_view(2)
+    .wrap(true)
+    .index(state.index)
+    .item(slide(1))
+    .item(slide(2))
+    .item(slide(3))
+    .item(slide(4))
+    .item(slide(5))
+    .on_change(|s: &mut State, i: usize| s.index = i)
+    .build(theme)
+```
+
 ### Vertical
 
 ```rust

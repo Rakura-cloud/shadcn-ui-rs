@@ -102,6 +102,7 @@ pub use card::CardFooter;
 pub use card::CardHeader;
 pub use card::CardTitle;
 pub use carousel::Carousel;
+pub use carousel::next_slide as carousel_next_slide;
 pub use chart::Chart;
 pub use chart::ChartKind;
 pub use chart::ChartSeries;
