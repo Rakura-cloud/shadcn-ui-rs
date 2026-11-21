@@ -108,7 +108,7 @@ impl Textarea {
         }
         field = style.apply(field, theme);
         if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {
-            field = field.focus_ring(width, 0.0, color);
+            field = field.focus_within_ring(width, 0.0, color);
         }
         if self.disabled {
             field = field.layer_opacity(style.disabled_opacity.unwrap_or(0.5));
