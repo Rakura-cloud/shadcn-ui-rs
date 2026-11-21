@@ -116,13 +116,12 @@ impl Slider {
         root = root.child(el().w_full().h(6.0).items_center().child(track));
         // The thumb sits over the track: a spacer of `fraction` of the width, then the thumb pulled
         // back by `fraction` of its own width so it stays inside the track ends, as Radix keeps it.
-        let thumb = el()
-            .key("slider-thumb")
-            .size(16.0, 16.0)
-            .radius(8.0)
-            .fill(Color::WHITE)
-            .border(1.0, theme.colors.primary)
-            .ml(-16.0 * fraction);
+        // `hover:ring-4 ring-ring/50`: a 4pt halo that fades in with the hover, 150 ms.
+        let halo = el().absolute(-4.0, -4.0).size(24.0, 24.0).radius(12.0).fill(theme.colors.ring.alpha(0.5)).group_opacity(0.0, 1.0);
+        let knob = el().size(16.0, 16.0).radius(8.0).fill(Color::WHITE).border(1.0, theme.colors.primary);
+        let thumb = crate::motion::hover_transition(
+            el().key("slider-thumb").size(16.0, 16.0).ml(-16.0 * fraction).hover_group().child(halo).child(knob),
+        );
         root = root.child(
             row().w_full().h(16.0).items_center().child(el().w_frac(fraction).h(16.0)).child(thumb).absolute(0.0, 0.0),
         );
