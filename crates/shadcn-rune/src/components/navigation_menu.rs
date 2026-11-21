@@ -267,7 +267,14 @@ impl NavigationMenu {
             None => area,
         };
         // `data-[state=open]:animate-in zoom-in-90` and `data-[state=closed]:animate-out zoom-out-95`.
-        layer.push(overlay::anchored(area, anchor, Side::Bottom, align, 0.0).transition(crate::motion::viewport_zoom(Vec2::new(0.5, 0.0))));
+        // Tailwind v4 has no `origin-top-center`, so the viewport zooms about its centre. Without a viewport the content is
+        // `duration-200 fade-in-0 zoom-in-95` and its `fade-out-0 zoom-out-95` pair.
+        let motion = if self.viewport {
+            crate::motion::viewport_zoom(Vec2::new(0.5, 0.5))
+        } else {
+            Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(crate::motion::pair(0.2, 0.2))
+        };
+        layer.push(overlay::anchored(area, anchor, Side::Bottom, align, 0.0).transition(motion));
         root
     }
 }

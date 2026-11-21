@@ -299,7 +299,9 @@ impl Select {
         if let Some(modal) = self.modal {
             content = modal(content);
         }
-        layer.push(overlay::anchored(content, &anchor, Side::Bottom, Align::Start, gap));
+        // `position="item-aligned"` (the default): Radix sets no side or origin, so the slide classes never apply and
+        // the zoom is about the centre.
+        layer.push(overlay::anchored(content, &anchor, Side::Bottom, Align::Start, gap).transition(rune::Transition::scale_anchor(0.95, rune::Vec2::new(0.5, 0.5)).springs(crate::motion::ANIMATE)));
         trigger
     }
 }
