@@ -162,9 +162,9 @@ impl Chart {
                 } else {
                     shape = shape.stroke_path(&curve, 2.0, LineCap::Butt, series.color);
                 }
-                // A line draws itself on and an area is wiped in from the left (recharts' stroke-dasharray and
-                // clip-path animations), over 1500 ms.
-                let on = if self.kind == ChartKind::Area { Transition::reveal(Edge::Trailing) } else { Transition::draw() }.springs(crate::motion::pair(1.5, 0.15));
+                // A line draws itself on (recharts' stroke-dasharray animation), over 1500 ms, and an area's fill follows the
+                // stroke in. Not a wipe: a mask layer blanks the CPU painter that browsers without WebGPU use.
+                let on = Transition::draw().springs(crate::motion::pair(1.5, 0.15));
                 chart = chart.child(canvas(shape.view_box(w, h)).absolute(0.0, 0.0).w(w).h(h).transition(on));
                 // `dot` on lines: r 3 with the line's 2 px stroke; areas show only the active one.
                 let dots = match (self.kind, active) {
