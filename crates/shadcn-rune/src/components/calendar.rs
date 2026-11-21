@@ -10,7 +10,7 @@
 
 use std::rc::Rc;
 
-use rune::{Color, Cursor, El, TextStyle, col, el, row, text};
+use rune::{Color, Cursor, El, TextStyle, Transition, col, el, row, text};
 
 use super::button::{Button, Size, Variant};
 use crate::icons;
@@ -304,7 +304,7 @@ impl Calendar {
             (true, 6) => Some([0.0, radius, radius, 0.0]),
             _ => None,
         };
-        let mut button = row().key(format!("day-{}-{}-{}", day.year, day.month, day.day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(Cursor::Pointer).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
+        let mut button = row().transition(Transition::none()).key(format!("day-{}-{}-{}", day.year, day.month, day.day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(Cursor::Pointer).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
         if let Some(corners) = edge_corners {
             button = button.corners(corners);
         }
@@ -315,7 +315,8 @@ impl Calendar {
         }
         // The day is a ghost `Button`: `transition-all`.
         button = crate::motion::hover_transition(button.motion(crate::motion::TRANSITION));
-        button = button.child(text(day.day.to_string()).font(TextStyle::new(14.0, 400.0).lh(14.0)).color(color).single_line().a11y_hidden());
+        // react-day-picker swaps the month in the frame: no fade between the old days and the new.
+        button = button.child(text(day.day.to_string()).font(TextStyle::new(14.0, 400.0).lh(14.0)).color(color).single_line().a11y_hidden().transition(Transition::none()));
         if let Some(press) = &self.press {
             button = press(button, day);
         }
