@@ -721,6 +721,47 @@ mod chart_2 {
     }
 }
 
+mod chart_3 {
+    use super::*;
+    use rune::oklch;
+    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Chart::new(
+                ChartKind::Bar,
+                vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0)), ChartSeries::new("Mobile", oklch(0.7, 0.15, 160.0))],
+                vec![("Jan".to_string(), vec![186.0, 80.0]), ("Feb".to_string(), vec![305.0, 200.0]), ("Mar".to_string(), vec![237.0, 120.0])],
+            )
+            .size(448.0, 252.0)
+            .y_axis(true)
+            .stacked(true)
+            .build(theme)
+            
+        };
+    }
+}
+
+mod chart_4 {
+    use super::*;
+    use rune::oklch;
+    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Chart::new(
+                ChartKind::Pie,
+                vec![ChartSeries::new("Chrome", oklch(0.55, 0.2, 260.0)), ChartSeries::new("Safari", oklch(0.7, 0.15, 160.0)), ChartSeries::new("Firefox", oklch(0.75, 0.15, 60.0))],
+                vec![("Chrome".to_string(), vec![275.0]), ("Safari".to_string(), vec![200.0]), ("Firefox".to_string(), vec![187.0])],
+            )
+            .size(300.0, 300.0)
+            .donut(0.6)
+            .build(theme)
+            
+        };
+    }
+}
+
 mod checkbox_0 {
     use super::*;
     use shadcn_rune::components::Checkbox;
@@ -2668,6 +2709,8 @@ fn docs_snippets_build() {
     chart_0::f(&theme, &mut layer, &state);
     chart_1::f(&theme, &mut layer, &state);
     chart_2::f(&theme, &mut layer, &state);
+    chart_3::f(&theme, &mut layer, &state);
+    chart_4::f(&theme, &mut layer, &state);
     checkbox_0::f(&theme, &mut layer, &state);
     checkbox_1::f(&theme, &mut layer, &state);
     checkbox_2::f(&theme, &mut layer, &state);

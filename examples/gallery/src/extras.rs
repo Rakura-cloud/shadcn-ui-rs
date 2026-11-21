@@ -236,6 +236,7 @@ pub fn chart_section(theme: &Theme, state: &State, kind: ChartKind) -> El {
         ChartKind::Bar => "A grouped bar chart with grid, axis, legend and the tooltip open on February.",
         ChartKind::Line => "A line chart with natural curves, dots and the tooltip open on February.",
         ChartKind::Area => "An area chart with natural curves and the tooltip open on February.",
+        ChartKind::Pie => "A pie chart: one slice per category.",
     };
     page(theme, "Chart", note).child(row().w_full().items_start().child(chart))
 }

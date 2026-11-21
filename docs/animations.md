@@ -21,7 +21,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Button, Button Group | `transition-all` | Hover fill tweens 150 ms (it landed at once) |
 | Calendar | day = ghost Button (`transition-all`); the month swaps in the frame | Hover tween, fill change 150 ms; no fade between months |
 | Carousel | Embla `duration: 25`: 50 / 90 % at 167 / 383 ms | Track spring 0.62 s (measured 150 / 384 ms) |
-| Chart | recharts mount animation 1500 ms `ease` | Bars rise from the axis, lines and areas draw on, 1.5 s. Not animated when data changes |
+| Chart | recharts mount animation 1500 ms `ease` | Bars rise from the axis, lines, areas and pie slices draw on, 1.5 s (bars, Y axis, stacked bars, pie and donut). Not animated when data changes |
 | Checkbox | indicator `transition-none`; shadow transition | Check shows in the frame |
 | Collapsible | no animation classes | Content shows and hides in the frame |
 | Combobox, Command | Popover animation; list filter instant | Popover (150 ms) |
