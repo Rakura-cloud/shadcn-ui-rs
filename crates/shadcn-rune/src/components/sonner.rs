@@ -103,13 +103,13 @@ impl Toaster {
             return;
         }
         let skip = self.toasts.len().saturating_sub(VISIBLE);
-        // `transition: transform 400ms, opacity 400ms, height 400ms` on `cubic-bezier(.21, 1.02, .73, 1)`: toasts below
-        // the one that left close the gap on the same curve (a 0.3 s spring passes 50 and 90 % where it does).
-        let mut stack = col().gap(GAP).items_end().motion(crate::motion::css(0.3)).transition(crate::motion::holder(0.3, 0.3));
+        // `transition: transform 400ms, opacity 400ms, height 400ms` (sonner's styles.css, default `ease`): the toasts below
+        // the one that left close the gap on the same 400 ms.
+        let mut stack = col().gap(GAP).items_end().motion(crate::motion::css(0.4)).transition(crate::motion::holder(0.4, 0.4));
         for toast in self.toasts.into_iter().skip(skip) {
             stack = stack.child(toast_el(theme, toast));
         }
-        layer.push(row().key("toaster").transition(crate::motion::holder(0.3, 0.3)).absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
+        layer.push(row().key("toaster").transition(crate::motion::holder(0.4, 0.4)).absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
     }
 }
 
@@ -140,7 +140,7 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
         .radius(theme.radius)
         .shadow(4.0, 12.0, Color::BLACK.alpha(0.1))
         // `data-mounted` / `data-removed`: in from and out to the bottom edge, fading, 400 ms.
-        .transition(Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(0.3, 0.3)));
+        .transition(Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(0.4, 0.4)));
     if let Some(glyph) = toast.kind.icon() {
         // `margin-left: -3px` and the svg's `-1px`; `margin-right: 4px`.
         let mut glyph = icon(glyph, 16.0).a11y_hidden().color(c.popover_foreground).ml(-4.0).mr(4.0);
