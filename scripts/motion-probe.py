@@ -102,6 +102,20 @@ def main():
     pick = args.get("pick")
     if pick:
         opened = [i for i in opened if pick in names.get(i, "")]
+    if args.get("movers"):
+        # every element that was already there and moved, resized or changed opacity because of the tap
+        for i in sorted(before):
+            a_, b_ = frames[f_open - 1].get(i), frames[f_close - 1].get(i)
+            if not a_ or not b_:
+                continue
+            names_ = {"x": 0, "y": 1, "w": 2, "h": 3, "opacity": 4}
+            for key, k in names_.items():
+                thr = 0.05 if key == "opacity" else 1.0
+                if abs(b_[k] - a_[k]) >= thr:
+                    ser = [frames[f][i][k] for f in range(f_open, f_close) if i in frames[f]]
+                    c = crossing(ser, 0, 1)
+                    print(f"{i} {names.get(i, '')[-45:]} {key} {a_[k]:.2f}->{b_[k]:.2f}  " + "  ".join(f"{int(fr*100)}%: {round(ix * 1000 / FPS)}ms" for fr, ix in c.items()))
+        return
     track = args.get("track")
     if track:
         # an element that is already there: follow it instead of looking for a new one

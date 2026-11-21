@@ -1,0 +1,59 @@
+# Animations
+
+What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.tsx`, tw-animate-css, Radix, Vaul, Embla, sonner, recharts) and how this port matches it.
+
+## How CSS motion maps to Rune
+
+- tw-animate-css `animate-in` / `animate-out` run **150 ms on `ease`** unless a `duration-N` or `ease-*` class says otherwise (`accordion-down` / `-up`: 200 ms `ease-out`). `fade-in-0`, `zoom-in-95`, `slide-in-from-top-2` (8 pt) are its keyframes.
+- Rune's entrance and exit transitions are springs. A critically damped spring of duration D passes 10 / 50 / 90 % at 0.09 / 0.27 / 0.62 D; CSS `ease` passes them at 0.10 / 0.29 / 0.62 D. So the CSS duration is the spring's duration (`motion::css`). A spring can't start slowly, so `ease-in-out` and `linear` (Sheet, Sidebar) use the duration whose 90 % time matches.
+- Hover fills, and the other colour changes Rune takes a timed curve for, use the CSS curve itself: `motion::TRANSITION_CURVE` is 150 ms `cubic-bezier(.4, 0, .2, 1)`, Tailwind's `transition-*` default.
+- Rune fades every element it mounts or unmounts after the first frame. Where the React version has no animation class, the component sets `Transition::none()` (or `motion(Spring::NONE)` for layout).
+- `crates/shadcn-rune/src/motion.rs` holds these helpers. `scripts/motion-probe.py` and `scripts/colour-probe.py` measure what the native site really does (see below).
+
+## Per component
+
+| Component | React | Port |
+|---|---|---|
+| Accordion | content height 0 ↔ auto, 200 ms ease-out; chevron `rotate-180` 200 ms | Height clips and springs on 0.24 s with the items below following; the chevrons cross-fade over 200 ms (a turned layer blanks the CPU painter) |
+| Alert Dialog, Dialog | backdrop 150 ms fade; panel 200 ms fade + zoom 95 %; close button `opacity-70` → 100 % on hover, 150 ms | Same; the wrapper layer holds instead of fading, which doubled the fade |
+| Badge, Card, Alert, Avatar, Aspect Ratio, Empty, Field, Kbd, Label, Separator, Pagination, Table (apart from the row hover), Textarea, Input Group | no animation beyond colour `transition-*` | n/a |
+| Breadcrumb | link colour `transition-colors` | 150 ms hover tween |
+| Button, Button Group | `transition-all` | Hover fill tweens 150 ms (it landed at once) |
+| Calendar | day = ghost Button (`transition-all`); the month swaps in the frame | Hover tween, fill change 150 ms; no fade between months |
+| Carousel | Embla `duration: 25`: 50 / 90 % at 167 / 383 ms | Track spring 0.62 s (measured 150 / 384 ms) |
+| Chart | recharts mount animation 1500 ms `ease` | Bars rise from the axis, lines and areas draw on, 1.5 s. Not animated when data changes |
+| Checkbox | indicator `transition-none`; shadow transition | Check shows in the frame |
+| Collapsible | no animation classes | Content shows and hides in the frame |
+| Combobox, Command | Popover animation; list filter instant | Popover (150 ms) |
+| Context Menu, Dropdown Menu, Menubar, Popover, Hover Card, Select | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2` 150 ms; out is fade + zoom only; zoom about `--radix-*-transform-origin` | `motion::popup`: same, slide 8 pt on entry only (measured 90 % at 83 ms, CSS: 93 ms). Item check marks and radio dots show in the frame |
+| Drawer | Vaul `transform 0.5s cubic-bezier(.32,.72,0,1)`, backdrop 150 ms | 0.3 s spring (passes 50 / 90 % where that curve does) |
+| Input, Textarea | `transition-[color,box-shadow]` focus ring | Ring appears within ~3 frames, not 150 ms (**gap**: Rune has no ring timing) |
+| Navigation Menu | viewport `zoom-in-90` in, `zoom-out-95` out, no fade; chevron `duration-300` rotate; content slides 208 pt between items | Viewport zoom; chevrons cross-fade 300 ms; the slide between items is **not** done |
+| Input OTP | fake caret `animate-caret-blink` 1.25 s | **Not done**: Rune has no way to show an element only while a slot is focused |
+| Progress | indicator `transition-all` | Width follows over 150 ms |
+| Radio Group | indicator has no animation | Dot shows in the frame |
+| Resizable | none | Pane sizes follow the handle in the frame |
+| Sheet | slide 500 ms in / 300 ms out `ease-in-out`, no fade on the panel; backdrop 150 ms | Springs 0.65 / 0.4 s; the panel still fades out (Rune forces it) |
+| Sidebar | `transition-[width] duration-200 ease-linear`; menu buttons have no colour transition | 0.3 s spring; hover switches at once |
+| Skeleton | `animate-pulse`: 2 s `cubic-bezier(.4,0,.6,1)` per half | 2 s, 12 stops per half, 60 fps |
+| Slider | no transition on range and thumb | Follow the value in the frame (**gap**: thumb `hover:ring-4`) |
+| Sonner | 400 ms `cubic-bezier(.21,1.02,.73,1)` in from and out to the edge; others close the gap | Move + fade 0.3 s; stack closes the gap on 0.3 s. Stacking, swipe and pause on hover are not drawn |
+| Spinner | `animate-spin` 1 s linear | Unchanged (already a 1 s rotation loop) |
+| Switch | thumb `transition-transform`, track `transition-all` | 150 ms on both |
+| Tabs | trigger `transition-all`; panel swaps instantly; line variant underline fades | Same |
+| Toggle, Toggle Group | `transition-[color,box-shadow]` | Hover tween 150 ms |
+| Tooltip | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2`, delay 0 | Same as the popups |
+
+## Measuring
+
+```
+scripts/motion-probe.py dialog "open=label:Open Dialog"            # opacity / position progress of what appears
+scripts/motion-probe.py switch open=768,520 movers=1                # everything that moved because of the tap
+scripts/colour-probe.py button button Button move:768,546 nth=1 px=736,534   # a drawn colour over time
+```
+
+Times are from the first frame the element shows, in ms, at 60 fps (one frame is 17 ms). A tap lands about 83 ms after its script time.
+
+## Not verified
+
+Everything above was measured in the native site, and the transitions were loaded in headless Firefox on the CPU painter (dialog, sheet, accordion, popover, chart painted). Not checked: real WebGPU, Safari, a phone, or the 60 fps feel next to the React site.
