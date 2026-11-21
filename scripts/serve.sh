@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
-# Serves preview/ over HTTPS (self-signed) on :8000. Usage: scripts/serve.sh [lan-ip]
+# Serves preview/ over HTTPS on :8000 through Caddy (certificate from Caddy's local CA).
+# Usage: scripts/serve.sh [lan-ip]. First time: scripts/serve.sh trust (installs the CA, needs sudo).
 set -e
 cd "$(dirname "$0")/.."
-IP="${1:-$(ip -4 route get 1.1.1.1 | grep -oP "src \K\S+")}"
-D="${TMPDIR:-/tmp}/shadcn-rune-cert"; mkdir -p "$D"
-[ -f "$D/c.pem" ] || openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=$IP" \
-  -addext "subjectAltName=IP:$IP,DNS:localhost" -keyout "$D/k.pem" -out "$D/c.pem" 2>/dev/null
-echo "https://localhost:8000/site/  and  https://$IP:8000/site/  (accept the certificate warning)"
-python3 - "$D" <<'PY'
-import ssl, sys, functools
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-s = ThreadingHTTPServer(("0.0.0.0", 8000), functools.partial(SimpleHTTPRequestHandler, directory="preview"))
-c = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain(sys.argv[1] + "/c.pem", sys.argv[1] + "/k.pem")
-s.socket = c.wrap_socket(s.socket, server_side=True); s.serve_forever()
-PY
+command -v caddy >/dev/null || { echo "caddy is not installed (Arch: sudo pacman -S caddy)"; exit 1; }
+export LAN_IP="${1:-$(ip -4 route get 1.1.1.1 | grep -oP "src \K\S+")}"
+export CA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/caddy/pki/authorities/local"
+
+if [ "$1" = trust ]; then
+  [ -f "$CA_DIR/root.crt" ] || { echo "start the server once first, so Caddy creates its CA"; exit 1; }
+  sudo trust anchor --store "$CA_DIR/root.crt"   # system store (curl, Firefox through p11-kit)
+  mkdir -p ~/.pki/nssdb && certutil -d sql:$HOME/.pki/nssdb -A -n "Caddy local CA" -t "C,," -i "$CA_DIR/root.crt"   # Chromium based browsers
+  echo "trusted. Restart the browsers."; exit 0
+fi
+
+echo "https://localhost:8000/site/  and  https://$LAN_IP:8000/site/"
+echo "phone: install https://$LAN_IP:8000/rune-ca.crt once, then trust it in the phone's settings"
+exec caddy run --config scripts/Caddyfile --adapter caddyfile

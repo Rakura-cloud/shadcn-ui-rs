@@ -1,0 +1,23 @@
+# Dev gateway: HTTPS for preview/ on :8000, signed by Caddy's local CA. Started by scripts/serve.sh.
+{
+	local_certs
+	auto_https disable_redirects
+}
+
+https://localhost:8000, https://127.0.0.1:8000, https://{$LAN_IP}:8000 {
+	tls internal
+	root * preview
+	encode zstd gzip
+	# A stale cached wasm hid fixes before; the dev server never lets the browser keep one.
+	header Cache-Control "no-store"
+
+	# The CA certificate, for installing on a phone: https://<lan-ip>:8000/rune-ca.crt
+	handle /rune-ca.crt {
+		root * {$CA_DIR}
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+
+	file_server
+}
