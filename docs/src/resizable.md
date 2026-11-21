@@ -94,3 +94,26 @@ ResizablePanelGroup::new()
     .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
     .build(theme)
 ```
+
+### Limits
+
+`limits(min, max)` is `minSize` and `maxSize` for the panel added last, in percent: this one stays between 30 and 70.
+
+```rust
+use rune::TextStyle;
+use shadcn_rune::components::ResizablePanelGroup;
+
+let pane = |label: &str| {
+    row().w_full().h(120.0).items_center().justify_center().child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+};
+ResizablePanelGroup::new()
+    .sizes(&state.sizes)
+    .length(446.0)
+    .class("max-w-md rounded-lg border")
+    .panel(50.0, pane("30 to 70"))
+    .limits(30.0, 70.0)
+    .handle(true)
+    .panel(50.0, pane("The rest"))
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
+    .build(theme)
+```

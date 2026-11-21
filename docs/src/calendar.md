@@ -47,6 +47,22 @@ Calendar::new(state.month)
     .build(theme)
 ```
 
+### Disabled days
+
+`disabled` takes a matcher: those days are dimmed and can't be picked. Here the weekends.
+
+```rust
+use shadcn_rune::components::{Calendar, Date};
+
+Calendar::new(state.month)
+    .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
+    .selected(state.day)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
+    .build(theme)
+```
+
 ### Multiple months
 
 `numberOfMonths`: months side by side; the arrows move all of them.
