@@ -271,6 +271,8 @@ impl Button {
         if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {
             el = el.focus_ring(width, 0.0, color);
         }
+        // `transition-all`: the hover fill and text colour change over 150 ms.
+        el = crate::motion::hover_transition(el.motion(crate::motion::TRANSITION));
         if hover_text.is_some() {
             el = el.hover_group();
         }
