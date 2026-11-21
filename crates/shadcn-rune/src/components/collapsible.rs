@@ -4,7 +4,7 @@
 //! the always-visible children (the trigger among them, wired by the caller) in [`Collapsible::child`]
 //! and what `CollapsibleContent` holds in [`Collapsible::content`], which exists only while open.
 
-use rune::{El, col};
+use rune::{El, Spring, Transition, col};
 
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -37,8 +37,10 @@ impl Collapsible {
     }
 
     pub fn build(self, theme: &Theme) -> El {
-        let root = Style::parse(&self.class, theme).apply(col(), theme).children(self.children);
-        if self.open { root.children(self.content) } else { root }
+        // shadcn's CollapsibleContent carries no animation classes: it shows and hides in the frame it is asked,
+        // and what is below it moves at once.
+        let root = Style::parse(&self.class, theme).apply(col(), theme).motion(Spring::NONE).children(self.children);
+        if self.open { root.children(self.content.into_iter().map(|c| c.transition(Transition::none()).motion(Spring::NONE))) } else { root }
     }
 }
 

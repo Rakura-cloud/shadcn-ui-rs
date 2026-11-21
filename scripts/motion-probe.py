@@ -19,7 +19,7 @@ def run(scene, script, size, theme, frames=240):
     d = tempfile.mkdtemp()
     sp, tp = os.path.join(d, "s.json"), os.path.join(d, "t.jsonl")
     json.dump(script, open(sp, "w"))
-    cmd = [SITE, "--scene", scene, "--size", size, "--script", sp, "--trace", tp, "--frames", str(frames), "--fps", "60", "--theme", theme]
+    cmd = [SITE, "--scene", scene, "--size", size, "--script", sp, "--trace", tp, "--frames", str(frames), "--fps", "60", "--theme", theme, "--trace-all"]
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     frames_, names = [], {}
     for line in open(tp):
@@ -28,8 +28,10 @@ def run(scene, script, size, theme, frames=240):
             continue
         for m in j.get("m", []):
             names[m["id"]] = m["nm"]
-        # a frame that drew nothing new has no `e`: the scene is what it was
-        frames_.append({e[0]: e[1:7] for e in j["e"]} if "e" in j else (frames_[-1] if frames_ else {}))
+                # `e` lists only the elements that changed in the frame; the others keep what they had
+        state = dict(frames_[-1]) if frames_ else {}
+        state.update({e[0]: e[1:7] for e in j.get("e", [])})
+        frames_.append(state)
     return frames_, names
 
 
@@ -100,6 +102,10 @@ def main():
     pick = args.get("pick")
     if pick:
         opened = [i for i in opened if pick in names.get(i, "")]
+    track = args.get("track")
+    if track:
+        # an element that is already there: follow it instead of looking for a new one
+        opened = sorted((i for i, n in names.items() if track in n and i in frames[f_close - 1] and i in before), key=lambda i: len(names[i]))[:1]
     if not opened:
         print("no element appeared after the open tap"); return
     if args.get("list"):
@@ -125,7 +131,7 @@ def main():
             series["x"].append(r[0]); series["y"].append(r[1]); series["w"].append(r[2]); series["h"].append(r[3]); series["opacity"].append(r[4])
         print(f"-- {label} (ms from the first frame it shows): first/last opacity {series['opacity'][0]:.2f}/{series['opacity'][-1]:.2f}, first/last rect "
               f"{[round(series[k][0],1) for k in 'xywh']} -> {[round(series[k][-1],1) for k in 'xywh']}")
-        first = next((k for k, w in enumerate(series["w"]) if w > 0), 0)
+        first = 0 if track else next((k for k, w in enumerate(series["w"]) if w > 0), 0)
         for key in ("opacity", "x", "y", "w", "h"):
             part = series[key][first:]
             if key != "opacity" and abs(part[-1] - part[0]) < 3:
