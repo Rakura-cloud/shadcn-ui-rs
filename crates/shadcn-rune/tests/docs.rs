@@ -521,6 +521,29 @@ mod calendar_2 {
     }
 }
 
+mod calendar_3 {
+    use super::*;
+    use shadcn_rune::components::{Calendar, CaptionMenu, Date};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Calendar::new(state.month)
+                .caption_dropdowns(
+                    2015..=2035,
+                    match state.pick.as_deref() { Some("month") => Some(CaptionMenu::Month), Some("year") => Some(CaptionMenu::Year), _ => None },
+                    |s: &mut State, menu: Option<CaptionMenu>| s.pick = menu.map(|m| if m == CaptionMenu::Month { "month" } else { "year" }.to_string()),
+                    |s: &mut State, month: Date| s.month = month,
+                )
+                .selected(state.day)
+                .class("rounded-md border shadow-sm")
+                .on_select(|s: &mut State, day: Date| s.day = Some(day))
+                .on_month_change(|s: &mut State, month: Date| s.month = month)
+                .build_in(theme, layer)
+            
+        };
+    }
+}
+
 mod card_0 {
     use super::*;
     use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
@@ -2618,6 +2641,7 @@ fn docs_snippets_build() {
     calendar_0::f(&theme, &mut layer, &state);
     calendar_1::f(&theme, &mut layer, &state);
     calendar_2::f(&theme, &mut layer, &state);
+    calendar_3::f(&theme, &mut layer, &state);
     card_0::f(&theme, &mut layer, &state);
     card_1::f(&theme, &mut layer, &state);
     carousel_0::f(&theme, &mut layer, &state);

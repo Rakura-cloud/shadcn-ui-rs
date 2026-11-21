@@ -5,15 +5,19 @@
 //! applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
 //! are the caller's state: Rune has no clock on every target, so `today` is passed in.
 //! [`Calendar::disabled`] is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
-//! Gaps: the `captionLayout="dropdown"` month and year selects, week numbers, multiple months,
+//! `captionLayout="dropdown"` is [`Calendar::caption_dropdowns`]: month and year [`super::Select`]s
+//! in place of the label, which push their lists into the layer, so build with [`Calendar::build_in`].
+//! Gaps: week numbers, multiple months,
 //! and keyboard movement beyond Rune's arrow-key focus group (it does not cross
 //! months).
 
+use std::ops::RangeInclusive;
 use std::rc::Rc;
 
 use rune::{Color, Cursor, El, TextStyle, Transition, col, el, row, text};
 
 use super::button::{Button, Size, Variant};
+use super::select::{Select, SelectSize};
 use crate::icons;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -127,6 +131,15 @@ enum Selection {
     Range(Range),
 }
 
+/// The caption's two selects.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CaptionMenu {
+    Month,
+    Year,
+}
+
+/// Builds the caption's selects for the shown month, given which list is open.
+type Dropdowns = Rc<dyn Fn(&Theme, &mut Vec<El>, Date, Option<CaptionMenu>) -> El>;
 type Press = Rc<dyn Fn(El, Date) -> El>;
 type Nav = Rc<dyn Fn(El, Date) -> El>;
 
@@ -140,12 +153,55 @@ pub struct Calendar {
     press: Option<Press>,
     nav: Option<Nav>,
     off: Option<Rc<dyn Fn(Date) -> bool>>,
+    dropdowns: Option<Dropdowns>,
+    open_menu: Option<CaptionMenu>,
 }
 
 impl Calendar {
     /// Shows the month containing `month`.
     pub fn new(month: Date) -> Calendar {
-        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None }
+        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None, dropdowns: None, open_menu: None }
+    }
+
+    /// `captionLayout="dropdown"` over `years`: `open` is the list that is showing (the caller's state), `on_open` asks to
+    /// open or close one, `on_month` takes the month a pick moves to (the first of it).
+    pub fn caption_dropdowns<S: 'static>(
+        mut self,
+        years: RangeInclusive<i32>,
+        open: Option<CaptionMenu>,
+        on_open: impl Fn(&mut S, Option<CaptionMenu>) + 'static,
+        on_month: impl Fn(&mut S, Date) + 'static,
+    ) -> Self {
+        let (on_open, on_month) = (Rc::new(on_open), Rc::new(on_month));
+        self.open_menu = open;
+        self.dropdowns = Some(Rc::new(move |theme, layer, month, open| {
+            // `h-8 rounded-md border border-input pr-1 pl-2 text-sm shadow-xs`, the chevron at `size-3.5`.
+            let select = |which: CaptionMenu, key: &str, value: String, items: Vec<(String, String)>, layer: &mut Vec<El>| {
+                let mut select = Select::new(key).size(SelectSize::Sm).class("w-fit gap-1 pl-2 pr-1 shadow-xs").value(Some(&value)).open(open == Some(which));
+                for (v, label) in items {
+                    select = select.item(v, label);
+                }
+                let (pick, open_to, month_of) = (on_month.clone(), on_open.clone(), month);
+                select
+                    .on_change(
+                        move |s: &mut S, v: &str| {
+                            let n: i32 = v.parse().unwrap_or(1);
+                            pick(s, match which {
+                                CaptionMenu::Month => Date::new(month_of.year, n as u32, 1),
+                                CaptionMenu::Year => Date::new(n, month_of.month, 1),
+                            });
+                        },
+                        move |s: &mut S, now: bool| open_to(s, now.then_some(which)),
+                    )
+                    .build(theme, layer)
+            };
+            let months = (1..=12).map(|m| (m.to_string(), MONTHS[m as usize - 1][..3].to_string())).collect();
+            let all_years = years.clone().map(|y| (y.to_string(), y.to_string())).collect();
+            row().w_full().h(CELL).items_center().justify_center().gap(6.0)
+                .child(select(CaptionMenu::Month, "calendar-month", month.month.to_string(), months, layer))
+                .child(select(CaptionMenu::Year, "calendar-year", month.year.to_string(), all_years, layer))
+        }));
+        self
     }
 
     /// `disabled={matcher}`: days it returns true for can't be picked.
@@ -214,13 +270,25 @@ impl Calendar {
         self
     }
 
+    /// [`Calendar::build`] for a calendar with [`Calendar::caption_dropdowns`]: the open list goes into `layer`.
+    pub fn build_in(self, theme: &Theme, layer: &mut Vec<El>) -> El {
+        self.build_with(theme, layer)
+    }
+
     pub fn build(self, theme: &Theme) -> El {
+        self.build_with(theme, &mut Vec::new())
+    }
+
+    fn build_with(self, theme: &Theme, layer: &mut Vec<El>) -> El {
         let root_style = Style::parse(&merge_classes([ROOT_CLASSES, &self.class]), theme);
         let root = root_style.apply(col(), theme).key("calendar").role("group");
 
         // `month_caption`: `h-8 px-8` around the centred label; `nav`: the two buttons at its ends.
         let label = format!("{} {}", MONTHS[self.month.month as usize - 1], self.month.year);
-        let caption = row().w_full().h(CELL).items_center().justify_center().child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line());
+        let caption = match &self.dropdowns {
+            Some(dropdowns) => dropdowns(theme, layer, self.month, self.open_menu),
+            None => row().w_full().h(CELL).items_center().justify_center().child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line()),
+        };
         let step = |delta: i32, glyph, name: &str| {
             let button = Button::icon_only(glyph).variant(Variant::Ghost).size(Size::Icon).class("size-8 p-0").aria_label(name).build(theme);
             match &self.nav {
@@ -339,6 +407,17 @@ impl Calendar {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn caption_dropdowns_push_the_open_list_into_the_layer() {
+        let theme = Theme::light();
+        let mut layer = Vec::new();
+        let build = |open, layer: &mut Vec<El>| Calendar::new(Date::new(2026, 11, 1)).caption_dropdowns(2020..=2030, open, |_: &mut (), _| {}, |_: &mut (), _| {}).build_in(&theme, layer);
+        build(None, &mut layer);
+        assert!(layer.is_empty());
+        build(Some(CaptionMenu::Year), &mut layer);
+        assert!(!layer.is_empty());
+    }
 
     #[test]
     fn disabled_days_build_without_a_press_handler() {

@@ -91,6 +91,7 @@ pub use button_group::ButtonGroupText;
 pub use button_group::Orientation as ButtonGroupOrientation;
 pub use button_group::button_group_separator;
 pub use calendar::Calendar;
+pub use calendar::CaptionMenu;
 pub use calendar::Date;
 pub use calendar::Range as DateRange;
 pub use card::Card;

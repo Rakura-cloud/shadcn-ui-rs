@@ -46,3 +46,24 @@ Calendar::new(state.month)
     .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build(theme)
 ```
+
+### Dropdowns
+
+`captionLayout="dropdown"`: month and year selects in the caption. Their lists go into the layer, so build with `build_in`.
+
+```rust
+use shadcn_rune::components::{Calendar, CaptionMenu, Date};
+
+Calendar::new(state.month)
+    .caption_dropdowns(
+        2015..=2035,
+        match state.pick.as_deref() { Some("month") => Some(CaptionMenu::Month), Some("year") => Some(CaptionMenu::Year), _ => None },
+        |s: &mut State, menu: Option<CaptionMenu>| s.pick = menu.map(|m| if m == CaptionMenu::Month { "month" } else { "year" }.to_string()),
+        |s: &mut State, month: Date| s.month = month,
+    )
+    .selected(state.day)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
+    .build_in(theme, layer)
+```

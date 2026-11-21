@@ -55,6 +55,27 @@ Calendar::new(state.month)
     .build(theme)
 ```
 
+### Dropdowns
+
+`captionLayout="dropdown"`: month and year selects in the caption. Their lists go into the layer, so build with `build_in`.
+
+```rust
+use shadcn_rune::components::{Calendar, CaptionMenu, Date};
+
+Calendar::new(state.month)
+    .caption_dropdowns(
+        2015..=2035,
+        match state.pick.as_deref() { Some("month") => Some(CaptionMenu::Month), Some("year") => Some(CaptionMenu::Year), _ => None },
+        |s: &mut State, menu: Option<CaptionMenu>| s.pick = menu.map(|m| if m == CaptionMenu::Month { "month" } else { "year" }.to_string()),
+        |s: &mut State, month: Date| s.month = month,
+    )
+    .selected(state.day)
+    .class("rounded-md border shadow-sm")
+    .on_select(|s: &mut State, day: Date| s.day = Some(day))
+    .on_month_change(|s: &mut State, month: Date| s.month = month)
+    .build_in(theme, layer)
+```
+
 ## Differences from React
 
 One month at a time, weeks starting on Sunday, outside days shown: `mode="single"` through
@@ -62,7 +83,9 @@ One month at a time, weeks starting on Sunday, outside days shown: `mode="single
 applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
 are the caller's state: Rune has no clock on every target, so `today` is passed in.
 `Calendar::disabled` is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
-Gaps: the `captionLayout="dropdown"` month and year selects, week numbers, multiple months,
+`captionLayout="dropdown"` is `Calendar::caption_dropdowns`: month and year `super::Select`s
+in place of the label, which push their lists into the layer, so build with `Calendar::build_in`.
+Gaps: week numbers, multiple months,
 and keyboard movement beyond Rune's arrow-key focus group (it does not cross
 months).
 
@@ -73,6 +96,7 @@ months).
 | Method | Description |
 |---|---|
 | `new(month: Date) -> Calendar` | Creates it with the given arguments. |
+| `caption_dropdowns<S: 'static>(years: RangeInclusive<i32>, open: Option<CaptionMenu>, on_open: impl Fn(&mut S, Option<CaptionMenu>) + 'static, on_month: impl Fn(&mut S, Date) + 'static) -> Self` | Sets `caption_dropdowns`. |
 | `disabled(off: impl Fn(Date) -> bool + 'static) -> Self` | Disables it: 50% opacity and no pointer events. |
 | `today(today: Date) -> Self` | Sets `today`. |
 | `selected(selected: Option<Date>) -> Self` | Which entry is selected. |
@@ -81,6 +105,7 @@ months).
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `on_select<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self` | Called when an entry is picked. |
 | `on_month_change<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self` | Handler for `month change`. Receives the app state. |
+| `build_in(theme: &Theme, layer: &mut Vec<El>) -> El` | Sets `build_in`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 
 ### `Date`
@@ -101,6 +126,12 @@ A `mode="range"` selection.
 | Method | Description |
 |---|---|
 | `pick(day: Date) -> Range` | Sets `pick`. |
+
+### `CaptionMenu`
+
+The caption's two selects.
+
+Variants: `Month`, `Year`.
 
 ### Functions
 
