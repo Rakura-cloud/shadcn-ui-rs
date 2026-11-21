@@ -2,9 +2,10 @@
 //!
 //! The TSX's `group-has-[[data-slot=item-description]]/item:` classes top-align the media when the
 //! item has a description; Rune can't see a sibling, so call [`ItemMedia::top`] in that case.
-//! `[a]:hover:bg-accent/50` (a link item) is left out.
+//! `[a]:hover:bg-accent/50` is [`Item::on_press`]: an item with a handler is the link item, with the hover fill on
+//! `duration-100`.
 
-use rune::{El, Icon, icon, row};
+use rune::{Cursor, Curve, Easing, El, Icon, icon, row};
 
 use super::part::part;
 use super::separator::Separator;
@@ -91,11 +92,18 @@ pub struct Item {
     size: Size,
     class: String,
     children: Vec<El>,
+    press: Option<Box<dyn FnOnce(El) -> El>>,
 }
 
 impl Item {
     pub fn new() -> Item {
-        Item { variant: Variant::Default, size: Size::Default, class: String::new(), children: Vec::new() }
+        Item { variant: Variant::Default, size: Size::Default, class: String::new(), children: Vec::new(), press: None }
+    }
+
+    /// The link item (`<Item asChild><a>`): pressable, with `[a]:hover:bg-accent/50`.
+    pub fn on_press<S: 'static>(mut self, f: impl Fn(&mut S) + 'static) -> Self {
+        self.press = Some(Box::new(move |el| el.on_press(f)));
+        self
     }
 
     pub fn variant(mut self, variant: Variant) -> Self {
@@ -133,6 +141,12 @@ impl Item {
         let mut el = style.apply(row(), theme);
         if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {
             el = el.focus_ring(width, 0.0, color);
+        }
+        if let Some(press) = self.press {
+            // `transition-colors duration-100`: 100 ms on Tailwind's curve.
+            let hover = theme.colors.accent.alpha(0.5);
+            el = press(el.role("link").focusable(true).cursor(Cursor::Pointer).hover(hover))
+                .hover_motion(Curve::Tween { duration: 0.1, easing: Easing::cubic(0.4, 0.0, 0.2, 1.0) }, Curve::Tween { duration: 0.1, easing: Easing::cubic(0.4, 0.0, 0.2, 1.0) });
         }
         for child in self.children {
             el = el.child(child);

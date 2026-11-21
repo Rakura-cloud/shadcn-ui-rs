@@ -40,6 +40,20 @@ col()
     .child(Item::new().variant(ItemVariant::Muted).child(ItemContent::new().child(ItemTitle::new("Muted").build(theme)).build(theme)).build(theme))
 ```
 
+### Link
+
+An item with `on_press` is the link item: it takes focus, shows a pointer and fills with `bg-accent/50` on hover over 100 ms.
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
+
+Item::new()
+    .variant(ItemVariant::Outline)
+    .on_press(|s: &mut State| s.count += 1)
+    .child(ItemContent::new().child(ItemTitle::new("Open the settings").build(theme)).child(ItemDescription::new("Pressed: a link item.").build(theme)).build(theme))
+    .build(theme)
+```
+
 ### Small
 
 ```rust
@@ -64,7 +78,8 @@ ItemGroup::new()
 
 The TSX's `group-has-[[data-slot=item-description]]/item:` classes top-align the media when the
 item has a description; Rune can't see a sibling, so call `ItemMedia::top` in that case.
-`[a]:hover:bg-accent/50` (a link item) is left out.
+`[a]:hover:bg-accent/50` is `Item::on_press`: an item with a handler is the link item, with the hover fill on
+`duration-100`.
 
 ## API reference
 
@@ -73,6 +88,7 @@ item has a description; Rune can't see a sibling, so call `ItemMedia::top` in th
 | Method | Description |
 |---|---|
 | `new() -> Item` | Creates it with shadcn's defaults. |
+| `on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self` | Handler run when pressed. Receives the app state. |
 | `variant(variant: Variant) -> Self` | The `variant` prop. |
 | `size(size: Size) -> Self` | The `size` prop. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |

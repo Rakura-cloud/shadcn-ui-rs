@@ -32,6 +32,20 @@ col()
     .child(Item::new().variant(ItemVariant::Muted).child(ItemContent::new().child(ItemTitle::new("Muted").build(theme)).build(theme)).build(theme))
 ```
 
+### Link
+
+An item with `on_press` is the link item: it takes focus, shows a pointer and fills with `bg-accent/50` on hover over 100 ms.
+
+```rust
+use shadcn_rune::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
+
+Item::new()
+    .variant(ItemVariant::Outline)
+    .on_press(|s: &mut State| s.count += 1)
+    .child(ItemContent::new().child(ItemTitle::new("Open the settings").build(theme)).child(ItemDescription::new("Pressed: a link item.").build(theme)).build(theme))
+    .build(theme)
+```
+
 ### Small
 
 ```rust

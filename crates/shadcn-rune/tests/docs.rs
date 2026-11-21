@@ -1524,6 +1524,22 @@ mod item_1 {
 
 mod item_2 {
     use super::*;
+    use shadcn_rune::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Item::new()
+                .variant(ItemVariant::Outline)
+                .on_press(|s: &mut State| s.count += 1)
+                .child(ItemContent::new().child(ItemTitle::new("Open the settings").build(theme)).child(ItemDescription::new("Pressed: a link item.").build(theme)).build(theme))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod item_3 {
+    use super::*;
     use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
@@ -1534,7 +1550,7 @@ mod item_2 {
     }
 }
 
-mod item_3 {
+mod item_4 {
     use super::*;
     use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -2785,6 +2801,7 @@ fn docs_snippets_build() {
     item_1::f(&theme, &mut layer, &state);
     item_2::f(&theme, &mut layer, &state);
     item_3::f(&theme, &mut layer, &state);
+    item_4::f(&theme, &mut layer, &state);
     kbd_0::f(&theme, &mut layer, &state);
     kbd_1::f(&theme, &mut layer, &state);
     kbd_2::f(&theme, &mut layer, &state);
