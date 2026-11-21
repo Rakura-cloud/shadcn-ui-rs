@@ -352,8 +352,8 @@ fn build_item(style: &Style, label: &str, checked: bool, disabled: bool, theme: 
     if checked {
         // `absolute right-2 size-3.5`: the 16 pt check, centred in a 14 pt box 8 pt from the edge.
         el = el.child(
-            row().absolute(0.0, 0.0).w_full().h_full().pr(8.0).justify_end().items_center().child(
-                icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.muted_foreground).mr(-1.0),
+            row().absolute(0.0, 0.0).w_full().h_full().pr(8.0).justify_end().items_center().transition(rune::Transition::none()).child(
+                icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.muted_foreground).mr(-1.0).transition(rune::Transition::none()),
             ),
         );
     }

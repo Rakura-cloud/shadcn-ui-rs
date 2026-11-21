@@ -417,7 +417,7 @@ fn indicator_row(style: &Style, theme: &Theme, label: String, shortcut: Option<S
 
 fn check_row(theme: &Theme, kind: MenuKind, item: MenuCheckboxItem, wire: Option<&Wire>) -> El {
     let style = Style::parse(&merge_classes([CHECK_ITEM, kind.check_radius()]), theme);
-    let indicator = item.checked.then(|| icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.foreground).mr(0.0));
+    let indicator = item.checked.then(|| icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.foreground).mr(0.0).transition(rune::Transition::none()));
     let row_el = indicator_row(&style, theme, item.label, item.shortcut, indicator, item.disabled).role("menuitemcheckbox").checked(item.checked);
     if item.disabled { row_el } else { wired(row_el, item.press, wire) }
 }
@@ -425,7 +425,7 @@ fn check_row(theme: &Theme, kind: MenuKind, item: MenuCheckboxItem, wire: Option
 fn radio_row(theme: &Theme, kind: MenuKind, item: MenuRadioItem, wire: Option<&Wire>) -> El {
     let style = Style::parse(&merge_classes([CHECK_ITEM, kind.check_radius()]), theme);
     // `size-2 fill-current`: lucide's circle (r 10, stroke 2) is 22/24 of the 8 pt box.
-    let indicator = item.checked.then(|| el().w(7.33).h(7.33).radius(3.67).fill(theme.colors.foreground));
+    let indicator = item.checked.then(|| el().w(7.33).h(7.33).radius(3.67).fill(theme.colors.foreground).transition(rune::Transition::none()));
     let row_el = indicator_row(&style, theme, item.label, None, indicator, item.disabled).role("menuitemradio").checked(item.checked);
     if item.disabled { row_el } else { wired(row_el, item.press, wire) }
 }
