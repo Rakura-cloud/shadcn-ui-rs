@@ -25,7 +25,7 @@ const ADDON_BASE: &str = "flex h-auto cursor-text items-center justify-center ga
 part!(
     /// `InputGroupText`: muted text in an addon.
     line InputGroupText,
-    "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+    "flex items-center gap-2 text-sm font-medium text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
 );
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -98,11 +98,12 @@ pub struct InputGroupAddon {
     align: Align,
     class: String,
     children: Vec<El>,
+    has_button: bool,
 }
 
 impl InputGroupAddon {
     pub fn new() -> InputGroupAddon {
-        InputGroupAddon { align: Align::InlineStart, class: String::new(), children: Vec::new() }
+        InputGroupAddon { align: Align::InlineStart, class: String::new(), children: Vec::new(), has_button: false }
     }
 
     pub fn align(mut self, align: Align) -> Self {
@@ -126,13 +127,25 @@ impl InputGroupAddon {
         self
     }
 
+    /// A button (an [`input_group_button`]): `has-[>button]:mr-[-0.45rem]` (`ml-` at the start) pulls the addon out
+    /// by 7 pt, which Rune can't see from its children.
+    pub fn button(mut self, button: El) -> Self {
+        self.has_button = true;
+        self.child(button)
+    }
+
     /// An icon in the addon's muted colour at `size-4`.
     pub fn icon(self, glyph: &'static Icon, theme: &Theme) -> Self {
         self.child(icon(glyph, 16.0).a11y_hidden().color(theme.colors.muted_foreground))
     }
 
     pub fn resolved_style(&self, theme: &Theme) -> Style {
-        Style::parse(&merge_classes([ADDON_BASE, self.align.classes(), &self.class]), theme)
+        let pull = match (self.has_button, self.align) {
+            (true, Align::InlineStart) => "ml-[-0.45rem]",
+            (true, Align::InlineEnd) => "mr-[-0.45rem]",
+            _ => "",
+        };
+        Style::parse(&merge_classes([ADDON_BASE, self.align.classes(), pull, &self.class]), theme)
     }
 
     fn build(self, theme: &Theme) -> (Align, El) {
@@ -275,7 +288,7 @@ mod tests {
             let _ = InputGroup::new()
                 .control(input_group_input().value(&edit).build(&theme))
                 .addon(InputGroupAddon::new().align(align).icon(&INFO, &theme))
-                .addon(InputGroupAddon::new().align(Align::InlineEnd).child(input_group_button("Copy", ButtonSizeKind::Xs, &theme).build(&theme)))
+                .addon(InputGroupAddon::new().align(Align::InlineEnd).button(input_group_button("Copy", ButtonSizeKind::Xs, &theme).build(&theme)))
                 .invalid(true)
                 .build(&theme);
         }

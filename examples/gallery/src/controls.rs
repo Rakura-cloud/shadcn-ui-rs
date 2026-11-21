@@ -133,7 +133,7 @@ fn input_groups(theme: &Theme, state: &State) -> El {
         .addon(
             InputGroupAddon::new()
                 .align(InputGroupAlign::InlineEnd)
-                .child(input_group_button("Copy", InputGroupButtonSize::Xs, theme).on_press(|_: &mut App| {}).build(theme)),
+                .button(input_group_button("Copy", InputGroupButtonSize::Xs, theme).on_press(|_: &mut App| {}).build(theme)),
         );
     let ask = InputGroup::new()
         .control(input_group_textarea().value(&state.ask).placeholder("Ask, search or chat...").on_edit(|s: &mut App| &mut s.controls.ask).build(theme))
