@@ -10,7 +10,7 @@
 //! `Sheet` 18 rem wide; the caller decides when the window is mobile). Gaps: the `offcanvas`
 //! mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips.
 
-use rune::{Color, Cursor, El, Icon, TextStyle, col, icon, oklch, oklcha, row, text};
+use rune::{Color, Cursor, El, Icon, TextStyle, Transition, col, icon, oklch, oklcha, row, text};
 
 use super::button::{Button, Size, Variant};
 use super::sheet::{Sheet, SheetSide};
@@ -194,9 +194,12 @@ impl SidebarGroup {
         let mut group = col().w_full().padding(8.0);
         if let (Some(label), false) = (self.label, self.collapsed) {
             // `h-8 px-2 text-xs font-medium text-sidebar-foreground/70`.
-            group = group.child(row().w_full().h(32.0).px(8.0).items_center().child(
-                text(label).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.foreground.alpha(0.7)).single_line(),
-            ));
+            // `transition-[margin,opacity] duration-200`: the opacity half, on the node that mounts.
+            group = group.child(
+                row().key("group-label").w_full().h(32.0).px(8.0).items_center()
+                    .transition(Transition::opacity().springs(crate::motion::pair(0.2, 0.2)))
+                    .child(text(label).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.foreground.alpha(0.7)).single_line()),
+            );
         }
         group.children(self.children)
     }
