@@ -6,7 +6,7 @@
 //! Handlers are stored type-erased and wired when the owning menu gets its `on_open_change`:
 //! a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens
 //! while its trigger is hovered (caller state plus [`MenuSub::on_open_change`]) and closes when the
-//! pointer moves to a sibling. Arrow keys move through the items (Rune's focus group). Gaps: no typeahead, no scrolling.
+//! pointer moves to a sibling. Arrow keys and typeahead move through the items (Rune's focus group). A menu taller than `MAX_H` scrolls. Gaps: none known.
 
 use std::any::Any;
 use std::rc::Rc;
@@ -23,6 +23,8 @@ const CHECK_ITEM: &str = "relative flex cursor-default items-center gap-2 rounde
 const SUB_TRIGGER: &str = "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none";
 const LABEL: &str = "px-2 py-1.5 text-sm font-medium";
 const SEPARATOR: &str = "-mx-1 my-1 h-px bg-border";
+/// The tallest a menu grows before it scrolls, in points.
+const MAX_H: f32 = 384.0;
 const SHORTCUT: &str = "ml-auto text-xs tracking-widest text-muted-foreground";
 const SUB_CONTENT: &str = "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg";
 
@@ -320,8 +322,13 @@ impl Menu {
 pub(crate) fn surface(theme: &Theme, kind: MenuKind, class: &str, key: &str, menu: Menu, wire: Option<&Wire>, subs: &mut Vec<El>) -> El {
     let style = Style::parse(&merge_classes([kind.content_classes(), class]), theme);
     let mut content = style.apply(col(), theme).key(format!("{key}-content")).role("menu").focus_group();
-    content = content.children(entries(theme, kind, key, menu, wire, subs));
-    content
+    // Radix caps the content at the window's free height (`max-h-(--radix-*-content-available-height) overflow-y-auto`).
+    // Rune has no such variable: a menu taller than `MAX_H` scrolls. Rows are 32 pt, labels 28, separators 9.
+    let height: f32 = menu.entries.iter().map(|e| match e { Entry::Label(..) => 28.0, Entry::Separator => 9.0, _ => 32.0 }).sum::<f32>() + 10.0;
+    if height > MAX_H {
+        content = content.max_h(MAX_H).scroll(rune::ScrollSpec { stick_bottom: false });
+    }
+    content.children(entries(theme, kind, key, menu, wire, subs))
 }
 
 fn entries(theme: &Theme, kind: MenuKind, key: &str, menu: Menu, wire: Option<&Wire>, subs: &mut Vec<El>) -> Vec<El> {
