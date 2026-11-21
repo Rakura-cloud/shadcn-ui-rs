@@ -155,18 +155,19 @@ impl Sheet {
             SheetSide::Top => Edge::Top,
             SheetSide::Bottom => Edge::Bottom,
         };
-        // `slide-in-from-*`.
-        panel = panel.transition(Transition::move_edge(edge));
+        // `ease-in-out data-[state=open]:duration-500 data-[state=closed]:duration-300`. A spring has no
+        // slow start; 0.65 and 0.4 s reach 90 % where the 500 and 300 ms curves do.
+        panel = panel.transition(Transition::move_edge(edge).springs(crate::motion::pair(0.65, 0.4)));
         let panel = match self.modal {
             Some(modal) => modal(panel),
             None => panel,
         };
-        let layer_el = el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full();
+        let layer_el = el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().transition(crate::motion::holder(0.65, 0.4));
         layer.push(match self.side {
-            SheetSide::Right => layer_el.child(row().w_full().h_full().justify_end().child(panel)),
-            SheetSide::Left => layer_el.child(row().w_full().h_full().child(panel)),
-            SheetSide::Top => layer_el.child(col().w_full().h_full().child(panel)),
-            SheetSide::Bottom => layer_el.child(col().w_full().h_full().justify_end().child(panel)),
+            SheetSide::Right => layer_el.child(row().w_full().h_full().transition(crate::motion::holder(0.65, 0.4)).justify_end().child(panel)),
+            SheetSide::Left => layer_el.child(row().w_full().h_full().transition(crate::motion::holder(0.65, 0.4)).child(panel)),
+            SheetSide::Top => layer_el.child(col().w_full().h_full().transition(crate::motion::holder(0.65, 0.4)).child(panel)),
+            SheetSide::Bottom => layer_el.child(col().w_full().h_full().transition(crate::motion::holder(0.65, 0.4)).justify_end().child(panel)),
         });
     }
 }
