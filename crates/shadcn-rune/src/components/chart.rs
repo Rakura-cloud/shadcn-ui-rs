@@ -7,12 +7,12 @@
 //! [`Chart::on_active`]. Layout follows recharts: no margins but `margin_top` and `margin_x`, a
 //! 30 pt axis, a 28 pt legend; bars split a band 10% / 80% / 10% with a 4 pt gap, lines and areas
 //! put the first point on the left margin and the last on the right. Gaps: no pie or radar, Y
-//! axis, stacked series or animation; ticks are rounded as recharts' default ticks are, and
+//! axis or stacked series, and bars, lines and areas animate in over recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and
 //! negative bars draw nothing.
 
 use std::rc::Rc;
 
-use rune::{Color, El, LineCap, Path, Shape, TextStyle, canvas, col, el, row, text};
+use rune::{Color, Edge, El, LineCap, Path, Shape, TextStyle, Transition, canvas, col, el, row, text};
 
 use crate::theme::Theme;
 
@@ -140,7 +140,10 @@ impl Chart {
                 for (s, value) in values.iter().enumerate().take(self.series.len()) {
                     let bar_h = plot_h * value.max(0.0) / max;
                     let x = i as f32 * band + band * 0.1 + s as f32 * (bar_w + BAR_GAP);
-                    chart = chart.child(el().absolute(x, self.margin_top + plot_h - bar_h).w(bar_w).h(bar_h).radius(4.0).fill(self.series[s].color));
+                    // recharts grows each bar from the axis over its default `animationDuration` of 1500 ms on `ease`
+                    // (a 1.5 s spring has the same 10 / 50 / 90 % times): the bar rises into a clip of its own size.
+                    let bar = el().w(bar_w).h(bar_h).radius(4.0).fill(self.series[s].color).transition(Transition::move_edge(Edge::Bottom).springs(crate::motion::pair(1.5, 0.15)));
+                    chart = chart.child(el().absolute(x, self.margin_top + plot_h - bar_h).w(bar_w).h(bar_h).clip_rounded(0.0).transition(Transition::none()).child(bar));
                 }
             }
         } else {
@@ -159,7 +162,10 @@ impl Chart {
                 } else {
                     shape = shape.stroke_path(&curve, 2.0, LineCap::Butt, series.color);
                 }
-                chart = chart.child(canvas(shape.view_box(w, h)).absolute(0.0, 0.0).w(w).h(h));
+                // A line draws itself on and an area is wiped in from the left (recharts' stroke-dasharray and
+                // clip-path animations), over 1500 ms.
+                let on = if self.kind == ChartKind::Area { Transition::reveal(Edge::Trailing) } else { Transition::draw() }.springs(crate::motion::pair(1.5, 0.15));
+                chart = chart.child(canvas(shape.view_box(w, h)).absolute(0.0, 0.0).w(w).h(h).transition(on));
                 // `dot` on lines: r 3 with the line's 2 px stroke; areas show only the active one.
                 let dots = match (self.kind, active) {
                     (ChartKind::Line, _) => points.clone(),
