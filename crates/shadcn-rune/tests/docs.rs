@@ -528,7 +528,7 @@ mod calendar_3 {
         let _ = {
             
             Calendar::new(state.month)
-                .months(2)
+                .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
                 .selected(state.day)
                 .class("rounded-md border shadow-sm")
                 .on_select(|s: &mut State, day: Date| s.day = Some(day))
@@ -540,6 +540,24 @@ mod calendar_3 {
 }
 
 mod calendar_4 {
+    use super::*;
+    use shadcn_rune::components::{Calendar, Date};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Calendar::new(state.month)
+                .months(2)
+                .selected(state.day)
+                .class("rounded-md border shadow-sm")
+                .on_select(|s: &mut State, day: Date| s.day = Some(day))
+                .on_month_change(|s: &mut State, month: Date| s.month = month)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod calendar_5 {
     use super::*;
     use shadcn_rune::components::{Calendar, CaptionMenu, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -964,6 +982,48 @@ mod command_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            Command::new("many")
+                .class("rounded-lg border shadow-md md:min-w-[450px]")
+                .placeholder("Type a command or search...")
+                .query(&state.query)
+                .active(state.pick.as_deref())
+                .group(
+                    CommandGroup::new()
+                        .heading("Commands")
+                        .item(CommandItem::new("Open file"))
+                        .item(CommandItem::new("Save file"))
+                        .item(CommandItem::new("Save all"))
+                        .item(CommandItem::new("Close tab"))
+                        .item(CommandItem::new("New window"))
+                        .item(CommandItem::new("Find in files"))
+                        .item(CommandItem::new("Replace"))
+                        .item(CommandItem::new("Go to line"))
+                        .item(CommandItem::new("Go to symbol"))
+                        .item(CommandItem::new("Toggle sidebar"))
+                        .item(CommandItem::new("Toggle terminal"))
+                        .item(CommandItem::new("Zoom in"))
+                        .item(CommandItem::new("Zoom out"))
+                        .item(CommandItem::new("Reload window"))
+                        .item(CommandItem::new("Run task"))
+                        .item(CommandItem::new("Format document"))
+                        .item(CommandItem::new("Rename symbol"))
+                        .item(CommandItem::new("Fold all"))
+                )
+                .on_edit(|s: &mut State| &mut s.query)
+                .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+                .on_search(|s: &mut State| s.pick = None)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod command_2 {
+    use super::*;
+    use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
             Command::new("keywords")
                 .query(&state.search)
                 .group(CommandGroup::new().item(CommandItem::new("Settings").keywords(["preferences", "config"])))
@@ -1152,6 +1212,44 @@ mod dropdown_menu_0 {
 
 mod dropdown_menu_1 {
     use super::*;
+    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            DropdownMenu::new("long")
+                .open(state.open)
+                .class("w-56")
+                .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+                .menu(
+                    Menu::new()
+                        .label("Actions")
+                        .separator()
+                        .item(MenuItem::new("Action 1"))
+                        .item(MenuItem::new("Action 2"))
+                        .item(MenuItem::new("Action 3"))
+                        .item(MenuItem::new("Action 4"))
+                        .item(MenuItem::new("Action 5"))
+                        .item(MenuItem::new("Action 6"))
+                        .item(MenuItem::new("Action 7"))
+                        .item(MenuItem::new("Action 8"))
+                        .item(MenuItem::new("Action 9"))
+                        .item(MenuItem::new("Action 10"))
+                        .item(MenuItem::new("Action 11"))
+                        .item(MenuItem::new("Action 12"))
+                        .item(MenuItem::new("Action 13"))
+                        .item(MenuItem::new("Action 14"))
+                        .item(MenuItem::new("Action 15"))
+                        .item(MenuItem::new("Action 16"))
+                )
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod dropdown_menu_2 {
+    use super::*;
     use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
@@ -1174,7 +1272,7 @@ mod dropdown_menu_1 {
     }
 }
 
-mod dropdown_menu_2 {
+mod dropdown_menu_3 {
     use super::*;
     use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -1199,7 +1297,7 @@ mod dropdown_menu_2 {
     }
 }
 
-mod dropdown_menu_3 {
+mod dropdown_menu_4 {
     use super::*;
     use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -1968,6 +2066,31 @@ mod resizable_2 {
     }
 }
 
+mod resizable_3 {
+    use super::*;
+    use rune::TextStyle;
+    use shadcn_rune::components::ResizablePanelGroup;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let pane = |label: &str| {
+                row().w_full().h(120.0).items_center().justify_center().child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
+            };
+            ResizablePanelGroup::new()
+                .sizes(&state.sizes)
+                .length(446.0)
+                .class("max-w-md rounded-lg border")
+                .panel(50.0, pane("30 to 70"))
+                .limits(30.0, 70.0)
+                .handle(true)
+                .panel(50.0, pane("The rest"))
+                .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
+                .build(theme)
+            
+        };
+    }
+}
+
 mod scroll_area_0 {
     use super::*;
     use shadcn_rune::components::ScrollArea;
@@ -2024,6 +2147,44 @@ mod select_0 {
 
 mod select_1 {
     use super::*;
+    use shadcn_rune::components::Select;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Select::new("zones")
+                .class("w-[240px]")
+                .value(state.pick.as_deref())
+                .placeholder("Select a time zone")
+                .open(state.open)
+                .item("Pacific/Honolulu", "Pacific/Honolulu")
+                .item("America/Anchorage", "America/Anchorage")
+                .item("America/Los_Angeles", "America/Los_Angeles")
+                .item("America/Denver", "America/Denver")
+                .item("America/Chicago", "America/Chicago")
+                .item("America/New_York", "America/New_York")
+                .item("America/Sao_Paulo", "America/Sao_Paulo")
+                .item("Atlantic/Azores", "Atlantic/Azores")
+                .item("Europe/London", "Europe/London")
+                .item("Europe/Paris", "Europe/Paris")
+                .item("Europe/Athens", "Europe/Athens")
+                .item("Europe/Moscow", "Europe/Moscow")
+                .item("Asia/Dubai", "Asia/Dubai")
+                .item("Asia/Karachi", "Asia/Karachi")
+                .item("Asia/Dhaka", "Asia/Dhaka")
+                .item("Asia/Bangkok", "Asia/Bangkok")
+                .item("Asia/Shanghai", "Asia/Shanghai")
+                .item("Asia/Tokyo", "Asia/Tokyo")
+                .item("Australia/Sydney", "Australia/Sydney")
+                .item("Pacific/Auckland", "Pacific/Auckland")
+                .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod select_2 {
+    use super::*;
     use shadcn_rune::components::{Select, SelectSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
@@ -2043,7 +2204,7 @@ mod select_1 {
     }
 }
 
-mod select_2 {
+mod select_3 {
     use super::*;
     use shadcn_rune::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -2058,7 +2219,7 @@ mod select_2 {
     }
 }
 
-mod select_3 {
+mod select_4 {
     use super::*;
     use shadcn_rune::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -2306,6 +2467,32 @@ mod sonner_0 {
 }
 
 mod sonner_1 {
+    use super::*;
+    use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Toaster::new()
+                .stack(true)
+                .hovered(state.on)
+                .on_hover(|s: &mut State, hovered: bool| s.on = hovered)
+                .toasts(
+                    state.open.then(|| Toast::new("one", "Event has been created").on_dismiss(|s: &mut State| s.open = false)).into_iter()
+                        .chain(state.open.then(|| Toast::new("two", "Meeting moved to 10:00").on_dismiss(|s: &mut State| s.open = false)))
+                        .chain(state.open.then(|| Toast::new("three", "Upload finished").on_dismiss(|s: &mut State| s.open = false))),
+                )
+                .build(theme, layer);
+            
+            Button::new("Show Stack")
+                .variant(Variant::Outline)
+                .on_press(|s: &mut State| s.open = true)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod sonner_2 {
     use super::*;
     use shadcn_rune::components::{Button, Toast, ToastKind, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -2751,6 +2938,7 @@ fn docs_snippets_build() {
     calendar_2::f(&theme, &mut layer, &state);
     calendar_3::f(&theme, &mut layer, &state);
     calendar_4::f(&theme, &mut layer, &state);
+    calendar_5::f(&theme, &mut layer, &state);
     card_0::f(&theme, &mut layer, &state);
     card_1::f(&theme, &mut layer, &state);
     carousel_0::f(&theme, &mut layer, &state);
@@ -2770,6 +2958,7 @@ fn docs_snippets_build() {
     combobox_0::f(&theme, &mut layer, &state);
     command_0::f(&theme, &mut layer, &state);
     command_1::f(&theme, &mut layer, &state);
+    command_2::f(&theme, &mut layer, &state);
     context_menu_0::f(&theme, &mut layer, &state);
     dialog_0::f(&theme, &mut layer, &state);
     dialog_1::f(&theme, &mut layer, &state);
@@ -2780,6 +2969,7 @@ fn docs_snippets_build() {
     dropdown_menu_1::f(&theme, &mut layer, &state);
     dropdown_menu_2::f(&theme, &mut layer, &state);
     dropdown_menu_3::f(&theme, &mut layer, &state);
+    dropdown_menu_4::f(&theme, &mut layer, &state);
     empty_0::f(&theme, &mut layer, &state);
     empty_1::f(&theme, &mut layer, &state);
     field_0::f(&theme, &mut layer, &state);
@@ -2822,12 +3012,14 @@ fn docs_snippets_build() {
     resizable_0::f(&theme, &mut layer, &state);
     resizable_1::f(&theme, &mut layer, &state);
     resizable_2::f(&theme, &mut layer, &state);
+    resizable_3::f(&theme, &mut layer, &state);
     scroll_area_0::f(&theme, &mut layer, &state);
     scroll_area_1::f(&theme, &mut layer, &state);
     select_0::f(&theme, &mut layer, &state);
     select_1::f(&theme, &mut layer, &state);
     select_2::f(&theme, &mut layer, &state);
     select_3::f(&theme, &mut layer, &state);
+    select_4::f(&theme, &mut layer, &state);
     separator_0::f(&theme, &mut layer, &state);
     separator_1::f(&theme, &mut layer, &state);
     sheet_0::f(&theme, &mut layer, &state);
@@ -2842,6 +3034,7 @@ fn docs_snippets_build() {
     slider_2::f(&theme, &mut layer, &state);
     sonner_0::f(&theme, &mut layer, &state);
     sonner_1::f(&theme, &mut layer, &state);
+    sonner_2::f(&theme, &mut layer, &state);
     spinner_0::f(&theme, &mut layer, &state);
     spinner_1::f(&theme, &mut layer, &state);
     switch_0::f(&theme, &mut layer, &state);

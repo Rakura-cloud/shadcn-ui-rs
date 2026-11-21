@@ -400,13 +400,13 @@ impl Calendar {
             (true, 6) => Some([0.0, radius, radius, 0.0]),
             _ => None,
         };
-        let mut button = row().transition(Transition::none()).key(format!("day-{}-{}-{}", day.year, day.month, day.day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(Cursor::Pointer).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
+        let mut button = row().transition(Transition::none()).key(format!("day-{}-{}-{}", day.year, day.month, day.day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(if off { Cursor::Default } else { Cursor::Pointer }).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
         if let Some(corners) = edge_corners {
             button = button.corners(corners);
         }
         match fill {
             Some(fill) => button = button.fill(fill),
-            None if !middle => button = button.hover(if theme.dark { super::button::composite(c.accent.alpha(0.5), c.background) } else { c.accent }),
+            None if !middle && !off => button = button.hover(if theme.dark { super::button::composite(c.accent.alpha(0.5), c.background) } else { c.accent }),
             None => {}
         }
         // The day is a ghost `Button`: `transition-all`.
