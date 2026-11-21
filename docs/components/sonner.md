@@ -62,9 +62,11 @@ Button::new("Show Toasts")
 
 The list of toasts is the caller's state: push a `Toast` to show one, drop it (from
 `Toast::on_action` or its own timer) to hide it. `Toaster::build` pushes the stack into
-`layer`, bottom right, newest last, like `<Toaster expand />`: sonner's default stack (older
-toasts peeking behind the newest, expanding on hover) is not drawn, and there is no swipe to
-dismiss or pause on hover. The 4 s timeout is the caller's (a deadline on its
+`layer`, bottom right, newest last, like `<Toaster expand />`. `Toaster::stack` is sonner's
+default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt)
+and the list opens while `Toaster::hovered`, which the caller sets from `Toaster::on_hover` (and
+stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls
+`Toast::on_dismiss`; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its
 toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
 13 px in the app's font (sonner uses the system's).
 
@@ -82,6 +84,7 @@ Variants: `Default`, `Success`, `Info`, `Warning`, `Error`, `Loading`.
 | `description(description: impl Into<String>) -> Self` | The description text. |
 | `kind(kind: ToastKind) -> Self` | Sets `kind`. |
 | `on_action<S: 'static>(label: impl Into<String>, f: impl Fn(&mut S) + 'static) -> Self` | Handler for `action`. Receives the app state. |
+| `on_dismiss<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self` | Handler for `dismiss`. Receives the app state. |
 
 ### `Toaster`
 
@@ -89,4 +92,7 @@ Variants: `Default`, `Success`, `Info`, `Warning`, `Error`, `Loading`.
 |---|---|
 | `new() -> Toaster` | Creates it with shadcn's defaults. |
 | `toasts(toasts: impl IntoIterator<Item = Toast>) -> Self` | Sets `toasts`. |
+| `stack(stack: bool) -> Self` | Sets `stack`. |
+| `hovered(hovered: bool) -> Self` | Sets `hovered`. |
+| `on_hover<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Handler for `hover`. Receives the app state. |
 | `build(theme: &Theme, layer: &mut Vec<El>)` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |

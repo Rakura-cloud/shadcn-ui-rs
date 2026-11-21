@@ -39,7 +39,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Item | `[a]:transition-colors duration-100` hover | **Not done**: the port's Item has no hover |
 | Skeleton | `animate-pulse`: 2 s `cubic-bezier(.4,0,.6,1)` per half | 2 s, 12 stops per half, 60 fps |
 | Slider | no transition on range and thumb; thumb `hover:ring-4` with `transition-[color,box-shadow]` | Follow the value in the frame; a 4 pt halo fades in over 150 ms on hover, not on keyboard focus (**gap**: React's ring also grows from 0 to 4 pt) |
-| Sonner | `transform 400ms, opacity 400ms, height 400ms` on the default `ease` in from and out to the edge; others close the gap | Move + fade 0.4 s; the stack closes the gap on 0.4 s. Stacking, swipe and pause on hover are not drawn |
+| Sonner | `transform 400ms, opacity 400ms, height 400ms` on the default `ease` in from and out to the edge; others close the gap; the default collapsed stack, opened on hover; swipe right dismisses | Move + fade 0.4 s; the stack closes the gap on 0.4 s. `Toaster::stack` draws the collapsed stack (scale 5 % and 14 pt per toast behind) and opens while `hovered`; `Toast::on_dismiss` is the swipe (it does not follow the finger). Pause on hover is the caller's, from `on_hover` |
 | Spinner | `animate-spin` 1 s linear | Unchanged (already a 1 s rotation loop) |
 | Switch | thumb `transition-transform`, track `transition-all` | 150 ms on both |
 | Tabs | trigger `transition-all`; panel swaps instantly; line variant underline fades | Same |

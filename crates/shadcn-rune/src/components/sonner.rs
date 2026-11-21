@@ -3,15 +3,17 @@
 //!
 //! The list of toasts is the caller's state: push a [`Toast`] to show one, drop it (from
 //! [`Toast::on_action`] or its own timer) to hide it. [`Toaster::build`] pushes the stack into
-//! `layer`, bottom right, newest last, like `<Toaster expand />`: sonner's default stack (older
-//! toasts peeking behind the newest, expanding on hover) is not drawn, and there is no swipe to
-//! dismiss or pause on hover. The 4 s timeout is the caller's (a deadline on its
+//! `layer`, bottom right, newest last, like `<Toaster expand />`. [`Toaster::stack`] is sonner's
+//! default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt)
+//! and the list opens while [`Toaster::hovered`], which the caller sets from [`Toaster::on_hover`] (and
+//! stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls
+//! [`Toast::on_dismiss`]; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its
 //! toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
 //! 13 px in the app's font (sonner uses the system's).
 
 use std::rc::Rc;
 
-use rune::{Color, Cursor, Edge, El, Icon, LoopSpec, TextStyle, Transition, col, icon, row, text};
+use rune::{Color, Cursor, Edge, El, Icon, LoopSpec, Phase, TextStyle, Transition, col, el, icon, row, text};
 
 use crate::icons;
 use crate::theme::Theme;
@@ -21,6 +23,12 @@ const WIDTH: f32 = 356.0;
 const OFFSET: f32 = 24.0;
 const GAP: f32 = 14.0;
 const VISIBLE: usize = 3;
+/// `--scale: n * 0.05`: each toast behind the front one is this much smaller.
+const STEP: f32 = 0.05;
+/// `SWIPE_THRESHOLD`.
+const SWIPE: f32 = 45.0;
+
+type Hover = Rc<dyn Fn(El) -> El>;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ToastKind {
@@ -54,11 +62,12 @@ pub struct Toast {
     description: Option<String>,
     kind: ToastKind,
     action: Option<(String, Action)>,
+    dismiss: Option<Action>,
 }
 
 impl Toast {
     pub fn new(key: impl Into<String>, title: impl Into<String>) -> Toast {
-        Toast { key: key.into(), title: title.into(), description: None, kind: ToastKind::Default, action: None }
+        Toast { key: key.into(), title: title.into(), description: None, kind: ToastKind::Default, action: None, dismiss: None }
     }
 
     pub fn description(mut self, description: impl Into<String>) -> Self {
@@ -83,18 +92,59 @@ impl Toast {
     }
 }
 
+impl Toast {
+    /// Called when the toast is swiped to the right past 45 pt: drop it from the caller's list.
+    pub fn on_dismiss<S: 'static>(mut self, f: impl Fn(&mut S) + 'static) -> Self {
+        let f = Rc::new(f);
+        self.dismiss = Some(Rc::new(move |el| {
+            let f = f.clone();
+            el.on_drag(move |s: &mut S, d, _| {
+                if d.phase == Phase::Up && !d.cancelled() && d.dx > SWIPE {
+                    f(s);
+                }
+            })
+        }));
+        self
+    }
+}
+
 pub struct Toaster {
     toasts: Vec<Toast>,
+    stack: bool,
+    hovered: bool,
+    hover: Option<Hover>,
 }
 
 impl Toaster {
     pub fn new() -> Toaster {
-        Toaster { toasts: Vec::new() }
+        Toaster { toasts: Vec::new(), stack: false, hovered: false, hover: None }
     }
 
     /// Oldest first; the newest sits at the bottom.
     pub fn toasts(mut self, toasts: impl IntoIterator<Item = Toast>) -> Self {
         self.toasts = toasts.into_iter().collect();
+        self
+    }
+
+    /// sonner's default: the newest toast in front and the others peeking behind it, open while [`Toaster::hovered`].
+    pub fn stack(mut self, stack: bool) -> Self {
+        self.stack = stack;
+        self
+    }
+
+    /// Whether the pointer is over the stack (the caller's state, from [`Toaster::on_hover`]); it opens a [`Toaster::stack`].
+    pub fn hovered(mut self, hovered: bool) -> Self {
+        self.hovered = hovered;
+        self
+    }
+
+    /// Called as the pointer enters and leaves the stack.
+    pub fn on_hover<S: 'static>(mut self, f: impl Fn(&mut S, bool) + 'static) -> Self {
+        let f = Rc::new(f);
+        self.hover = Some(Rc::new(move |el| {
+            let f = f.clone();
+            el.on_hover_change(move |s: &mut S, hovered, _| f(s, hovered))
+        }));
         self
     }
 
@@ -106,8 +156,26 @@ impl Toaster {
         // `transition: transform 400ms, opacity 400ms, height 400ms` (sonner's styles.css, default `ease`): the toasts below
         // the one that left close the gap on the same 400 ms.
         let mut stack = col().gap(GAP).items_end().motion(crate::motion::css(0.4)).transition(crate::motion::holder(0.4, 0.4));
-        for toast in self.toasts.into_iter().skip(skip) {
-            stack = stack.child(toast_el(theme, toast));
+        if self.stack && !self.hovered {
+            // `data-expanded='false'`: the front toast sets the size, the ones behind are its shape, scaled and lifted
+            // (their content is `opacity: 0`).
+            let mut toasts: Vec<Toast> = self.toasts.into_iter().skip(skip).collect();
+            let front = toasts.pop().expect("not empty");
+            let behind = toasts.len();
+            let mut pile = col().key("pile").w(WIDTH);
+            for n in (1..=behind).rev() {
+                let c = &theme.colors;
+                pile = pile.child(el().key(format!("behind-{n}")).absolute(0.0, 0.0).w_full().h_full().fill(c.popover).border(1.0, c.border).border_layout().radius(theme.radius)
+                    .shadow(4.0, 12.0, Color::BLACK.alpha(0.1)).scale(1.0 - STEP * n as f32).offset(0.0, -GAP * n as f32).transition(Transition::none()));
+            }
+            stack = stack.child(pile.child(toast_el(theme, front)));
+        } else {
+            for toast in self.toasts.into_iter().skip(skip) {
+                stack = stack.child(toast_el(theme, toast));
+            }
+        }
+        if let Some(hover) = &self.hover {
+            stack = hover(stack);
         }
         layer.push(row().key("toaster").transition(crate::motion::holder(0.4, 0.4)).absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
     }
@@ -141,6 +209,9 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
         .shadow(4.0, 12.0, Color::BLACK.alpha(0.1))
         // `data-mounted` / `data-removed`: in from and out to the bottom edge, fading, 400 ms.
         .transition(Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(0.4, 0.4)));
+    if let Some(dismiss) = toast.dismiss {
+        el = dismiss(el);
+    }
     if let Some(glyph) = toast.kind.icon() {
         // `margin-left: -3px` and the svg's `-1px`; `margin-right: 4px`.
         let mut glyph = icon(glyph, 16.0).a11y_hidden().color(c.popover_foreground).ml(-4.0).mr(4.0);
@@ -183,5 +254,19 @@ mod tests {
         assert_eq!(layer.len(), 1);
         Toaster::new().build(&theme, &mut layer);
         assert_eq!(layer.len(), 1, "no toasts, no layer");
+    }
+
+    #[test]
+    fn builds_the_collapsed_and_the_open_stack() {
+        let theme = Theme::light();
+        for hovered in [false, true] {
+            let toasts = (0..4).map(|i| Toast::new(format!("t{i}"), "x").on_dismiss(|_: &mut ()| {})).collect::<Vec<_>>();
+            let mut layer = Vec::new();
+            Toaster::new().toasts(toasts).stack(true).hovered(hovered).on_hover(|_: &mut (), _| {}).build(&theme, &mut layer);
+            assert_eq!(layer.len(), 1);
+        }
+        let mut layer = Vec::new();
+        Toaster::new().toasts([Toast::new("only", "x")]).stack(true).build(&theme, &mut layer);
+        assert_eq!(layer.len(), 1, "a single toast has nothing behind it");
     }
 }
