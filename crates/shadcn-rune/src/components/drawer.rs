@@ -226,12 +226,20 @@ impl Drawer {
             Some(modal) => modal(panel),
             None => panel,
         };
-        let layer_el = el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().transition(crate::motion::holder(0.3, 0.3));
+        // Left and right: the panel is what the layer holds, pinned to its edge, so the node that leaves is the one that
+        // slides and its exit plays. A top or bottom panel has no height to pin by, so a full-window layer holds it and
+        // slides out in its place (further than the panel is tall, over the same time).
+        let (enter, leave) = (0.3, 0.3);
+        let hold = || crate::motion::holder(0.3, 0.3);
+        let layer_el = |edge| {
+            let leaves = Transition::move_edge(edge).springs(crate::motion::pair(enter, leave));
+            rune::el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().transition(Transition::asymmetric(hold(), leaves))
+        };
         layer.push(match self.side {
-            DrawerSide::Right => layer_el.child(row().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).justify_end().child(panel)),
-            DrawerSide::Left => layer_el.child(row().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).child(panel)),
-            DrawerSide::Top => layer_el.child(col().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).child(panel)),
-            DrawerSide::Bottom => layer_el.child(col().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).justify_end().child(panel)),
+            DrawerSide::Right => panel.pin(None, Some(0.0), Some(0.0), Some(0.0)),
+            DrawerSide::Left => panel.pin(Some(0.0), Some(0.0), None, Some(0.0)),
+            DrawerSide::Top => layer_el(Edge::Top).child(col().w_full().h_full().transition(hold()).child(panel)),
+            DrawerSide::Bottom => layer_el(Edge::Bottom).child(col().w_full().h_full().transition(hold()).justify_end().child(panel)),
         });
     }
 }
@@ -239,6 +247,7 @@ impl Drawer {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rune::el;
 
     #[test]
     fn drawer_mounts_scrim_and_panel_for_every_side() {
