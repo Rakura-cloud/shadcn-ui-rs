@@ -133,8 +133,10 @@ pub(super) fn close_button(theme: &Theme, press: Option<&Close>) -> El {
         .radius(close.radius.unwrap_or(2.0))
         .cursor(Cursor::Pointer)
         .focusable(true)
-        .layer_opacity(0.7)
-        .child(icon(&icons::X, 16.0).a11y_hidden().color(theme.colors.foreground));
+        // `opacity-70 transition-opacity hover:opacity-100`
+        .hover_group()
+        .child(icon(&icons::X, 16.0).a11y_hidden().color(theme.colors.foreground).group_opacity(0.7, 1.0));
+    let button = crate::motion::hover_transition(button);
     match press {
         Some(press) => press(button),
         None => button,
