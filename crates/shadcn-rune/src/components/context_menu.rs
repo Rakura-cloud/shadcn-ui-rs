@@ -82,7 +82,8 @@ impl ContextMenu {
             content = modal(content);
         }
         // `zoom-in-95` from the top-left corner, where the pointer is.
-        layer.push(rune::el().key(format!("{}-at", self.key)).absolute(x + 2.0, y).child(content.transition(crate::motion::popup(Side::Right, Vec2::new(0.0, 0.0)))));
+        // The `-at` wrapper is what is removed on close, so it carries the transition (its top left is the content's).
+        layer.push(rune::el().key(format!("{}-at", self.key)).absolute(x + 2.0, y).transition(crate::motion::popup(Side::Right, Vec2::new(0.0, 0.0))).child(content));
         layer.extend(subs);
         wrapper
     }
