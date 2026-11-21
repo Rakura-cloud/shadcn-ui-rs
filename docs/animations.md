@@ -30,21 +30,25 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Drawer | Vaul `transform 0.5s cubic-bezier(.32,.72,0,1)`, backdrop 150 ms | 0.3 s spring (passes 50 / 90 % where that curve does) |
 | Input, Textarea | `transition-[color,box-shadow]` focus ring | Ring appears within ~3 frames, not 150 ms (**gap**: Rune has no ring timing) |
 | Navigation Menu | viewport `zoom-in-90` in, `zoom-out-95` out, no fade (Tailwind v4 has no `origin-top-center`: the origin is the centre); without a viewport `duration-200` fade + zoom 95 %; chevron `duration-300` rotate; content slides 208 pt between items | Viewport zoom (Rune fades every exit); chevrons cross-fade 300 ms; the slide between items is **not** done |
-| Input OTP | fake caret `animate-caret-blink` 1.25 s | Caret in the focused empty slot (a `focus_fill` child), same keyframes; it shows only while the keyboard has focus in the slot |
+| Input OTP | fake caret `animate-caret-blink` 1.25 s | Caret in the active (first empty) slot (a `focus_fill` child), same keyframes; it shows only while the keyboard has focus there. **Gap**: it blinks on the wall clock, so it can start hidden when focus arrives (React restarts it at full opacity) |
 | Progress | indicator `transition-all` | Width follows over 150 ms |
 | Radio Group | indicator has no animation | Dot shows in the frame |
 | Resizable | none | Pane sizes follow the handle in the frame |
 | Sheet | slide 500 ms in / 300 ms out `ease-in-out`, no fade on the panel; backdrop 150 ms | Springs 0.65 / 0.4 s. Left and right panels are pinned into the layer so their slide-out plays; top and bottom slide out with a full-window layer (farther than the panel is tall). Rune also fades every exit, which the web version does not |
-| Sidebar | `transition-[width] duration-200 ease-linear`; menu buttons have no colour transition; group labels `transition-[margin,opacity] duration-200` | 0.3 s spring; hover switches at once. The group label fades over 200 ms |
+| Sidebar | `transition-[width] duration-200 ease-linear`; menu buttons have no colour transition; group labels `transition-[margin,opacity] duration-200` | 0.3 s spring; hover switches at once. The group label fades over 0.3 s (a linear 200 ms) but is not pulled up by `-mt-8`, so while it fades it overlaps the first menu button (**gap**) |
 | Item | `[a]:transition-colors duration-100` hover | **Not done**: the port's Item has no hover |
 | Skeleton | `animate-pulse`: 2 s `cubic-bezier(.4,0,.6,1)` per half | 2 s, 12 stops per half, 60 fps |
-| Slider | no transition on range and thumb; thumb `hover:ring-4` with `transition-[color,box-shadow]` | Follow the value in the frame; the 4 pt halo fades in over 150 ms on hover (not on keyboard focus) |
+| Slider | no transition on range and thumb; thumb `hover:ring-4` with `transition-[color,box-shadow]` | Follow the value in the frame; a 4 pt halo fades in over 150 ms on hover, not on keyboard focus (**gap**: React's ring also grows from 0 to 4 pt) |
 | Sonner | `transform 400ms, opacity 400ms, height 400ms` on the default `ease` in from and out to the edge; others close the gap | Move + fade 0.4 s; the stack closes the gap on 0.4 s. Stacking, swipe and pause on hover are not drawn |
 | Spinner | `animate-spin` 1 s linear | Unchanged (already a 1 s rotation loop) |
 | Switch | thumb `transition-transform`, track `transition-all` | 150 ms on both |
 | Tabs | trigger `transition-all`; panel swaps instantly; line variant underline fades | Same |
 | Toggle, Toggle Group | `transition-[color,box-shadow]` | Hover tween 150 ms |
 | Tooltip | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2`, delay 0 | Same as the popups |
+
+## Clips
+
+Native renders (light theme, 30 fps) in `docs/animations/`, each as `.gif` and `.mp4`: `dialog`, `sheet`, `drawer`, `popover`, `dropdown`, `select`, `context-menu`, `tooltip`, `accordion`, `switch`, `carousel`, `button-hover`, `sonner`. They show this port only, there is no React side by side.
 
 ## Measuring
 

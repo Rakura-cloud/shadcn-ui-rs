@@ -37,7 +37,7 @@ The docs are also a website, built with these components (`examples/site`): side
 
 ```sh
 cargo run -p site                                   # native window
-PACKAGE=site OUT=web-site scripts/web-build.sh      # browser build in target/web-site
+PACKAGE=site OUT=site scripts/web-build.sh      # browser build in target/site, copied to preview/site (--watch does not copy)
 python3 scripts/gen-docs.py                         # regenerate docs/ and the site's pages.rs
 ```
 

@@ -17,7 +17,7 @@ use crate::tw::{Style, merge_classes};
 const CARET: Cycle = Cycle {
     period: 1.25,
     phase: 0.0,
-    stops: &[(0.0, 1.0), (0.05, 0.58), (0.1, 0.28), (0.15, 0.09), (0.2, 0.0), (0.5, 0.0), (0.55, 0.42), (0.6, 0.72), (0.65, 0.91), (0.7, 1.0), (1.0, 1.0)],
+    stops: &[(0.0, 1.0), (0.05, 0.622), (0.1, 0.315), (0.15, 0.093), (0.2, 0.0), (0.5, 0.0), (0.55, 0.378), (0.6, 0.685), (0.65, 0.907), (0.7, 1.0), (1.0, 1.0)],
     still: 1.0,
     fps: 60.0,
 };
@@ -150,8 +150,9 @@ impl InputOTP {
                     slot = slot.child(
                         text(c.to_string()).font(slot_style.text_style()).color(theme.colors.foreground).single_line(),
                     );
-                } else if !self.disabled {
-                    // The fake caret: `h-4 w-px bg-foreground`, drawn only while the slot has focus.
+                } else if !self.disabled && index == chars.len() {
+                    // The fake caret: `h-4 w-px bg-foreground`, only in the active slot (the first empty one: a loop on
+                    // every empty slot would keep the window awake) and drawn only while it has focus.
                     slot = slot.child(
                         el().size(1.0, 16.0).focus_fill(theme.colors.foreground).transition(Transition::none()).looping(LoopSpec::cycle(CARET)),
                     );

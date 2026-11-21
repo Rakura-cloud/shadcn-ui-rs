@@ -56,4 +56,4 @@ Also: Alert Dialog, Dialog, Sheet and Drawer draw over the whole window (their m
 ## Handy
 
 - `scripts/serve.sh` serves `preview/` over HTTPS on :8000 and prints the addresses.
-- `PACKAGE=site OUT=site scripts/web-build.sh`, then copy `target/site/.` to `preview/site/`.
+- `PACKAGE=site OUT=site scripts/web-build.sh` builds the site and copies it to `preview/site/`.

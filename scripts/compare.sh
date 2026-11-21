@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Screenshot the real shadcn components (reference/, React) and the Rune gallery with the same
 # layout, both at 2x, and write side-by-side PNGs plus preview/compare/index.html.
-# Needs the localhost preview server (python3 -m http.server 8000 --bind 127.0.0.1 in preview/).
+# Needs the localhost preview server (python3 -m http.server 8001 --bind 127.0.0.1 in preview/; PORT=n to change).
 #   scripts/compare.sh [scene ...]     # default: all scenes
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -28,7 +28,7 @@ for scene in ${scenes[@]}; do
   for theme in light dark; do
     timeout 60 firefox --headless --profile "$profile" --no-remote --window-size=$((w * z)),$((h * z)) \
       --screenshot "$out/$scene-$theme-shadcn.png" \
-      "http://127.0.0.1:8000/shadcn/?scene=$scene&theme=$theme&zoom=$z" >/dev/null 2>&1
+      "http://127.0.0.1:${PORT:-8001}/shadcn/?scene=$scene&theme=$theme&zoom=$z" >/dev/null 2>&1
     ./target/debug/gallery --snap "$out/$scene-$theme-rune.png" --scene "$scene" --theme "$theme" \
       --size ${w}x$h --scale $z >/dev/null 2>&1
     magick "$out/$scene-$theme-shadcn.png" "$out/$scene-$theme-rune.png" +append "$out/$scene-$theme.png"

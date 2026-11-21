@@ -194,10 +194,11 @@ impl SidebarGroup {
         let mut group = col().w_full().padding(8.0);
         if let (Some(label), false) = (self.label, self.collapsed) {
             // `h-8 px-2 text-xs font-medium text-sidebar-foreground/70`.
-            // `transition-[margin,opacity] duration-200`: the opacity half, on the node that mounts.
+            // `transition-[margin,opacity] duration-200 ease-linear`: the opacity half, on the node that unmounts (a spring
+            // of 0.3 s reaches 90 % where a linear 200 ms does).
             group = group.child(
                 row().key("group-label").w_full().h(32.0).px(8.0).items_center()
-                    .transition(Transition::opacity().springs(crate::motion::pair(0.2, 0.2)))
+                    .transition(Transition::opacity().springs(crate::motion::pair(0.3, 0.3)))
                     .child(text(label).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.foreground.alpha(0.7)).single_line()),
             );
         }

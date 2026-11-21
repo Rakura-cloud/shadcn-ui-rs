@@ -7,7 +7,7 @@
 #   scripts/web-build.sh --watch      # rebuild on source changes
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# PACKAGE=site OUT=web-site builds the docs site instead of the gallery.
+# PACKAGE=site OUT=site builds the docs site instead of the gallery (OUT names the folder in target/ and preview/; --watch never reaches the copy).
 out="target/${OUT:-web}"
 ref/rune/scripts/web-build.sh "${PACKAGE:-gallery}" "$@" --out "$out"
 # Rune's page stops at `!navigator.gpu`, which a browser hides on plain http from another machine
