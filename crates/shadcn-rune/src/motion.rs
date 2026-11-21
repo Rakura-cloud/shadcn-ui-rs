@@ -6,7 +6,7 @@
 //! `ease` passes them at 0.10, 0.29 and 0.62 D: so the CSS duration is the spring's duration.
 //! `scripts/motion-probe.py` measures what a component really does.
 
-use rune::{Anim, Curve, Easing, El, Side, Spring, SpringPair, Transition, Vec2, col};
+use rune::{Anim, Curve, Easing, Effect, El, Side, Spring, SpringPair, Transition, Vec2, col};
 
 /// A CSS duration, in seconds, as the spring that moves like `ease` over it.
 pub const fn css(seconds: f32) -> Spring {
@@ -76,4 +76,11 @@ pub fn hover_transition(el: El) -> El {
 /// `hover:` colours on a control with no `transition-*` class: the overlay lands and leaves in the frame.
 pub fn hover_instant(el: El) -> El {
     el.hover_motion(Anim::INSTANT, Anim::INSTANT)
+}
+
+/// The Navigation Menu viewport: `data-[state=open]:animate-in zoom-in-90` and
+/// `data-[state=closed]:animate-out zoom-out-95`, a zoom about the top centre with no fade of its own.
+pub fn viewport_zoom(origin: Vec2) -> Transition {
+    let zoom = |scale| Effect { scale, anchor: origin, ..Effect::IDENTITY };
+    Transition { insertion: zoom(0.9), removal: zoom(0.95), ..Transition::identity().springs(ANIMATE) }
 }

@@ -226,7 +226,14 @@ impl NavigationMenu {
                 rune::Color::TRANSPARENT
             });
             // `ml-1 size-3 group-data-[state=open]:rotate-180`, one pt lower.
-            let chevron = icon(if is_open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 12.0).a11y_hidden().color(color).ml(4.0).mt(2.0);
+            // `transition duration-300 group-data-[state=open]:rotate-180`: the two chevrons cross-fade over 300 ms.
+            let chevron = icon(if is_open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 12.0)
+                .key(if is_open { "chevron-up" } else { "chevron-down" })
+                .transition(Transition::opacity().springs(crate::motion::pair(0.3, 0.3)))
+                .a11y_hidden()
+                .color(color)
+                .ml(4.0)
+                .mt(2.0);
             trigger = trigger
                 .child(text(item.label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden())
                 .child(chevron);
@@ -259,8 +266,8 @@ impl NavigationMenu {
             Some(leave) => leave(area, self.value.clone()),
             None => area,
         };
-        // `data-[state=open]:zoom-in-90`, at the entry's 95% floor.
-        layer.push(overlay::anchored(area, anchor, Side::Bottom, align, 0.0).transition(Transition::scale_anchor(0.95, Vec2::new(0.5, 0.0))));
+        // `data-[state=open]:animate-in zoom-in-90` and `data-[state=closed]:animate-out zoom-out-95`.
+        layer.push(overlay::anchored(area, anchor, Side::Bottom, align, 0.0).transition(crate::motion::viewport_zoom(Vec2::new(0.5, 0.0))));
         root
     }
 }
