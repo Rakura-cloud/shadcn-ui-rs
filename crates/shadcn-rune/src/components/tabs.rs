@@ -159,7 +159,7 @@ impl Tabs {
                 let style = Style::parse(CONTENT_CLASSES, theme);
                 let wrap = style.apply(if vertical { row() } else { col() }, theme);
                 // TabsContent has no animation classes: the panel swaps in the frame the tab does.
-                root = root.child(wrap.transition(Transition::none()).child(content));
+                root = root.child(wrap.key(format!("panel-{value}")).transition(Transition::none()).instant_changes().child(content));
             }
         }
         root
@@ -213,11 +213,12 @@ fn build_trigger(trigger: &Trigger, active: bool, line: bool, vertical: bool, he
         // -right-1` beside a vertical one, measured inside the trigger's 1 pt border. A full-size
         // overlay places it; negative margins push it past the trigger's edge.
         // `after:opacity-0 data-[state=active]:after:opacity-100 after:transition-opacity`
-        let bar = rune::el().fill(theme.colors.foreground).transition(Transition::opacity().springs(crate::motion::pair(0.17, 0.17)));
+        let bar = rune::el().fill(theme.colors.foreground);
+        let fade = Transition::opacity().springs(crate::motion::pair(0.17, 0.17));
         el = el.child(if vertical {
-            row().absolute(0.0, 0.0).w_full().h_full().justify_end().child(bar.w(2.0).h_full().my(1.0).mr(-3.0))
+            row().absolute(0.0, 0.0).w_full().h_full().justify_end().transition(fade).child(bar.w(2.0).h_full().my(1.0).mr(-3.0))
         } else {
-            col().absolute(0.0, 0.0).w_full().h_full().justify_end().child(bar.w_full().h(2.0).mx(1.0).mb(-4.0))
+            col().absolute(0.0, 0.0).w_full().h_full().justify_end().transition(fade).child(bar.w_full().h(2.0).mx(1.0).mb(-4.0))
         });
     }
     if trigger.disabled {
