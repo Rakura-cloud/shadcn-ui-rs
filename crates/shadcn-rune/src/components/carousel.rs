@@ -124,6 +124,8 @@ impl Carousel {
         }
         let shift = -(index as f32) * step;
         track = if self.vertical { track.offset(0.0, shift) } else { track.offset(shift, 0.0) };
+        // Embla's default `duration: 25` passes 50 and 90 % of a slide at 167 and 383 ms, as a 0.62 s spring does.
+        track = track.offset_motion(rune::Curve::Spring(crate::motion::css(0.62)));
         let mut viewport = if self.vertical { col().w_full().h(self.length) } else { row().w_full() };
         viewport = viewport.clip_rounded(0.0).child(track);
         if let Some(swipe) = &self.swipe {
