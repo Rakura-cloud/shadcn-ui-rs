@@ -111,7 +111,7 @@ impl Dialog {
             panel = panel.child(row().absolute(0.0, 0.0).w_full().h_full().pt(17.0).pr(17.0).justify_end().items_start().child(button));
         }
         layer.push(
-            el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().padding(16.0).center().transition(crate::motion::holder(0.2, 0.2)).child(match self.modal {
+            el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().padding(16.0).center().transition(crate::motion::dialog_layer(0.2)).child(match self.modal {
                 Some(modal) => modal(panel, self.outside),
                 None => panel,
             }),

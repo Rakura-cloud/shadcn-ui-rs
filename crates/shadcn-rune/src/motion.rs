@@ -53,10 +53,10 @@ pub fn holder(enter: f32, exit: f32) -> Transition {
 pub const ACCORDION: Spring = css(0.24);
 
 /// The region that opens and closes: always mounted, clipped to a height that is 0 while closed
-/// (and inert then, as Radix's `hidden` content is), so the height change springs.
+/// (inert and out of the accessibility tree then, as Radix's `hidden` content is), so the height change springs.
 pub fn collapse(content: El, open: bool) -> El {
     let region = col().w_full().clip_rounded(0.0).child(content);
-    if open { region } else { region.max_h(0.0).inert() }
+    if open { region } else { region.max_h(0.0).inert().a11y_hidden() }
 }
 
 /// Tailwind's `transition`, `transition-all`, `transition-colors`, `transition-transform` and the
@@ -79,8 +79,14 @@ pub fn hover_instant(el: El) -> El {
 }
 
 /// The Navigation Menu viewport: `data-[state=open]:animate-in zoom-in-90` and
-/// `data-[state=closed]:animate-out zoom-out-95`, a zoom about the top centre with no fade of its own.
+/// `data-[state=closed]:animate-out zoom-out-95`, a zoom with no fade of its own.
 pub fn viewport_zoom(origin: Vec2) -> Transition {
     let zoom = |scale| Effect { scale, anchor: origin, ..Effect::IDENTITY };
     Transition { insertion: zoom(0.9), removal: zoom(0.95), ..Transition::identity().springs(ANIMATE) }
+}
+
+/// A centred dialog's layer: it holds while the panel zooms in, and leaves by the panel's own zoom-out (the layer is
+/// the node that is removed, so the panel inside it never plays an exit of its own).
+pub fn dialog_layer(duration: f32) -> Transition {
+    Transition::asymmetric(holder(duration, duration), Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(pair(duration, duration)))
 }
