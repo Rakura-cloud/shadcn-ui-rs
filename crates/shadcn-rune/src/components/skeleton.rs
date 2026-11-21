@@ -12,13 +12,15 @@ use crate::tw::{Style, merge_classes};
 /// The TSX file's class string.
 pub const BASE_CLASSES: &str = "animate-pulse rounded-md bg-accent";
 
-/// Tailwind v4's `pulse`: opacity 1 at the ends, 0.5 halfway, over 2 s.
+/// Tailwind v4's `pulse`: `2s cubic-bezier(0.4, 0, 0.6, 1) infinite` over `50% { opacity: .5 }`. The timing
+/// function runs between keyframes, so each half is that curve (a Cycle interpolates its stops linearly,
+/// hence 12 per half) and the 2 s loop is 1 → 0.5 → 1.
 const PULSE: Cycle = Cycle {
     period: 2.0,
     phase: 0.0,
-    stops: &[(0.0, 1.0), (0.5, 0.5), (1.0, 1.0)],
+    stops: &[(0.0000, 1.0000), (0.0417, 0.9926), (0.0833, 0.9701), (0.1250, 0.9323), (0.1667, 0.8808), (0.2083, 0.8184), (0.2500, 0.7500), (0.2917, 0.6816), (0.3333, 0.6192), (0.3750, 0.5677), (0.4167, 0.5299), (0.4583, 0.5074), (0.5000, 0.5000), (0.5417, 0.5074), (0.5833, 0.5299), (0.6250, 0.5677), (0.6667, 0.6192), (0.7083, 0.6816), (0.7500, 0.7500), (0.7917, 0.8184), (0.8333, 0.8808), (0.8750, 0.9323), (0.9167, 0.9701), (0.9583, 0.9926), (1.0000, 1.0000)],
     still: 1.0,
-    fps: 30.0,
+    fps: 60.0,
 };
 
 /// A placeholder box in the theme's accent colour.

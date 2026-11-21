@@ -5,13 +5,13 @@
 //! [`Toast::on_action`] or its own timer) to hide it. [`Toaster::build`] pushes the stack into
 //! `layer`, bottom right, newest last, like `<Toaster expand />`: sonner's default stack (older
 //! toasts peeking behind the newest, expanding on hover) is not drawn, and there is no swipe to
-//! dismiss, pause on hover or enter animation. The 4 s timeout is the caller's (a deadline on its
+//! dismiss or pause on hover. The 4 s timeout is the caller's (a deadline on its
 //! toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
 //! 13 px in the app's font (sonner uses the system's).
 
 use std::rc::Rc;
 
-use rune::{Color, Cursor, El, Icon, LoopSpec, TextStyle, col, icon, row, text};
+use rune::{Color, Cursor, Edge, El, Icon, LoopSpec, TextStyle, Transition, col, icon, row, text};
 
 use crate::icons;
 use crate::theme::Theme;
@@ -103,11 +103,13 @@ impl Toaster {
             return;
         }
         let skip = self.toasts.len().saturating_sub(VISIBLE);
-        let mut stack = col().gap(GAP).items_end();
+        // `transition: transform 400ms, opacity 400ms, height 400ms` on `cubic-bezier(.21, 1.02, .73, 1)`: toasts below
+        // the one that left close the gap on the same curve (a 0.3 s spring passes 50 and 90 % where it does).
+        let mut stack = col().gap(GAP).items_end().motion(crate::motion::css(0.3)).transition(crate::motion::holder(0.3, 0.3));
         for toast in self.toasts.into_iter().skip(skip) {
             stack = stack.child(toast_el(theme, toast));
         }
-        layer.push(row().key("toaster").absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
+        layer.push(row().key("toaster").transition(crate::motion::holder(0.3, 0.3)).absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
     }
 }
 
@@ -136,7 +138,9 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
         .border(1.0, c.border)
         .border_layout()
         .radius(theme.radius)
-        .shadow(4.0, 12.0, Color::BLACK.alpha(0.1));
+        .shadow(4.0, 12.0, Color::BLACK.alpha(0.1))
+        // `data-mounted` / `data-removed`: in from and out to the bottom edge, fading, 400 ms.
+        .transition(Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(0.3, 0.3)));
     if let Some(glyph) = toast.kind.icon() {
         // `margin-left: -3px` and the svg's `-1px`; `margin-right: 4px`.
         let mut glyph = icon(glyph, 16.0).a11y_hidden().color(c.popover_foreground).ml(-4.0).mr(4.0);

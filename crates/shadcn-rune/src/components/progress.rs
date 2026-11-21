@@ -58,7 +58,8 @@ impl Progress {
         let track_color = track_style.background.unwrap_or_else(|| theme.colors.primary.alpha(0.2));
         let indicator_color = indicator_style.background.unwrap_or(theme.colors.primary);
 
-        let indicator = el().h_full().w_frac(self.fraction()).fill(indicator_color);
+        // `transition-all`: the width follows the value over 150 ms.
+        let indicator = el().h_full().w_frac(self.fraction()).fill(indicator_color).motion(crate::motion::TRANSITION);
         let mut track = el().clip_rounded(radius);
         track = track_style.apply(track, theme);
         track = track.fill(track_color);
