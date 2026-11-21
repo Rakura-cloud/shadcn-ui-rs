@@ -2,7 +2,7 @@
 # Build the gallery's (or the site's) wasm module and static folder. Wraps Rune's own web build script so the
 # patched dependencies and wasm-bindgen version resolution stay in one place.
 #
-#   scripts/web-build.sh              # release, target/web
+#   scripts/web-build.sh              # release, target/web, copied to preview/web
 #   scripts/web-build.sh --dev        # fast rebuilds
 #   scripts/web-build.sh --watch      # rebuild on source changes
 set -euo pipefail
@@ -24,3 +24,6 @@ for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
     sed -i '0,/^    return h;$/s//    iosKeyboard(h, listen);\n    return h;/' "$bridge"
     cat scripts/web/ios-keyboard.js >> "$bridge"
 done
+# The servers (scripts/serve.sh, python http.server) serve preview/: put the build there, next to the files
+# that stay (preview/site/nogpu.html).
+mkdir -p "preview/${OUT:-web}" && cp -r "$out"/. "preview/${OUT:-web}"/
