@@ -17,6 +17,10 @@ use super::sheet::{Sheet, SheetSide};
 use crate::icons;
 use crate::theme::Theme;
 
+/// `transition-[width] duration-200 ease-linear`. A spring has no straight line; 0.3 s passes 50 and 90 % within
+/// 20 ms of where 200 ms of linear does.
+const SLIDE: rune::Spring = crate::motion::css(0.3);
+
 /// `--sidebar-width` and `--sidebar-width-icon`.
 const WIDTH: f32 = 256.0;
 const WIDTH_ICON: f32 = 48.0;
@@ -104,7 +108,7 @@ impl Sidebar {
         let width = if self.collapsed { WIDTH_ICON } else { WIDTH };
         if self.variant == SidebarVariant::Sidebar {
             // `bg-sidebar` with `border-r` (`group-data-[side=left]:border-r`).
-            return col().key("sidebar").role("navigation").w(width).h_full().fill(c.background).border_sides([0.0, 1.0, 0.0, 0.0], c.border).border_layout().children(self.children);
+            return col().key("sidebar").motion(SLIDE).role("navigation").w(width).h_full().fill(c.background).border_sides([0.0, 1.0, 0.0, 0.0], c.border).border_layout().children(self.children);
         }
         // `p-2`; collapsed, the layout gap is 3 rem + 1 rem but the fixed container is 2 px wider.
         let outer = width + if self.collapsed { 16.0 } else { 0.0 };
@@ -116,7 +120,7 @@ impl Sidebar {
                 inner = inner.box_shadow(layer);
             }
         }
-        col().key("sidebar").role("navigation").w(outer).h_full().py(8.0).pl(8.0).child(inner)
+        col().key("sidebar").motion(SLIDE).role("navigation").w(outer).h_full().py(8.0).pl(8.0).child(inner)
     }
 
     /// The mobile sidebar: a left `Sheet` (`w-(--sidebar-width)` of 18 rem, `bg-sidebar p-0`, no
