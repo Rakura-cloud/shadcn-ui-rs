@@ -103,15 +103,15 @@ impl Dialog {
                 _ => panel,
             };
         }
-        // `data-[state=open]:animate-in fade-in-0 zoom-in-95`.
-        panel = panel.children(self.content).transition(Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)));
+        // `duration-200 data-[state=open]:animate-in fade-in-0 zoom-in-95` and the `animate-out` pair.
+        panel = panel.children(self.content).transition(Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(crate::motion::pair(0.2, 0.2)));
         if self.show_close_button {
             let button = close_button(theme, self.press.as_ref());
             // `absolute top-4 right-4`: an overlay as large as the panel places the button.
             panel = panel.child(row().absolute(0.0, 0.0).w_full().h_full().pt(17.0).pr(17.0).justify_end().items_start().child(button));
         }
         layer.push(
-            el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().padding(16.0).center().child(match self.modal {
+            el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().padding(16.0).center().transition(crate::motion::holder(0.2, 0.2)).child(match self.modal {
                 Some(modal) => modal(panel, self.outside),
                 None => panel,
             }),
@@ -144,7 +144,7 @@ pub(super) fn close_button(theme: &Theme, press: Option<&Close>) -> El {
 /// The `fixed inset-0 bg-black/50` overlay under a dialog or sheet.
 pub(super) fn scrim(key: &str, theme: &Theme) -> El {
     let fill = Style::parse(OVERLAY_CLASSES, theme).background.unwrap_or(Color::BLACK.alpha(0.5));
-    el().key(format!("{key}-scrim")).absolute(0.0, 0.0).w_full().h_full().fill(fill).a11y_hidden()
+    el().key(format!("{key}-scrim")).absolute(0.0, 0.0).w_full().h_full().fill(fill).a11y_hidden().transition(crate::motion::backdrop())
 }
 
 #[cfg(test)]
