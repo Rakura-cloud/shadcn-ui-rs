@@ -4,8 +4,9 @@
 //! [`Calendar::selected`] and `mode="range"` through [`Calendar::range`] (with [`Range::pick`]
 //! applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
 //! are the caller's state: Rune has no clock on every target, so `today` is passed in.
+//! [`Calendar::disabled`] is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
 //! Gaps: the `captionLayout="dropdown"` month and year selects, week numbers, multiple months,
-//! disabled days, and keyboard movement beyond Rune's arrow-key focus group (it does not cross
+//! and keyboard movement beyond Rune's arrow-key focus group (it does not cross
 //! months).
 
 use std::rc::Rc;
@@ -138,12 +139,19 @@ pub struct Calendar {
     class: String,
     press: Option<Press>,
     nav: Option<Nav>,
+    off: Option<Rc<dyn Fn(Date) -> bool>>,
 }
 
 impl Calendar {
     /// Shows the month containing `month`.
     pub fn new(month: Date) -> Calendar {
-        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None }
+        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None }
+    }
+
+    /// `disabled={matcher}`: days it returns true for can't be picked.
+    pub fn disabled(mut self, off: impl Fn(Date) -> bool + 'static) -> Self {
+        self.off = Some(Rc::new(off));
+        self
     }
 
     pub fn today(mut self, today: Date) -> Self {
@@ -267,6 +275,7 @@ impl Calendar {
             }
         };
         let selected = single || start || end || middle;
+        let off = self.off.as_ref().is_some_and(|f| f(day));
         let radius = theme.radius_md();
         let c = &theme.colors;
 
@@ -317,7 +326,10 @@ impl Calendar {
         button = crate::motion::hover_transition(button.motion(crate::motion::TRANSITION));
         // react-day-picker swaps the month in the frame: no fade between the old days and the new.
         button = button.child(text(day.day.to_string()).font(TextStyle::new(14.0, 400.0).lh(14.0)).color(color).single_line().a11y_hidden().transition(Transition::none()));
-        if let Some(press) = &self.press {
+        if off {
+            // `disabled: text-muted-foreground opacity-50`, and the ghost Button's `disabled:pointer-events-none`.
+            button = button.disabled(true).layer_opacity(0.5);
+        } else if let Some(press) = &self.press {
             button = press(button, day);
         }
         td.child(button)
@@ -327,6 +339,12 @@ impl Calendar {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn disabled_days_build_without_a_press_handler() {
+        let theme = Theme::light();
+        let _ = Calendar::new(Date::new(2026, 11, 1)).disabled(|d| d.weekday() == 0 || d.weekday() == 6).on_select(|_: &mut (), _| {}).build(&theme);
+    }
 
     #[test]
     fn dates_round_trip_and_know_their_weekday() {

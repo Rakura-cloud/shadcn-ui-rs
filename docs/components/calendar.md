@@ -61,8 +61,9 @@ One month at a time, weeks starting on Sunday, outside days shown: `mode="single
 `Calendar::selected` and `mode="range"` through `Calendar::range` (with `Range::pick`
 applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
 are the caller's state: Rune has no clock on every target, so `today` is passed in.
+`Calendar::disabled` is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
 Gaps: the `captionLayout="dropdown"` month and year selects, week numbers, multiple months,
-disabled days, and keyboard movement beyond Rune's arrow-key focus group (it does not cross
+and keyboard movement beyond Rune's arrow-key focus group (it does not cross
 months).
 
 ## API reference
@@ -72,6 +73,7 @@ months).
 | Method | Description |
 |---|---|
 | `new(month: Date) -> Calendar` | Creates it with the given arguments. |
+| `disabled(off: impl Fn(Date) -> bool + 'static) -> Self` | Disables it: 50% opacity and no pointer events. |
 | `today(today: Date) -> Self` | Sets `today`. |
 | `selected(selected: Option<Date>) -> Self` | Which entry is selected. |
 | `range(range: Range) -> Self` | Sets `range`. |
