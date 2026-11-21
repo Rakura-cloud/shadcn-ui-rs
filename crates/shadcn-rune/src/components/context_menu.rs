@@ -8,7 +8,7 @@
 
 use std::rc::Rc;
 
-use rune::{El, Transition, Vec2, row};
+use rune::{El, Side, Vec2, row};
 
 use super::menu::{self, Menu, MenuKind, Wire};
 use crate::theme::Theme;
@@ -82,7 +82,7 @@ impl ContextMenu {
             content = modal(content);
         }
         // `zoom-in-95` from the top-left corner, where the pointer is.
-        layer.push(rune::el().key(format!("{}-at", self.key)).absolute(x + 2.0, y).child(content.transition(Transition::scale_anchor(0.95, Vec2::new(0.0, 0.0)))));
+        layer.push(rune::el().key(format!("{}-at", self.key)).absolute(x + 2.0, y).child(content.transition(crate::motion::popup(Side::Right, Vec2::new(0.0, 0.0)))));
         layer.extend(subs);
         wrapper
     }

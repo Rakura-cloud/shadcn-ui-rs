@@ -1,0 +1,48 @@
+//! The TSX files' motion, as Rune transitions.
+//!
+//! tw-animate-css runs `animate-in` and `animate-out` for 150 ms on `ease` (a `duration-N` class
+//! changes the time, an `ease-*` class the curve). Rune's transitions are springs, and a critically
+//! damped one of duration D passes 10, 50 and 90 % of its way at 0.09, 0.27 and 0.62 D, where CSS
+//! `ease` passes them at 0.10, 0.29 and 0.62 D: so the CSS duration is the spring's duration.
+//! `scripts/motion-probe.py` measures what a component really does.
+
+use rune::{Side, Spring, SpringPair, Transition, Vec2};
+
+/// A CSS duration, in seconds, as the spring that moves like `ease` over it.
+pub const fn css(seconds: f32) -> Spring {
+    Spring::new(seconds, 0.0)
+}
+
+/// `animate-in` and `animate-out` with no `duration-N`: 150 ms each way.
+pub const ANIMATE: SpringPair = SpringPair::new(css(0.15), css(0.15));
+
+/// The same, with the enter and exit durations in seconds.
+pub const fn pair(enter: f32, exit: f32) -> SpringPair {
+    SpringPair::new(css(enter), css(exit))
+}
+
+/// A backdrop's `fade-in-0` / `fade-out-0` (`bg-black/50` Overlay of Dialog, Sheet, Drawer).
+pub fn backdrop() -> Transition {
+    Transition::opacity().springs(ANIMATE)
+}
+
+/// A popup's `data-[state=open]:animate-in fade-in-0 zoom-in-95 data-[side=…]:slide-in-from-…-2`
+/// and `data-[state=closed]:animate-out fade-out-0 zoom-out-95`: it fades and zooms from 95 %
+/// about `origin` both ways, and on entry also slides 8 pt (`-2`) from the side of its trigger.
+pub fn popup(side: Side, origin: Vec2) -> Transition {
+    let (dx, dy) = match side {
+        Side::Bottom => (0.0, -8.0),
+        Side::Top => (0.0, 8.0),
+        Side::Right => (-8.0, 0.0),
+        Side::Left => (8.0, 0.0),
+    };
+    let zoom = Transition::scale_anchor(0.95, origin).springs(ANIMATE);
+    Transition::asymmetric(zoom.combined(Transition::offset(dx, dy)), zoom)
+}
+
+/// A container that only holds its children while they play their own transitions: it shows no
+/// change itself (Rune's default would fade it, and the fade would multiply theirs), and stays
+/// mounted for as long as the longest of them runs.
+pub fn holder(enter: f32, exit: f32) -> Transition {
+    Transition::identity().springs(pair(enter, exit))
+}

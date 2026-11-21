@@ -2,7 +2,9 @@
 //! the transparent press target that closes it. Overlays are pushed into the `layer` vector the
 //! app mounts above its page (see the gallery's `view`).
 
-use rune::{Align, El, Side, Transition, Vec2, el};
+use rune::{Align, El, Side, Vec2, el};
+
+use crate::motion;
 
 /// The point on a surface that sits against its trigger: what Radix calls
 /// `--radix-popover-content-transform-origin`.
@@ -21,9 +23,9 @@ fn origin(side: Side, align: Align) -> Vec2 {
 }
 
 /// Mounts `content` `gap` points from the element keyed `anchor`, flipping when it does not fit,
-/// and fades and zooms it in from 95% like the TSX's `animate-in fade-in-0 zoom-in-95`.
+/// and enters and leaves as the TSX's `animate-in fade-in-0 zoom-in-95 slide-in-from-…-2` does ([`motion::popup`]).
 pub(crate) fn anchored(content: El, anchor: &str, side: Side, align: Align, gap: f32) -> El {
-    content.anchored(anchor, side, align, gap).transition(Transition::scale_anchor(0.95, origin(side, align)))
+    content.anchored(anchor, side, align, gap).transition(motion::popup(side, origin(side, align)))
 }
 
 /// A transparent full-window press target under an open popup: pressing outside closes it.
