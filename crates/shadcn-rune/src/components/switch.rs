@@ -4,7 +4,7 @@
 //! and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating `calc(100% - 2px)`)
 //! is Rune points 1:1 with CSS pixels, and the thumb springs on [`Spring::SNAPPY`].
 
-use rune::{El, Tx, Spring, el};
+use rune::{El, Tx, el};
 
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -160,8 +160,10 @@ impl Switch {
             .absolute(thumb_left, thumb_top)
             .radius(thumb_size / 2.0)
             .fill(thumb_fill)
-            .motion(Spring::SNAPPY);
-        let mut el = track.child(thumb);
+            // `transition-transform`
+            .motion(crate::motion::TRANSITION);
+        // `transition-all` on the track: its fill follows the checked state on the same 150 ms.
+        let mut el = track.motion(crate::motion::TRANSITION).child(thumb);
         // A disabled control takes no handlers: Rune's `disabled` leaves press handling on.
         if !self.disabled {
             for act in self.acts {
