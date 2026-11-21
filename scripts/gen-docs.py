@@ -302,6 +302,8 @@ def blocks_of(md,slug):
                 name=f'ex_{slug.replace("-","_")}_{ex}'; ex+=1
                 # Each example gets its own state (see Per in the site), so examples on a page stay independent.
                 body=body if 'struct State' in body else re.sub(r'\b(s|state)\.(open|on|index|value|tab|count|num|pick|text|query|name|email|message|search|month|day|range|at|list|sizes|sizes2|due)\b(?!\()',lambda m:f'{m.group(1)}.{m.group(2)}[{EXN[0]}]',body); EXN[0]+=1
+                # A sidebar is `h-full`: in the preview's auto-height box it would collapse to nothing, so the first example gets a height.
+                if slug=='sidebar' and name.endswith('_0'): body='rune::col().h(320.0).child({\n'+body+'\n})'
                 mods.append(f'mod {name} {{\n    use super::*;\n'+''.join('    '+u.replace('\n','\n    ')+'\n' for u in uses)+f'    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {{\n        Preview::preview({{\n{body}\n        }})\n    }}\n}}\n')
                 out.append(f'Block::Example({rs(code)}, {name}::f)')
             else: out.append(f'Block::Code({rs(code)})')

@@ -1932,6 +1932,7 @@ mod ex_sidebar_0 {
     use shadcn_rune::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
+rune::col().h(320.0).child({
 
 let collapsed = false;
 let item = |label: &str, active: bool| {
@@ -1949,6 +1950,7 @@ Sidebar::new()
         [SidebarGroup::new().label("Application").collapsed(collapsed).child(sidebar_menu([item("Home", true), item("Inbox", false)])).build(theme)],
     ))
     .build(theme)
+})
         })
     }
 }
