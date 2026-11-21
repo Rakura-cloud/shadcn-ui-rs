@@ -205,7 +205,8 @@ impl Drawer {
             DrawerSide::Top => Edge::Top,
             DrawerSide::Bottom => Edge::Bottom,
         };
-        panel = panel.children(self.content).transition(Transition::move_edge(edge));
+        // Vaul: `transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)`, which passes 50 and 90 % as a 0.3 s spring does.
+        panel = panel.children(self.content).transition(Transition::move_edge(edge).springs(crate::motion::pair(0.3, 0.3)));
         if let Some(drag) = &self.drag {
             let dragged = DRAGGED.get();
             panel = drag(panel, self.side).offset(
@@ -225,12 +226,12 @@ impl Drawer {
             Some(modal) => modal(panel),
             None => panel,
         };
-        let layer_el = el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full();
+        let layer_el = el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().transition(crate::motion::holder(0.3, 0.3));
         layer.push(match self.side {
-            DrawerSide::Right => layer_el.child(row().w_full().h_full().justify_end().child(panel)),
-            DrawerSide::Left => layer_el.child(row().w_full().h_full().child(panel)),
-            DrawerSide::Top => layer_el.child(col().w_full().h_full().child(panel)),
-            DrawerSide::Bottom => layer_el.child(col().w_full().h_full().justify_end().child(panel)),
+            DrawerSide::Right => layer_el.child(row().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).justify_end().child(panel)),
+            DrawerSide::Left => layer_el.child(row().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).child(panel)),
+            DrawerSide::Top => layer_el.child(col().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).child(panel)),
+            DrawerSide::Bottom => layer_el.child(col().w_full().h_full().transition(crate::motion::holder(0.3, 0.3)).justify_end().child(panel)),
         });
     }
 }
