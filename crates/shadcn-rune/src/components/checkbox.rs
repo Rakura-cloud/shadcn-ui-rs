@@ -145,7 +145,8 @@ impl Checkbox {
         }
         if self.checked || self.indeterminate {
             let mark_color = style.resolved_text_color(theme);
-            el = el.child(icon(&crate::icons::CHECK, 14.0).key("mark").color(mark_color));
+            // `transition-none` on the indicator, and only the shadow transitions on the box: the check and the fill change in the frame.
+            el = el.child(icon(&crate::icons::CHECK, 14.0).key("mark").color(mark_color).transition(rune::Transition::none()));
         }
         // A disabled control takes no handlers: Rune's `disabled` leaves press handling on.
         if !self.disabled {

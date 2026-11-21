@@ -6,7 +6,7 @@
 
 use std::rc::Rc;
 
-use rune::{Cursor, El, Tx, col, row, text};
+use rune::{Cursor, El, Transition, Tx, col, row, text};
 
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -158,7 +158,8 @@ impl Tabs {
             if value == self.value {
                 let style = Style::parse(CONTENT_CLASSES, theme);
                 let wrap = style.apply(if vertical { row() } else { col() }, theme);
-                root = root.child(wrap.child(content));
+                // TabsContent has no animation classes: the panel swaps in the frame the tab does.
+                root = root.child(wrap.transition(Transition::none()).child(content));
             }
         }
         root
@@ -211,7 +212,8 @@ fn build_trigger(trigger: &Trigger, active: bool, line: bool, vertical: bool, he
         // `after:` underline, 2 pt: `inset-x-0 bottom-[-5px]` under a horizontal list, `inset-y-0
         // -right-1` beside a vertical one, measured inside the trigger's 1 pt border. A full-size
         // overlay places it; negative margins push it past the trigger's edge.
-        let bar = rune::el().fill(theme.colors.foreground);
+        // `after:opacity-0 data-[state=active]:after:opacity-100 after:transition-opacity`
+        let bar = rune::el().fill(theme.colors.foreground).transition(Transition::opacity().springs(crate::motion::pair(0.17, 0.17)));
         el = el.child(if vertical {
             row().absolute(0.0, 0.0).w_full().h_full().justify_end().child(bar.w(2.0).h_full().my(1.0).mr(-3.0))
         } else {

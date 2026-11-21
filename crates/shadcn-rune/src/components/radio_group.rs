@@ -136,7 +136,8 @@ impl RadioGroupItem {
             el = el.label(label.clone());
         }
         if self.checked {
-            el = el.child(icon(&DOT, 8.0).key("dot").a11y_hidden().color(theme.colors.primary));
+            // The Radix indicator mounts with no animation class.
+            el = el.child(icon(&DOT, 8.0).key("dot").a11y_hidden().color(theme.colors.primary).transition(rune::Transition::none()));
         }
         // A disabled control takes no handlers: Rune's `disabled` leaves press handling on.
         if !self.disabled {
