@@ -3,14 +3,24 @@
 //! The web component is one hidden `<input>` drawn as slots. Here each slot is a focusable box and
 //! the group handles keys while focus is inside it: typed text is appended (up to the length),
 //! Backspace removes the last character, and focus follows to the next empty slot. The value is
-//! the caller's state. Differences: no blinking caret in the active slot, and the active slot's
+//! the caller's state. Differences: the active slot's
 //! border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
 
-use rune::{El, Key, Tx, col, el, icon, row, text};
+use rune::{Cycle, El, Key, LoopSpec, Transition, Tx, col, el, icon, row, text};
 
 use crate::icons::MINUS;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
+
+/// `animate-caret-blink`: 1.25 s, opacity 1 at 0 / 70 / 100 %, 0 at 20 / 50 %, `ease-out` between the keyframes
+/// (a Cycle interpolates linearly, so each ease is four steps).
+const CARET: Cycle = Cycle {
+    period: 1.25,
+    phase: 0.0,
+    stops: &[(0.0, 1.0), (0.05, 0.58), (0.1, 0.28), (0.15, 0.09), (0.2, 0.0), (0.5, 0.0), (0.55, 0.42), (0.6, 0.72), (0.65, 0.91), (0.7, 1.0), (1.0, 1.0)],
+    still: 1.0,
+    fps: 60.0,
+};
 
 /// The TSX container's class string.
 pub const CONTAINER_CLASSES: &str = "flex items-center gap-2 has-disabled:opacity-50";
@@ -139,6 +149,11 @@ impl InputOTP {
                 if let Some(c) = chars.get(index) {
                     slot = slot.child(
                         text(c.to_string()).font(slot_style.text_style()).color(theme.colors.foreground).single_line(),
+                    );
+                } else if !self.disabled {
+                    // The fake caret: `h-4 w-px bg-foreground`, drawn only while the slot has focus.
+                    slot = slot.child(
+                        el().size(1.0, 16.0).focus_fill(theme.colors.foreground).transition(Transition::none()).looping(LoopSpec::cycle(CARET)),
                     );
                 }
                 group = group.child(slot);
