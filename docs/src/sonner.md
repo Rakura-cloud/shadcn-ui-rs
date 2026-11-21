@@ -27,6 +27,30 @@ Button::new("Show Toast")
 
 ## Examples
 
+### Stack
+
+`Toaster::stack(true)` is sonner's default: older toasts peek out behind the newest and the list opens while the pointer is over it (`hovered` and `on_hover` are your state). A swipe to the right dismisses (`Toast::on_dismiss`).
+
+```rust
+use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+
+Toaster::new()
+    .stack(true)
+    .hovered(state.on)
+    .on_hover(|s: &mut State, hovered: bool| s.on = hovered)
+    .toasts(
+        state.open.then(|| Toast::new("one", "Event has been created").on_dismiss(|s: &mut State| s.open = false)).into_iter()
+            .chain(state.open.then(|| Toast::new("two", "Meeting moved to 10:00").on_dismiss(|s: &mut State| s.open = false)))
+            .chain(state.open.then(|| Toast::new("three", "Upload finished").on_dismiss(|s: &mut State| s.open = false))),
+    )
+    .build(theme, layer);
+
+Button::new("Show Stack")
+    .variant(Variant::Outline)
+    .on_press(|s: &mut State| s.open = true)
+    .build(theme)
+```
+
 ### Types
 
 `ToastKind::Success`, `Info`, `Warning`, `Error` and `Loading` (a spinning icon).

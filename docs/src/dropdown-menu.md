@@ -24,6 +24,42 @@ DropdownMenu::new("account")
 
 ## Examples
 
+### Many items
+
+A menu taller than 384 pt scrolls.
+
+```rust
+use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+
+DropdownMenu::new("long")
+    .open(state.open)
+    .class("w-56")
+    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+    .menu(
+        Menu::new()
+            .label("Actions")
+            .separator()
+            .item(MenuItem::new("Action 1"))
+            .item(MenuItem::new("Action 2"))
+            .item(MenuItem::new("Action 3"))
+            .item(MenuItem::new("Action 4"))
+            .item(MenuItem::new("Action 5"))
+            .item(MenuItem::new("Action 6"))
+            .item(MenuItem::new("Action 7"))
+            .item(MenuItem::new("Action 8"))
+            .item(MenuItem::new("Action 9"))
+            .item(MenuItem::new("Action 10"))
+            .item(MenuItem::new("Action 11"))
+            .item(MenuItem::new("Action 12"))
+            .item(MenuItem::new("Action 13"))
+            .item(MenuItem::new("Action 14"))
+            .item(MenuItem::new("Action 15"))
+            .item(MenuItem::new("Action 16"))
+    )
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .build(theme, layer)
+```
+
 ### Checkboxes
 
 ```rust

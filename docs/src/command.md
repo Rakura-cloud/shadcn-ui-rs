@@ -34,6 +34,46 @@ Command::new("command")
 
 ## Examples
 
+### Many items
+
+The list scrolls at 300 pt and the arrow keys keep the active item in view.
+
+```rust
+use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+
+Command::new("many")
+    .class("rounded-lg border shadow-md md:min-w-[450px]")
+    .placeholder("Type a command or search...")
+    .query(&state.query)
+    .active(state.pick.as_deref())
+    .group(
+        CommandGroup::new()
+            .heading("Commands")
+            .item(CommandItem::new("Open file"))
+            .item(CommandItem::new("Save file"))
+            .item(CommandItem::new("Save all"))
+            .item(CommandItem::new("Close tab"))
+            .item(CommandItem::new("New window"))
+            .item(CommandItem::new("Find in files"))
+            .item(CommandItem::new("Replace"))
+            .item(CommandItem::new("Go to line"))
+            .item(CommandItem::new("Go to symbol"))
+            .item(CommandItem::new("Toggle sidebar"))
+            .item(CommandItem::new("Toggle terminal"))
+            .item(CommandItem::new("Zoom in"))
+            .item(CommandItem::new("Zoom out"))
+            .item(CommandItem::new("Reload window"))
+            .item(CommandItem::new("Run task"))
+            .item(CommandItem::new("Format document"))
+            .item(CommandItem::new("Rename symbol"))
+            .item(CommandItem::new("Fold all"))
+    )
+    .on_edit(|s: &mut State| &mut s.query)
+    .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+    .on_search(|s: &mut State| s.pick = None)
+    .build(theme)
+```
+
 ### Keywords
 
 `keywords` make an item match searches that its label doesn't contain.

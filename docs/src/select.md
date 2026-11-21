@@ -27,6 +27,42 @@ Select::new("fruit")
 
 ## Examples
 
+### Scrollable
+
+A list taller than 320 pt scrolls.
+
+```rust
+use shadcn_rune::components::Select;
+
+Select::new("zones")
+    .class("w-[240px]")
+    .value(state.pick.as_deref())
+    .placeholder("Select a time zone")
+    .open(state.open)
+    .item("Pacific/Honolulu", "Pacific/Honolulu")
+    .item("America/Anchorage", "America/Anchorage")
+    .item("America/Los_Angeles", "America/Los_Angeles")
+    .item("America/Denver", "America/Denver")
+    .item("America/Chicago", "America/Chicago")
+    .item("America/New_York", "America/New_York")
+    .item("America/Sao_Paulo", "America/Sao_Paulo")
+    .item("Atlantic/Azores", "Atlantic/Azores")
+    .item("Europe/London", "Europe/London")
+    .item("Europe/Paris", "Europe/Paris")
+    .item("Europe/Athens", "Europe/Athens")
+    .item("Europe/Moscow", "Europe/Moscow")
+    .item("Asia/Dubai", "Asia/Dubai")
+    .item("Asia/Karachi", "Asia/Karachi")
+    .item("Asia/Dhaka", "Asia/Dhaka")
+    .item("Asia/Bangkok", "Asia/Bangkok")
+    .item("Asia/Shanghai", "Asia/Shanghai")
+    .item("Asia/Tokyo", "Asia/Tokyo")
+    .item("Australia/Sydney", "Australia/Sydney")
+    .item("Pacific/Auckland", "Pacific/Auckland")
+    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+    .build(theme, layer)
+```
+
 ### Small
 
 ```rust
