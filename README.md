@@ -41,6 +41,14 @@ PACKAGE=site OUT=site scripts/web-build.sh      # browser build in target/site, 
 python3 scripts/gen-docs.py                         # regenerate docs/ and the site's pages.rs
 ```
 
+## Checks
+
+```sh
+scripts/check.sh    # tests, clippy on this repo's crates, generated docs up to date
+```
+
+Other notes: [animations](docs/animations.md), [accessibility](docs/accessibility.md) (`scripts/a11y-audit.py`), the open work list in [night shift 2](docs/night-shift-2.md).
+
 ## Build (native)
 
 ```sh

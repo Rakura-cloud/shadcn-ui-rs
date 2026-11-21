@@ -160,7 +160,7 @@ impl Toaster {
             // `data-expanded='false'`: the front toast sets the size, the ones behind are its shape, scaled and lifted
             // (their content is `opacity: 0`).
             let mut toasts: Vec<Toast> = self.toasts.into_iter().skip(skip).collect();
-            let front = toasts.pop().expect("not empty");
+            let Some(front) = toasts.pop() else { return };
             let behind = toasts.len();
             // The front toast stays a direct child of the stack, as when it is open, so hovering never remounts it: the
             // shapes are absolute and fill the stack, which is as big as the front toast.

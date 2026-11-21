@@ -36,6 +36,7 @@ impl TableHead {
 
     // `table-cell` + `align-middle` becomes a flex box that centres vertically; the table's
     // inherited `text-sm` is written in.
+    #[allow(clippy::new_ret_no_self)] // a cell is a `Part`, as every table piece
     pub fn new(label: impl Into<String>) -> Part {
         Part::new("flex items-center text-sm h-10 px-2 text-left font-medium text-foreground", true).label(label)
     }
@@ -47,6 +48,7 @@ pub struct TableCell;
 impl TableCell {
     pub const CLASSES: &'static str = CELL_CLASSES;
 
+    #[allow(clippy::new_ret_no_self)] // a cell is a `Part`, as every table piece
     pub fn new(label: impl Into<String>) -> Part {
         Part::new("flex items-center text-sm text-foreground p-2", true).label(label)
     }

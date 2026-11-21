@@ -145,11 +145,10 @@ impl Tabs {
         for trigger in self.triggers {
             let active = trigger.value == self.value;
             let mut el = build_trigger(&trigger, active, line, vertical, height, theme);
-            if !trigger.disabled {
-                if let Some(select) = &self.select {
+            if !trigger.disabled
+                && let Some(select) = &self.select {
                     el = select(el, &trigger.value);
                 }
-            }
             list = list.child(el);
         }
         root = root.child(list);

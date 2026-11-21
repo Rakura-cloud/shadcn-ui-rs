@@ -310,6 +310,7 @@ impl Menu {
         self
     }
 
+    #[allow(clippy::should_implement_trait)] // `sub` is the shadcn name (`DropdownMenuSub`)
     pub fn sub(mut self, sub: MenuSub) -> Self {
         self.entries.push(Entry::Sub(sub));
         self

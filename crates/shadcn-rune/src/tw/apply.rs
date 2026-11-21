@@ -132,7 +132,8 @@ pub(crate) fn over(top: Color, bottom: Color) -> Color {
     if a <= 0.0 {
         return Color::TRANSPARENT;
     }
-    let (enc, dec): (fn(f32) -> f32, fn(f32) -> f32) = if rune::theme::blends_srgb() {
+    type Curve = fn(f32) -> f32;
+    let (enc, dec): (Curve, Curve) = if rune::theme::blends_srgb() {
         (rune::theme::srgb_encode, rune::theme::srgb_decode)
     } else {
         (|c| c, |c| c)

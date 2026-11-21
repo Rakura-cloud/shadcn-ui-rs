@@ -255,11 +255,10 @@ impl Button {
         el = style.apply(el, theme);
 
         // `has-[>svg]:px-*` replaces the size's px when an icon is present.
-        if self.icon.is_some() {
-            if let Some(px) = style.has_svg_padding {
+        if self.icon.is_some()
+            && let Some(px) = style.has_svg_padding {
                 el = el.px(px + style.border_width.unwrap_or(0.0));
             }
-        }
 
         let a11y = self.a11y_label.clone().unwrap_or_else(|| self.label.clone());
         el = el
@@ -279,11 +278,10 @@ impl Button {
 
         // Rune's hover/press paint an overlay over the fill; composite the CSS `:hover`
         // background onto the assumed page first so translucent tokens land where CSS puts them.
-        if let Some(hover) = style.hover_background_over(self.backdrop.unwrap_or(theme.colors.background)) {
-            if !self.disabled {
+        if let Some(hover) = style.hover_background_over(self.backdrop.unwrap_or(theme.colors.background))
+            && !self.disabled {
                 el = el.hover(hover).press(hover);
             }
-        }
 
         if self.disabled {
             el = el.disabled(true).layer_opacity(style.disabled_opacity.unwrap_or(0.5));

@@ -22,6 +22,8 @@ pub enum Block {
 pub struct Page {
     pub slug: &'static str,
     pub title: &'static str,
+    /// The sidebar group the generated page belongs to.
+    #[allow(dead_code)]
     pub group: &'static str,
     pub blocks: &'static [Block],
 }

@@ -203,11 +203,10 @@ impl Toggle {
         if hover_text.is_some() {
             el = el.hover_group();
         }
-        if let Some(hover) = style.hover_background_over(theme.colors.background) {
-            if !self.disabled {
+        if let Some(hover) = style.hover_background_over(theme.colors.background)
+            && !self.disabled {
                 el = el.hover(hover).press(hover);
             }
-        }
         if self.disabled {
             el = el.disabled(true).layer_opacity(style.disabled_opacity.unwrap_or(0.5));
         }

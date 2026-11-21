@@ -27,6 +27,9 @@ pub const CONTAINER_CLASSES: &str = "flex items-center gap-2 has-disabled:opacit
 /// The TSX slot's class string (with its `data-[active=true]` states, which the focus ring replaces).
 pub const SLOT_CLASSES: &str = "relative flex h-9 w-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md dark:bg-input/30";
 
+/// Wires one slot: `(slot element, the value so far, index)`.
+type Act = Box<dyn FnOnce(El, &str, usize) -> El>;
+
 pub struct InputOTP {
     value: String,
     length: usize,
@@ -35,7 +38,7 @@ pub struct InputOTP {
     invalid: bool,
     aria_label: Option<String>,
     class: String,
-    acts: Vec<Box<dyn FnOnce(El, &str, usize) -> El>>,
+    acts: Vec<Act>,
 }
 
 impl InputOTP {

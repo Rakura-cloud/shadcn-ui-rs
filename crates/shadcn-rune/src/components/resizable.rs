@@ -32,6 +32,7 @@ type Resize = Rc<dyn Fn(El, El, usize, Vec<f32>, Vec<(f32, f32)>, f32, bool) -> 
 /// A key press moves a handle this many percent.
 const KEY_STEP: f32 = 10.0;
 
+#[allow(clippy::large_enum_variant)] // built once per group, never stored in bulk
 enum Item {
     Panel { content: El, default: f32, min: f32, max: f32 },
     Handle { grip: bool },
@@ -162,7 +163,7 @@ impl ResizablePanelGroup {
         let (mut panel, mut handle) = (0, 0);
         for item in self.items {
             match item {
-                Item::Panel { content, default: _, .. } => {
+                Item::Panel { content, .. } => {
                     // `flex: size 1 0`: the share of the room the handles leave.
                     let share = sizes[panel];
                     panel += 1;

@@ -33,6 +33,8 @@ pub const SHORTCUT_CLASSES: &str = "ml-auto text-xs tracking-widest text-muted-f
 
 /// Reports an item active when the pointer moves onto it; and wires the input's keys.
 type ItemWire = Rc<dyn Fn(El, &str) -> El>;
+/// Called with the new active value.
+type Report<S> = Rc<dyn Fn(&mut S, &str)>;
 type KeyWire = Rc<dyn Fn(El, Vec<(String, Option<Press>)>, Option<String>) -> El>;
 
 pub struct CommandItem {
@@ -127,7 +129,7 @@ impl CommandItem {
 }
 
 /// The input's keys: Up / Down / Home / End move the active item (through `report`), Enter runs it.
-fn keys<S: 'static>(report: Option<Rc<dyn Fn(&mut S, &str)>>, scope: String) -> KeyWire {
+fn keys<S: 'static>(report: Option<Report<S>>, scope: String) -> KeyWire {
     Rc::new(move |el, items, active| {
         let (report, scope) = (report.clone(), scope.clone());
         el.on_input_key(move |s: &mut S, key, tx| {

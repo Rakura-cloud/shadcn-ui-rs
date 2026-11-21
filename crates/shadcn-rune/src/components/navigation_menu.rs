@@ -119,6 +119,9 @@ impl NavigationMenuItem {
 /// Wires a trigger: its press (`true`) or its hover (`false`, reported after the `Duration`).
 type Change = Rc<dyn Fn(El, Option<String>, bool, Duration) -> El>;
 
+/// Runs when the pointer leaves the menu: `(element, the open item)`.
+type Leave = Rc<dyn Fn(El, Option<String>) -> El>;
+
 pub struct NavigationMenu {
     key: String,
     value: Option<String>,
@@ -126,7 +129,7 @@ pub struct NavigationMenu {
     class: String,
     items: Vec<NavigationMenuItem>,
     change: Option<Change>,
-    leave: Option<Rc<dyn Fn(El, Option<String>) -> El>>,
+    leave: Option<Leave>,
 }
 
 impl NavigationMenu {

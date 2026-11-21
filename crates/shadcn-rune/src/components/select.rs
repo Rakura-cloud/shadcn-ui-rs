@@ -220,11 +220,10 @@ impl Select {
         };
         let anchor = format!("{}-trigger", self.key);
         let mut trigger = build_trigger(&trigger_style, &selected, &self.placeholder, self.disabled, self.open, self.native, theme).key(anchor.clone());
-        if !self.disabled {
-            if let Some(toggle) = &self.toggle {
+        if !self.disabled
+            && let Some(toggle) = &self.toggle {
                 trigger = toggle(trigger, !self.open);
             }
-        }
         if !self.open {
             return trigger;
         }
@@ -287,11 +286,10 @@ impl Select {
                 Entry::Item { value, label, disabled } => {
                     let checked = self.value.as_deref() == Some(value.as_str());
                     let mut item = build_item(&item_style, &label, checked, disabled, theme);
-                    if !disabled {
-                        if let Some(pick) = &self.pick {
+                    if !disabled
+                        && let Some(pick) = &self.pick {
                             item = pick(item, &value);
                         }
-                    }
                     item
                 }
             });
@@ -327,11 +325,10 @@ fn build_trigger(style: &Style, selected: &Option<String>, placeholder: &str, di
     if let (Some(width), Some(ring)) = (style.focus.ring_width, style.focus.ring_color) {
         el = el.focus_ring(width, 0.0, ring);
     }
-    if let Some(hover) = style.hover_background_over(theme.colors.background) {
-        if !disabled {
+    if let Some(hover) = style.hover_background_over(theme.colors.background)
+        && !disabled {
             el = crate::motion::hover_transition(el.hover(hover));
         }
-    }
     // `data-[placeholder]:text-muted-foreground`.
     let (label, label_color) = match selected {
         Some(label) => (label.clone(), color),

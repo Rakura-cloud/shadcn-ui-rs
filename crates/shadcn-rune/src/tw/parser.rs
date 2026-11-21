@@ -570,10 +570,9 @@ fn parse_spacing_utility(utility: &str) -> Option<(Edge, f32)> {
         (Edge::MarginRight, v)
     } else if let Some(v) = utility.strip_prefix("mb-") {
         (Edge::MarginBottom, v)
-    } else if let Some(v) = utility.strip_prefix("ml-") {
-        (Edge::MarginLeft, v)
     } else {
-        return None;
+        let v = utility.strip_prefix("ml-")?;
+        (Edge::MarginLeft, v)
     };
     parse_space(rest).map(|v| (edge, v))
 }
@@ -620,15 +619,14 @@ fn parse_length(spec: &str, allow_fraction: bool) -> Option<Length> {
         }
         return parse_css_length(inner).map(Length::Px);
     }
-    if allow_fraction {
-        if let Some((a, b)) = spec.split_once('/') {
+    if allow_fraction
+        && let Some((a, b)) = spec.split_once('/') {
             let a = a.parse::<f32>().ok()?;
             let b = b.parse::<f32>().ok()?;
             if b != 0.0 {
                 return Some(Length::Fraction(a / b));
             }
         }
-    }
     spec.parse::<f32>().ok().map(|n| Length::Px(n * 4.0))
 }
 
