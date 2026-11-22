@@ -7,10 +7,11 @@
 //! fixed size; a patch is computed once and every cell comes from a hash of its position, so it
 //! never changes.
 //!
-//! The page starts clean and rusts later: each patch is built in [`LAYERS`] layers, from its heart
-//! outward. After a pause (`poll` in `lib.rs`) every layer mounts at once and each fades in after its
-//! own delay, at an accelerating pace ([`gap`]), all patches together. The runtime plays the delays
-//! and fades frame by frame; the view is not rebuilt per step.
+//! The page starts clean and rusts later. After a pause (`poll` in `lib.rs`) every patch mounts and
+//! a [`Tween`] grows how much of it is drawn, from nothing to all of it, in the order the crosses were
+//! laid down: from the patch's heart outward, a few at first and then more, as the rings get wider.
+//! The runtime samples the tween on every frame; the view is not rebuilt per step and a patch is one
+//! node (a node per step, or a rebuild per step, was choppy on a phone).
 //!
 //! Look: blotchy patches with ragged edges in dull brown, red-brown and tan, a few dark pits. No
 //! glow, no gradient, no bright orange (that reads as fire, not rust).
@@ -18,8 +19,9 @@
 use std::sync::OnceLock;
 
 use rune::color::hex;
-use rune::{Color, El, LineCap, Path, Shape, Transition, canvas, col, el, row};
-use shadcn_rune::motion::pair;
+use std::time::Duration;
+
+use rune::{Color, El, LineCap, Path, Shape, Transition, Tween, canvas, col, el, row};
 
 /// Width and height of one patch, in points. Two of them and a gap fit a 390 pt phone.
 const SIZE: f32 = 190.0;
@@ -35,27 +37,20 @@ const MAX_ROWS: usize = 7;
 const DARK: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", "#b0764a", "#4a2418"];
 const LIGHT: [&str; 7] = ["#a8420f", "#b7410e", "#c4501a", "#cf6a2a", "#dd9a5c", "#e8b57e", "#7c3112"];
 
-/// Layers a patch is built in. Layer 0 is the densest part around its heart; the last is the thin edge.
-pub const LAYERS: usize = 24;
-/// Stages in all: 0 is clean, 1 mounts every layer, each held back by its own delay.
+/// Layers a patch's crosses are sorted into, which sets the order they are drawn in: layer 0 is the
+/// densest part around the heart, the last is the thin edge.
+const LAYERS: usize = 24;
+/// Stages in all: 0 is clean, 1 mounts the patches, which draw themselves on.
 pub const STAGES: usize = 1;
 /// Seconds clean after the page loads.
 pub const FIRST_DELAY: f64 = 1.0;
-/// Seconds before the second stage; each gap after it is [`DECAY`] times the one before, so the
-/// rust starts slowly and then takes over, as it does.
-const FIRST_GAP: f64 = 0.5;
-const DECAY: f64 = 0.9;
-/// Seconds a layer takes to fade in. Layers are small and overlap, so the growth has no visible steps.
-const FADE: f32 = 0.45;
+/// Seconds the rust takes to spread once it starts.
+const SPREAD: f64 = 4.5;
 
-/// Seconds between layer `layer` appearing and the next one.
-pub fn gap(layer: usize) -> f64 {
-    FIRST_GAP * DECAY.powi(layer as i32)
-}
-
-/// Seconds after the rust starts that layer `layer` begins to fade in.
-fn delay(layer: usize) -> f32 {
-    (0..layer).map(gap).sum::<f64>() as f32
+/// The track that spreads the rust: how much of each patch is drawn, `[from, to]` as fractions of its
+/// strokes. Keep one in the site's state and pass it to [`corners`]; it starts when the patches mount.
+pub fn spread() -> Tween<[f32; 2]> {
+    Tween::linear([0.0, 0.0], [0.0, 1.0], Duration::from_secs_f64(SPREAD))
 }
 
 /// One patch of grain.
@@ -74,8 +69,8 @@ const fn patch(x: f32, y: f32, reach: f32) -> Option<Patch> {
 
 /// A row of patches: left, centre, right.
 type Row = [Option<Patch>; 3];
-/// The layers of each patch of a row, for each of the six row designs, in one palette.
-type Shapes = Vec<[Option<Vec<Shape>>; 3]>;
+/// The shape of each patch of a row, for each of the six row designs, in one palette.
+type Shapes = Vec<[Option<Shape>; 3]>;
 
 /// The first row: heavy top left, lighter top right.
 const TOP: Row = [patch(0.0, 0.0, 175.0), None, patch(1.0, 0.0, 115.0)];
@@ -113,7 +108,7 @@ fn row_id(r: usize, rows: usize) -> usize {
 /// done), for a page `height` points tall (a taller page has more rows). A layer that is not there
 /// yet is not in the tree, so it is added when its stage comes. On a light page the grain has its
 /// own palette.
-pub fn corners(dark: bool, stage: usize, height: f32) -> El {
+pub fn corners(dark: bool, stage: usize, height: f32, spread: &Tween<[f32; 2]>) -> El {
     static SHAPES: OnceLock<[Shapes; 2]> = OnceLock::new();
     let both = SHAPES.get_or_init(|| {
         [LIGHT, DARK].map(|colors| (0..6).map(|id| row_patches(id).each_ref().map(|p| p.map(|p| shape(p, id, &colors)))).collect())
@@ -125,21 +120,18 @@ pub fn corners(dark: bool, stage: usize, height: f32) -> El {
         // The centre cell has no width, so the left and right ones sit at the edges whatever the width; its
         // canvases hang half a patch to the left.
         let mut cell = if c == 1 { el().w(0.0).h(SIZE) } else { el().w(SIZE).h(SIZE) };
-        if let Some(layers) = &shapes[id][c] {
+        // Stage 0 is clean. At stage 1 the patch mounts and the tween draws it on.
+        if let (Some(shape), true) = (&shapes[id][c], stage > 0) {
             let left = if c == 1 { -SIZE / 2.0 } else { 0.0 };
-            // Stage 0 is clean. At stage 1 every layer mounts at once and the runtime plays each one's delayed
-            // fade-in frame by frame, with no view rebuild in between (a rebuild per step was choppy on a phone).
-            for (layer, shape) in layers.iter().enumerate().take(if stage == 0 { 0 } else { LAYERS }) {
-                cell = cell.child(
-                    canvas(shape.clone().view_box(SIZE, SIZE))
-                        .key(format!("rust-{r}-{c}-{layer}"))
-                        .absolute(left, 0.0)
-                        .w(SIZE)
-                        .h(SIZE)
-                        .transition(Transition::opacity().springs(pair(FADE, FADE)))
-                        .enter_delay(delay(layer)),
-                );
-            }
+            cell = cell.child(
+                canvas(shape.clone().view_box(SIZE, SIZE))
+                    .key(format!("rust-{r}-{c}"))
+                    .absolute(left, 0.0)
+                    .w(SIZE)
+                    .h(SIZE)
+                    .transition(Transition::none())
+                    .live_trim(spread),
+            );
         }
         cell
     };
@@ -147,8 +139,8 @@ pub fn corners(dark: bool, stage: usize, height: f32) -> El {
     col().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).justify_between().children((0..rows).map(band))
 }
 
-/// One patch as [`LAYERS`] shapes; its row and place seed the noise so no two are copies of each other.
-fn shape(patch: Patch, row_id: usize, palette: &[&str; 7]) -> Vec<Shape> {
+/// One patch, its crosses ordered by layer; its row and place seed the noise so no two are copies of each other.
+fn shape(patch: Patch, row_id: usize, palette: &[&str; 7]) -> Shape {
     let colors: Vec<Color> = palette.iter().map(|c| hex(c).unwrap_or(Color::TRANSPARENT)).collect();
     let mut paths = vec![vec![Path::new(); colors.len()]; LAYERS];
     let cells = (SIZE / STEP) as i32;
@@ -179,12 +171,11 @@ fn shape(patch: Patch, row_id: usize, palette: &[&str; 7]) -> Vec<Shape> {
             paths[layer][color] = path.move_to([x - arm, y]).line_to([x + arm, y]).move_to([x, y - arm]).line_to([x, y + arm]);
         }
     }
+    // One stroke per cross, in layer order, so drawing the shape on grows it from the heart outward.
     paths
         .iter()
-        .map(|layer| {
-            layer.iter().zip(&colors).fold(Shape::new(), |shape, (path, color)| shape.stroke_path(path, ARM, LineCap::Butt, *color))
-        })
-        .collect()
+        .flat_map(|layer| layer.iter().zip(&colors))
+        .fold(Shape::new(), |shape, (path, color)| shape.stroke_path(path, ARM, LineCap::Butt, *color))
 }
 
 /// A hash of a cell to 0..1.
@@ -217,22 +208,14 @@ mod tests {
 
     #[test]
     fn every_patch_has_grain_and_they_differ() {
-        let all: Vec<Vec<Shape>> = (0..6).flat_map(|id| row_patches(id).iter().flatten().map(move |p| shape(*p, id, &DARK))).collect();
-        assert!(all.iter().all(|layers| layers.len() == LAYERS && layers.iter().any(|s| s != &Shape::new())), "a patch came out empty");
+        let all: Vec<Shape> = (0..6).flat_map(|id| row_patches(id).iter().flatten().map(move |p| shape(*p, id, &DARK))).collect();
+        assert!(all.iter().all(|s| s != &Shape::new()), "a patch came out empty");
         assert_ne!(all[0], all[1]);
     }
 
     #[test]
     fn every_palette_colour_parses() {
         assert!(DARK.iter().chain(&LIGHT).all(|c| hex(c).is_some()));
-    }
-
-    #[test]
-    fn the_rust_speeds_up_and_is_done_in_seconds() {
-        assert!((0..LAYERS).all(|n| gap(n + 1) < gap(n)));
-        assert!(delay(LAYERS - 1) > delay(1));
-        let total: f64 = FIRST_DELAY + (0..LAYERS).map(gap).sum::<f64>() + f64::from(FADE);
-        assert!(total < 8.0, "{total} s");
     }
 
     #[test]

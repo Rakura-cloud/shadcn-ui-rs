@@ -60,6 +60,8 @@ pub struct State {
     /// Whether the page's rust has started (0 clean, `rust::STAGES` started) and when it starts (0: not scheduled yet).
     rust_stage: usize,
     rust_next: f64,
+    /// How much of the rust is drawn; runs from the moment the patches mount.
+    rust_spread: rune::Tween<[f32; 2]>,
     search_q: TextEdit,
     search_active: Option<String>,
     /// Examples (page, block) showing their code instead of the preview.
@@ -127,6 +129,7 @@ impl State {
             // The browser page starts clean and rusts a stage at a time (`poll`); a native window shows it all.
             rust_stage: if cfg!(target_arch = "wasm32") { 0 } else { rust::STAGES },
             rust_next: 0.0,
+            rust_spread: rust::spread(),
             search_q: TextEdit::new(""),
             search_active: None,
             code_tabs: HashSet::new(),
@@ -564,7 +567,7 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     root.key("site-root")
         .w_full()
         .fill(c.background)
-        .child(rust::corners(dark, s.rust_stage, cx.layout_size("site-root").map_or(0.0, |size| size[1])))
+        .child(rust::corners(dark, s.rust_stage, cx.layout_size("site-root").map_or(0.0, |size| size[1]), &s.rust_spread))
         .child(page.child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body))
         .child(announce)
         .children(layer)
