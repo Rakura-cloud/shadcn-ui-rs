@@ -7,6 +7,7 @@
 #   scripts/web-build.sh --watch      # rebuild on source changes
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export PATH="$HOME/.cargo/bin:$PATH"
 # PACKAGE=site builds the docs site instead of the gallery. OUT names the folder in target/ and preview/:
 # `web` for the gallery, the package name otherwise. (--watch never reaches the copy at the end.)
 pkg=${PACKAGE:-gallery}
