@@ -16,15 +16,29 @@ mod imp {
         export function random_u32() { return (Math.random() * 4294967296) >>> 0; }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
         let chrome = '';
-        let bar = null, themeButton = null, icons = null, queue = [], dark = false;
+        let bar = null, panel = null, shade = null, themeButton = null, icons = null, queue = [], dark = false;
         function paint() {
-            if (!bar) return;
+            if (!bar || !panel) return;
             const [fg, line] = dark ? ['#fafafa', '#262626'] : ['#0a0a0a', '#e5e5e5'];
             // 20% black over a light blur of the page behind it, in both themes.
             bar.style.background = 'rgba(0,0,0,0.2)';
             bar.style.color = fg;
             bar.style.borderColor = line;
             themeButton.innerHTML = icons[dark ? 'sun' : 'moon'];
+            panel.style.background = dark ? '#0a0a0a' : '#ffffff';
+            panel.style.color = fg;
+            panel.style.borderColor = line;
+            for (const h of panel.querySelectorAll('[data-heading]')) h.style.color = dark ? '#a1a1a1' : '#737373';
+            current();
+        }
+        // The page the address names gets the highlight.
+        function current() {
+            const here = location.hash || '#/';
+            for (const a of panel.querySelectorAll('a')) a.style.background = a.getAttribute('href') === here ? (dark ? '#262626' : '#f5f5f5') : '';
+        }
+        function setPanel(open) {
+            panel.style.display = shade.style.display = open ? 'block' : 'none';
+            if (open) current();
         }
         export function set_chrome(bg, isDark) {
             dark = isDark;
@@ -41,7 +55,7 @@ mod imp {
         }
         // The header of the phone's document: the browser scrolls the canvas, so a header drawn on it would
         // scroll away. This one is a fixed page element; what it is told to do waits in `queue` for `take_action`.
-        export function mount_bar(menu, search, sun, moon, wake) {
+        export function mount_bar(menu, search, sun, moon, nav, wake) {
             const svg = (body) => `<svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'>${body}</svg>`;
             icons = { menu: svg(menu), search: svg(search), sun: svg(sun), moon: svg(moon) };
             bar = document.createElement('div');
@@ -53,7 +67,10 @@ mod imp {
                 b.setAttribute('aria-label', label);
                 b.innerHTML = html;
                 b.style.cssText = 'all:unset;box-sizing:border-box;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;-webkit-tap-highlight-color:transparent';
-                b.addEventListener('click', () => { queue.push(action); wake(); });
+                b.addEventListener('click', () => {
+                    if (action === 'menu') setPanel(panel.style.display === 'none');
+                    else { queue.push(action); wake(); }
+                });
                 return b;
             };
             const title = document.createElement('a');
@@ -62,9 +79,34 @@ mod imp {
             title.style.cssText = 'color:inherit;text-decoration:none;padding:0 8px;-webkit-tap-highlight-color:transparent';
             const spacer = document.createElement('div');
             spacer.style.flex = '1';
+            // The menu is a fixed panel the browser scrolls itself (a Rune sheet would be as tall as the whole document).
+            panel = document.createElement('nav');
+            panel.setAttribute('aria-label', 'Documentation');
+            panel.style.cssText = 'position:fixed;top:56px;left:0;bottom:0;width:min(80vw,320px);z-index:4;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 96px;display:none;border-right:1px solid;font:500 14px system-ui,sans-serif';
+            shade = document.createElement('div');
+            shade.style.cssText = 'position:fixed;top:56px;left:0;right:0;bottom:0;z-index:3;background:rgba(0,0,0,0.5);display:none;touch-action:none';
+            shade.addEventListener('click', () => setPanel(false));
+            for (const line of nav.split('\\n')) {
+                const [kind, text, href] = line.split('\\t');
+                if (kind === 'H') {
+                    const h = document.createElement('div');
+                    h.dataset.heading = '';
+                    h.textContent = text;
+                    h.style.cssText = 'font-size:12px;padding:16px 8px 6px';
+                    panel.append(h);
+                } else {
+                    const a = document.createElement('a');
+                    a.href = href;
+                    a.textContent = text;
+                    a.style.cssText = 'display:block;padding:8px;border-radius:6px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent';
+                    a.addEventListener('click', () => setPanel(false));
+                    panel.append(a);
+                }
+            }
+            addEventListener('hashchange', () => setPanel(false));
             themeButton = button('theme', 'Toggle theme', '');
             bar.append(button('menu', 'Toggle menu', icons.menu), title, spacer, button('search', 'Search documentation', icons.search), themeButton);
-            document.body.append(bar);
+            document.body.append(shade, panel, bar);
             paint();
         }
         export function take_action() { return queue.shift() ?? ''; }
@@ -90,7 +132,7 @@ mod imp {
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
         pub fn set_chrome(bg: &str, dark: bool);
-        pub fn mount_bar(menu: &str, search: &str, sun: &str, moon: &str, wake: &Closure<dyn FnMut()>);
+        pub fn mount_bar(menu: &str, search: &str, sun: &str, moon: &str, nav: &str, wake: &Closure<dyn FnMut()>);
         pub fn take_action() -> String;
         pub fn lock_scroll(on: bool);
     }
@@ -154,13 +196,14 @@ pub fn random() -> u32 {
     0
 }
 
-/// Puts the phone's fixed header on the page (see `mount_bar` above). `wake` runs when a button is pressed.
-pub fn mount_bar(_wake: Waker) {
+/// Puts the phone's fixed header and menu on the page (see `mount_bar` above). `nav` is the menu's lines: `H<TAB>heading` or
+/// `L<TAB>label<TAB>#/address`. `wake` runs when a button other than the menu's is pressed.
+pub fn mount_bar(_wake: Waker, _nav: &str) {
     #[cfg(target_arch = "wasm32")]
     {
         use shadcn_rune::icons;
         let cb = wasm_bindgen::closure::Closure::wrap(Box::new(move || _wake()) as Box<dyn FnMut()>);
-        imp::mount_bar(icons::MENU.body, icons::SEARCH.body, icons::SUN.body, icons::MOON.body, &cb);
+        imp::mount_bar(icons::MENU.body, icons::SEARCH.body, icons::SUN.body, icons::MOON.body, _nav, &cb);
         cb.forget();
     }
 }

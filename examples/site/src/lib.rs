@@ -248,6 +248,19 @@ fn nav(theme: &Theme, current: Route) -> El {
     list
 }
 
+/// The sidebar's list as the phone's page menu takes it (`web::mount_bar`): the same entries as [`nav`].
+fn nav_lines() -> String {
+    let link = |title: &str, route: Route| format!("L\t{title}\t{}\n", hash_of(route));
+    let mut lines = format!("H\tGet Started\n{}{}", link("Introduction", Route::Home), link("Components", Route::Components));
+    for (i, p) in PAGES.iter().enumerate() {
+        if i > 0 && p.group != PAGES[i - 1].group {
+            lines += &format!("H\t{}\n", p.group);
+        }
+        lines += &link(p.title, Route::Doc(i));
+    }
+    lines
+}
+
 fn header(theme: &Theme, s: &State, dark: bool, wide: bool) -> El {
     let ghost = |label: &str, route: Route| {
         let class = if s.route == route { "text-foreground" } else { "text-foreground/70" };
@@ -533,7 +546,7 @@ fn search(theme: &Theme, s: &State, layer: &mut Vec<El>) {
 fn view(s: &State, cx: &mut Cx<State>) -> El {
     let dark = s.dark.unwrap_or_else(|| cx.system_dark());
     s.dark_seen.set(dark);
-    web::lock_scroll(DOCUMENT.load(Ordering::Relaxed) && (s.menu_open || s.search_open));
+    web::lock_scroll(DOCUMENT.load(Ordering::Relaxed) && s.search_open);
     let theme = if dark { Theme::dark() } else { Theme::light() }.touch(cx.hover_none());
     web::chrome(dark);
     let document = DOCUMENT.load(Ordering::Relaxed);
@@ -553,14 +566,13 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     let mut body = if document { col().w_full() } else { row().w_full().grow(1.0).min_h(0.0) };
     if wide {
         body = body.child(col().key("sidebar").w(256.0).h_full().scroll(SCROLL).child(nav(&theme, s.route)));
-    } else {
+    } else if !document {
         Sheet::new("nav")
             .aria_label("Navigation menu")
             .open(s.menu_open)
             .side(SheetSide::Left)
             .on_close(|s: &mut State| s.menu_open = false)
-            // In a document the fixed header covers the top 56 pt of the window, so the list starts below it.
-            .child(col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).pt(if document { 56.0 } else { 0.0 }).child(nav(&theme, s.route)))
+            .child(col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).child(nav(&theme, s.route)))
             .build(&theme, &mut layer);
     }
     body = body.child(main);
@@ -593,7 +605,7 @@ fn scene_menu(s: &mut State) {
 
 fn setup(_: &mut State, wake: Waker) {
     if DOCUMENT.load(Ordering::Relaxed) {
-        web::mount_bar(wake.clone());
+        web::mount_bar(wake.clone(), &nav_lines());
     }
     web::listen(wake);
 }
@@ -616,7 +628,6 @@ fn poll(s: &mut State, clock: f64, tx: &mut Tx) -> bool {
     // Presses on the fixed header (a document has none of its own drawn).
     while let Some(action) = web::take_action() {
         match action.as_str() {
-            "menu" => s.menu_open = !s.menu_open,
             "search" => s.search_open = true,
             "theme" => s.dark = Some(!s.dark_seen.get()),
             _ => {}
