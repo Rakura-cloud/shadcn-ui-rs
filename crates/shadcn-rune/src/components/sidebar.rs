@@ -10,7 +10,7 @@
 //! `Sheet` 18 rem wide; the caller decides when the window is mobile). Gaps: the `offcanvas`
 //! mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips.
 
-use rune::{Color, Cursor, El, Icon, TextStyle, Transition, col, icon, oklch, oklcha, row, text};
+use rune::{Color, Cursor, El, Icon, TextStyle, Transition, col, icon, row, text};
 
 use super::button::{Button, Size, Variant};
 use super::sheet::{Sheet, SheetSide};
@@ -40,28 +40,16 @@ pub struct SidebarColors {
 
 impl SidebarColors {
     pub fn of(theme: &Theme) -> SidebarColors {
-        if theme.dark {
-            SidebarColors {
-                background: oklch(0.205, 0.0, 0.0),
-                foreground: oklch(0.985, 0.0, 0.0),
-                primary: oklch(0.488, 0.243, 264.376),
-                primary_foreground: oklch(0.985, 0.0, 0.0),
-                accent: oklch(0.269, 0.0, 0.0),
-                accent_foreground: oklch(0.985, 0.0, 0.0),
-                border: oklcha(1.0, 0.0, 0.0, 0.1),
-                ring: oklch(0.439, 0.0, 0.0),
-            }
-        } else {
-            SidebarColors {
-                background: oklch(0.985, 0.0, 0.0),
-                foreground: oklch(0.0, 0.0, 0.0),
-                primary: oklch(0.205, 0.0, 0.0),
-                primary_foreground: oklch(0.985, 0.0, 0.0),
-                accent: oklch(0.97, 0.0, 0.0),
-                accent_foreground: oklch(0.205, 0.0, 0.0),
-                border: oklch(0.922, 0.0, 0.0),
-                ring: oklch(0.708, 0.0, 0.0),
-            }
+        let c = &theme.colors;
+        SidebarColors {
+            background: c.sidebar,
+            foreground: c.sidebar_foreground,
+            primary: c.sidebar_primary,
+            primary_foreground: c.sidebar_primary_foreground,
+            accent: c.sidebar_accent,
+            accent_foreground: c.sidebar_accent_foreground,
+            border: c.sidebar_border,
+            ring: c.sidebar_ring,
         }
     }
 }

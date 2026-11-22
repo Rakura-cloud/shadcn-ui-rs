@@ -7,6 +7,7 @@
 #![cfg_attr(test, allow(clippy::unwrap_used))]
 
 pub mod components;
+pub mod create;
 pub mod fonts;
 pub mod icons;
 pub mod motion;
