@@ -68,6 +68,11 @@ mod imp {
             paint();
         }
         export function take_action() { return queue.shift() ?? ''; }
+        // While a sheet or the search is open the page behind it must not scroll with it.
+        export function lock_scroll(on) {
+            document.documentElement.style.overflow = on ? 'hidden' : '';
+            document.body.style.overflow = on ? 'hidden' : '';
+        }
     ")]
     extern "C" {
         pub fn get_hash() -> String;
@@ -80,6 +85,7 @@ mod imp {
         pub fn set_chrome(bg: &str, dark: bool);
         pub fn mount_bar(menu: &str, search: &str, sun: &str, moon: &str, wake: &Closure<dyn FnMut()>);
         pub fn take_action() -> String;
+        pub fn lock_scroll(on: bool);
     }
 }
 
@@ -158,4 +164,10 @@ pub fn take_action() -> Option<String> {
     return Some(imp::take_action()).filter(|a| !a.is_empty());
     #[cfg(not(target_arch = "wasm32"))]
     None
+}
+
+/// Stops the page scrolling behind an open sheet or search (the document is the browser's to scroll).
+pub fn lock_scroll(_on: bool) {
+    #[cfg(target_arch = "wasm32")]
+    imp::lock_scroll(_on);
 }

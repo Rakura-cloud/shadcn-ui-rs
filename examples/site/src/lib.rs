@@ -533,6 +533,7 @@ fn search(theme: &Theme, s: &State, layer: &mut Vec<El>) {
 fn view(s: &State, cx: &mut Cx<State>) -> El {
     let dark = s.dark.unwrap_or_else(|| cx.system_dark());
     s.dark_seen.set(dark);
+    web::lock_scroll(DOCUMENT.load(Ordering::Relaxed) && (s.menu_open || s.search_open));
     let theme = if dark { Theme::dark() } else { Theme::light() }.touch(cx.hover_none());
     web::chrome(dark);
     let document = DOCUMENT.load(Ordering::Relaxed);
@@ -558,7 +559,8 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
             .open(s.menu_open)
             .side(SheetSide::Left)
             .on_close(|s: &mut State| s.menu_open = false)
-            .child(col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).child(nav(&theme, s.route)))
+            // In a document the fixed header covers the top 56 pt of the window, so the list starts below it.
+            .child(col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).pt(if document { 56.0 } else { 0.0 }).child(nav(&theme, s.route)))
             .build(&theme, &mut layer);
     }
     body = body.child(main);
