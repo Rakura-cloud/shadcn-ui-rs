@@ -123,6 +123,9 @@ type Change = Rc<dyn Fn(El, Option<String>, OpenOn, Duration) -> El>;
 /// Runs when the pointer leaves the menu: `(element, the open item)`.
 type Leave = Rc<dyn Fn(El, Option<String>) -> El>;
 
+/// Makes the open content modal, so a tap outside it closes the menu (where there is no hover to leave).
+type Dismiss = Rc<dyn Fn(El) -> El>;
+
 pub struct NavigationMenu {
     key: String,
     value: Option<String>,
@@ -131,11 +134,21 @@ pub struct NavigationMenu {
     items: Vec<NavigationMenuItem>,
     change: Option<Change>,
     leave: Option<Leave>,
+    dismiss: Option<Dismiss>,
 }
 
 impl NavigationMenu {
     pub fn new(key: impl Into<String>) -> NavigationMenu {
-        NavigationMenu { key: key.into(), value: None, viewport: true, class: String::new(), items: Vec::new(), change: None, leave: None }
+        NavigationMenu {
+            key: key.into(),
+            value: None,
+            viewport: true,
+            class: String::new(),
+            items: Vec::new(),
+            change: None,
+            leave: None,
+            dismiss: None,
+        }
     }
 
     /// The open item's value.
@@ -178,6 +191,11 @@ impl NavigationMenu {
         }));
         // The menu's own area (the root and the content box): leaving it closes the menu; entering it
         // keeps `open` (the pointer may cross between trigger and content, in either order).
+        let close = f.clone();
+        self.dismiss = Some(Rc::new(move |el| {
+            let close = close.clone();
+            el.modal(true, move |s: &mut S| close(s, None))
+        }));
         self.leave = Some(Rc::new(move |el, open: Option<String>| {
             let (f, esc) = (f.clone(), f.clone());
             let is_open = open.is_some();
@@ -243,7 +261,10 @@ impl NavigationMenu {
             if let Some(change) = &self.change {
                 let delay = if self.value.is_some() { Duration::ZERO } else { Duration::from_millis(200) };
                 trigger = change(trigger, (!is_open).then(|| item.value.clone()), OpenOn::Press, Duration::ZERO);
-                trigger = change(trigger, Some(item.value.clone()), OpenOn::Hover, delay);
+                // A touch screen has no hover: it opens on the tap alone.
+                if !theme.touch {
+                    trigger = change(trigger, Some(item.value.clone()), OpenOn::Hover, delay);
+                }
             }
             if is_open {
                 open = item.content.map(|c| (anchor, c));
@@ -251,7 +272,7 @@ impl NavigationMenu {
             list = list.child(trigger);
         }
         let mut root = root_style.apply(row(), theme).key(self.key.clone()).child(list);
-        if let Some(leave) = &self.leave {
+        if let (Some(leave), false) = (&self.leave, theme.touch) {
             root = leave(root, self.value.clone());
         }
         let Some((trigger_key, content)) = open else {
@@ -266,9 +287,11 @@ impl NavigationMenu {
         };
         // `mt-1.5`: the 6 pt gap belongs to the area the pointer may cross without leaving.
         let area = col().pt(6.0).child(surface.apply(col(), theme).key(format!("{}-content", self.key)).role("region").child(body));
-        let area = match &self.leave {
-            Some(leave) => leave(area, self.value.clone()),
-            None => area,
+        // Without hover the content is modal instead: a tap outside it closes the menu.
+        let area = match (&self.leave, &self.dismiss, theme.touch) {
+            (_, Some(dismiss), true) => dismiss(area),
+            (Some(leave), _, _) => leave(area, self.value.clone()),
+            _ => area,
         };
         // `data-[state=open]:animate-in zoom-in-90` and `data-[state=closed]:animate-out zoom-out-95`.
         // Tailwind v4 has no `origin-top-center`, so the viewport zooms about its centre. Without a viewport the content is
@@ -289,7 +312,12 @@ mod tests {
 
     #[test]
     fn content_mounts_for_the_open_item_only() {
-        let theme = Theme::light();
+        for theme in [Theme::light(), Theme::light().touch(true)] {
+            content_mounts_for_the_open_item_only_in(theme);
+        }
+    }
+
+    fn content_mounts_for_the_open_item_only_in(theme: Theme) {
         let build = |value: Option<&str>, layer: &mut Vec<El>| {
             NavigationMenu::new("n")
                 .value(value)

@@ -529,7 +529,7 @@ fn search(theme: &Theme, s: &State, layer: &mut Vec<El>) {
 
 fn view(s: &State, cx: &mut Cx<State>) -> El {
     let dark = s.dark.unwrap_or_else(|| cx.system_dark());
-    let theme = if dark { Theme::dark() } else { Theme::light() };
+    let theme = if dark { Theme::dark() } else { Theme::light() }.touch(cx.hover_none());
     web::chrome(dark);
     let document = DOCUMENT.load(Ordering::Relaxed);
     let wide = !document && cx.layout_size("site-root").is_none_or(|size| size[0] >= WIDE);

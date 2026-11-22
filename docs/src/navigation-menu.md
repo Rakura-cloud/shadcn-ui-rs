@@ -2,7 +2,7 @@ A collection of links for navigating websites.
 
 ## Usage
 
-Each item is either a `trigger` (a label that opens a panel of content) or a plain `link`. The open item's value is your state.
+Each item is either a `trigger` (a label that opens a panel of content) or a plain `link`. The open item's value is your state. A trigger opens on hover and on a press; on a touch screen (`theme.touch`, set from `Cx::hover_none`) only on a tap, and a tap outside the content closes it.
 
 ```rust
 use rune::TextStyle;

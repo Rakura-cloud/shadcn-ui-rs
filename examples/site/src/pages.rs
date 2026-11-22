@@ -4448,7 +4448,7 @@ Menubar::new("menubar")
         Block::Lead(r####"A collection of links for navigating websites."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Navigation Menu. Source: navigation_menu.rs."####, &[(52, 70, 0)]),
         Block::H2(r####"Usage"####),
-        Block::P(r####"Each item is either a trigger (a label that opens a panel of content) or a plain link. The open item's value is your state."####, &[(22, 29, 0), (81, 85, 0)]),
+        Block::P(r####"Each item is either a trigger (a label that opens a panel of content) or a plain link. The open item's value is your state. A trigger opens on hover and on a press; on a touch screen (theme.touch, set from Cx::hover_none) only on a tap, and a tap outside the content closes it."####, &[(22, 29, 0), (81, 85, 0), (184, 195, 0), (206, 220, 0)]),
         Block::Example(r####"use rune::TextStyle;
 use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
 

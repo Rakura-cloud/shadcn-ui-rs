@@ -41,6 +41,9 @@ pub struct Theme {
     pub colors: Colors,
     /// `--radius`, in points. The default is shadcn's `0.625rem` (10 px).
     pub radius: f32,
+    /// The primary pointer can't hover (a phone's touch screen), so a popup that opens on hover opens on
+    /// a tap instead and closes with a tap outside it. Set it from `Cx::hover_none`; false by default.
+    pub touch: bool,
 }
 
 impl Default for Theme {
@@ -76,6 +79,7 @@ impl Theme {
                 ring: oklch(0.708, 0.0, 0.0),
             },
             radius: 10.0,
+            touch: false,
         }
     }
 
@@ -105,6 +109,7 @@ impl Theme {
                 ring: oklch(0.556, 0.0, 0.0),
             },
             radius: 10.0,
+            touch: false,
         }
     }
 
@@ -219,6 +224,11 @@ color_builders!(
 
 impl Theme {
     /// Replace `--radius` (in points).
+    pub fn touch(mut self, touch: bool) -> Self {
+        self.touch = touch;
+        self
+    }
+
     pub fn radius(mut self, radius: f32) -> Self {
         self.radius = radius;
         self
