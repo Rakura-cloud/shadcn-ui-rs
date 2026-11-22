@@ -15,8 +15,7 @@ pub const BASE_CLASSES: &str = r#"relative grid w-full grid-cols-[0_1fr] items-s
 /// `AlertTitle`'s class string.
 pub const TITLE_CLASSES: &str = "col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight";
 /// `AlertDescription`'s class string.
-pub const DESCRIPTION_CLASSES: &str =
-    "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed";
+pub const DESCRIPTION_CLASSES: &str = "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed";
 
 /// `variants.variant` in the TSX file.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -39,9 +38,7 @@ impl Variant {
     pub const fn classes(self) -> &'static str {
         match self {
             Variant::Default => "bg-card text-card-foreground",
-            Variant::Destructive => {
-                "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 [&>svg]:text-current"
-            }
+            Variant::Destructive => "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 [&>svg]:text-current",
         }
     }
 }
@@ -146,8 +143,7 @@ impl AlertTitle {
         // `text-sm` is inherited from the Alert root.
         let style = Style::parse(&merge_classes(["text-sm", TITLE_CLASSES, &self.class]), theme);
         let color = self.color.unwrap_or_else(|| style.resolved_text_color(theme));
-        let mut el =
-            text(self.label).key("title").font(style.text_style()).color(color).single_line();
+        let mut el = text(self.label).key("title").font(style.text_style()).color(color).single_line();
         el = style.apply(el, theme);
         el
     }

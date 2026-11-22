@@ -17,7 +17,19 @@ use crate::tw::{Style, merge_classes};
 const CARET: Cycle = Cycle {
     period: 1.25,
     phase: 0.0,
-    stops: &[(0.0, 1.0), (0.05, 0.622), (0.1, 0.315), (0.15, 0.093), (0.2, 0.0), (0.5, 0.0), (0.55, 0.378), (0.6, 0.685), (0.65, 0.907), (0.7, 1.0), (1.0, 1.0)],
+    stops: &[
+        (0.0, 1.0),
+        (0.05, 0.622),
+        (0.1, 0.315),
+        (0.15, 0.093),
+        (0.2, 0.0),
+        (0.5, 0.0),
+        (0.55, 0.378),
+        (0.6, 0.685),
+        (0.65, 0.907),
+        (0.7, 1.0),
+        (1.0, 1.0),
+    ],
     still: 1.0,
     fps: 60.0,
 };
@@ -45,7 +57,17 @@ pub struct InputOTP {
 impl InputOTP {
     /// `length` slots in one group; split them with [`InputOTP::groups`].
     pub fn new(length: usize) -> InputOTP {
-        InputOTP { key: "otp".to_string(), value: String::new(), length, groups: vec![length], disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+        InputOTP {
+            key: "otp".to_string(),
+            value: String::new(),
+            length,
+            groups: vec![length],
+            disabled: false,
+            invalid: false,
+            aria_label: None,
+            class: String::new(),
+            acts: Vec::new(),
+        }
     }
 
     /// Names this input; its slot keys start with it (default `otp`). Give each OTP on a page its
@@ -128,7 +150,11 @@ impl InputOTP {
         let ring = if self.invalid { theme.invalid_ring() } else { theme.colors.ring.alpha(0.5) };
         let radius = theme.radius_md();
         let chars: Vec<char> = self.value.chars().collect();
-        let mut root = container.apply(row(), theme).role("group").key(self.key.clone()).label(self.aria_label.clone().unwrap_or_else(|| "One-time code".to_string()));
+        let mut root = container
+            .apply(row(), theme)
+            .role("group")
+            .key(self.key.clone())
+            .label(self.aria_label.clone().unwrap_or_else(|| "One-time code".to_string()));
         if self.disabled {
             root = root.layer_opacity(container.disabled_opacity.unwrap_or(0.5));
         }
@@ -143,7 +169,12 @@ impl InputOTP {
                 let mut slot = slot_style.apply(col(), theme).key(format!("{}-{index}", self.key)).items_center().justify_center();
                 // Slots after the first draw their left border over the neighbour's right one.
                 slot = if first { slot.size(36.0, 36.0) } else { slot.size(37.0, 36.0).ml(-1.0) };
-                slot = slot.corners([if first { radius } else { 0.0 }, if last { radius } else { 0.0 }, if last { radius } else { 0.0 }, if first { radius } else { 0.0 }]);
+                slot = slot.corners([
+                    if first { radius } else { 0.0 },
+                    if last { radius } else { 0.0 },
+                    if last { radius } else { 0.0 },
+                    if first { radius } else { 0.0 },
+                ]);
                 // `border-y border-r` (+ `first:border-l`): the parser has no per-side borders.
                 slot = slot.border(1.0, if self.invalid { theme.colors.destructive } else { theme.colors.input });
                 if self.disabled {
@@ -152,14 +183,15 @@ impl InputOTP {
                     slot = slot.focusable(true).focus_ring(3.0, 0.0, ring);
                 }
                 if let Some(c) = chars.get(index) {
-                    slot = slot.child(
-                        text(c.to_string()).font(slot_style.text_style()).color(theme.colors.foreground).single_line(),
-                    );
+                    slot = slot.child(text(c.to_string()).font(slot_style.text_style()).color(theme.colors.foreground).single_line());
                 } else if !self.disabled && index == chars.len() {
                     // The fake caret: `h-4 w-px bg-foreground`, only in the active slot (the first empty one: a loop on
                     // every empty slot would keep the window awake) and drawn only while it has focus.
                     slot = slot.child(
-                        el().size(1.0, 16.0).focus_fill(theme.colors.foreground).transition(Transition::none()).looping(LoopSpec::cycle(CARET)),
+                        el().size(1.0, 16.0)
+                            .focus_fill(theme.colors.foreground)
+                            .transition(Transition::none())
+                            .looping(LoopSpec::cycle(CARET)),
                     );
                 }
                 group = group.child(slot);

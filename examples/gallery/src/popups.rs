@@ -63,7 +63,8 @@ fn tooltip(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
 }
 
 fn popover(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
-    let body = col().w_full()
+    let body = col()
+        .w_full()
         .child(
             PopoverHeader::new()
                 .child(PopoverTitle::new("Dimensions").build(theme))
@@ -71,9 +72,14 @@ fn popover(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
                 .build(theme),
         )
         .child(
-            row().w_full().mt(12.0).items_center().gap(16.0)
-                .child(Label::new("Width").build(theme))
-                .child(Input::new().aria_label("Width").value(&state.width).class("h-8 min-w-0 flex-1").on_edit(|s: &mut App| &mut s.popups.width).build(theme)),
+            row().w_full().mt(12.0).items_center().gap(16.0).child(Label::new("Width").build(theme)).child(
+                Input::new()
+                    .aria_label("Width")
+                    .value(&state.width)
+                    .class("h-8 min-w-0 flex-1")
+                    .on_edit(|s: &mut App| &mut s.popups.width)
+                    .build(theme),
+            ),
         );
     Popover::new("pop")
         .aria_label("Dimensions")
@@ -98,7 +104,9 @@ fn fruits(select: Select) -> Select {
 }
 
 fn selects(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
-    row().items_center().gap(8.0)
+    row()
+        .items_center()
+        .gap(8.0)
         .child(
             fruits(Select::new("a").value(state.a.as_deref()).placeholder("Select a fruit").open(state.a_open).class("w-[180px]"))
                 .on_change(|s: &mut App, v| s.popups.a = Some(v.to_string()), |s: &mut App, open| s.popups.a_open = open)
@@ -119,7 +127,9 @@ fn open_select(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
 }
 
 pub fn section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
-    col().w_full().gap(18.0)
+    col()
+        .w_full()
+        .gap(18.0)
         .child(text("Popups").font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground))
         .child(group(theme, "tooltip", row().w_full().h(96.0).items_end().child(tooltip(theme, state, layer))))
         .child(group(theme, "popover", row().w_full().h(224.0).items_start().child(popover(theme, state, layer))))
@@ -150,7 +160,12 @@ pub fn dialog_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
                 .child(DialogDescription::new("Make changes to your profile here. Click save when you're done.").build(theme))
                 .build(theme),
         )
-        .child(col().w_full().gap(16.0).child(field(theme, "Name", &state.name, name)).child(field(theme, "Username", &state.username, username)))
+        .child(col().w_full().gap(16.0).child(field(theme, "Name", &state.name, name)).child(field(
+            theme,
+            "Username",
+            &state.username,
+            username,
+        )))
         .child(
             DialogFooter::new()
                 .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut App| s.popups.dialog = false).build(theme))
@@ -158,7 +173,9 @@ pub fn dialog_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
                 .build(theme),
         )
         .build(theme, layer);
-    col().w_full().gap(18.0)
+    col()
+        .w_full()
+        .gap(18.0)
         .child(text("Dialog").font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground))
         .child(caption("The dialog is open over the page.", theme))
         .child(Button::new("Open dialog").variant(Variant::Outline).on_press(|s: &mut App| s.popups.dialog = true).build(theme))

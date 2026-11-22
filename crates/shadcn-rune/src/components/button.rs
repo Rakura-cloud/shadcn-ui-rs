@@ -70,8 +70,7 @@ pub enum Size {
 }
 
 impl Size {
-    pub const ALL: [Size; 8] =
-        [Size::Default, Size::Xs, Size::Sm, Size::Lg, Size::Icon, Size::IconXs, Size::IconSm, Size::IconLg];
+    pub const ALL: [Size; 8] = [Size::Default, Size::Xs, Size::Sm, Size::Lg, Size::Icon, Size::IconXs, Size::IconSm, Size::IconLg];
 
     pub const fn name(self) -> &'static str {
         match self {
@@ -89,9 +88,7 @@ impl Size {
     pub const fn classes(self) -> &'static str {
         match self {
             Size::Default => "h-9 px-4 py-2 has-[>svg]:px-3",
-            Size::Xs => {
-                "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3"
-            }
+            Size::Xs => "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
             Size::Sm => "h-8 gap-1.5 rounded-md px-3 has-[>svg]:px-2.5",
             Size::Lg => "h-10 rounded-md px-6 has-[>svg]:px-4",
             Size::Icon => "size-9",
@@ -250,16 +247,13 @@ impl Button {
 
         // `has-[>svg]:px-*` replaces the size's px when an icon is present.
         if self.icon.is_some()
-            && let Some(px) = style.has_svg_padding {
-                el = el.px(px + style.border_width.unwrap_or(0.0));
-            }
+            && let Some(px) = style.has_svg_padding
+        {
+            el = el.px(px + style.border_width.unwrap_or(0.0));
+        }
 
         let a11y = self.a11y_label.clone().unwrap_or_else(|| self.label.clone());
-        el = el
-            .role("button")
-            .label(a11y)
-            .cursor(if self.disabled { Cursor::Default } else { Cursor::Pointer })
-            .focusable(!self.disabled);
+        el = el.role("button").label(a11y).cursor(if self.disabled { Cursor::Default } else { Cursor::Pointer }).focusable(!self.disabled);
 
         if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {
             el = el.focus_ring(width, 0.0, color);
@@ -273,9 +267,10 @@ impl Button {
         // Rune's hover/press paint an overlay over the fill; composite the CSS `:hover`
         // background onto the assumed page first so translucent tokens land where CSS puts them.
         if let Some(hover) = style.hover_background_over(self.backdrop.unwrap_or(theme.colors.background))
-            && !self.disabled {
-                el = el.hover(hover).press(hover);
-            }
+            && !self.disabled
+        {
+            el = el.hover(hover).press(hover);
+        }
 
         if self.disabled {
             el = el.disabled(true).layer_opacity(style.disabled_opacity.unwrap_or(0.5));
@@ -291,12 +286,7 @@ impl Button {
         }
 
         if !self.label.is_empty() {
-            let mut label = text(self.label)
-                .key("label")
-                .font(style.text_style())
-                .color(text_color)
-                .single_line()
-                .a11y_hidden();
+            let mut label = text(self.label).key("label").font(style.text_style()).color(text_color).single_line().a11y_hidden();
             if let Some(hover) = hover_text {
                 label = label.group_color(hover);
             }
@@ -363,9 +353,7 @@ mod tests {
             for variant in Variant::ALL {
                 for size in Size::ALL {
                     let button = if size.is_icon() {
-                        Button::icon_only(&PLUS_FOR_TESTS)
-                            .variant(variant)
-                            .size(size)
+                        Button::icon_only(&PLUS_FOR_TESTS).variant(variant).size(size)
                     } else {
                         Button::new("Button").variant(variant).size(size)
                     };
@@ -405,9 +393,7 @@ mod tests {
     #[test]
     fn consumer_classes_override_defaults() {
         let theme = light();
-        let s = Button::new("Button")
-            .class("w-full bg-red-500 rounded-full text-lg")
-            .resolved_style(&theme);
+        let s = Button::new("Button").class("w-full bg-red-500 rounded-full text-lg").resolved_style(&theme);
         assert_eq!(s.width, Some(Length::Full));
         assert_eq!(s.background, Some(rune::oklch(0.637, 0.237, 25.331)));
         assert_eq!(s.radius, Some(9999.0));
@@ -454,14 +440,13 @@ mod tests {
     #[test]
     fn disabled_and_handlers_attach() {
         let theme = light();
-        let el = Button::new("Save")
-            .disabled(true)
-            .on_press(|_: &mut ()| {})
-            .on_press_tx(|_: &mut (), _: &mut Tx| {})
-            .build(&theme);
+        let el = Button::new("Save").disabled(true).on_press(|_: &mut ()| {}).on_press_tx(|_: &mut (), _: &mut Tx| {}).build(&theme);
         let _ = el;
     }
 
-    pub static PLUS_FOR_TESTS: Icon =
-        Icon { name: "plus", view: 16.0, body: r#"<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>"# };
+    pub static PLUS_FOR_TESTS: Icon = Icon {
+        name: "plus",
+        view: 16.0,
+        body: r#"<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>"#,
+    };
 }

@@ -77,10 +77,7 @@ fn text_size_and_text_color_do_not_collide() {
 #[test]
 fn hover_and_focus_classes_are_collected() {
     let t = light();
-    let s = Style::parse(
-        "hover:bg-primary/90 hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        &t,
-    );
+    let s = Style::parse("hover:bg-primary/90 hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50", &t);
     assert_eq!(s.hover.background, Some(t.colors.primary.alpha(0.9)));
     assert_eq!(s.hover.foreground, Some(t.colors.accent_foreground));
     assert_eq!(s.focus.ring_width, Some(3.0));
@@ -245,7 +242,10 @@ fn merge_keeps_different_groups_and_variants() {
     assert_eq!(merge_classes(["bg-primary hover:bg-primary/90", "dark:bg-input/30"]), "bg-primary hover:bg-primary/90 dark:bg-input/30");
     // Same group under different variants never conflicts.
     assert_eq!(merge_classes(["hover:bg-accent", "hover:bg-accent/50"]), "hover:bg-accent/50");
-    assert_eq!(merge_classes(["focus-visible:ring-[3px]", "focus-visible:ring-ring/50"]), "focus-visible:ring-[3px] focus-visible:ring-ring/50");
+    assert_eq!(
+        merge_classes(["focus-visible:ring-[3px]", "focus-visible:ring-ring/50"]),
+        "focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    );
 }
 
 #[test]
@@ -271,12 +271,7 @@ fn merge_keeps_unknown_classes() {
 
 #[test]
 fn merge_then_parse_matches_shadcn_defaults() {
-    let classes = merge_classes([
-        "px-4 bg-primary text-sm",
-        "bg-secondary",
-        "px-3",
-        "bg-red-500 px-6",
-    ]);
+    let classes = merge_classes(["px-4 bg-primary text-sm", "bg-secondary", "px-3", "bg-red-500 px-6"]);
     assert_eq!(classes, "text-sm bg-red-500 px-6");
     let s = Style::parse(&classes, &light());
     assert_eq!(s.padding[1], Some(24.0));

@@ -108,7 +108,16 @@ impl Sidebar {
         let width = if self.collapsed { WIDTH_ICON } else { WIDTH };
         if self.variant == SidebarVariant::Sidebar {
             // `bg-sidebar` with `border-r` (`group-data-[side=left]:border-r`).
-            return col().key("sidebar").motion(SLIDE).role("navigation").w(width).h_full().fill(c.background).border_sides([0.0, 1.0, 0.0, 0.0], c.border).border_layout().children(self.children);
+            return col()
+                .key("sidebar")
+                .motion(SLIDE)
+                .role("navigation")
+                .w(width)
+                .h_full()
+                .fill(c.background)
+                .border_sides([0.0, 1.0, 0.0, 0.0], c.border)
+                .border_layout()
+                .children(self.children);
         }
         // `p-2`; collapsed, the layout gap is 3 rem + 1 rem but the fixed container is 2 px wider.
         let outer = width + if self.collapsed { 16.0 } else { 0.0 };
@@ -125,7 +134,14 @@ impl Sidebar {
 
     /// The mobile sidebar: a left `Sheet` (`w-(--sidebar-width)` of 18 rem, `bg-sidebar p-0`, no
     /// close button) holding the same children. `variant` and `collapsed` do not apply.
-    pub fn build_sheet<S: 'static>(self, theme: &Theme, key: &str, open: bool, on_close: impl Fn(&mut S) + Clone + 'static, layer: &mut Vec<El>) {
+    pub fn build_sheet<S: 'static>(
+        self,
+        theme: &Theme,
+        key: &str,
+        open: bool,
+        on_close: impl Fn(&mut S) + Clone + 'static,
+        layer: &mut Vec<El>,
+    ) {
         let c = SidebarColors::of(theme);
         Sheet::new(key)
             .aria_label("Sidebar")
@@ -197,7 +213,12 @@ impl SidebarGroup {
             // `transition-[margin,opacity] duration-200 ease-linear`: the opacity half, on the node that unmounts (a spring
             // of 0.3 s reaches 90 % where a linear 200 ms does).
             group = group.child(
-                row().key("group-label").w_full().h(32.0).px(8.0).items_center()
+                row()
+                    .key("group-label")
+                    .w_full()
+                    .h(32.0)
+                    .px(8.0)
+                    .items_center()
                     .transition(Transition::opacity().springs(crate::motion::pair(0.3, 0.3)))
                     .child(text(label).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.foreground.alpha(0.7)).single_line()),
             );
@@ -251,7 +272,15 @@ enum Content {
 
 impl SidebarMenuButton {
     pub fn new() -> SidebarMenuButton {
-        SidebarMenuButton { variant: SidebarMenuVariant::Default, size: SidebarMenuSize::Default, active: false, collapsed: false, aria_label: None, children: Vec::new(), press: None }
+        SidebarMenuButton {
+            variant: SidebarMenuVariant::Default,
+            size: SidebarMenuSize::Default,
+            active: false,
+            collapsed: false,
+            aria_label: None,
+            children: Vec::new(),
+            press: None,
+        }
     }
 
     pub fn icon(mut self, icon: &'static Icon) -> Self {
@@ -313,9 +342,16 @@ impl SidebarMenuButton {
         let font = TextStyle::new(if self.size == SidebarMenuSize::Sm { 12.0 } else { 14.0 }, if self.active { 500.0 } else { 400.0 })
             .lh(if self.size == SidebarMenuSize::Sm { 16.0 } else { 20.0 });
         let color = if self.active { c.accent_foreground } else { c.foreground };
-        let name = self.aria_label.clone().or_else(|| self.children.iter().find_map(|c| if let Content::Label(l) = c { Some(l.clone()) } else { None }));
+        let name = self
+            .aria_label
+            .clone()
+            .or_else(|| self.children.iter().find_map(|c| if let Content::Label(l) = c { Some(l.clone()) } else { None }));
         let mut button = row().role("button").items_center().gap(8.0).radius(theme.radius_md()).cursor(Cursor::Pointer).focusable(true);
-        button = if self.collapsed { button.w(32.0).h(32.0).padding(if self.size == SidebarMenuSize::Lg { 0.0 } else { 8.0 }).justify_center() } else { button.w_full().h(height).padding(8.0) };
+        button = if self.collapsed {
+            button.w(32.0).h(32.0).padding(if self.size == SidebarMenuSize::Lg { 0.0 } else { 8.0 }).justify_center()
+        } else {
+            button.w_full().h(height).padding(8.0)
+        };
         if self.active {
             button = button.fill(c.accent);
         } else {
@@ -361,13 +397,12 @@ pub fn sidebar_menu_item(theme: &Theme, button: El, badge: Option<&str>, sub: Op
     let mut item = col().w_full().child(button);
     if let Some(badge) = badge {
         // `absolute top-1.5 right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums`.
-        item = item.child(
-            row().absolute(0.0, 0.0).w_full().h(32.0).justify_end().items_start().pr(4.0).pt(6.0).child(
+        item =
+            item.child(row().absolute(0.0, 0.0).w_full().h(32.0).justify_end().items_start().pr(4.0).pt(6.0).child(
                 row().h(20.0).min_w(20.0).px(4.0).items_center().justify_center().child(
                     text(badge.to_string()).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.foreground).single_line().a11y_hidden(),
                 ),
-            ),
-        );
+            ));
     }
     match sub {
         Some(sub) => item.child(sub),
@@ -380,7 +415,15 @@ pub fn sidebar_menu_sub(theme: &Theme, collapsed: bool, items: impl IntoIterator
     if collapsed {
         return col().h(0.0);
     }
-    col().mx(14.0).ml(15.0).gap(4.0).px(10.0).py(2.0).border_sides([0.0, 0.0, 0.0, 1.0], SidebarColors::of(theme).border).border_layout().children(items)
+    col()
+        .mx(14.0)
+        .ml(15.0)
+        .gap(4.0)
+        .px(10.0)
+        .py(2.0)
+        .border_sides([0.0, 0.0, 0.0, 1.0], SidebarColors::of(theme).border)
+        .border_layout()
+        .children(items)
 }
 
 /// `SidebarMenuSubButton`: `h-7 gap-2 rounded-md px-2 text-sm`, shifted 1 pt left.
@@ -407,10 +450,21 @@ impl SidebarMenuSubButton {
 
     pub fn build(self, theme: &Theme) -> El {
         let c = SidebarColors::of(theme);
-        let mut button = row().role("link").w_full().h(28.0).px(8.0).ml(-1.0).items_center().radius(theme.radius_md()).cursor(Cursor::Pointer).focusable(true);
+        let mut button = row()
+            .role("link")
+            .w_full()
+            .h(28.0)
+            .px(8.0)
+            .ml(-1.0)
+            .items_center()
+            .radius(theme.radius_md())
+            .cursor(Cursor::Pointer)
+            .focusable(true);
         button = if self.active { button.fill(c.accent) } else { crate::motion::hover_instant(button.hover(c.accent)) };
         let color = if self.active { c.accent_foreground } else { c.foreground };
-        button = button.label(self.label.clone()).child(text(self.label).font(TextStyle::new(14.0, 400.0).lh(20.0)).color(color).single_line().a11y_hidden());
+        button = button
+            .label(self.label.clone())
+            .child(text(self.label).font(TextStyle::new(14.0, 400.0).lh(20.0)).color(color).single_line().a11y_hidden());
         match self.press {
             Some(press) => press(button),
             None => button,
@@ -420,7 +474,13 @@ impl SidebarMenuSubButton {
 
 /// `SidebarTrigger`: a ghost icon button, `size-7`.
 pub fn sidebar_trigger<S: 'static>(theme: &Theme, f: impl Fn(&mut S) + 'static) -> El {
-    Button::icon_only(&icons::PANEL_LEFT).variant(Variant::Ghost).size(Size::Icon).class("size-7").aria_label("Toggle Sidebar").on_press(f).build(theme)
+    Button::icon_only(&icons::PANEL_LEFT)
+        .variant(Variant::Ghost)
+        .size(Size::Icon)
+        .class("size-7")
+        .aria_label("Toggle Sidebar")
+        .on_press(f)
+        .build(theme)
 }
 
 /// `SidebarInset`: the page beside the sidebar, `relative flex w-full flex-1 flex-col bg-background`.
@@ -456,7 +516,11 @@ mod tests {
                 for variant in [SidebarVariant::Sidebar, SidebarVariant::Floating, SidebarVariant::Inset] {
                     let button = SidebarMenuButton::new().icon(&icons::HOUSE).label("Home").active(true).collapsed(collapsed).build(&theme);
                     let sub = sidebar_menu_sub(&theme, collapsed, [SidebarMenuSubButton::new("Overview").build(&theme)]);
-                    let group = SidebarGroup::new().label("Application").collapsed(collapsed).child(sidebar_menu([sidebar_menu_item(&theme, button, Some("12"), Some(sub))])).build(&theme);
+                    let group = SidebarGroup::new()
+                        .label("Application")
+                        .collapsed(collapsed)
+                        .child(sidebar_menu([sidebar_menu_item(&theme, button, Some("12"), Some(sub))]))
+                        .build(&theme);
                     let _ = Sidebar::new().variant(variant).collapsed(collapsed).child(sidebar_section([group])).build(&theme);
                     let _ = sidebar_inset_card(&theme, collapsed, [col()]);
                 }

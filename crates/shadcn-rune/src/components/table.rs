@@ -191,14 +191,9 @@ impl Table {
         }
         if let Some(caption) = self.caption {
             let caption_style = Style::parse(CAPTION_CLASSES, theme);
-            table = table.child(
-                col().w_full().pt(16.0).child(
-                    text(caption)
-                        .font(caption_style.text_style())
-                        .color(caption_style.resolved_text_color(theme))
-                        .align(rune::Align::Center),
-                ),
-            );
+            table = table.child(col().w_full().pt(16.0).child(
+                text(caption).font(caption_style.text_style()).color(caption_style.resolved_text_color(theme)).align(rune::Align::Center),
+            ));
         }
         table
     }

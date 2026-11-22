@@ -21,7 +21,15 @@ pub struct Input {
 
 impl Input {
     pub fn new() -> Self {
-        Input { edit: TextEdit::new(""), placeholder: String::new(), disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+        Input {
+            edit: TextEdit::new(""),
+            placeholder: String::new(),
+            disabled: false,
+            invalid: false,
+            aria_label: None,
+            class: String::new(),
+            acts: Vec::new(),
+        }
     }
 
     /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to
@@ -122,14 +130,18 @@ impl Input {
 }
 
 impl Default for Input {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn light() -> Theme { Theme::light() }
+    fn light() -> Theme {
+        Theme::light()
+    }
 
     #[test]
     fn base_string_starts() {
@@ -148,9 +160,7 @@ mod tests {
     fn handlers_attach() {
         let theme = light();
         let edit = TextEdit::new("hi");
-        let el = Input::new().value(&edit)
-            .on_change(|_: &mut (), _: &mut Tx| {})
-            .build(&theme);
+        let el = Input::new().value(&edit).on_change(|_: &mut (), _: &mut Tx| {}).build(&theme);
         let _ = el;
     }
 }

@@ -47,7 +47,9 @@ impl MenuKind {
     /// `*MenuContent`'s classes.
     pub(crate) const fn content_classes(self) -> &'static str {
         match self {
-            MenuKind::Dropdown | MenuKind::Context => "z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
+            MenuKind::Dropdown | MenuKind::Context => {
+                "z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+            }
             MenuKind::Menubar => "z-50 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
         }
     }
@@ -332,7 +334,8 @@ pub(crate) fn surface(theme: &Theme, kind: MenuKind, class: &str, key: &str, men
     let mut content = style.apply(col(), theme).key(format!("{key}-content")).role("menu").focus_group();
     // Radix caps the content at the window's free height (`max-h-(--radix-*-content-available-height) overflow-y-auto`).
     // Rune has no such variable: a menu taller than `MAX_H` scrolls.
-    let height: f32 = menu.entries.iter().map(|e| if matches!(e, Entry::Separator) { SEPARATOR_H } else { ROW_H }).sum::<f32>() + 2.0 * CONTENT_INSET;
+    let height: f32 =
+        menu.entries.iter().map(|e| if matches!(e, Entry::Separator) { SEPARATOR_H } else { ROW_H }).sum::<f32>() + 2.0 * CONTENT_INSET;
     if height > MAX_H {
         content = content.max_h(MAX_H).scroll(rune::ScrollSpec { stick_bottom: false });
     }
@@ -365,7 +368,10 @@ fn entries(theme: &Theme, kind: MenuKind, key: &str, menu: Menu, wire: Option<&W
 
 fn wired(el: El, press: Option<Press>, wire: Option<&Wire>) -> El {
     // The wire comes from the owning menu's `on_open_change` (or a Menubar's `on_change`).
-    debug_assert!(press.is_none() || wire.is_some(), "a menu entry has on_press, but its menu has no on_open_change, so the press would do nothing");
+    debug_assert!(
+        press.is_none() || wire.is_some(),
+        "a menu entry has on_press, but its menu has no on_open_change, so the press would do nothing"
+    );
     match wire {
         Some(wire) => wire(el, press),
         None => el,
@@ -427,22 +433,33 @@ fn indicator_row(style: &Style, theme: &Theme, label: String, shortcut: Option<S
     }
     if let Some(indicator) = indicator {
         // `absolute left-2 flex size-3.5 items-center justify-center`.
-        row_el = row_el.child(row().absolute(0.0, 0.0).w_full().h_full().pl(8.0).items_center().child(row().w(14.0).h(14.0).items_center().justify_center().child(indicator)));
+        row_el = row_el.child(
+            row()
+                .absolute(0.0, 0.0)
+                .w_full()
+                .h_full()
+                .pl(8.0)
+                .items_center()
+                .child(row().w(14.0).h(14.0).items_center().justify_center().child(indicator)),
+        );
     }
     if disabled { row_el.disabled(true).layer_opacity(0.5) } else { row_el }
 }
 
 fn check_row(theme: &Theme, kind: MenuKind, item: MenuCheckboxItem, wire: Option<&Wire>) -> El {
     let style = Style::parse(&merge_classes([CHECK_ITEM, kind.check_radius()]), theme);
-    let indicator = item.checked.then(|| icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.foreground).transition(rune::Transition::none()));
-    let row_el = indicator_row(&style, theme, item.label, item.shortcut, indicator, item.disabled).role("menuitemcheckbox").checked(item.checked);
+    let indicator =
+        item.checked.then(|| icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.foreground).transition(rune::Transition::none()));
+    let row_el =
+        indicator_row(&style, theme, item.label, item.shortcut, indicator, item.disabled).role("menuitemcheckbox").checked(item.checked);
     if item.disabled { row_el } else { wired(row_el, item.press, wire) }
 }
 
 fn radio_row(theme: &Theme, kind: MenuKind, item: MenuRadioItem, wire: Option<&Wire>) -> El {
     let style = Style::parse(&merge_classes([CHECK_ITEM, kind.check_radius()]), theme);
     // `size-2 fill-current`: lucide's circle (r 10, stroke 2) is 22/24 of the 8 pt box.
-    let indicator = item.checked.then(|| el().w(7.33).h(7.33).radius(3.67).fill(theme.colors.foreground).transition(rune::Transition::none()));
+    let indicator =
+        item.checked.then(|| el().w(7.33).h(7.33).radius(3.67).fill(theme.colors.foreground).transition(rune::Transition::none()));
     let row_el = indicator_row(&style, theme, item.label, None, indicator, item.disabled).role("menuitemradio").checked(item.checked);
     if item.disabled { row_el } else { wired(row_el, item.press, wire) }
 }
@@ -460,7 +477,14 @@ fn separator_row(theme: &Theme) -> El {
 fn sub_row(theme: &Theme, kind: MenuKind, key: &str, sub: MenuSub, wire: Option<&Wire>, subs: &mut Vec<El>) -> El {
     let style = Style::parse(&merge_classes([SUB_TRIGGER, kind.sub_gap(), if sub.inset { "pl-8" } else { "" }]), theme);
     let color = style.resolved_text_color(theme);
-    let mut trigger = style.apply(row(), theme).key(key.to_string()).role("menuitem").label(sub.label.clone()).expanded(sub.open).w_full().cursor(Cursor::Default);
+    let mut trigger = style
+        .apply(row(), theme)
+        .key(key.to_string())
+        .role("menuitem")
+        .label(sub.label.clone())
+        .expanded(sub.open)
+        .w_full()
+        .cursor(Cursor::Default);
     // `focus:bg-accent data-[state=open]:bg-accent`.
     trigger = trigger.focusable(true).focus_highlight(theme.colors.accent);
     if sub.open {
@@ -468,7 +492,8 @@ fn sub_row(theme: &Theme, kind: MenuKind, key: &str, sub: MenuSub, wire: Option<
     }
     // The menubar's chevron has no `text-muted-foreground`: it takes the text colour.
     let chevron = if kind == MenuKind::Menubar { theme.colors.foreground } else { theme.colors.muted_foreground };
-    trigger = trigger.child(label_text(&style, sub.label, color)).child(at_end(icon(&icons::CHEVRON_RIGHT, 16.0).a11y_hidden().color(chevron)));
+    trigger =
+        trigger.child(label_text(&style, sub.label, color)).child(at_end(icon(&icons::CHEVRON_RIGHT, 16.0).a11y_hidden().color(chevron)));
     if let Some(hover) = &sub.hover {
         trigger = hover(trigger, true);
     }

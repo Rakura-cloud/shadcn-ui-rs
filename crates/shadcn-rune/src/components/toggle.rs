@@ -32,9 +32,7 @@ impl Variant {
     pub const fn classes(self) -> &'static str {
         match self {
             Variant::Default => "bg-transparent",
-            Variant::Outline => {
-                "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground"
-            }
+            Variant::Outline => "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground",
         }
     }
 }
@@ -202,9 +200,10 @@ impl Toggle {
             el = el.hover_group();
         }
         if let Some(hover) = style.hover_background_over(theme.colors.background)
-            && !self.disabled {
-                el = el.hover(hover).press(hover);
-            }
+            && !self.disabled
+        {
+            el = el.hover(hover).press(hover);
+        }
         if self.disabled {
             el = el.disabled(true).layer_opacity(style.disabled_opacity.unwrap_or(0.5));
         }

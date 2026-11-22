@@ -223,9 +223,13 @@ mod tests {
     #[test]
     fn handlers_attach() {
         let theme = light();
-        let el = Switch::new().checked(true).on_toggle(|_: &mut (), checked: bool| {
-            let _ = checked;
-        }).on_toggle_tx(|_: &mut (), _: bool, _: &mut Tx| {}).build(&theme);
+        let el = Switch::new()
+            .checked(true)
+            .on_toggle(|_: &mut (), checked: bool| {
+                let _ = checked;
+            })
+            .on_toggle_tx(|_: &mut (), _: bool, _: &mut Tx| {})
+            .build(&theme);
         let _ = el;
     }
 }

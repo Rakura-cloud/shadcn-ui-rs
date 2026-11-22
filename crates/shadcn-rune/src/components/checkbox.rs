@@ -13,7 +13,6 @@ use crate::tw::{Style, merge_classes, with_invalid, with_state};
 /// variants are resolved by [`with_state`] for the state being drawn.
 pub const BASE_CLASSES: &str = r#"peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:data-[state=checked]:bg-primary"#;
 
-
 /// A handler attached at build time, given the checked state the builder ended with.
 type Act = Box<dyn FnOnce(El, bool) -> El>;
 
@@ -35,7 +34,15 @@ pub struct Checkbox {
 
 impl Checkbox {
     pub fn new() -> Checkbox {
-        Checkbox { checked: false, indeterminate: false, disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+        Checkbox {
+            checked: false,
+            indeterminate: false,
+            disabled: false,
+            invalid: false,
+            aria_label: None,
+            class: String::new(),
+            acts: Vec::new(),
+        }
     }
 
     /// Whether the checkbox is on.
@@ -159,7 +166,9 @@ mod tests {
 
     #[test]
     fn base_string_is_the_tsx_string() {
-        assert!(BASE_CLASSES.starts_with("peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none"));
+        assert!(
+            BASE_CLASSES.starts_with("peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none")
+        );
         assert!(BASE_CLASSES.ends_with("dark:data-[state=checked]:bg-primary"));
     }
 

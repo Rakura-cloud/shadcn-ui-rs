@@ -33,7 +33,17 @@ pub struct HoverCard {
 
 impl HoverCard {
     pub fn new(key: impl Into<String>) -> HoverCard {
-        HoverCard { key: key.into(), open: false, side: Side::Bottom, align: Align::Center, side_offset: 4.0, class: String::new(), trigger: None, content: Vec::new(), hover: None }
+        HoverCard {
+            key: key.into(),
+            open: false,
+            side: Side::Bottom,
+            align: Align::Center,
+            side_offset: 4.0,
+            class: String::new(),
+            trigger: None,
+            content: Vec::new(),
+            hover: None,
+        }
     }
 
     pub fn open(mut self, open: bool) -> Self {

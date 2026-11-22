@@ -79,10 +79,19 @@ pub struct Sheet {
     modal: Option<Rc<dyn Fn(El) -> El>>,
 }
 
-
 impl Sheet {
     pub fn new(key: impl Into<String>) -> Sheet {
-        Sheet { key: key.into(), aria_label: None, open: false, side: SheetSide::Right, class: String::new(), show_close_button: true, content: Vec::new(), press: None, modal: None }
+        Sheet {
+            key: key.into(),
+            aria_label: None,
+            open: false,
+            side: SheetSide::Right,
+            class: String::new(),
+            show_close_button: true,
+            content: Vec::new(),
+            press: None,
+            modal: None,
+        }
     }
 
     /// The accessible name a screen reader announces with the dialog: usually its title.

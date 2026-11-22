@@ -60,14 +60,7 @@ impl Label {
         if !self.label.is_empty() {
             // The text is hidden from the tree (it would be read twice), so the element carries it.
             el = el.label(self.label.clone());
-            el = el.child(
-                text(self.label)
-                    .key("label")
-                    .font(style.text_style())
-                    .color(text_color)
-                    .single_line()
-                    .a11y_hidden(),
-            );
+            el = el.child(text(self.label).key("label").font(style.text_style()).color(text_color).single_line().a11y_hidden());
         }
         for act in self.acts {
             el = act(el);

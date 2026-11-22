@@ -18,13 +18,17 @@ pub fn snap_value(raw: f32, min: f32, max: f32, step: f32) -> f32 {
     // `f32::clamp` panics when min > max; a `min(150)` with the default `max(100)` is an empty range.
     let max = max.max(min);
     let clamped = raw.clamp(min, max);
-    if step <= 0.0 { return clamped; }
+    if step <= 0.0 {
+        return clamped;
+    }
     let steps = ((clamped - min) / step).round();
     (min + steps * step).clamp(min, max)
 }
 
 pub fn value_from_pointer(x: f32, width: f32, min: f32, max: f32, step: f32) -> f32 {
-    if width <= 0.0 { return min; }
+    if width <= 0.0 {
+        return min;
+    }
     let t = (x / width).clamp(0.0, 1.0);
     let raw = min + t * (max - min);
     snap_value(raw, min, max, step)
@@ -53,11 +57,26 @@ impl Slider {
         self
     }
 
-    pub fn value(mut self, value: f32) -> Self { self.value = value; self }
-    pub fn min(mut self, min: f32) -> Self { self.min = min; self }
-    pub fn max(mut self, max: f32) -> Self { self.max = max; self }
-    pub fn step(mut self, step: f32) -> Self { self.step = step; self }
-    pub fn disabled(mut self, disabled: bool) -> Self { self.disabled = disabled; self }
+    pub fn value(mut self, value: f32) -> Self {
+        self.value = value;
+        self
+    }
+    pub fn min(mut self, min: f32) -> Self {
+        self.min = min;
+        self
+    }
+    pub fn max(mut self, max: f32) -> Self {
+        self.max = max;
+        self
+    }
+    pub fn step(mut self, step: f32) -> Self {
+        self.step = step;
+        self
+    }
+    pub fn disabled(mut self, disabled: bool) -> Self {
+        self.disabled = disabled;
+        self
+    }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
         self.class = merge_classes([self.class.as_str(), class.as_ref()]);
@@ -78,7 +97,9 @@ impl Slider {
         self
     }
 
-    pub fn classes(&self) -> String { merge_classes([ROOT_CLASSES, &self.class]) }
+    pub fn classes(&self) -> String {
+        merge_classes([ROOT_CLASSES, &self.class])
+    }
 
     pub fn resolved_style(&self, theme: &Theme) -> Style {
         Style::parse(&self.classes(), theme)
@@ -88,7 +109,9 @@ impl Slider {
         let style = self.resolved_style(theme);
         let fraction = if self.max > self.min {
             ((self.value.clamp(self.min, self.max) - self.min) / (self.max - self.min)).clamp(0.0, 1.0)
-        } else { 0.0 };
+        } else {
+            0.0
+        };
         let track_style = Style::parse(TRACK_CLASSES, theme);
         let range_color = Style::parse(RANGE_CLASSES, theme).background.unwrap_or(theme.colors.primary);
         let track_color = track_style.background.unwrap_or(theme.colors.muted);
@@ -120,9 +143,7 @@ impl Slider {
         let thumb = crate::motion::hover_transition(
             el().key("slider-thumb").size(16.0, 16.0).ml(-16.0 * fraction).hover_group().child(halo).child(knob),
         );
-        root = root.child(
-            row().w_full().h(16.0).items_center().child(el().w_frac(fraction).h(16.0)).child(thumb).absolute(0.0, 0.0),
-        );
+        root = root.child(row().w_full().h(16.0).items_center().child(el().w_frac(fraction).h(16.0)).child(thumb).absolute(0.0, 0.0));
 
         // A disabled control takes no handlers: Rune's `disabled` leaves drag handling on.
         if !self.disabled {
@@ -135,7 +156,9 @@ impl Slider {
 }
 
 impl Default for Slider {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]

@@ -172,11 +172,17 @@ pub fn field_separator(theme: &Theme, label: Option<&str>) -> El {
     let line = || rune::el().h(1.0).fill(theme.colors.border);
     let body = match label {
         None => col().w_full().h(20.0).justify_center().child(line().w_full()),
-        Some(label) => row().w_full().h(20.0).items_center().child(line().grow(1.0)).child(
-            row().px(8.0).child(
-                text(label).font(rune::TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.muted_foreground).single_line(),
-            ),
-        ).child(line().grow(1.0)),
+        Some(label) => row()
+            .w_full()
+            .h(20.0)
+            .items_center()
+            .child(line().grow(1.0))
+            .child(
+                row()
+                    .px(8.0)
+                    .child(text(label).font(rune::TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.muted_foreground).single_line()),
+            )
+            .child(line().grow(1.0)),
     };
     body.mt(-8.0).mb(-8.0)
 }

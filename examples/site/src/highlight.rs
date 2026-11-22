@@ -2,13 +2,13 @@
 //! macros, types and calls. shortcut: not a parser, so a rare edge (raw strings with quotes,
 //! lifetimes) is coloured plainly. Upgrade to `rune-highlights` if it matters.
 
-use rune::{Color, El, TextStyle, col, color::hex, rich, Span};
+use rune::{Color, El, Span, TextStyle, col, color::hex, rich};
 use shadcn_rune::Theme;
 
 const KEYWORDS: &[&str] = &[
-    "as", "async", "await", "break", "const", "continue", "crate", "else", "enum", "false", "fn", "for", "if", "impl", "in", "let",
-    "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true",
-    "type", "use", "where", "while",
+    "as", "async", "await", "break", "const", "continue", "crate", "else", "enum", "false", "fn", "for", "if", "impl", "in", "let", "loop",
+    "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "use",
+    "where", "while",
 ];
 
 #[derive(Clone, Copy, PartialEq)]

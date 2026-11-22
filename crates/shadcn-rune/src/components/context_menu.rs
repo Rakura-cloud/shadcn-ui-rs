@@ -28,7 +28,16 @@ pub struct ContextMenu {
 
 impl ContextMenu {
     pub fn new(key: impl Into<String>) -> ContextMenu {
-        ContextMenu { key: key.into(), at: None, class: String::new(), trigger: None, menu: Menu::new(), wire: None, open: None, modal: None }
+        ContextMenu {
+            key: key.into(),
+            at: None,
+            class: String::new(),
+            trigger: None,
+            menu: Menu::new(),
+            wire: None,
+            open: None,
+            modal: None,
+        }
     }
 
     /// Where the menu is open, in window points.
@@ -83,7 +92,13 @@ impl ContextMenu {
         }
         // `zoom-in-95` from the top-left corner, where the pointer is.
         // The `-at` wrapper is what is removed on close, so it carries the transition (its top left is the content's).
-        layer.push(rune::el().key(format!("{}-at", self.key)).absolute(x + 2.0, y).transition(crate::motion::popup(Side::Right, Vec2::new(0.0, 0.0))).child(content));
+        layer.push(
+            rune::el()
+                .key(format!("{}-at", self.key))
+                .absolute(x + 2.0, y)
+                .transition(crate::motion::popup(Side::Right, Vec2::new(0.0, 0.0)))
+                .child(content),
+        );
         layer.extend(subs);
         wrapper
     }
@@ -91,16 +106,28 @@ impl ContextMenu {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::super::menu::MenuItem;
+    use super::*;
 
     #[test]
     fn menu_mounts_only_at_a_point() {
         let theme = Theme::light();
         let mut layer = Vec::new();
-        let build = |at| ContextMenu::new("c").at(at).trigger(rune::el()).menu(Menu::new().item(MenuItem::new("A"))).on_open_change(|_: &mut (), _| {}).build(&theme, &mut Vec::new());
+        let build = |at| {
+            ContextMenu::new("c")
+                .at(at)
+                .trigger(rune::el())
+                .menu(Menu::new().item(MenuItem::new("A")))
+                .on_open_change(|_: &mut (), _| {})
+                .build(&theme, &mut Vec::new())
+        };
         let _ = build(None);
-        let _ = ContextMenu::new("c").at(Some((10.0, 20.0))).trigger(rune::el()).menu(Menu::new().item(MenuItem::new("A"))).on_open_change(|_: &mut (), _| {}).build(&theme, &mut layer);
+        let _ = ContextMenu::new("c")
+            .at(Some((10.0, 20.0)))
+            .trigger(rune::el())
+            .menu(Menu::new().item(MenuItem::new("A")))
+            .on_open_change(|_: &mut (), _| {})
+            .build(&theme, &mut layer);
         assert_eq!(layer.len(), 1);
     }
 }

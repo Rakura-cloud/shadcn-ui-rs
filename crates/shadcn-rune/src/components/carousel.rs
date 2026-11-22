@@ -11,7 +11,7 @@
 
 use std::rc::Rc;
 
-use rune::{Key, Phase, col, row, El};
+use rune::{El, Key, Phase, col, row};
 
 use super::button::{Button, Size, Variant};
 use crate::icons;
@@ -45,13 +45,25 @@ fn last(count: usize, per_view: usize) -> usize {
 /// The position before `index`: none at the start unless the carousel wraps.
 fn before(index: usize, count: usize, per_view: usize, wrap: bool) -> Option<usize> {
     let end = last(count, per_view);
-    if index > 0 { Some(index - 1) } else if wrap && end > 0 { Some(end) } else { None }
+    if index > 0 {
+        Some(index - 1)
+    } else if wrap && end > 0 {
+        Some(end)
+    } else {
+        None
+    }
 }
 
 /// The position after `index`: none at the end unless the carousel wraps.
 fn after(index: usize, count: usize, per_view: usize, wrap: bool) -> Option<usize> {
     let end = last(count, per_view);
-    if index < end { Some(index + 1) } else if wrap && end > 0 { Some(0) } else { None }
+    if index < end {
+        Some(index + 1)
+    } else if wrap && end > 0 {
+        Some(0)
+    } else {
+        None
+    }
 }
 
 /// Embla Autoplay's step for a timer the caller runs: the next position, back to the first after the last.
@@ -74,7 +86,18 @@ pub struct Carousel {
 
 impl Carousel {
     pub fn new() -> Carousel {
-        Carousel { vertical: false, class: String::new(), length: 320.0, index: 0, wrap: false, per_view: 1, items: Vec::new(), press: None, keys: None, swipe: None }
+        Carousel {
+            vertical: false,
+            class: String::new(),
+            length: 320.0,
+            index: 0,
+            wrap: false,
+            per_view: 1,
+            items: Vec::new(),
+            press: None,
+            keys: None,
+            swipe: None,
+        }
     }
 
     /// `orientation="vertical"`.
@@ -131,9 +154,18 @@ impl Carousel {
             let key = key.clone();
             let (back, forth) = if moves.vertical { (Key::Up, Key::Down) } else { (Key::Left, Key::Right) };
             el.on_key(move |s: &mut S, ev, _| {
-                let to = if ev.key == back { moves.prev } else if ev.key == forth { moves.next } else { None };
+                let to = if ev.key == back {
+                    moves.prev
+                } else if ev.key == forth {
+                    moves.next
+                } else {
+                    None
+                };
                 match to {
-                    Some(to) => { key(s, to); true }
+                    Some(to) => {
+                        key(s, to);
+                        true
+                    }
                     None => false,
                 }
             })
@@ -145,7 +177,13 @@ impl Carousel {
                     return;
                 }
                 let along = if moves.vertical { d.dy } else { d.dx };
-                let to = if along < -step * SWIPE { moves.next } else if along > step * SWIPE { moves.prev } else { None };
+                let to = if along < -step * SWIPE {
+                    moves.next
+                } else if along > step * SWIPE {
+                    moves.prev
+                } else {
+                    None
+                };
                 if let Some(to) = to {
                     f(s, to);
                 }
@@ -158,7 +196,8 @@ impl Carousel {
         let count = self.items.len();
         let view = self.per_view;
         let index = self.index.min(last(count, view));
-        let moves = Moves { prev: before(index, count, view, self.wrap), next: after(index, count, view, self.wrap), vertical: self.vertical };
+        let moves =
+            Moves { prev: before(index, count, view, self.wrap), next: after(index, count, view, self.wrap), vertical: self.vertical };
         // `basis-1/n` of the content, which is `-ml-4` wider than the viewport, minus each item's `pl-4`.
         let step = (self.length + GAP) / view as f32;
         let slide = step - GAP;
@@ -182,14 +221,21 @@ impl Carousel {
 
         // `CarouselPrevious` / `CarouselNext`: `size-8 rounded-full`, 48 pt outside the viewport.
         let button = |glyph, name: &str, to: Option<usize>| {
-            let mut el = Button::icon_only(glyph).variant(Variant::Outline).size(Size::Icon).class("size-8 rounded-full").aria_label(name).disabled(to.is_none()).build(theme);
+            let mut el = Button::icon_only(glyph)
+                .variant(Variant::Outline)
+                .size(Size::Icon)
+                .class("size-8 rounded-full")
+                .aria_label(name)
+                .disabled(to.is_none())
+                .build(theme);
             if let (Some(to), Some(press)) = (to, &self.press) {
                 el = press(el, to);
             }
             el
         };
         // Vertical: `rotate-90` on the arrows, which turns left into up and right into down; swapped icons need no turned layer.
-        let (back, forward) = if self.vertical { (&icons::ARROW_UP, &icons::ARROW_DOWN) } else { (&icons::ARROW_LEFT, &icons::ARROW_RIGHT) };
+        let (back, forward) =
+            if self.vertical { (&icons::ARROW_UP, &icons::ARROW_DOWN) } else { (&icons::ARROW_LEFT, &icons::ARROW_RIGHT) };
         let prev = button(back, "Previous slide", moves.prev);
         let next = button(forward, "Next slide", moves.next);
         let buttons = if self.vertical {
@@ -241,7 +287,14 @@ mod tests {
     fn builds_both_orientations_with_an_out_of_range_index() {
         for theme in [Theme::light(), Theme::dark()] {
             for vertical in [false, true] {
-                let _ = Carousel::new().vertical(vertical).per_view(2).index(9).item(rune::el()).item(rune::el()).on_change(|_: &mut (), _| {}).build(&theme);
+                let _ = Carousel::new()
+                    .vertical(vertical)
+                    .per_view(2)
+                    .index(9)
+                    .item(rune::el())
+                    .item(rune::el())
+                    .on_change(|_: &mut (), _| {})
+                    .build(&theme);
             }
         }
     }

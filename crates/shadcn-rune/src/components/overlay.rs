@@ -58,7 +58,12 @@ pub(crate) fn docked(panel: El, key: &str, edge: Edge, enter: f32, leave: f32) -
     let hold = || motion::holder(enter, leave);
     let panel = panel.transition(slide());
     let holder = |inner: El| {
-        el().key(format!("{key}-layer")).absolute(0.0, 0.0).w_full().h_full().transition(Transition::asymmetric(hold(), slide())).child(inner)
+        el().key(format!("{key}-layer"))
+            .absolute(0.0, 0.0)
+            .w_full()
+            .h_full()
+            .transition(Transition::asymmetric(hold(), slide()))
+            .child(inner)
     };
     match edge {
         Edge::Trailing => panel.pin(None, Some(0.0), Some(0.0), Some(0.0)),

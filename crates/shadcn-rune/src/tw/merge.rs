@@ -65,15 +65,9 @@ fn property(utility: &str) -> Option<&'static str> {
     if let Some(group) = spacing_group(utility) {
         return Some(group);
     }
-    for (prefix, group) in [
-        ("min-w-", "min-w"),
-        ("max-w-", "max-w"),
-        ("min-h-", "min-h"),
-        ("max-h-", "max-h"),
-        ("size-", "size"),
-        ("w-", "w"),
-        ("h-", "h"),
-    ] {
+    for (prefix, group) in
+        [("min-w-", "min-w"), ("max-w-", "max-w"), ("min-h-", "min-h"), ("max-h-", "max-h"), ("size-", "size"), ("w-", "w"), ("h-", "h")]
+    {
         if utility.starts_with(prefix) {
             return Some(group);
         }
@@ -98,10 +92,7 @@ fn property(utility: &str) -> Option<&'static str> {
         return Some("background");
     }
     if let Some(v) = utility.strip_prefix("font-") {
-        return Some(if matches!(
-            v,
-            "thin" | "extralight" | "light" | "normal" | "medium" | "semibold" | "bold" | "extrabold" | "black"
-        ) {
+        return Some(if matches!(v, "thin" | "extralight" | "light" | "normal" | "medium" | "semibold" | "bold" | "extrabold" | "black") {
             "font-weight"
         } else {
             "font-family"
@@ -163,9 +154,7 @@ fn spacing_group(utility: &str) -> Option<&'static str> {
         }
     }
     // Negative margins (`-mt-2`) share their positive counterpart's group.
-    utility
-        .strip_prefix('-')
-        .and_then(|rest| spacing_group(rest))
+    utility.strip_prefix('-').and_then(|rest| spacing_group(rest))
 }
 
 /// Groups a later class in `group` replaces. Padding and margin follow CSS's cascade:

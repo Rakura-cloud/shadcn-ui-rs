@@ -168,7 +168,12 @@ mod tests {
     fn open_combobox_mounts_the_list() {
         let theme = Theme::light();
         let build = |open: bool, layer: &mut Vec<El>| {
-            Combobox::new("c").options([("a", "A"), ("b", "B")]).value(Some("b")).open(open).on_open_change(|_: &mut (), _| {}).build(&theme, layer)
+            Combobox::new("c")
+                .options([("a", "A"), ("b", "B")])
+                .value(Some("b"))
+                .open(open)
+                .on_open_change(|_: &mut (), _| {})
+                .build(&theme, layer)
         };
         let mut layer = Vec::new();
         let _ = build(false, &mut layer);

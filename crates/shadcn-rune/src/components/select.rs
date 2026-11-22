@@ -16,7 +16,8 @@ use crate::tw::{Flow, Style, merge_classes, with_invalid};
 pub const TRIGGER_CLASSES: &str = "flex w-fit items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40";
 /// `NativeSelect`'s `<select>`: a plain box with `pr-9` for the chevron, which sits `right-3.5`.
 pub const NATIVE_CLASSES: &str = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 pr-9 text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:hover:bg-input/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40";
-pub const CONTENT_CLASSES: &str = "relative z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md";
+pub const CONTENT_CLASSES: &str =
+    "relative z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md";
 pub const VIEWPORT_CLASSES: &str = "p-1";
 /// The tallest the list grows before it scrolls, in points.
 const MAX_H: f32 = 320.0;
@@ -216,11 +217,14 @@ impl Select {
             _ => 36.0,
         };
         let anchor = format!("{}-trigger", self.key);
-        let mut trigger = build_trigger(&trigger_style, &selected, &self.placeholder, self.disabled, self.open, self.native, theme).key(anchor.clone()).invalid(self.invalid);
+        let mut trigger = build_trigger(&trigger_style, &selected, &self.placeholder, self.disabled, self.open, self.native, theme)
+            .key(anchor.clone())
+            .invalid(self.invalid);
         if !self.disabled
-            && let Some(toggle) = &self.toggle {
-                trigger = toggle(trigger, !self.open);
-            }
+            && let Some(toggle) = &self.toggle
+        {
+            trigger = toggle(trigger, !self.open);
+        }
         if !self.open {
             return trigger;
         }
@@ -268,10 +272,9 @@ impl Select {
                 Entry::Item { value, label, disabled } => {
                     let checked = self.value.as_deref() == Some(value.as_str());
                     let mut item = build_item(&item_style, &label, checked, disabled, theme);
-                    if !disabled
-                        && let Some(pick) = &self.pick {
-                            item = pick(item, &value);
-                        }
+                    if !disabled && let Some(pick) = &self.pick {
+                        item = pick(item, &value);
+                    }
                     item
                 }
             });
@@ -290,17 +293,34 @@ impl Select {
         }
         // `position="item-aligned"` (the default): Radix sets no side or origin, so the slide classes never apply and
         // the zoom is about the centre.
-        layer.push(overlay::anchored(content, &anchor, Side::Bottom, Align::Start, gap).transition(rune::Transition::scale_anchor(0.95, rune::Vec2::new(0.5, 0.5)).springs(crate::motion::ANIMATE)));
+        layer.push(
+            overlay::anchored(content, &anchor, Side::Bottom, Align::Start, gap)
+                .transition(rune::Transition::scale_anchor(0.95, rune::Vec2::new(0.5, 0.5)).springs(crate::motion::ANIMATE)),
+        );
         trigger
     }
 }
 
-fn build_trigger(style: &Style, selected: &Option<String>, placeholder: &str, disabled: bool, open: bool, native: bool, theme: &Theme) -> El {
+fn build_trigger(
+    style: &Style,
+    selected: &Option<String>,
+    placeholder: &str,
+    disabled: bool,
+    open: bool,
+    native: bool,
+    theme: &Theme,
+) -> El {
     let color = style.resolved_text_color(theme);
     let mut el = style.apply(if style.flow == Flow::Column { col() } else { row() }, theme);
     el = el
         .role("combobox")
-        .label(selected.clone().filter(|l| !l.is_empty()).or_else(|| Some(placeholder.to_string()).filter(|p| !p.is_empty())).unwrap_or_else(|| "Select".to_string()))
+        .label(
+            selected
+                .clone()
+                .filter(|l| !l.is_empty())
+                .or_else(|| Some(placeholder.to_string()).filter(|p| !p.is_empty()))
+                .unwrap_or_else(|| "Select".to_string()),
+        )
         .expanded(open)
         .cursor(if disabled { Cursor::Default } else { Cursor::Pointer })
         .focusable(!disabled);
@@ -308,9 +328,10 @@ fn build_trigger(style: &Style, selected: &Option<String>, placeholder: &str, di
         el = el.focus_ring(width, 0.0, ring);
     }
     if let Some(hover) = style.hover_background_over(theme.colors.background)
-        && !disabled {
-            el = crate::motion::hover_transition(el.hover(hover));
-        }
+        && !disabled
+    {
+        el = crate::motion::hover_transition(el.hover(hover));
+    }
     // `data-[placeholder]:text-muted-foreground`.
     let (label, label_color) = match selected {
         Some(label) => (label.clone(), color),

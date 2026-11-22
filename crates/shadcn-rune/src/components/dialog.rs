@@ -40,7 +40,17 @@ pub struct Dialog {
 
 impl Dialog {
     pub fn new(key: impl Into<String>) -> Dialog {
-        Dialog { key: key.into(), aria_label: None, open: false, class: String::new(), show_close_button: true, content: Vec::new(), modal: None, outside: true, press: None }
+        Dialog {
+            key: key.into(),
+            aria_label: None,
+            open: false,
+            class: String::new(),
+            show_close_button: true,
+            content: Vec::new(),
+            modal: None,
+            outside: true,
+            press: None,
+        }
     }
 
     /// The accessible name a screen reader announces with the dialog: usually its title.
@@ -105,17 +115,26 @@ impl Dialog {
             };
         }
         // `duration-200 data-[state=open]:animate-in fade-in-0 zoom-in-95` and the `animate-out` pair.
-        panel = panel.children(self.content).transition(Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(crate::motion::pair(0.2, 0.2)));
+        panel = panel
+            .children(self.content)
+            .transition(Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(crate::motion::pair(0.2, 0.2)));
         if self.show_close_button {
             let button = close_button(theme, self.press.as_ref());
             // `absolute top-4 right-4`: an overlay as large as the panel places the button.
             panel = panel.child(row().absolute(0.0, 0.0).w_full().h_full().pt(17.0).pr(17.0).justify_end().items_start().child(button));
         }
         layer.push(
-            el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().padding(16.0).center().transition(crate::motion::dialog_layer(0.2)).child(match self.modal {
-                Some(modal) => modal(panel, self.outside),
-                None => panel,
-            }),
+            el().key(format!("{}-layer", self.key))
+                .absolute(0.0, 0.0)
+                .w_full()
+                .h_full()
+                .padding(16.0)
+                .center()
+                .transition(crate::motion::dialog_layer(0.2))
+                .child(match self.modal {
+                    Some(modal) => modal(panel, self.outside),
+                    None => panel,
+                }),
         );
     }
 }

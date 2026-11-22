@@ -51,7 +51,17 @@ pub struct CommandItem {
 
 impl CommandItem {
     pub fn new(label: impl Into<String>) -> Self {
-        CommandItem { label: label.into(), value: None, keywords: Vec::new(), icon: None, shortcut: None, disabled: false, check: None, press: None, click: None }
+        CommandItem {
+            label: label.into(),
+            value: None,
+            keywords: Vec::new(),
+            icon: None,
+            shortcut: None,
+            disabled: false,
+            check: None,
+            press: None,
+            click: None,
+        }
     }
 
     /// `value`, which the active item is named by; the label by default.
@@ -177,7 +187,8 @@ fn filter(entries: Vec<Entry>, query: &str) -> Vec<Entry> {
     for entry in entries {
         match entry {
             Entry::Group(mut group) => {
-                let mut scored: Vec<(f32, CommandItem)> = group.items.drain(..).map(|i| (i.score(query), i)).filter(|(s, _)| *s > 0.0).collect();
+                let mut scored: Vec<(f32, CommandItem)> =
+                    group.items.drain(..).map(|i| (i.score(query), i)).filter(|(s, _)| *s > 0.0).collect();
                 scored.sort_by(|a, b| b.0.total_cmp(&a.0));
                 group.items = scored.into_iter().map(|(_, i)| i).collect();
                 if !group.items.is_empty() {
@@ -350,11 +361,21 @@ impl Command {
         let active = self.active.filter(|a| enabled.iter().any(|(v, _)| v == a)).or_else(|| enabled.first().map(|(v, _)| v.clone()));
 
         let root_style = Style::parse(&merge_classes([ROOT_CLASSES, &self.class]), theme);
-        let mut root = root_style.apply(col(), theme).key(self.key.clone()).role("combobox").label(if self.placeholder.is_empty() { "Command menu".to_string() } else { self.placeholder.clone() });
+        let mut root = root_style.apply(col(), theme).key(self.key.clone()).role("combobox").label(if self.placeholder.is_empty() {
+            "Command menu".to_string()
+        } else {
+            self.placeholder.clone()
+        });
 
         // `CommandInput`: the search icon (50%) and the field in an `h-9 border-b px-3` row.
         let wrapper = Style::parse(INPUT_WRAPPER_CLASSES, theme);
-        let mut field = Input::new().aria_label(if self.placeholder.is_empty() { "Search".to_string() } else { self.placeholder.clone() }).value(&self.query).placeholder(self.placeholder).class(merge_classes([INPUT_CLASSES, &self.input_class])).build(theme).key(format!("{}-input", self.key));
+        let mut field = Input::new()
+            .aria_label(if self.placeholder.is_empty() { "Search".to_string() } else { self.placeholder.clone() })
+            .value(&self.query)
+            .placeholder(self.placeholder)
+            .class(merge_classes([INPUT_CLASSES, &self.input_class]))
+            .build(theme)
+            .key(format!("{}-input", self.key));
         if let Some(wire) = self.input {
             field = wire(field);
         }
@@ -367,9 +388,16 @@ impl Command {
         }
         let search = icon(&icons::SEARCH, 16.0).a11y_hidden().color(root_style.resolved_text_color(theme)).layer_opacity(0.5);
         // `border-b`: the tw parser has no one-sided borders, so the rule is drawn by hand.
-        root = root.child(wrapper.apply(row(), theme).border_sides([0.0, 0.0, 1.0, 0.0], theme.colors.border).border_layout().child(search).child(field));
+        root = root.child(
+            wrapper.apply(row(), theme).border_sides([0.0, 0.0, 1.0, 0.0], theme.colors.border).border_layout().child(search).child(field),
+        );
 
-        let mut list = Style::parse(LIST_CLASSES, theme).apply(col(), theme).key(list_key(&self.key)).role("listbox").max_h(300.0).scroll(ScrollSpec { stick_bottom: false });
+        let mut list = Style::parse(LIST_CLASSES, theme)
+            .apply(col(), theme)
+            .key(list_key(&self.key))
+            .role("listbox")
+            .max_h(300.0)
+            .scroll(ScrollSpec { stick_bottom: false });
         let mut shown = false;
         let last = groups.len();
         for (i, entry) in groups.into_iter().enumerate() {
@@ -380,14 +408,20 @@ impl Command {
                 }
                 Entry::Separator => {
                     if !searching && shown && i + 1 < last {
-                        list = list.child(Style::parse(SEPARATOR_CLASSES, theme).apply(col(), theme).h(1.0).w_full().fill(theme.colors.border));
+                        list = list
+                            .child(Style::parse(SEPARATOR_CLASSES, theme).apply(col(), theme).h(1.0).w_full().fill(theme.colors.border));
                     }
                 }
             }
         }
         if !shown {
             let style = Style::parse(EMPTY_CLASSES, theme);
-            list = list.child(style.apply(row(), theme).w_full().child(text(self.empty).font(style.text_style()).color(style.resolved_text_color(theme)).single_line()));
+            list = list.child(
+                style
+                    .apply(row(), theme)
+                    .w_full()
+                    .child(text(self.empty).font(style.text_style()).color(style.resolved_text_color(theme)).single_line()),
+            );
         }
         root.child(list)
     }
@@ -397,7 +431,12 @@ fn group_el(theme: &Theme, key: &str, group: CommandGroup, active: Option<&str>,
     let mut el = Style::parse(GROUP_CLASSES, theme).apply(col(), theme).role("group");
     if let Some(heading) = group.heading {
         let style = Style::parse(HEADING_CLASSES, theme);
-        el = el.child(style.apply(row(), theme).w_full().child(text(heading).font(style.text_style()).color(style.resolved_text_color(theme)).single_line()));
+        el = el.child(
+            style
+                .apply(row(), theme)
+                .w_full()
+                .child(text(heading).font(style.text_style()).color(style.resolved_text_color(theme)).single_line()),
+        );
     }
     for item in group.items {
         let value = item.value_of().to_string();
@@ -412,7 +451,14 @@ fn item_el(theme: &Theme, key: &str, item: CommandItem, active: bool, wire: Opti
     let selected = active && !item.disabled;
     // `data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground`.
     let color = if selected { theme.colors.accent_foreground } else { style.resolved_text_color(theme) };
-    let mut el = style.apply(row(), theme).key(item_key(key, value)).role("option").label(item.label.clone()).w_full().checked(selected).cursor(Cursor::Default);
+    let mut el = style
+        .apply(row(), theme)
+        .key(item_key(key, value))
+        .role("option")
+        .label(item.label.clone())
+        .w_full()
+        .checked(selected)
+        .cursor(Cursor::Default);
     if selected {
         el = el.fill(theme.colors.accent);
     }
@@ -422,11 +468,14 @@ fn item_el(theme: &Theme, key: &str, item: CommandItem, active: bool, wire: Opti
     el = el.child(text(item.label).font(style.text_style()).color(color).single_line().a11y_hidden());
     if let Some(shortcut) = item.shortcut {
         let s = Style::parse(SHORTCUT_CLASSES, theme);
-        el = el.child(super::menu::at_end(text(shortcut).font(s.text_style()).color(s.resolved_text_color(theme)).single_line().a11y_hidden()));
+        el = el.child(super::menu::at_end(
+            text(shortcut).font(s.text_style()).color(s.resolved_text_color(theme)).single_line().a11y_hidden(),
+        ));
     }
     if let Some(checked) = item.check {
         // The TSX's `[&_svg:not([class*='text-'])]:text-muted-foreground`.
-        let check = icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.muted_foreground).layer_opacity(if checked { 1.0 } else { 0.0 });
+        let check =
+            icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.muted_foreground).layer_opacity(if checked { 1.0 } else { 0.0 });
         el = el.child(super::menu::at_end(check));
     }
     if item.disabled {
@@ -470,7 +519,10 @@ mod tests {
             ]
         };
         let labels = |entries: Vec<Entry>| -> Vec<Vec<String>> {
-            entries.into_iter().filter_map(|e| if let Entry::Group(g) = e { Some(g.items.into_iter().map(|i| i.label).collect()) } else { None }).collect()
+            entries
+                .into_iter()
+                .filter_map(|e| if let Entry::Group(g) = e { Some(g.items.into_iter().map(|i| i.label).collect()) } else { None })
+                .collect()
         };
         assert_eq!(labels(filter(entries(), "")), vec![vec!["Calendar", "Recalibrate"], vec!["Billing"]]);
         // A prefix match outranks the substring match.

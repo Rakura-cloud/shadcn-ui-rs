@@ -46,9 +46,7 @@ impl Variant {
             Variant::Destructive => {
                 "bg-destructive text-white focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40 [a&]:hover:bg-destructive/90"
             }
-            Variant::Outline => {
-                "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground"
-            }
+            Variant::Outline => "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
             Variant::Ghost => "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
             Variant::Link => "text-primary underline-offset-4 [a&]:hover:underline",
         }
@@ -128,14 +126,7 @@ impl Badge {
             el = el.child(icon(glyph, style.icon_size.unwrap_or(12.0)).a11y_hidden().color(text_color));
         }
         if !self.label.is_empty() {
-            el = el.child(
-                text(self.label)
-                    .key("label")
-                    .font(style.text_style())
-                    .color(text_color)
-                    .single_line()
-                    .a11y_hidden(),
-            );
+            el = el.child(text(self.label).key("label").font(style.text_style()).color(text_color).single_line().a11y_hidden());
         }
         for child in self.children {
             el = el.child(child);

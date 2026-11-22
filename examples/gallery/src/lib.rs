@@ -18,10 +18,10 @@ mod blocks;
 mod buttons;
 mod controls;
 mod display;
+mod extras;
 mod forms;
 mod inputs;
 mod layout;
-mod extras;
 mod menus;
 mod pickers;
 mod popups;
@@ -118,7 +118,15 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
         content = content.child(pickers::calendar_section(&theme, &state.pickers, state.only == Some("calendar-range")));
     }
     if starts("chart") {
-        content = content.child(extras::chart_section(&theme, &state.extras, match state.only { Some("chart-line") => shadcn_rune::components::ChartKind::Line, Some("chart-area") => shadcn_rune::components::ChartKind::Area, _ => shadcn_rune::components::ChartKind::Bar }));
+        content = content.child(extras::chart_section(
+            &theme,
+            &state.extras,
+            match state.only {
+                Some("chart-line") => shadcn_rune::components::ChartKind::Line,
+                Some("chart-area") => shadcn_rune::components::ChartKind::Area,
+                _ => shadcn_rune::components::ChartKind::Bar,
+            },
+        ));
     }
     if starts("sonner") {
         content = content.child(extras::sonner_section(&theme, &state.extras, state.only.is_none(), &mut layer));
@@ -264,7 +272,14 @@ fn scene_sonner(s: &mut State) {
     use extras::ToastData;
     use shadcn_rune::components::ToastKind;
     s.only = Some("sonner");
-    s.extras.toasts = vec![ToastData { id: 0, kind: ToastKind::Default, title: "Event has been created", description: Some("Sunday, December 03, 2023 at 9:00 AM"), undo: true, due: f64::INFINITY }];
+    s.extras.toasts = vec![ToastData {
+        id: 0,
+        kind: ToastKind::Default,
+        title: "Event has been created",
+        description: Some("Sunday, December 03, 2023 at 9:00 AM"),
+        undo: true,
+        due: f64::INFINITY,
+    }];
 }
 fn scene_sonner_types(s: &mut State) {
     use extras::ToastData;
@@ -337,7 +352,52 @@ pub fn spec() -> AppSpec<State> {
         poll: Some(poll),
         fonts: shadcn_rune::fonts::GEIST,
         families: shadcn_rune::fonts::FAMILIES,
-        scenes: &[("buttons", scene_buttons), ("forms", scene_forms), ("inputs", scene_inputs), ("display", scene_display), ("blocks", scene_blocks), ("controls", scene_controls), ("layout", scene_layout), ("popups", scene_popups), ("dialogs", scene_dialogs), ("alert", scene_alert), ("alert-sm", scene_alert_sm), ("sheet-right", scene_sheet_right), ("sheet-left", scene_sheet_left), ("sheet-top", scene_sheet_top), ("sheet-bottom", scene_sheet_bottom), ("hovercard", scene_hovercard), ("drawer-bottom", scene_drawer_bottom), ("drawer-right", scene_drawer_right), ("drawer-left", scene_drawer_left), ("drawer-top", scene_drawer_top), ("dropdown", scene_dropdown), ("dropdown-checks", scene_dropdown_checks), ("context", scene_context), ("menubar", scene_menubar), ("navmenu", scene_navmenu), ("command", scene_command), ("combobox", scene_combobox), ("combobox-search", scene_combobox_search), ("calendar", scene_calendar), ("calendar-range", scene_calendar_range), ("sonner", scene_sonner), ("sonner-types", scene_sonner_types), ("chart", scene_chart), ("chart-line", scene_chart_line), ("chart-area", scene_chart_area), ("sidebar", scene_sidebar), ("sidebar-icon", scene_sidebar_icon), ("sidebar-floating", scene_sidebar_floating), ("sidebar-inset", scene_sidebar_inset), ("sidebar-mobile", scene_sidebar_mobile), ("nativeselect", scene_nativeselect), ("scrollarea", scene_scrollarea), ("resizable", scene_resizable), ("carousel", scene_carousel)],
+        scenes: &[
+            ("buttons", scene_buttons),
+            ("forms", scene_forms),
+            ("inputs", scene_inputs),
+            ("display", scene_display),
+            ("blocks", scene_blocks),
+            ("controls", scene_controls),
+            ("layout", scene_layout),
+            ("popups", scene_popups),
+            ("dialogs", scene_dialogs),
+            ("alert", scene_alert),
+            ("alert-sm", scene_alert_sm),
+            ("sheet-right", scene_sheet_right),
+            ("sheet-left", scene_sheet_left),
+            ("sheet-top", scene_sheet_top),
+            ("sheet-bottom", scene_sheet_bottom),
+            ("hovercard", scene_hovercard),
+            ("drawer-bottom", scene_drawer_bottom),
+            ("drawer-right", scene_drawer_right),
+            ("drawer-left", scene_drawer_left),
+            ("drawer-top", scene_drawer_top),
+            ("dropdown", scene_dropdown),
+            ("dropdown-checks", scene_dropdown_checks),
+            ("context", scene_context),
+            ("menubar", scene_menubar),
+            ("navmenu", scene_navmenu),
+            ("command", scene_command),
+            ("combobox", scene_combobox),
+            ("combobox-search", scene_combobox_search),
+            ("calendar", scene_calendar),
+            ("calendar-range", scene_calendar_range),
+            ("sonner", scene_sonner),
+            ("sonner-types", scene_sonner_types),
+            ("chart", scene_chart),
+            ("chart-line", scene_chart_line),
+            ("chart-area", scene_chart_area),
+            ("sidebar", scene_sidebar),
+            ("sidebar-icon", scene_sidebar_icon),
+            ("sidebar-floating", scene_sidebar_floating),
+            ("sidebar-inset", scene_sidebar_inset),
+            ("sidebar-mobile", scene_sidebar_mobile),
+            ("nativeselect", scene_nativeselect),
+            ("scrollarea", scene_scrollarea),
+            ("resizable", scene_resizable),
+            ("carousel", scene_carousel),
+        ],
         ..AppSpec::new("shadcn-rune gallery", (980.0, 900.0), State::default, view)
     }
 }

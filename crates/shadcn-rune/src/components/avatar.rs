@@ -10,9 +10,11 @@ use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
 
 /// The TSX file's `Avatar` class string, character for character.
-pub const AVATAR_CLASSES: &str = r#"group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6"#;
+pub const AVATAR_CLASSES: &str =
+    r#"group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6"#;
 /// The TSX file's `AvatarFallback` class string.
-pub const FALLBACK_CLASSES: &str = r#"flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs"#;
+pub const FALLBACK_CLASSES: &str =
+    r#"flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs"#;
 
 /// `size` in the TSX file. The web writes the pixel sizes as `data-[size=…]` variants.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -152,9 +154,7 @@ impl AvatarFallback {
         let mut el = col().items_center().justify_center();
         el = style.apply(el, theme);
         if let Some(initials) = self.initials {
-            el = el.child(
-                text(initials).key("fallback").font(style.text_style()).color(color).single_line(),
-            );
+            el = el.child(text(initials).key("fallback").font(style.text_style()).color(color).single_line());
         }
         for child in self.children {
             el = el.child(child);
@@ -197,10 +197,7 @@ mod tests {
     fn builds_every_size_in_both_appearances() {
         for theme in [Theme::light(), Theme::dark()] {
             for size in Size::ALL {
-                let _ = Avatar::new()
-                    .size(size)
-                    .child(AvatarFallback::new("JD").build(&theme))
-                    .build(&theme);
+                let _ = Avatar::new().size(size).child(AvatarFallback::new("JD").build(&theme)).build(&theme);
             }
         }
     }

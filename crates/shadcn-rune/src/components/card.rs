@@ -117,8 +117,7 @@ impl CardTitle {
 
     pub fn build(self, theme: &Theme) -> El {
         let style = Style::parse(&merge_classes([CARD_TITLE_CLASSES, &self.class]), theme);
-        let mut el =
-            text(self.label).key("title").font(style.text_style()).color(style.resolved_text_color(theme)).single_line();
+        let mut el = text(self.label).key("title").font(style.text_style()).color(style.resolved_text_color(theme)).single_line();
         el = style.apply(el, theme);
         el
     }

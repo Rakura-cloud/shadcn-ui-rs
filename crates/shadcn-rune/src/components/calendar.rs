@@ -25,7 +25,8 @@ use crate::tw::{Style, merge_classes};
 pub const ROOT_CLASSES: &str = "w-fit bg-background p-3";
 /// `--cell-size: --spacing(8)`.
 const CELL: f32 = 32.0;
-const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS: [&str; 12] =
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const WEEKDAYS: [&str; 7] = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 /// A calendar day (proleptic Gregorian).
@@ -169,7 +170,21 @@ pub struct Calendar {
 impl Calendar {
     /// Shows the month containing `month`.
     pub fn new(month: Date) -> Calendar {
-        Calendar { key: "calendar".to_string(), month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None, dropdowns: None, open_menu: None, months: 1 }
+        Calendar {
+            key: "calendar".to_string(),
+            month: month.first_of_month(),
+            today: None,
+            selection: Selection::Single(None),
+            show_outside_days: true,
+            tab_stop: None,
+            class: String::new(),
+            press: None,
+            nav: None,
+            off: None,
+            dropdowns: None,
+            open_menu: None,
+            months: 1,
+        }
     }
 
     /// `captionLayout="dropdown"` over `years`: `open` is the list that is showing (the caller's state), `on_open` asks to
@@ -186,7 +201,11 @@ impl Calendar {
         self.dropdowns = Some(Rc::new(move |theme, layer, month, open, key| {
             // `h-8 rounded-md border border-input pr-1 pl-2 text-sm shadow-xs`, the chevron at `size-3.5`.
             let select = |which: CaptionMenu, key: String, value: String, items: Vec<(String, String)>, layer: &mut Vec<El>| {
-                let mut select = Select::new(key).size(SelectSize::Sm).class("w-fit gap-1 pl-2 pr-1 shadow-xs").value(Some(&value)).open(open == Some(which));
+                let mut select = Select::new(key)
+                    .size(SelectSize::Sm)
+                    .class("w-fit gap-1 pl-2 pr-1 shadow-xs")
+                    .value(Some(&value))
+                    .open(open == Some(which));
                 for (v, label) in items {
                     select = select.item(v, label);
                 }
@@ -195,10 +214,13 @@ impl Calendar {
                     .on_change(
                         move |s: &mut S, v: &str| {
                             let n: i32 = v.parse().unwrap_or(1);
-                            pick(s, match which {
-                                CaptionMenu::Month => Date::new(month_of.year, n as u32, 1),
-                                CaptionMenu::Year => Date::new(n, month_of.month, 1),
-                            });
+                            pick(
+                                s,
+                                match which {
+                                    CaptionMenu::Month => Date::new(month_of.year, n as u32, 1),
+                                    CaptionMenu::Year => Date::new(n, month_of.month, 1),
+                                },
+                            );
                         },
                         move |s: &mut S, now: bool| open_to(s, now.then_some(which)),
                     )
@@ -206,8 +228,14 @@ impl Calendar {
             };
             let months = (1..=12).map(|m| (m.to_string(), MONTHS[m as usize - 1][..3].to_string())).collect();
             // The arrows can leave `years`; the shown year stays in the list so the select never goes blank.
-            let all_years = (*years.start().min(&month.year)..=*years.end().max(&month.year)).map(|y| (y.to_string(), y.to_string())).collect();
-            row().w_full().h(CELL).items_center().justify_center().gap(6.0)
+            let all_years =
+                (*years.start().min(&month.year)..=*years.end().max(&month.year)).map(|y| (y.to_string(), y.to_string())).collect();
+            row()
+                .w_full()
+                .h(CELL)
+                .items_center()
+                .justify_center()
+                .gap(6.0)
                 .child(select(CaptionMenu::Month, format!("{key}-month"), month.month.to_string(), months, layer))
                 .child(select(CaptionMenu::Year, format!("{key}-year"), month.year.to_string(), all_years, layer))
         }));
@@ -300,7 +328,10 @@ impl Calendar {
     }
 
     pub fn build(self, theme: &Theme) -> El {
-        debug_assert!(self.dropdowns.is_none(), "a Calendar with caption_dropdowns needs build_in(theme, layer): build() has nowhere to put the open list");
+        debug_assert!(
+            self.dropdowns.is_none(),
+            "a Calendar with caption_dropdowns needs build_in(theme, layer): build() has nowhere to put the open list"
+        );
         self.build_with(theme, &mut Vec::new())
     }
 
@@ -309,7 +340,8 @@ impl Calendar {
         let root = root_style.apply(col(), theme).key(self.key.clone()).role("group");
 
         let step = |delta: i32, glyph, name: &str| {
-            let button = Button::icon_only(glyph).variant(Variant::Ghost).size(Size::Icon).class("size-8 p-0").aria_label(name).build(theme);
+            let button =
+                Button::icon_only(glyph).variant(Variant::Ghost).size(Size::Icon).class("size-8 p-0").aria_label(name).build(theme);
             match &self.nav {
                 Some(nav) => nav(button, self.month.add_months(delta)),
                 None => button,
@@ -339,13 +371,20 @@ impl Calendar {
         let label = format!("{} {}", MONTHS[month.month as usize - 1], month.year);
         let caption = match (&self.dropdowns, many) {
             (Some(dropdowns), false) => dropdowns(theme, layer, month, self.open_menu, &self.key),
-            _ => row().w_full().h(CELL).items_center().justify_center().child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line()),
+            _ => row()
+                .w_full()
+                .h(CELL)
+                .items_center()
+                .justify_center()
+                .child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line()),
         };
 
         // `weekday`: `flex-1 text-[0.8rem] font-normal text-muted-foreground` at a 1.5 line height.
         let mut weekdays = row().w_full();
         for name in WEEKDAYS {
-            weekdays = weekdays.child(row().w(CELL).justify_center().child(text(name).font(TextStyle::new(12.8, 400.0).lh(19.2)).color(theme.colors.muted_foreground).single_line().a11y_hidden()));
+            weekdays = weekdays.child(row().w(CELL).justify_center().child(
+                text(name).font(TextStyle::new(12.8, 400.0).lh(19.2)).color(theme.colors.muted_foreground).single_line().a11y_hidden(),
+            ));
         }
 
         let lead = month.weekday();
@@ -416,19 +455,42 @@ impl Calendar {
             (true, 6) => Some([0.0, radius, radius, 0.0]),
             _ => None,
         };
-        let mut button = row().transition(Transition::none()).key(day_key(&self.key, day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(if off { Cursor::Default } else { Cursor::Pointer }).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
+        let mut button = row()
+            .transition(Transition::none())
+            .key(day_key(&self.key, day))
+            .role("gridcell")
+            .label(format!("{} {}", MONTHS[day.month as usize - 1], day.day))
+            .w(CELL)
+            .h(CELL)
+            .items_center()
+            .justify_center()
+            .radius(button_radius)
+            .cursor(if off { Cursor::Default } else { Cursor::Pointer })
+            .focusable(true)
+            .focus_ring(3.0, 0.0, c.ring.alpha(0.5))
+            .checked(selected)
+            .focus_selected(self.tab_stop == Some(day));
         if let Some(corners) = edge_corners {
             button = button.corners(corners);
         }
         match fill {
             Some(fill) => button = button.fill(fill),
-            None if !middle && !off => button = button.hover(if theme.dark { super::button::composite(c.accent.alpha(0.5), c.background) } else { c.accent }),
+            None if !middle && !off => {
+                button = button.hover(if theme.dark { super::button::composite(c.accent.alpha(0.5), c.background) } else { c.accent })
+            }
             None => {}
         }
         // The day is a ghost `Button`: `transition-all`.
         button = crate::motion::hover_transition(button.motion(crate::motion::TRANSITION));
         // react-day-picker swaps the month in the frame: no fade between the old days and the new.
-        button = button.child(text(day.day.to_string()).font(TextStyle::new(14.0, 400.0).lh(14.0)).color(color).single_line().a11y_hidden().transition(Transition::none()));
+        button = button.child(
+            text(day.day.to_string())
+                .font(TextStyle::new(14.0, 400.0).lh(14.0))
+                .color(color)
+                .single_line()
+                .a11y_hidden()
+                .transition(Transition::none()),
+        );
         if off {
             // `disabled: text-muted-foreground opacity-50`, and the ghost Button's `disabled:pointer-events-none`.
             button = button.disabled(true).layer_opacity(0.5);
@@ -447,7 +509,11 @@ mod tests {
     fn caption_dropdowns_push_the_open_list_into_the_layer() {
         let theme = Theme::light();
         let mut layer = Vec::new();
-        let build = |open, layer: &mut Vec<El>| Calendar::new(Date::new(2026, 11, 1)).caption_dropdowns(2020..=2030, open, |_: &mut (), _| {}, |_: &mut (), _| {}).build_in(&theme, layer);
+        let build = |open, layer: &mut Vec<El>| {
+            Calendar::new(Date::new(2026, 11, 1))
+                .caption_dropdowns(2020..=2030, open, |_: &mut (), _| {}, |_: &mut (), _| {})
+                .build_in(&theme, layer)
+        };
         build(None, &mut layer);
         assert!(layer.is_empty());
         build(Some(CaptionMenu::Year), &mut layer);
@@ -457,7 +523,10 @@ mod tests {
     #[test]
     fn disabled_days_build_without_a_press_handler() {
         let theme = Theme::light();
-        let _ = Calendar::new(Date::new(2026, 11, 1)).disabled(|d| d.weekday() == 0 || d.weekday() == 6).on_select(|_: &mut (), _| {}).build(&theme);
+        let _ = Calendar::new(Date::new(2026, 11, 1))
+            .disabled(|d| d.weekday() == 0 || d.weekday() == 6)
+            .on_select(|_: &mut (), _| {})
+            .build(&theme);
     }
 
     #[test]
@@ -508,7 +577,10 @@ mod tests {
         for theme in [Theme::light(), Theme::dark()] {
             let month = Date::new(2026, 11, 14);
             let _ = Calendar::new(month).today(month).selected(Some(month)).build(&theme);
-            let _ = Calendar::new(month).range(Range { from: Some(month), to: Some(month.plus_days(3)) }).show_outside_days(false).build(&theme);
+            let _ = Calendar::new(month)
+                .range(Range { from: Some(month), to: Some(month.plus_days(3)) })
+                .show_outside_days(false)
+                .build(&theme);
         }
     }
 }

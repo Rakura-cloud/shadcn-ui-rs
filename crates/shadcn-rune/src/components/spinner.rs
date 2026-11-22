@@ -38,11 +38,7 @@ impl Spinner {
             Some(Length::Px(px)) => px,
             _ => 16.0,
         };
-        icon(&LOADER_CIRCLE, size)
-            .color(style.resolved_text_color(theme))
-            .role("status")
-            .label("Loading")
-            .looping(LoopSpec::rotation(1.0))
+        icon(&LOADER_CIRCLE, size).color(style.resolved_text_color(theme)).role("status").label("Loading").looping(LoopSpec::rotation(1.0))
     }
 }
 

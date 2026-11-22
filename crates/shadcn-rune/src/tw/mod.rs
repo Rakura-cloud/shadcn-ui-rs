@@ -89,14 +89,8 @@ impl ShadowKind {
     /// its spread radius.
     pub fn shadows(self) -> Vec<rune::Shadow> {
         let black = Color::BLACK;
-        let layer = |y: f32, blur: f32, spread: f32, alpha: f32| rune::Shadow {
-            x: 0.0,
-            y,
-            blur,
-            spread,
-            color: black.alpha(alpha),
-            inset: false,
-        };
+        let layer =
+            |y: f32, blur: f32, spread: f32, alpha: f32| rune::Shadow { x: 0.0, y, blur, spread, color: black.alpha(alpha), inset: false };
         match self {
             ShadowKind::Xs => vec![layer(1.0, 2.0, 0.0, 0.05)],
             ShadowKind::Sm => vec![layer(1.0, 3.0, 0.0, 0.10), layer(1.0, 2.0, -1.0, 0.10)],
@@ -242,11 +236,7 @@ impl Style {
     /// (16/24, weight 400, Tailwind preflight's line-height 1.5).
     pub fn text_style(&self) -> TextStyle {
         let size = self.font_size.unwrap_or(16.0);
-        let line_height = if let Some(multiple) = self.leading {
-            size * multiple
-        } else {
-            self.line_height.unwrap_or(size * 1.5)
-        };
+        let line_height = if let Some(multiple) = self.leading { size * multiple } else { self.line_height.unwrap_or(size * 1.5) };
         let mut style = TextStyle::new(size, self.font_weight.unwrap_or(400.0)).lh(line_height);
         if self.font_mono {
             style = style.mono();

@@ -77,7 +77,20 @@ pub struct Chart {
 impl Chart {
     /// `data`: a category label and one value per series.
     pub fn new(kind: ChartKind, series: Vec<ChartSeries>, data: Vec<(String, Vec<f32>)>) -> Chart {
-        Chart { kind, margin_x: 0.0, series, data, size: (450.0, 450.0 * 9.0 / 16.0), margin_top: 0.0, legend: true, active: None, hover: None, y_axis: false, stacked: false, donut: 0.0 }
+        Chart {
+            kind,
+            margin_x: 0.0,
+            series,
+            data,
+            size: (450.0, 450.0 * 9.0 / 16.0),
+            margin_top: 0.0,
+            legend: true,
+            active: None,
+            hover: None,
+            y_axis: false,
+            stacked: false,
+            donut: 0.0,
+        }
     }
 
     pub fn size(mut self, width: f32, height: f32) -> Self {
@@ -147,14 +160,24 @@ impl Chart {
         let bars = self.kind == ChartKind::Bar;
         let stacked = bars && self.stacked;
         let shown = self.series.len();
-        let top = |v: &Vec<f32>| if stacked { v.iter().take(shown).map(|x| x.max(0.0)).sum() } else { v.iter().take(shown).copied().fold(0.0, f32::max) };
+        let top = |v: &Vec<f32>| {
+            if stacked { v.iter().take(shown).map(|x| x.max(0.0)).sum() } else { v.iter().take(shown).copied().fold(0.0, f32::max) }
+        };
         let (step, max) = nice_scale(self.data.iter().map(|(_, v)| top(v)).fold(0.0, f32::max));
         let n = self.data.len().max(1);
         let y_w = if self.y_axis { Y_AXIS } else { 0.0 };
         // Bars sit in `n` bands; lines and areas put point `i` on a point scale across the margins.
         let (left, plot_w) = if bars { (y_w, w - y_w) } else { (self.margin_x + y_w, w - 2.0 * self.margin_x - y_w) };
         let band = if bars { plot_w / n as f32 } else { plot_w / (n.max(2) - 1) as f32 };
-        let center = |i: usize| if bars { left + (i as f32 + 0.5) * band } else if n == 1 { left + plot_w / 2.0 } else { left + i as f32 * band };
+        let center = |i: usize| {
+            if bars {
+                left + (i as f32 + 0.5) * band
+            } else if n == 1 {
+                left + plot_w / 2.0
+            } else {
+                left + i as f32 * band
+            }
+        };
         let y_of = |v: f32| self.margin_top + plot_h * (1.0 - v.max(0.0) / max);
         // The root holds: a node that rides a fading parent would not play its own draw-on.
         let mut chart = el().w(w).h(h).transition(Transition::none()).role("img").label(match self.kind {
@@ -175,7 +198,13 @@ impl Chart {
             chart = chart.child(el().absolute(left, y.min(h - 1.0)).w(plot_w).h(1.0).fill(c.border.alpha(c.border.a * 0.5)));
             if self.y_axis {
                 // `tick` text: 12 px, right-aligned against the plot, centred on the gridline.
-                chart = chart.child(row().absolute(left - y_w, y - 8.0).w(Y_AXIS - Y_TICK).justify_end().child(text(group_digits(t as f32 * step)).font(font).color(c.muted_foreground).single_line().a11y_hidden()));
+                chart = chart.child(
+                    row()
+                        .absolute(left - y_w, y - 8.0)
+                        .w(Y_AXIS - Y_TICK)
+                        .justify_end()
+                        .child(text(group_digits(t as f32 * step)).font(font).color(c.muted_foreground).single_line().a11y_hidden()),
+                );
             }
         }
 
@@ -190,11 +219,26 @@ impl Chart {
                     let bar_h = plot_h * value.max(0.0) / max;
                     let x = left + i as f32 * band + band * 0.1 + if stacked { 0.0 } else { s as f32 * (bar_w + BAR_GAP) };
                     // Stacked: the bottom series rounds its lower corners and the top one its upper ones.
-                    let corners = if !stacked || self.series.len() == 1 { [4.0; 4] } else if s == 0 { [0.0, 0.0, 4.0, 4.0] } else if s + 1 == self.series.len() { [4.0, 4.0, 0.0, 0.0] } else { [0.0; 4] };
+                    let corners = if !stacked || self.series.len() == 1 {
+                        [4.0; 4]
+                    } else if s == 0 {
+                        [0.0, 0.0, 4.0, 4.0]
+                    } else if s + 1 == self.series.len() {
+                        [4.0, 4.0, 0.0, 0.0]
+                    } else {
+                        [0.0; 4]
+                    };
                     // recharts grows each bar from the axis over its default `animationDuration` of 1500 ms on `ease`
                     // (a 1.5 s spring has the same 10 / 50 / 90 % times): the bar rises into a clip of its own size.
-                    let bar = el().w(bar_w).h(bar_h).corners(corners).fill(self.series[s].color).transition(Transition::move_edge(Edge::Bottom).springs(crate::motion::pair(1.5, 0.15)));
-                    chart = chart.child(el().absolute(x, base - bar_h).w(bar_w).h(bar_h).clip_rounded(0.0).transition(Transition::none()).child(bar));
+                    let bar = el()
+                        .w(bar_w)
+                        .h(bar_h)
+                        .corners(corners)
+                        .fill(self.series[s].color)
+                        .transition(Transition::move_edge(Edge::Bottom).springs(crate::motion::pair(1.5, 0.15)));
+                    chart = chart.child(
+                        el().absolute(x, base - bar_h).w(bar_w).h(bar_h).clip_rounded(0.0).transition(Transition::none()).child(bar),
+                    );
                     if stacked {
                         base -= bar_h;
                     }
@@ -202,7 +246,8 @@ impl Chart {
             }
         } else {
             for (s, series) in self.series.iter().enumerate() {
-                let points: Vec<[f32; 2]> = self.data.iter().enumerate().map(|(i, (_, v))| [center(i), y_of(v.get(s).copied().unwrap_or(0.0))]).collect();
+                let points: Vec<[f32; 2]> =
+                    self.data.iter().enumerate().map(|(i, (_, v))| [center(i), y_of(v.get(s).copied().unwrap_or(0.0))]).collect();
                 if points.is_empty() {
                     continue;
                 }
@@ -212,7 +257,9 @@ impl Chart {
                     // The fill closes down to the axis, the stroke (1 px) is the curve alone.
                     let base = self.margin_top + plot_h;
                     let (first, last) = (points[0], points[points.len() - 1]);
-                    shape = shape.fill_path(&curve.clone().line_to([last[0], base]).line_to([first[0], base]).close(), series.color.alpha(0.4)).stroke_path(&curve, 1.0, LineCap::Butt, series.color);
+                    shape = shape
+                        .fill_path(&curve.clone().line_to([last[0], base]).line_to([first[0], base]).close(), series.color.alpha(0.4))
+                        .stroke_path(&curve, 1.0, LineCap::Butt, series.color);
                 } else {
                     shape = shape.stroke_path(&curve, 2.0, LineCap::Butt, series.color);
                 }
@@ -236,7 +283,11 @@ impl Chart {
             // `XAxis tickFormatter={(v) => v.slice(0, 3)}`: centred, 10 pt below the plot.
             let short: String = label.chars().take(3).collect();
             chart = chart.child(
-                row().absolute(center(i) - band / 2.0, self.margin_top + plot_h + 13.0).w(band).justify_center().child(text(short).font(font).color(c.muted_foreground).single_line().a11y_hidden()),
+                row()
+                    .absolute(center(i) - band / 2.0, self.margin_top + plot_h + 13.0)
+                    .w(band)
+                    .justify_center()
+                    .child(text(short).font(font).color(c.muted_foreground).single_line().a11y_hidden()),
             );
             if let Some(hover) = &self.hover {
                 // The edge regions are clipped, not shifted, so neighbours never overlap.
@@ -300,10 +351,17 @@ impl Chart {
             }
         }
         let mut chart = el().w(w).h(h).transition(Transition::none()).role("img").label("Pie chart");
-        chart = chart.child(canvas(shape.view_box(w, h)).absolute(0.0, 0.0).w(w).h(h).transition(Transition::draw().springs(crate::motion::pair(1.5, 0.15))));
+        chart = chart.child(
+            canvas(shape.view_box(w, h))
+                .absolute(0.0, 0.0)
+                .w(w)
+                .h(h)
+                .transition(Transition::draw().springs(crate::motion::pair(1.5, 0.15))),
+        );
         if self.legend {
             // `ChartLegend nameKey`: one entry per slice.
-            let slices: Vec<ChartSeries> = self.data.iter().enumerate().map(|(i, (label, _))| ChartSeries::new(label.clone(), slice_color(i))).collect();
+            let slices: Vec<ChartSeries> =
+                self.data.iter().enumerate().map(|(i, (label, _))| ChartSeries::new(label.clone(), slice_color(i))).collect();
             chart = chart.child(legend(theme, &slices, w, h));
         }
         chart
@@ -316,7 +374,13 @@ fn legend(theme: &Theme, series: &[ChartSeries], w: f32, h: f32) -> El {
     let font = TextStyle::new(12.0, 400.0).lh(16.0);
     let mut items = row().gap(16.0).items_center();
     for series in series {
-        items = items.child(row().gap(6.0).items_center().child(el().w(8.0).h(8.0).radius(2.0).fill(series.color)).child(text(series.label.clone()).font(font).color(c.foreground).single_line()));
+        items = items.child(
+            row()
+                .gap(6.0)
+                .items_center()
+                .child(el().w(8.0).h(8.0).radius(2.0).fill(series.color))
+                .child(text(series.label.clone()).font(font).color(c.foreground).single_line()),
+        );
     }
     row().absolute(0.0, h - LEGEND + 12.0).w(w).h(16.0).justify_center().child(items)
 }
@@ -422,9 +486,12 @@ fn tooltip(theme: &Theme, label: &str, series: &[ChartSeries], values: &[f32]) -
         // `h-2.5 w-2.5 rounded-[2px]` dot, the label muted, the value `font-mono font-medium tabular-nums`.
         card = card.child(
             row().w_full().gap(8.0).items_center().child(el().w(10.0).h(10.0).radius(2.0).fill(s.color)).child(
-                row().grow(1.0).justify_between().gap(16.0).child(text(s.label.clone()).font(font).color(c.muted_foreground).single_line()).child(
-                    text(group_digits(*value)).font(TextStyle::new(12.0, 500.0).lh(12.0).mono()).color(c.foreground).single_line(),
-                ),
+                row()
+                    .grow(1.0)
+                    .justify_between()
+                    .gap(16.0)
+                    .child(text(s.label.clone()).font(font).color(c.muted_foreground).single_line())
+                    .child(text(group_digits(*value)).font(TextStyle::new(12.0, 500.0).lh(12.0).mono()).color(c.foreground).single_line()),
             ),
         );
     }
@@ -476,10 +543,17 @@ mod tests {
         let theme = Theme::light();
         let series = vec![ChartSeries::new("a", Color::BLACK), ChartSeries::new("b", Color::WHITE)];
         // All-zero and single-slice pies must not panic or divide by zero.
-        for data in [vec![("a".to_string(), vec![0.0])], vec![("a".to_string(), vec![5.0])], vec![("a".to_string(), vec![1.0]), ("b".to_string(), vec![3.0])]] {
+        for data in [
+            vec![("a".to_string(), vec![0.0])],
+            vec![("a".to_string(), vec![5.0])],
+            vec![("a".to_string(), vec![1.0]), ("b".to_string(), vec![3.0])],
+        ] {
             let _ = Chart::new(ChartKind::Pie, series.clone(), data).donut(0.6).build(&theme);
         }
-        let _ = Chart::new(ChartKind::Bar, series.clone(), vec![("x".to_string(), vec![200.0, 150.0])]).stacked(true).y_axis(true).build(&theme);
+        let _ = Chart::new(ChartKind::Bar, series.clone(), vec![("x".to_string(), vec![200.0, 150.0])])
+            .stacked(true)
+            .y_axis(true)
+            .build(&theme);
         // A stacked column of 350 needs a taller axis than the tallest single bar (200).
         assert!(nice_scale(350.0).1 > nice_scale(200.0).1);
     }
@@ -491,10 +565,15 @@ mod tests {
             let data = vec![("January".to_string(), vec![186.0, 80.0]), ("February".to_string(), vec![305.0, 200.0])];
             for kind in [ChartKind::Bar, ChartKind::Line, ChartKind::Area, ChartKind::Pie] {
                 let _ = Chart::new(kind, series.clone(), data.clone()).build(&theme);
-            // Empty and one-point data must not panic.
-            let _ = Chart::new(kind, series.clone(), Vec::new()).active(Some(0)).build(&theme);
-            let _ = Chart::new(kind, series.clone(), data[..1].to_vec()).active(Some(0)).build(&theme);
-                let _ = Chart::new(kind, series.clone(), data.clone()).active(Some(1)).margin_top(70.0).margin_x(12.0).on_active(|_: &mut (), _| {}).build(&theme);
+                // Empty and one-point data must not panic.
+                let _ = Chart::new(kind, series.clone(), Vec::new()).active(Some(0)).build(&theme);
+                let _ = Chart::new(kind, series.clone(), data[..1].to_vec()).active(Some(0)).build(&theme);
+                let _ = Chart::new(kind, series.clone(), data.clone())
+                    .active(Some(1))
+                    .margin_top(70.0)
+                    .margin_x(12.0)
+                    .on_active(|_: &mut (), _| {})
+                    .build(&theme);
             }
         }
     }

@@ -119,8 +119,8 @@ impl DropdownMenu {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::super::menu::{MenuItem, MenuSub};
+    use super::*;
 
     #[test]
     fn open_menu_mounts_its_surface_and_an_open_sub_menu() {
@@ -129,7 +129,8 @@ mod tests {
         let menu = || Menu::new().item(MenuItem::new("A")).sub(MenuSub::new("More", Menu::new().item(MenuItem::new("B"))).open(true));
         let _ = DropdownMenu::new("m").trigger(rune::el()).menu(menu()).build(&theme, &mut layer);
         assert!(layer.is_empty());
-        let _ = DropdownMenu::new("m").open(true).trigger(rune::el()).menu(menu()).on_open_change(|_: &mut (), _| {}).build(&theme, &mut layer);
+        let _ =
+            DropdownMenu::new("m").open(true).trigger(rune::el()).menu(menu()).on_open_change(|_: &mut (), _| {}).build(&theme, &mut layer);
         // menu, then its sub menu
         assert_eq!(layer.len(), 2);
     }

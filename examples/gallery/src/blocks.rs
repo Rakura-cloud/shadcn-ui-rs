@@ -12,14 +12,18 @@ fn group(theme: &Theme, title: &str, content: El) -> El {
 }
 
 fn kbd(theme: &Theme) -> El {
-    row().items_center().gap(12.0)
+    row()
+        .items_center()
+        .gap(12.0)
         .child(Kbd::new("⌘").build(theme))
         .child(KbdGroup::new().child(Kbd::new("⌘").build(theme)).child(Kbd::new("K").build(theme)).build(theme))
         .child(Kbd::new("Enter").build(theme))
 }
 
 fn spinners(theme: &Theme) -> El {
-    row().items_center().gap(16.0)
+    row()
+        .items_center()
+        .gap(16.0)
         .child(Spinner::new().build(theme))
         .child(Spinner::new().class("size-6").build(theme))
         .child(Spinner::new().class("size-8 text-muted-foreground").build(theme))
@@ -33,8 +37,7 @@ fn empty(theme: &Theme) -> El {
                 .child(EmptyMedia::new().variant(EmptyMediaVariant::Icon).icon(&INBOX).build(theme))
                 .child(EmptyTitle::new("No projects yet").build(theme))
                 .child(
-                    EmptyDescription::new("You haven't created any projects yet. Get started by creating your first project.")
-                        .build(theme),
+                    EmptyDescription::new("You haven't created any projects yet. Get started by creating your first project.").build(theme),
                 )
                 .build(theme),
         )
@@ -130,7 +133,13 @@ fn items(theme: &Theme) -> El {
         )
         .child(
             ItemActions::new()
-                .child(Button::new("Review").size(Size::Sm).variant(shadcn_rune::components::Variant::Outline).on_press(|_: &mut App| {}).build(theme))
+                .child(
+                    Button::new("Review")
+                        .size(Size::Sm)
+                        .variant(shadcn_rune::components::Variant::Outline)
+                        .on_press(|_: &mut App| {})
+                        .build(theme),
+                )
                 .build(theme),
         )
         .build(theme);
@@ -139,11 +148,7 @@ fn items(theme: &Theme) -> El {
         .size(ItemSize::Sm)
         .child(ItemMedia::new().icon(&BADGE_CHECK).class("[&_svg:not([class*='size-'])]:size-5").build(theme))
         .child(ItemContent::new().child(ItemTitle::new("Your profile has been verified.").build(theme)).build(theme))
-        .child(
-            ItemActions::new()
-                .child(rune::icon(&CHEVRON_RIGHT, 16.0).a11y_hidden().color(theme.colors.foreground))
-                .build(theme),
-        )
+        .child(ItemActions::new().child(rune::icon(&CHEVRON_RIGHT, 16.0).a11y_hidden().color(theme.colors.foreground)).build(theme))
         .build(theme);
     let plain = Item::new()
         .child(
@@ -157,7 +162,9 @@ fn items(theme: &Theme) -> El {
 }
 
 pub fn section(theme: &Theme) -> El {
-    col().w_full().gap(18.0)
+    col()
+        .w_full()
+        .gap(18.0)
         .child(text("Blocks").font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground))
         .child(group(theme, "kbd", kbd(theme)))
         .child(group(theme, "spinner", spinners(theme)))

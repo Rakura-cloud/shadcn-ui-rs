@@ -8,7 +8,8 @@ use shadcn_rune::theme::Theme;
 use crate::State as App;
 use crate::menus::page;
 
-const FRAMEWORKS: [(&str, &str); 5] = [("next.js", "Next.js"), ("sveltekit", "SvelteKit"), ("nuxt.js", "Nuxt.js"), ("remix", "Remix"), ("astro", "Astro")];
+const FRAMEWORKS: [(&str, &str); 5] =
+    [("next.js", "Next.js"), ("sveltekit", "SvelteKit"), ("nuxt.js", "Nuxt.js"), ("remix", "Remix"), ("astro", "Astro")];
 
 pub struct State {
     pub command_query: TextEdit,
@@ -107,9 +108,15 @@ pub fn calendar_section(theme: &Theme, state: &State, range: bool) -> El {
         .class("rounded-md border shadow-sm")
         .on_month_change(|s: &mut App, month| s.pickers.month = month);
     let (note, calendar) = if range {
-        ("A range of days is selected.", calendar.range(state.range).on_select(|s: &mut App, day| s.pickers.range = s.pickers.range.pick(day)))
+        (
+            "A range of days is selected.",
+            calendar.range(state.range).on_select(|s: &mut App, day| s.pickers.range = s.pickers.range.pick(day)),
+        )
     } else {
-        ("One day is selected; today is marked.", calendar.selected(state.selected).on_select(|s: &mut App, day| s.pickers.selected = Some(day)))
+        (
+            "One day is selected; today is marked.",
+            calendar.selected(state.selected).on_select(|s: &mut App, day| s.pickers.selected = Some(day)),
+        )
     };
     page(theme, "Calendar", note).child(row().w_full().items_start().child(calendar.build(theme)))
 }

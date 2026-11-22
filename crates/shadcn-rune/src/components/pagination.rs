@@ -34,9 +34,7 @@ pub fn pagination_next(theme: &Theme) -> Button {
 
 /// `PaginationEllipsis`: a `size-9` box with a 16 pt "more" glyph.
 pub fn pagination_ellipsis(theme: &Theme) -> El {
-    col().size(36.0, 36.0).items_center().justify_center().child(
-        icon(&ELLIPSIS, 16.0).a11y_hidden().color(theme.colors.foreground),
-    )
+    col().size(36.0, 36.0).items_center().justify_center().child(icon(&ELLIPSIS, 16.0).a11y_hidden().color(theme.colors.foreground))
 }
 
 #[cfg(test)]

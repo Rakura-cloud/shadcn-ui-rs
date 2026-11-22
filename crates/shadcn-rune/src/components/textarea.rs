@@ -23,7 +23,15 @@ pub struct Textarea {
 
 impl Textarea {
     pub fn new() -> Self {
-        Textarea { edit: TextEdit::new(""), placeholder: String::new(), disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+        Textarea {
+            edit: TextEdit::new(""),
+            placeholder: String::new(),
+            disabled: false,
+            invalid: false,
+            aria_label: None,
+            class: String::new(),
+            acts: Vec::new(),
+        }
     }
 
     /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to
@@ -114,14 +122,18 @@ impl Textarea {
 }
 
 impl Default for Textarea {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn light() -> Theme { Theme::light() }
+    fn light() -> Theme {
+        Theme::light()
+    }
 
     #[test]
     fn base_string_starts() {
@@ -140,9 +152,7 @@ mod tests {
     fn handlers_attach() {
         let theme = light();
         let edit = TextEdit::new("hi");
-        let el = Textarea::new().value(&edit)
-            .on_change(|_: &mut (), _: &mut Tx| {})
-            .build(&theme);
+        let el = Textarea::new().value(&edit).on_change(|_: &mut (), _: &mut Tx| {}).build(&theme);
         let _ = el;
     }
 }

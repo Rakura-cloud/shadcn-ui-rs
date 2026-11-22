@@ -84,10 +84,12 @@ impl Menubar {
                 el.on_press(move |s: &mut S| open(s, target.as_deref()))
             }
         }));
-        self.modal = Some(Rc::new(move |el| el.modal(true, {
-            let f = f.clone();
-            move |s: &mut S| f(s, None)
-        })));
+        self.modal = Some(Rc::new(move |el| {
+            el.modal(true, {
+                let f = f.clone();
+                move |s: &mut S| f(s, None)
+            })
+        }));
         self
     }
 
@@ -152,8 +154,8 @@ impl Menubar {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::super::menu::MenuItem;
+    use super::*;
 
     #[test]
     fn the_open_menu_mounts_inside_the_bar() {

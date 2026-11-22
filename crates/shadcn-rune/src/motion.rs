@@ -93,5 +93,8 @@ pub fn viewport_zoom(origin: Vec2) -> Transition {
 /// A centred dialog's layer: it holds while the panel zooms in, and leaves by the panel's own zoom-out (the layer is
 /// the node that is removed, so the panel inside it never plays an exit of its own).
 pub fn dialog_layer(duration: f32) -> Transition {
-    Transition::asymmetric(holder(duration, duration), Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(pair(duration, duration)))
+    Transition::asymmetric(
+        holder(duration, duration),
+        Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(pair(duration, duration)),
+    )
 }

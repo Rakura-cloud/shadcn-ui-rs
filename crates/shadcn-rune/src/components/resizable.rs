@@ -146,7 +146,10 @@ impl ResizablePanelGroup {
                     _ => return false,
                 };
                 match dragged(&sizes, &limits, index, sizes[index], step / 100.0 * length, length) {
-                    Some(next) => { keys(s, next); true }
+                    Some(next) => {
+                        keys(s, next);
+                        true
+                    }
                     None => false,
                 }
             });
@@ -159,9 +162,14 @@ impl ResizablePanelGroup {
         let style = Style::parse(&merge_classes([GROUP_CLASSES, &self.class]), theme);
         // react-resizable-panels sets the sizes as the handle moves, with no transition.
         let mut group = style.apply(if self.vertical { col() } else { row() }, theme).role("group").motion(rune::Spring::NONE);
-        let defaults: Vec<f32> = self.items.iter().filter_map(|i| if let Item::Panel { default, .. } = i { Some(*default) } else { None }).collect();
-        let limits: Vec<(f32, f32)> = self.items.iter().filter_map(|i| if let Item::Panel { min, max, .. } = i { Some((*min, *max)) } else { None }).collect();
-        debug_assert!(self.sizes.as_ref().is_none_or(|s| s.is_empty() || s.len() == defaults.len()), "ResizablePanelGroup::sizes needs one size per panel; using the defaults");
+        let defaults: Vec<f32> =
+            self.items.iter().filter_map(|i| if let Item::Panel { default, .. } = i { Some(*default) } else { None }).collect();
+        let limits: Vec<(f32, f32)> =
+            self.items.iter().filter_map(|i| if let Item::Panel { min, max, .. } = i { Some((*min, *max)) } else { None }).collect();
+        debug_assert!(
+            self.sizes.as_ref().is_none_or(|s| s.is_empty() || s.len() == defaults.len()),
+            "ResizablePanelGroup::sizes needs one size per panel; using the defaults"
+        );
         let sizes = self.sizes.filter(|s| s.len() == defaults.len()).unwrap_or(defaults);
         // Panels placed so far: a handle resizes the one before it and the one after it.
         let mut panel = 0;
@@ -175,7 +183,10 @@ impl ResizablePanelGroup {
                     group = group.child(wrap.grow(share).min_h(0.0).min_w(0.0).child(content));
                 }
                 Item::Handle { grip } => {
-                    let mut hit = el().absolute(if self.vertical { 0.0 } else { -(HIT - 1.0) / 2.0 }, if self.vertical { -(HIT - 1.0) / 2.0 } else { 0.0 });
+                    let mut hit = el().absolute(
+                        if self.vertical { 0.0 } else { -(HIT - 1.0) / 2.0 },
+                        if self.vertical { -(HIT - 1.0) / 2.0 } else { 0.0 },
+                    );
                     hit = if self.vertical { hit.w_full().h(HIT) } else { hit.h_full().w(HIT) };
                     hit = hit.cursor(if self.vertical { Cursor::ResizeRow } else { Cursor::ResizeColumn });
                     // `relative flex w-px items-center justify-center bg-border` (`h-px w-full` when vertical).
@@ -190,7 +201,9 @@ impl ResizablePanelGroup {
                     if grip {
                         let box_style = Style::parse(GRIP_CLASSES, theme);
                         // `[&[aria-orientation=horizontal]>div]:rotate-90`: the horizontal grip is the vertical one turned a quarter.
-                        let dots = icon(if self.vertical { &icons::GRIP_HORIZONTAL } else { &icons::GRIP_VERTICAL }, 10.0).a11y_hidden().color(theme.colors.foreground);
+                        let dots = icon(if self.vertical { &icons::GRIP_HORIZONTAL } else { &icons::GRIP_VERTICAL }, 10.0)
+                            .a11y_hidden()
+                            .color(theme.colors.foreground);
                         let grip_box = box_style.apply(row(), theme).w(12.0).h(16.0).items_center().justify_center().child(dots);
                         let grip_box = if self.vertical { grip_box.w(16.0).h(12.0) } else { grip_box };
                         line = line.child(grip_box);
@@ -244,7 +257,15 @@ mod tests {
     fn builds_nested_groups_in_both_appearances() {
         for theme in [Theme::light(), Theme::dark()] {
             let inner = ResizablePanelGroup::new().vertical(true).panel(25.0, el()).handle(true).panel(75.0, el()).build(&theme);
-            let _ = ResizablePanelGroup::new().class("max-w-md rounded-lg border").panel(50.0, el()).handle(true).panel(50.0, inner).sizes(&[30.0, 70.0]).length(448.0).on_resize(|_: &mut (), _| {}).build(&theme);
+            let _ = ResizablePanelGroup::new()
+                .class("max-w-md rounded-lg border")
+                .panel(50.0, el())
+                .handle(true)
+                .panel(50.0, inner)
+                .sizes(&[30.0, 70.0])
+                .length(448.0)
+                .on_resize(|_: &mut (), _| {})
+                .build(&theme);
         }
     }
 }

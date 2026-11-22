@@ -50,7 +50,9 @@ impl Default for State {
 }
 
 pub(crate) fn page(theme: &Theme, title: &str, note: &str) -> El {
-    col().w_full().gap(18.0)
+    col()
+        .w_full()
+        .gap(18.0)
         .child(text(title.to_string()).font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground))
         .child(caption(note.to_string(), theme))
 }
@@ -63,12 +65,24 @@ fn muted(theme: &Theme, value: &str, size: f32, lh: f32) -> El {
 
 pub fn hover_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
     let semibold = |value: &str| text(value.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground);
-    let body = row().w_full().justify_between().gap(16.0).items_start()
+    let body = row()
+        .w_full()
+        .justify_between()
+        .gap(16.0)
+        .items_start()
         .child(Avatar::new().child(AvatarFallback::new("VC").build(theme)).build(theme))
         .child(
-            col().grow(1.0).gap(4.0)
+            col()
+                .grow(1.0)
+                .gap(4.0)
                 .child(semibold("@nextjs"))
-                .child(text("The React Framework – created and maintained by @vercel.").wrap().w_full().font(TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.foreground))
+                .child(
+                    text("The React Framework – created and maintained by @vercel.")
+                        .wrap()
+                        .w_full()
+                        .font(TextStyle::new(14.0, 400.0).lh(20.0))
+                        .color(theme.colors.foreground),
+                )
                 .child(muted(theme, "Joined December 2021", 12.0, 16.0)),
         );
     let card = HoverCard::new("hover")
@@ -85,11 +99,24 @@ pub fn hover_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
 pub fn drawer_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<El>) -> El {
     let close = |s: &mut App| s.menus.drawer = None;
     for side in [DrawerSide::Bottom, DrawerSide::Right, DrawerSide::Left, DrawerSide::Top] {
-        let round = |glyph: &'static rune::Icon, label: &str| Button::icon_only(glyph).aria_label(label.to_string()).variant(Variant::Outline).size(shadcn_rune::components::button::Size::Icon).class("size-8 shrink-0 rounded-full").build(theme);
-        let goal = row().w_full().items_center().justify_center().gap(8.0)
+        let round = |glyph: &'static rune::Icon, label: &str| {
+            Button::icon_only(glyph)
+                .aria_label(label.to_string())
+                .variant(Variant::Outline)
+                .size(shadcn_rune::components::button::Size::Icon)
+                .class("size-8 shrink-0 rounded-full")
+                .build(theme)
+        };
+        let goal = row()
+            .w_full()
+            .items_center()
+            .justify_center()
+            .gap(8.0)
             .child(round(&icons::MINUS, "Decrease"))
             .child(
-                col().grow(1.0).items_center()
+                col()
+                    .grow(1.0)
+                    .items_center()
                     .child(text("350").font(TextStyle::new(72.0, 700.0).lh(72.0).tracking(-3.6)).color(theme.colors.foreground))
                     .child(muted(theme, "CALORIES/DAY", 11.2, 16.8)),
             )
@@ -115,7 +142,8 @@ pub fn drawer_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<E
             .build(theme, layer);
     }
     let open = |side: DrawerSide| move |s: &mut App| s.menus.drawer = Some(side);
-    let page = page(theme, "Drawer", "The drawer is open over the page.").child(Button::new("Open Drawer").variant(Variant::Outline).on_press(open(DrawerSide::Bottom)).build(theme));
+    let page = page(theme, "Drawer", "The drawer is open over the page.")
+        .child(Button::new("Open Drawer").variant(Variant::Outline).on_press(open(DrawerSide::Bottom)).build(theme));
     if !all {
         return page;
     }
@@ -188,7 +216,9 @@ pub fn context_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El 
         .item(MenuItem::new("Developer Tools"))
         .separator()
         .item(MenuItem::new("Delete").destructive());
-    let person = |value: &'static str, label: &str| MenuRadioItem::new(label, state.person == value).on_press(move |s: &mut App| s.menus.person = value.to_string());
+    let person = |value: &'static str, label: &str| {
+        MenuRadioItem::new(label, state.person == value).on_press(move |s: &mut App| s.menus.person = value.to_string())
+    };
     let menu = Menu::new()
         .item(MenuItem::new("Back").inset().shortcut("⌘["))
         .item(MenuItem::new("Forward").inset().shortcut("⌘]").disabled(true))
@@ -208,7 +238,8 @@ pub fn context_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El 
         .radio(person("pedro", "Pedro Duarte"))
         .radio(person("colm", "Colm Tuite"));
     let style = Style::parse("flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm", theme);
-    let area = style.apply(col(), theme).child(text("Right click here").font(style.text_style()).color(theme.colors.foreground).single_line());
+    let area =
+        style.apply(col(), theme).child(text("Right click here").font(style.text_style()).color(theme.colors.foreground).single_line());
     let trigger = ContextMenu::new("context")
         .at(state.context)
         .class("w-52")
@@ -239,7 +270,11 @@ pub fn menubar_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El 
     let bar = Menubar::new("menubar")
         .value(state.menubar.as_deref())
         .menu(MenubarMenu::new("file", "File", file))
-        .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z")).item(MenuItem::new("Redo").shortcut("⇧⌘Z"))))
+        .menu(MenubarMenu::new(
+            "edit",
+            "Edit",
+            Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z")).item(MenuItem::new("Redo").shortcut("⇧⌘Z")),
+        ))
         .menu(MenubarMenu::new("view", "View", Menu::new().item(MenuItem::new("Reload").shortcut("⌘R"))))
         .menu(MenubarMenu::new("profiles", "Profiles", Menu::new().item(MenuItem::new("Andy"))))
         .on_change(|s: &mut App, value| {
@@ -265,10 +300,14 @@ pub fn nav_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
             )
             .build(theme)
     };
-    let left = col().w(246.0).gap(8.0)
+    let left = col()
+        .w(246.0)
+        .gap(8.0)
         .child(entry("Alert Dialog", "A modal dialog that interrupts the user with important content."))
         .child(entry("Progress", "Displays an indicator showing the completion progress of a task."));
-    let right = col().w(246.0).gap(8.0)
+    let right = col()
+        .w(246.0)
+        .gap(8.0)
         .child(entry("Hover Card", "For sighted users to preview content available behind a link."))
         .child(entry("Scroll-area", "Visually or semantically separates content."));
     let components = row().w(500.0).gap(8.0).child(left).child(right);
@@ -277,7 +316,12 @@ pub fn nav_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
         .value(state.nav.as_deref())
         .item(NavigationMenuItem::trigger("home", "Home", home))
         .item(NavigationMenuItem::trigger("components", "Components", components))
-        .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs").font(TextStyle::new(14.0, 500.0).lh(20.0)).color(theme.colors.foreground).single_line()).build(theme)))
+        .item(NavigationMenuItem::link(
+            NavigationMenuLink::new()
+                .trigger_style()
+                .child(text("Docs").font(TextStyle::new(14.0, 500.0).lh(20.0)).color(theme.colors.foreground).single_line())
+                .build(theme),
+        ))
         .on_change(|s: &mut App, value| s.menus.nav = value.map(str::to_string))
         .build(theme, layer);
     page(theme, "Navigation menu", "The Components item is open.").child(row().w_full().h(330.0).items_start().child(nav))

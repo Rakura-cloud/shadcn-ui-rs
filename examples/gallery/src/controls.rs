@@ -49,8 +49,17 @@ fn group(theme: &Theme, title: &str, content: El) -> El {
 }
 
 fn textareas(theme: &Theme, state: &State) -> El {
-    col().w_full().gap(10.0)
-        .child(Textarea::new().aria_label("Message").value(&state.message).placeholder("Type your message here.").on_edit(|s: &mut App| &mut s.controls.message).build(theme))
+    col()
+        .w_full()
+        .gap(10.0)
+        .child(
+            Textarea::new()
+                .aria_label("Message")
+                .value(&state.message)
+                .placeholder("Type your message here.")
+                .on_edit(|s: &mut App| &mut s.controls.message)
+                .build(theme),
+        )
         .child(Textarea::new().aria_label("Disabled message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
         .child(Textarea::new().aria_label("Invalid message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
 }
@@ -59,13 +68,23 @@ fn radios(theme: &Theme, state: &State) -> El {
     let mut group = RadioGroup::new();
     for (value, label) in [("default", "Default"), ("comfortable", "Comfortable"), ("compact", "Compact")] {
         group = group.child(
-            row().items_center().gap(12.0)
-                .child(RadioGroupItem::new().aria_label(format!("Option {value}")).checked(state.radio == value).on_select(move |s: &mut App| s.controls.radio = value).build(theme))
+            row()
+                .items_center()
+                .gap(12.0)
+                .child(
+                    RadioGroupItem::new()
+                        .aria_label(format!("Option {value}"))
+                        .checked(state.radio == value)
+                        .on_select(move |s: &mut App| s.controls.radio = value)
+                        .build(theme),
+                )
                 .child(Label::new(label).on_press(move |s: &mut App| s.controls.radio = value).build(theme)),
         );
     }
     group = group.child(
-        row().items_center().gap(12.0)
+        row()
+            .items_center()
+            .gap(12.0)
             .child(RadioGroupItem::new().aria_label("Disabled option").disabled(true).build(theme))
             // A radio has no `peer` class, so shadcn leaves its label undimmed.
             .child(Label::new("Disabled").build(theme)),
@@ -75,12 +94,42 @@ fn radios(theme: &Theme, state: &State) -> El {
 
 fn toggles(theme: &Theme, state: &State) -> El {
     let m = state.more;
-    row().flex_wrap().items_center().gap(8.0)
-        .child(Toggle::icon_only(&BOLD).aria_label("Toggle bold").pressed(state.pressed).on_toggle(|s: &mut App, v| s.controls.pressed = v).build(theme))
-        .child(Toggle::icon_only(&ITALIC).aria_label("Toggle italic").variant(ToggleVariant::Outline).pressed(m[0]).on_toggle(|s: &mut App, v| s.controls.more[0] = v).build(theme))
-        .child(Toggle::new("Italic").icon(&ITALIC).variant(ToggleVariant::Outline).pressed(m[1]).on_toggle(|s: &mut App, v| s.controls.more[1] = v).build(theme))
+    row()
+        .flex_wrap()
+        .items_center()
+        .gap(8.0)
+        .child(
+            Toggle::icon_only(&BOLD)
+                .aria_label("Toggle bold")
+                .pressed(state.pressed)
+                .on_toggle(|s: &mut App, v| s.controls.pressed = v)
+                .build(theme),
+        )
+        .child(
+            Toggle::icon_only(&ITALIC)
+                .aria_label("Toggle italic")
+                .variant(ToggleVariant::Outline)
+                .pressed(m[0])
+                .on_toggle(|s: &mut App, v| s.controls.more[0] = v)
+                .build(theme),
+        )
+        .child(
+            Toggle::new("Italic")
+                .icon(&ITALIC)
+                .variant(ToggleVariant::Outline)
+                .pressed(m[1])
+                .on_toggle(|s: &mut App, v| s.controls.more[1] = v)
+                .build(theme),
+        )
         .child(Toggle::new("Small").size(ToggleSize::Sm).pressed(m[2]).on_toggle(|s: &mut App, v| s.controls.more[2] = v).build(theme))
-        .child(Toggle::new("Large").size(ToggleSize::Lg).variant(ToggleVariant::Outline).pressed(m[3]).on_toggle(|s: &mut App, v| s.controls.more[3] = v).build(theme))
+        .child(
+            Toggle::new("Large")
+                .size(ToggleSize::Lg)
+                .variant(ToggleVariant::Outline)
+                .pressed(m[3])
+                .on_toggle(|s: &mut App, v| s.controls.more[3] = v)
+                .build(theme),
+        )
         .child(Toggle::new("Disabled").disabled(true).build(theme))
 }
 
@@ -88,8 +137,15 @@ fn toggle_groups(theme: &Theme, state: &State) -> El {
     let formats = ToggleGroup::new()
         .variant(ToggleVariant::Outline)
         .item(Toggle::icon_only(&BOLD).aria_label("Toggle bold").pressed(state.bold).on_toggle(|s: &mut App, v| s.controls.bold = v))
-        .item(Toggle::icon_only(&ITALIC).aria_label("Toggle italic").pressed(state.italic).on_toggle(|s: &mut App, v| s.controls.italic = v))
-        .item(Toggle::icon_only(&UNDERLINE).aria_label("Toggle underline").pressed(state.underline).on_toggle(|s: &mut App, v| s.controls.underline = v))
+        .item(
+            Toggle::icon_only(&ITALIC).aria_label("Toggle italic").pressed(state.italic).on_toggle(|s: &mut App, v| s.controls.italic = v),
+        )
+        .item(
+            Toggle::icon_only(&UNDERLINE)
+                .aria_label("Toggle underline")
+                .pressed(state.underline)
+                .on_toggle(|s: &mut App, v| s.controls.underline = v),
+        )
         .build(theme);
     let mut align = ToggleGroup::new();
     for (value, label) in [("left", "Left"), ("center", "Center"), ("right", "Right")] {
@@ -107,7 +163,8 @@ fn outline(label: &str, theme: &Theme) -> El {
 }
 
 fn button_groups(theme: &Theme) -> El {
-    let actions = ButtonGroup::new().child(outline("Archive", theme)).child(outline("Report", theme)).child(outline("Snooze", theme)).build(theme);
+    let actions =
+        ButtonGroup::new().child(outline("Archive", theme)).child(outline("Report", theme)).child(outline("Snooze", theme)).build(theme);
     let url = ButtonGroup::new().child(ButtonGroupText::new("https://").build(theme)).child(outline("Copy", theme)).build(theme);
     let save = ButtonGroup::new()
         .overlap_borders(false)
@@ -125,7 +182,9 @@ fn button_groups(theme: &Theme) -> El {
 
 fn input_groups(theme: &Theme, state: &State) -> El {
     let search = InputGroup::new()
-        .control(input_group_input().value(&state.search).placeholder("Search...").on_edit(|s: &mut App| &mut s.controls.search).build(theme))
+        .control(
+            input_group_input().value(&state.search).placeholder("Search...").on_edit(|s: &mut App| &mut s.controls.search).build(theme),
+        )
         .addon(InputGroupAddon::new().icon(&INFO, theme));
     let url = InputGroup::new()
         .control(input_group_input().value(&state.url).placeholder("example.com").on_edit(|s: &mut App| &mut s.controls.url).build(theme))
@@ -136,7 +195,13 @@ fn input_groups(theme: &Theme, state: &State) -> El {
                 .button(input_group_button("Copy", InputGroupButtonSize::Xs, theme).on_press(|_: &mut App| {}).build(theme)),
         );
     let ask = InputGroup::new()
-        .control(input_group_textarea().value(&state.ask).placeholder("Ask, search or chat...").on_edit(|s: &mut App| &mut s.controls.ask).build(theme))
+        .control(
+            input_group_textarea()
+                .value(&state.ask)
+                .placeholder("Ask, search or chat...")
+                .on_edit(|s: &mut App| &mut s.controls.ask)
+                .build(theme),
+        )
         .addon(
             InputGroupAddon::new()
                 .align(InputGroupAlign::BlockEnd)
@@ -200,7 +265,9 @@ pub fn section(theme: &Theme, state: &State) -> El {
         }
     }
     let formats = if formats.is_empty() { "-".to_string() } else { formats.join(",") };
-    col().w_full().gap(18.0)
+    col()
+        .w_full()
+        .gap(18.0)
         .child(text("Controls").font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground))
         .child(caption(format!("radio: {}  formats: {}  align: {}", state.radio, formats, state.align), theme))
         .child(group(theme, "textarea", textareas(theme, state)))

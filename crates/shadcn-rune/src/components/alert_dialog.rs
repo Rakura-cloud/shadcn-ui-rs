@@ -33,7 +33,11 @@ pub struct AlertDialog {
 
 impl AlertDialog {
     pub fn new(key: impl Into<String>) -> AlertDialog {
-        AlertDialog { dialog: Dialog::new(key).show_close_button(false).close_on_outside_press(false), size: AlertDialogSize::Default, class: String::new() }
+        AlertDialog {
+            dialog: Dialog::new(key).show_close_button(false).close_on_outside_press(false),
+            size: AlertDialogSize::Default,
+            class: String::new(),
+        }
     }
 
     /// The accessible name a screen reader announces with the dialog: usually its title.

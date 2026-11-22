@@ -40,12 +40,19 @@ impl Context {
             // Selectors and variants this subset does not implement: the component supplies the
             // style itself. `aria-invalid:` is the component's `invalid` flag (`Theme::invalid_ring`),
             // and `data-[state=…]:` is resolved before parsing by `tw::with_state`.
-            "aria-invalid" | "[a&]" | "has-data-[slot=card-action]" | "[.border-b]" | "[.border-t]"
-            | "[&>svg]" | "[&_p]" | "*" => return false,
+            "aria-invalid" | "[a&]" | "has-data-[slot=card-action]" | "[.border-b]" | "[.border-t]" | "[&>svg]" | "[&_p]" | "*" => {
+                return false;
+            }
             // Native-input pseudo elements and sibling/group disabled states: Rune's text field and
             // the components' own `disabled` flags cover them.
-            "placeholder" | "selection" | "file" | "peer-disabled" | "group-data-[disabled=true]"
-            | "data-[disabled]" | "first" | "last" => return false,
+            "placeholder"
+            | "selection"
+            | "file"
+            | "peer-disabled"
+            | "group-data-[disabled=true]"
+            | "data-[disabled]"
+            | "first"
+            | "last" => return false,
             m if m.starts_with("data-[state=")
                 || m.starts_with("data-[orientation=")
                 || m.starts_with("data-[size=")
@@ -578,14 +585,13 @@ fn parse_length(spec: &str, allow_fraction: bool) -> Option<Length> {
         }
         return parse_css_length(inner).map(Length::Px);
     }
-    if allow_fraction
-        && let Some((a, b)) = spec.split_once('/') {
-            let a = a.parse::<f32>().ok()?;
-            let b = b.parse::<f32>().ok()?;
-            if b != 0.0 {
-                return Some(Length::Fraction(a / b));
-            }
+    if allow_fraction && let Some((a, b)) = spec.split_once('/') {
+        let a = a.parse::<f32>().ok()?;
+        let b = b.parse::<f32>().ok()?;
+        if b != 0.0 {
+            return Some(Length::Fraction(a / b));
         }
+    }
     spec.parse::<f32>().ok().map(|n| Length::Px(n * 4.0))
 }
 
@@ -807,10 +813,7 @@ mod tests {
     fn split_variants_keeps_bracket_colons() {
         assert_eq!(split_variants("hover:bg-primary/90"), ["hover", "bg-primary/90"]);
         assert_eq!(split_variants("bg-primary"), ["bg-primary"]);
-        assert_eq!(
-            split_variants("[&_svg:not([class*='size-'])]:size-4"),
-            ["[&_svg:not([class*='size-'])]", "size-4"]
-        );
+        assert_eq!(split_variants("[&_svg:not([class*='size-'])]:size-4"), ["[&_svg:not([class*='size-'])]", "size-4"]);
     }
 
     #[test]

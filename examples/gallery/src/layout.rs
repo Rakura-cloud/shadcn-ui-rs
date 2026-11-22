@@ -96,10 +96,19 @@ fn collapsible(theme: &Theme, state: &State) -> El {
         let style = Style::parse("rounded-md border px-4 py-2 font-mono text-sm", theme);
         style.apply(row(), theme).w_full().child(text(label).font(style.text_style()).color(style.resolved_text_color(theme)).single_line())
     };
-    let header = Style::parse("flex items-center justify-between gap-4 px-4", theme).apply(row(), theme).w_full()
+    let header = Style::parse("flex items-center justify-between gap-4 px-4", theme)
+        .apply(row(), theme)
+        .w_full()
         .child(prose(theme, "text-sm font-semibold", "@peduarte starred 3 repositories").grow(1.0))
-        .child(Button::icon_only(&CHEVRONS_UP_DOWN).aria_label("Toggle").variant(Variant::Ghost).size(Size::Icon).class("size-8")
-            .on_press(|s: &mut App| s.layout.repos = !s.layout.repos).build(theme));
+        .child(
+            Button::icon_only(&CHEVRONS_UP_DOWN)
+                .aria_label("Toggle")
+                .variant(Variant::Ghost)
+                .size(Size::Icon)
+                .class("size-8")
+                .on_press(|s: &mut App| s.layout.repos = !s.layout.repos)
+                .build(theme),
+        );
     Collapsible::new(state.repos)
         .class("flex w-[350px] flex-col gap-2")
         .child(header)
@@ -110,10 +119,20 @@ fn collapsible(theme: &Theme, state: &State) -> El {
 }
 
 pub fn section(theme: &Theme, state: &State) -> El {
-    col().w_full().gap(18.0)
+    col()
+        .w_full()
+        .gap(18.0)
         .child(text("Layout").font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground))
-        .child(caption(format!("tab: {}  line: {}  vertical: {}  accordion: {}", state.tab, state.line, state.side,
-            if state.open.is_empty() { "-".to_string() } else { state.open.join(",") }), theme))
+        .child(caption(
+            format!(
+                "tab: {}  line: {}  vertical: {}  accordion: {}",
+                state.tab,
+                state.line,
+                state.side,
+                if state.open.is_empty() { "-".to_string() } else { state.open.join(",") }
+            ),
+            theme,
+        ))
         .child(group(theme, "tabs", tabs(theme, state)))
         .child(group(theme, "tabs · line", line_tabs(theme, state)))
         .child(group(theme, "tabs · vertical", vertical_tabs(theme, state)))

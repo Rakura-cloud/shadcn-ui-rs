@@ -53,7 +53,9 @@ pub fn alert_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<ru
                 .size(sm)
                 .media(AlertDialogMedia::new().child(icon(&icons::BLUETOOTH, 32.0).color(theme.colors.foreground)).build(theme))
                 .child(AlertDialogTitle::new("Allow accessory to connect?").size(sm).build(theme))
-                .child(AlertDialogDescription::new("Do you want to allow the USB accessory to connect to this device?").size(sm).build(theme))
+                .child(
+                    AlertDialogDescription::new("Do you want to allow the USB accessory to connect to this device?").size(sm).build(theme),
+                )
                 .build(theme),
         )
         .child(
@@ -64,7 +66,9 @@ pub fn alert_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<ru
                 .build(theme),
         )
         .build(theme, layer);
-    let page = col().w_full().gap(18.0)
+    let page = col()
+        .w_full()
+        .gap(18.0)
         .child(title("Alert dialog", theme))
         .child(caption("The alert dialog is open over the page.", theme))
         .child(Button::new("Show dialog").variant(Variant::Outline).on_press(|s: &mut App| s.sheets.alert = true).build(theme));
@@ -101,11 +105,12 @@ pub fn sheet_section(theme: &Theme, state: &State, app: &crate::popups::State, a
                     .child(SheetDescription::new("Make changes to your profile here. Click save when you're done.").build(theme))
                     .build(theme),
             )
-            .child(
-                col().w_full().grow(1.0).gap(24.0).px(16.0)
-                    .child(field(theme, "Name", &app.name, name))
-                    .child(field(theme, "Username", &app.username, username)),
-            )
+            .child(col().w_full().grow(1.0).gap(24.0).px(16.0).child(field(theme, "Name", &app.name, name)).child(field(
+                theme,
+                "Username",
+                &app.username,
+                username,
+            )))
             .child(
                 SheetFooter::new()
                     .child(Button::new("Save changes").on_press(close).build(theme))
@@ -115,7 +120,9 @@ pub fn sheet_section(theme: &Theme, state: &State, app: &crate::popups::State, a
             .build(theme, layer);
     }
     let open = |side: SheetSide| move |s: &mut App| s.sheets.sheet = Some(side);
-    let page = col().w_full().gap(18.0)
+    let page = col()
+        .w_full()
+        .gap(18.0)
         .child(title("Sheet", theme))
         .child(caption("The sheet is open over the page.", theme))
         .child(Button::new("Open").variant(Variant::Outline).on_press(open(SheetSide::Right)).build(theme));

@@ -234,11 +234,7 @@ impl InputGroup {
         }
         let inline: Vec<El> = inline_start.into_iter().chain(control).chain(inline_end).collect();
 
-        let ring = if self.invalid {
-            theme.invalid_ring()
-        } else {
-            theme.colors.ring.alpha(0.5)
-        };
+        let ring = if self.invalid { theme.invalid_ring() } else { theme.colors.ring.alpha(0.5) };
         let mut group = style.apply(if block { col() } else { row() }, theme).role("group");
         group = group.focus_within_ring(3.0, 0.0, ring);
         if !block {
@@ -276,7 +272,11 @@ mod tests {
             let _ = InputGroup::new()
                 .control(input_group_input().value(&edit).build(&theme))
                 .addon(InputGroupAddon::new().align(align).icon(&INFO, &theme))
-                .addon(InputGroupAddon::new().align(Align::InlineEnd).button(input_group_button("Copy", ButtonSizeKind::Xs, &theme).build(&theme)))
+                .addon(
+                    InputGroupAddon::new()
+                        .align(Align::InlineEnd)
+                        .button(input_group_button("Copy", ButtonSizeKind::Xs, &theme).build(&theme)),
+                )
                 .invalid(true)
                 .build(&theme);
         }

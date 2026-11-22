@@ -104,7 +104,16 @@ pub struct Drawer {
 
 impl Drawer {
     pub fn new(key: impl Into<String>) -> Drawer {
-        Drawer { key: key.into(), aria_label: None, open: false, side: DrawerSide::Bottom, class: String::new(), content: Vec::new(), modal: None, drag: None }
+        Drawer {
+            key: key.into(),
+            aria_label: None,
+            open: false,
+            side: DrawerSide::Bottom,
+            class: String::new(),
+            content: Vec::new(),
+            modal: None,
+            drag: None,
+        }
     }
 
     /// The accessible name a screen reader announces with the dialog: usually its title.

@@ -86,10 +86,13 @@ impl Toast {
     /// `action: { label, onClick }`.
     pub fn on_action<S: 'static>(mut self, label: impl Into<String>, f: impl Fn(&mut S) + 'static) -> Self {
         let f = Rc::new(f);
-        self.action = Some((label.into(), Rc::new(move |el| {
-            let f = f.clone();
-            el.on_press(move |s: &mut S| f(s))
-        })));
+        self.action = Some((
+            label.into(),
+            Rc::new(move |el| {
+                let f = f.clone();
+                el.on_press(move |s: &mut S| f(s))
+            }),
+        ));
         self
     }
 }
@@ -157,7 +160,8 @@ impl Toaster {
         let skip = self.toasts.len().saturating_sub(VISIBLE);
         // `transition: transform 400ms, opacity 400ms, height 400ms` (sonner's styles.css, default `ease`): the toasts below
         // the one that left close the gap on the same 400 ms.
-        let mut stack = col().gap(GAP).items_end().motion(crate::motion::css(DURATION)).transition(crate::motion::holder(DURATION, DURATION));
+        let mut stack =
+            col().gap(GAP).items_end().motion(crate::motion::css(DURATION)).transition(crate::motion::holder(DURATION, DURATION));
         if self.stack && !self.hovered {
             // `data-expanded='false'`: the front toast sets the size, the ones behind are its shape, scaled and lifted
             // (their content is `opacity: 0`).
@@ -168,8 +172,20 @@ impl Toaster {
             // shapes are absolute and fill the stack, which is as big as the front toast.
             for n in (1..=behind).rev() {
                 let c = &theme.colors;
-                stack = stack.child(el().key(format!("behind-{n}")).absolute(0.0, 0.0).w_full().h_full().fill(c.popover).border(1.0, c.border).border_layout().radius(theme.radius)
-                    .shadow(4.0, 12.0, Color::BLACK.alpha(0.1)).scale(1.0 - STEP * n as f32).offset(0.0, -GAP * n as f32).transition(Transition::none()));
+                stack = stack.child(
+                    el().key(format!("behind-{n}"))
+                        .absolute(0.0, 0.0)
+                        .w_full()
+                        .h_full()
+                        .fill(c.popover)
+                        .border(1.0, c.border)
+                        .border_layout()
+                        .radius(theme.radius)
+                        .shadow(4.0, 12.0, Color::BLACK.alpha(0.1))
+                        .scale(1.0 - STEP * n as f32)
+                        .offset(0.0, -GAP * n as f32)
+                        .transition(Transition::none()),
+                );
             }
             stack = stack.child(toast_el(theme, front));
         } else {
@@ -180,7 +196,19 @@ impl Toaster {
         if let Some(hover) = &self.hover {
             stack = hover(stack);
         }
-        layer.push(row().key("toaster").transition(crate::motion::holder(DURATION, DURATION)).absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
+        layer.push(
+            row()
+                .key("toaster")
+                .transition(crate::motion::holder(DURATION, DURATION))
+                .absolute(0.0, 0.0)
+                .w_full()
+                .h_full()
+                .justify_end()
+                .items_end()
+                .child(stack.mr(OFFSET).mb(OFFSET))
+                .role("region")
+                .label("Notifications"),
+        );
     }
 }
 
@@ -194,7 +222,10 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
     let c = &theme.colors;
     // `--normal-bg: var(--popover)`, `--normal-border: var(--border)`, `--border-radius: var(--radius)`.
     let description_color = rune::color::hex(if theme.dark { "#e8e8e8" } else { "#3f3f3f" }).unwrap_or(c.muted_foreground);
-    let mut body = col().grow(1.0).gap(2.0).child(text(toast.title).font(TextStyle::new(13.0, 500.0).lh(19.5)).color(c.popover_foreground).wrap().w_full());
+    let mut body = col()
+        .grow(1.0)
+        .gap(2.0)
+        .child(text(toast.title).font(TextStyle::new(13.0, 500.0).lh(19.5)).color(c.popover_foreground).wrap().w_full());
     if let Some(description) = toast.description {
         body = body.child(text(description).font(TextStyle::new(13.0, 400.0).lh(18.2)).color(description_color).wrap().w_full());
     }

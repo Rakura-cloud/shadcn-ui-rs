@@ -42,10 +42,7 @@ impl BreadcrumbLink {
 
     pub fn build(self, theme: &Theme) -> El {
         let style = Style::parse(&merge_classes([LINK_CLASSES, &self.class]), theme);
-        let mut label = text(self.label)
-            .font(style.text_style())
-            .color(style.resolved_text_color(theme))
-            .single_line();
+        let mut label = text(self.label).font(style.text_style()).color(style.resolved_text_color(theme)).single_line();
         let mut el = style.apply(row(), theme).role("link");
         if let Some(hover) = style.hover.foreground {
             el = crate::motion::hover_transition(el).hover_group();
@@ -66,9 +63,7 @@ pub fn breadcrumb_separator(theme: &Theme) -> El {
 
 /// `BreadcrumbEllipsis`: a `size-9` box with a 16 pt "more" glyph.
 pub fn breadcrumb_ellipsis(theme: &Theme) -> El {
-    col().size(36.0, 36.0).items_center().justify_center().child(
-        icon(&ELLIPSIS, 16.0).a11y_hidden().color(theme.colors.muted_foreground),
-    )
+    col().size(36.0, 36.0).items_center().justify_center().child(icon(&ELLIPSIS, 16.0).a11y_hidden().color(theme.colors.muted_foreground))
 }
 
 #[cfg(test)]

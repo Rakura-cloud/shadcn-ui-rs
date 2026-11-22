@@ -40,7 +40,11 @@ impl Collapsible {
         // shadcn's CollapsibleContent carries no animation classes: it shows and hides in the frame it is asked,
         // and what is below it moves at once.
         let root = Style::parse(&self.class, theme).apply(col(), theme).motion(Spring::NONE).children(self.children);
-        if self.open { root.children(self.content.into_iter().map(|c| c.transition(Transition::none()).motion(Spring::NONE).instant_changes())) } else { root }
+        if self.open {
+            root.children(self.content.into_iter().map(|c| c.transition(Transition::none()).motion(Spring::NONE).instant_changes()))
+        } else {
+            root
+        }
     }
 }
 

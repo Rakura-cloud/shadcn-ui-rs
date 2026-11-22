@@ -69,4 +69,3 @@ pub fn chrome(_dark: bool) {
     #[cfg(target_arch = "wasm32")]
     imp::set_chrome(if _dark { "#0a0a0a" } else { "#ffffff" }, _dark);
 }
-

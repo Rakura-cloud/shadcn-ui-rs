@@ -238,9 +238,8 @@ impl NavigationMenu {
                 .color(color)
                 .ml(4.0)
                 .mt(2.0);
-            trigger = trigger
-                .child(text(item.label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden())
-                .child(chevron);
+            trigger =
+                trigger.child(text(item.label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden()).child(chevron);
             if let Some(change) = &self.change {
                 let delay = if self.value.is_some() { Duration::ZERO } else { Duration::from_millis(200) };
                 trigger = change(trigger, (!is_open).then(|| item.value.clone()), OpenOn::Press, Duration::ZERO);
