@@ -156,6 +156,13 @@ pub(crate) fn parse_oklch_parts(value: &str) -> Option<[f32; 4]> {
     parts.next().is_none().then_some([l, c, h, alpha])
 }
 
+/// One token of preset `name` in one appearance as a colour (`"primary"`, `"muted-foreground"`, `"chart-1"`), for a swatch.
+pub fn color_of(name: &str, dark: bool, token: &str) -> Option<Color> {
+    let preset = preset(name)?;
+    let vars = if dark { preset.dark } else { preset.light };
+    vars.iter().find(|(k, _)| *k == token).and_then(|(_, v)| parse_oklch(v))
+}
+
 fn parse_oklch(value: &str) -> Option<Color> {
     let [l, c, h, a] = parse_oklch_parts(value)?;
     Some(oklcha(l, c, h, a))

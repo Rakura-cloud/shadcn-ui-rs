@@ -5385,6 +5385,7 @@ use crate::Route;
 
 fn scene_home(s: &mut State) { s.route = Route::Home; }
 fn scene_components(s: &mut State) { s.route = Route::Components; }
+fn scene_create(s: &mut State) { s.route = Route::Create; }
 fn scene_getting_started(s: &mut State) { s.route = Route::Doc(0); }
 fn scene_accordion(s: &mut State) { s.route = Route::Doc(1); }
 fn scene_alert(s: &mut State) { s.route = Route::Doc(2); }
@@ -5444,6 +5445,7 @@ fn scene_tooltip(s: &mut State) { s.route = Route::Doc(54); }
 pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"home"####, scene_home),
     (r####"components"####, scene_components),
+    (r####"create"####, scene_create),
     (r####"getting-started"####, scene_getting_started),
     (r####"accordion"####, scene_accordion),
     (r####"alert"####, scene_alert),
@@ -5501,4 +5503,6 @@ pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"tooltip"####, scene_tooltip),
     ("search", crate::scene_search),
     ("nav", crate::scene_menu),
+    ("create-dark", crate::scene_create_dark),
+    ("create-code", crate::scene_create_code),
 ];

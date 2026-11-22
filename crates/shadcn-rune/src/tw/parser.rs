@@ -739,6 +739,8 @@ fn is_ignored(utility: &str) -> bool {
         || utility == "select-none"
         || utility == "truncate"
         || utility == "relative"
+        // Placed by the component in code (`El::absolute`), as its class string in the TSX is.
+        || utility == "absolute"
         || utility == "animate-pulse"
         || utility == "animate-spin"
         || utility == "field-sizing-content"
