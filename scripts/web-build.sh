@@ -30,6 +30,14 @@ for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
     sed -i '0,/^    return h;$/s//    iosKeyboard(h, listen);\n    return h;/' "$bridge"
     cat scripts/web/ios-keyboard.js >> "$bridge"
 done
+# Rune sizes the canvas to the visual viewport, which on an iPhone stops above Safari's floating toolbar, so
+# nothing is drawn behind it (the site's corner grain shows a black band there). Make it at least as tall as
+# the largest viewport (`100lvh`, the toolbar collapsed), as Rune already measures for `largest`.
+for platform in "$out"/snippets/rune-*/src/platform/web/platform.js; do
+    grep -q 'Math.max(v?.height ?? innerHeight, largest.offsetHeight)' "$platform" && continue
+    grep -q 'canvas.style.height = `${v?.height ?? innerHeight}px`;' "$platform" || { echo "web-build.sh: $platform has no canvas height line to patch; update this script" >&2; exit 1; }
+    sed -i 's|canvas.style.height = `${v?.height ?? innerHeight}px`;|canvas.style.height = `${Math.max(v?.height ?? innerHeight, largest.offsetHeight)}px`;|' "$platform"
+done
 # The servers (scripts/serve.sh, python http.server) serve preview/: put the build there, next to the files
 # that stay (preview/site/nogpu.html).
 mkdir -p "preview/$dir" && cp -r "$out"/. "preview/$dir"/
