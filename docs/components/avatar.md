@@ -4,9 +4,9 @@ An image element with a fallback for representing the user.
 
 Rust port of the shadcn/ui Avatar. Source: [`avatar.rs`](../../crates/shadcn-rune/src/components/avatar.rs).
 
-![Avatar](../screenshots/scenes/display.png)
+![Avatar](../screenshots/scenes/hovercard.png)
 
-_Shown in the `display` gallery scene (full page, click to open)._
+_The `hovercard` gallery scene, light theme._
 
 ## Usage
 
@@ -25,7 +25,7 @@ use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
 
 row()
     .gap(12.0)
-    .child(Avatar::new().size(AvatarSize::Sm).child(AvatarFallback::new("SM").build(theme)).build(theme))
+    .child(Avatar::new().size(AvatarSize::Sm).child(AvatarFallback::new("SM").size(AvatarSize::Sm).build(theme)).build(theme))
     .child(Avatar::new().size(AvatarSize::Default).child(AvatarFallback::new("MD").build(theme)).build(theme))
     .child(Avatar::new().size(AvatarSize::Lg).child(AvatarFallback::new("LG").build(theme)).build(theme))
 ```
@@ -61,6 +61,7 @@ Variants: `Default`, `Sm`, `Lg`.
 | Method | Description |
 |---|---|
 | `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
+| `classes() -> &'static str` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `points() -> f32` | Sets `points`. |
 
 ### `AvatarFallback`
@@ -71,6 +72,7 @@ The initials circle shown when no image is ready.
 |---|---|
 | `new(initials: impl Into<String>) -> AvatarFallback` | Creates it with the given arguments. |
 | `empty() -> AvatarFallback` | Sets `empty`. |
+| `size(size: Size) -> Self` | The `size` prop. |
 | `initials(initials: impl Into<String>) -> Self` | Sets `initials`. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |

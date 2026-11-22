@@ -66,7 +66,12 @@ pub const TRANSITION: Spring = css(0.17);
 
 /// Tailwind's `transition-*` as the CSS curve itself: 150 ms on `cubic-bezier(0.4, 0, 0.2, 1)`.
 /// Rune's hover and fill tracks take a timed curve, so these are exact, not the spring's look.
-pub const TRANSITION_CURVE: Curve = Curve::Tween { duration: 0.15, easing: Easing::cubic(0.4, 0.0, 0.2, 1.0) };
+pub const TRANSITION_CURVE: Curve = transition_curve(0.15);
+
+/// Tailwind's `transition-*` curve with a `duration-N` class: `cubic-bezier(0.4, 0, 0.2, 1)` over `seconds`.
+pub const fn transition_curve(seconds: f32) -> Curve {
+    Curve::Tween { duration: seconds, easing: Easing::cubic(0.4, 0.0, 0.2, 1.0) }
+}
 
 /// `hover:` colours on `transition-*`: the hover overlay fades in and out over 150 ms.
 pub fn hover_transition(el: El) -> El {

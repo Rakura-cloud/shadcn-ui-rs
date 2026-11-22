@@ -75,7 +75,7 @@ resolved by `with_state`.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `corners(corners: [f32; 4]) -> Self` | Sets `corners`. |
 | `on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when toggled, with the app state and the new state. |
-| `on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self` | Like `on_toggle`, with a `Tx` for scheduling work. |
+| `on_toggle_tx<S: 'static>(f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self` | Like `on_toggle`, with a `Tx` for scheduling work. |
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |

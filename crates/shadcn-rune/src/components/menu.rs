@@ -357,6 +357,8 @@ fn entries(theme: &Theme, kind: MenuKind, key: &str, menu: Menu, wire: Option<&W
 }
 
 fn wired(el: El, press: Option<Press>, wire: Option<&Wire>) -> El {
+    // The wire comes from the owning menu's `on_open_change` (or a Menubar's `on_change`).
+    debug_assert!(press.is_none() || wire.is_some(), "a menu entry has on_press, but its menu has no on_open_change, so the press would do nothing");
     match wire {
         Some(wire) => wire(el, press),
         None => el,

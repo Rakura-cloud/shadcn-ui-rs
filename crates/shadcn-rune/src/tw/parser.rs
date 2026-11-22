@@ -721,6 +721,8 @@ fn is_ignored(utility: &str) -> bool {
         || utility.starts_with("group/")
         || utility.starts_with("peer/")
         || utility == "touch-none"
+        // `align-middle` on a table cell: the cell is a flex box that centres its content.
+        || utility.starts_with("align-")
         || utility.starts_with("cursor-")
         || utility.starts_with("scroll-p")
         || utility.starts_with("scroll-m")

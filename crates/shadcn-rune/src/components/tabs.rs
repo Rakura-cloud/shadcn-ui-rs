@@ -9,7 +9,7 @@ use std::rc::Rc;
 use rune::{Cursor, El, Transition, Tx, col, row, text};
 
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes};
+use crate::tw::{Length, Style, merge_classes};
 
 pub const ROOT_CLASSES: &str = "group/tabs flex gap-2";
 pub const CONTENT_CLASSES: &str = "flex-1 outline-none";
@@ -135,9 +135,13 @@ impl Tabs {
             if line { "gap-1 bg-transparent rounded-none" } else { "bg-muted" },
             &self.list_class,
         ]);
-        let mut list = Style::parse(&list_classes, theme).apply(if vertical { col() } else { row() }, theme).focus_group();
-        // `h-[calc(100%-1px)]` of the 36 pt list less its 3 pt padding: 29 pt.
-        let height = (!vertical).then_some(29.0);
+        let list_style = Style::parse(&list_classes, theme);
+        // The trigger's `h-[calc(100%-1px)]`: the list's inner height (36 less 2 × 3 pt for `h-9 p-[3px]`) less 1 pt.
+        let height = match list_style.height {
+            Some(Length::Px(h)) if !vertical => Some(h - list_style.padding[0].unwrap_or(0.0) - list_style.padding[2].unwrap_or(0.0) - 1.0),
+            _ => None,
+        };
+        let mut list = list_style.apply(if vertical { col() } else { row() }, theme).focus_group();
         // `w-fit` in a column: content width, not stretched.
         if !vertical {
             list = list.self_start();

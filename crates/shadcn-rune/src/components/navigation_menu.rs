@@ -205,7 +205,7 @@ impl NavigationMenu {
         let mut open: Option<(String, El)> = None;
         for item in self.items {
             let is_open = self.value.as_deref() == Some(item.value.as_str());
-            let anchor = format!("{}-{}", self.key, item.value);
+            let anchor = format!("{}-trigger-{}", self.key, item.value);
             if let Some(link) = item.link {
                 list = list.child(link);
                 continue;

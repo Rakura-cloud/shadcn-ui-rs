@@ -138,7 +138,7 @@ fn avatars(theme: &Theme) -> El {
         .child(
             Avatar::new()
                 .size(AvatarSize::Sm)
-                .child(AvatarFallback::new("AK").class("text-xs").build(theme))
+                .child(AvatarFallback::new("AK").size(AvatarSize::Sm).build(theme))
                 .build(theme),
         )
         .child(

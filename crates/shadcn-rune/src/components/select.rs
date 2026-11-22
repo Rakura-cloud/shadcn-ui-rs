@@ -74,7 +74,6 @@ pub struct Select {
     entries: Vec<Entry>,
     pick: Option<Pick>,
     toggle: Option<Toggle>,
-    scrim: Option<Box<dyn FnOnce(String) -> El>>,
     modal: Option<Box<dyn FnOnce(El) -> El>>,
 }
 
@@ -94,7 +93,6 @@ impl Select {
             entries: Vec::new(),
             pick: None,
             toggle: None,
-            scrim: None,
             modal: None,
         }
     }
@@ -193,8 +191,7 @@ impl Select {
             let toggle = toggle.clone();
             el.on_press(move |s: &mut S| toggle(s, open))
         }));
-        let outside = f.clone();
-        self.scrim = Some(Box::new(move |key| overlay::scrim(key, move |s: &mut S| outside(s, false))));
+        // A press outside the open list closes it: Rune dismisses the modal before anything else sees the press.
         self.modal = Some(Box::new(move |el| el.modal(true, move |s: &mut S| f(s, false))));
         self
     }
@@ -227,10 +224,6 @@ impl Select {
         if !self.open {
             return trigger;
         }
-        if let Some(scrim) = self.scrim {
-            layer.push(scrim(format!("{}-scrim", self.key)));
-        }
-
         let content_style = Style::parse(&merge_classes([CONTENT_CLASSES, &self.content_class]), theme);
         let viewport = Style::parse(VIEWPORT_CLASSES, theme);
         let label_style = Style::parse(LABEL_CLASSES, theme);
@@ -380,7 +373,7 @@ mod tests {
     }
 
     #[test]
-    fn open_select_mounts_scrim_and_list() {
+    fn open_select_mounts_its_list() {
         let theme = Theme::light();
         let mut layer = Vec::new();
         let _ = fruits(Select::new("s").value(Some("banana")).class("w-[180px]")).build(&theme, &mut layer);
@@ -388,7 +381,7 @@ mod tests {
         let _ = fruits(Select::new("s").value(Some("banana")).open(true).class("w-[180px]"))
             .on_change(|_: &mut (), _| {}, |_: &mut (), _| {})
             .build(&theme, &mut layer);
-        assert_eq!(layer.len(), 2);
+        assert_eq!(layer.len(), 1);
     }
 
     #[test]

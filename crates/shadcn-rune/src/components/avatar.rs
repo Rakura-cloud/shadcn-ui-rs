@@ -34,6 +34,15 @@ impl Size {
         }
     }
 
+    /// `data-[size=…]:size-*` as a plain class, merged before the consumer's.
+    pub const fn classes(self) -> &'static str {
+        match self {
+            Size::Default => "size-8",
+            Size::Sm => "size-6",
+            Size::Lg => "size-10",
+        }
+    }
+
     /// The avatar's side in points (`size-8`, `size-6`, `size-10`).
     pub const fn points(self) -> f32 {
         match self {
@@ -83,15 +92,13 @@ impl Avatar {
     }
 
     pub fn classes(&self) -> String {
-        merge_classes([AVATAR_CLASSES, &self.class])
+        merge_classes([AVATAR_CLASSES, self.size.classes(), &self.class])
     }
 
     pub fn build(self, theme: &Theme) -> El {
         let style = Style::parse(&self.classes(), theme);
         let mut el = el().clip_rounded(style.radius.unwrap_or(9999.0));
         el = style.apply(el, theme);
-        // The `data-[size=…]` classes are dropped by the parser, so the size is set here.
-        el = el.size(self.size.points(), self.size.points());
         for child in self.children {
             el = el.child(child);
         }
@@ -107,6 +114,7 @@ impl Default for Avatar {
 
 /// The initials circle shown when no image is ready.
 pub struct AvatarFallback {
+    size: Size,
     initials: Option<String>,
     class: String,
     children: Vec<El>,
@@ -114,12 +122,18 @@ pub struct AvatarFallback {
 
 impl AvatarFallback {
     pub fn new(initials: impl Into<String>) -> AvatarFallback {
-        AvatarFallback { initials: Some(initials.into()), class: String::new(), children: Vec::new() }
+        AvatarFallback { size: Size::Default, initials: Some(initials.into()), class: String::new(), children: Vec::new() }
     }
 
     /// A fallback with no initials of its own, only children.
     pub fn empty() -> AvatarFallback {
-        AvatarFallback { initials: None, class: String::new(), children: Vec::new() }
+        AvatarFallback { size: Size::Default, initials: None, class: String::new(), children: Vec::new() }
+    }
+
+    /// The size of the `Avatar` it sits in: `group-data-[size=sm]/avatar:text-xs`.
+    pub fn size(mut self, size: Size) -> Self {
+        self.size = size;
+        self
     }
 
     pub fn initials(mut self, initials: impl Into<String>) -> Self {
@@ -144,7 +158,8 @@ impl AvatarFallback {
     }
 
     pub fn build(self, theme: &Theme) -> El {
-        let style = Style::parse(&merge_classes([FALLBACK_CLASSES, &self.class]), theme);
+        let small = if self.size == Size::Sm { "text-xs" } else { "" };
+        let style = Style::parse(&merge_classes([FALLBACK_CLASSES, small, &self.class]), theme);
         let color = style.resolved_text_color(theme);
         let mut el = col().items_center().justify_center();
         el = style.apply(el, theme);

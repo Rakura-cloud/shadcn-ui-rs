@@ -210,7 +210,7 @@ mod avatar_1 {
             
             row()
                 .gap(12.0)
-                .child(Avatar::new().size(AvatarSize::Sm).child(AvatarFallback::new("SM").build(theme)).build(theme))
+                .child(Avatar::new().size(AvatarSize::Sm).child(AvatarFallback::new("SM").size(AvatarSize::Sm).build(theme)).build(theme))
                 .child(Avatar::new().size(AvatarSize::Default).child(AvatarFallback::new("MD").build(theme)).build(theme))
                 .child(Avatar::new().size(AvatarSize::Lg).child(AvatarFallback::new("LG").build(theme)).build(theme))
             

@@ -17,6 +17,8 @@ const ROW_CLASSES: &str = "border-b transition-colors hover:bg-muted/50 has-aria
 const HEAD_CLASSES: &str = "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground";
 const CELL_CLASSES: &str = "p-2 align-middle whitespace-nowrap";
 const FOOTER_CLASSES: &str = "border-t bg-muted/50 font-medium";
+/// What a head or body cell inherits or gets from `table-cell` here.
+const CELL_BASE: &str = "flex items-center text-sm text-foreground";
 const CAPTION_CLASSES: &str = "mt-4 text-sm text-muted-foreground";
 
 /// How a column takes width.
@@ -34,11 +36,11 @@ pub struct TableHead;
 impl TableHead {
     pub const CLASSES: &'static str = HEAD_CLASSES;
 
-    // `table-cell` + `align-middle` becomes a flex box that centres vertically; the table's
-    // inherited `text-sm` is written in.
+    // `table-cell` + `align-middle` becomes a flex box that centres vertically; what a cell
+    // inherits from the table (`text-sm`, the foreground) is written in before its own classes.
     #[allow(clippy::new_ret_no_self)] // a cell is a `Part`, as every table piece
     pub fn new(label: impl Into<String>) -> Part {
-        Part::new("flex items-center text-sm h-10 px-2 text-left font-medium text-foreground", true).label(label)
+        Part::new(CELL_BASE, true).class(HEAD_CLASSES).label(label)
     }
 }
 
@@ -50,7 +52,7 @@ impl TableCell {
 
     #[allow(clippy::new_ret_no_self)] // a cell is a `Part`, as every table piece
     pub fn new(label: impl Into<String>) -> Part {
-        Part::new("flex items-center text-sm text-foreground p-2", true).label(label)
+        Part::new(CELL_BASE, true).class(CELL_CLASSES).label(label)
     }
 }
 

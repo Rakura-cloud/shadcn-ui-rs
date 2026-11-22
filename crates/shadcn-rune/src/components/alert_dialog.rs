@@ -10,6 +10,7 @@ use rune::{El, col, row};
 use super::dialog::Dialog;
 use super::part::part;
 use crate::theme::Theme;
+use crate::tw::merge_classes;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AlertDialogSize {
@@ -26,11 +27,13 @@ impl AlertDialogSize {
 
 pub struct AlertDialog {
     dialog: Dialog,
+    size: AlertDialogSize,
+    class: String,
 }
 
 impl AlertDialog {
     pub fn new(key: impl Into<String>) -> AlertDialog {
-        AlertDialog { dialog: Dialog::new(key).show_close_button(false).close_on_outside_press(false) }
+        AlertDialog { dialog: Dialog::new(key).show_close_button(false).close_on_outside_press(false), size: AlertDialogSize::Default, class: String::new() }
     }
 
     /// The accessible name a screen reader announces with the dialog: usually its title.
@@ -46,14 +49,13 @@ impl AlertDialog {
 
     /// `data-[size=sm]:max-w-xs` replaces `sm:max-w-lg`.
     pub fn size(mut self, size: AlertDialogSize) -> Self {
-        if size == AlertDialogSize::Sm {
-            self.dialog = self.dialog.class("max-w-xs");
-        }
+        self.size = size;
         self
     }
 
+    /// Classes for the content, after the size's.
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        self.dialog = self.dialog.class(class);
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -69,7 +71,8 @@ impl AlertDialog {
     }
 
     pub fn build(self, theme: &Theme, layer: &mut Vec<El>) {
-        self.dialog.build(theme, layer);
+        let size = if self.size == AlertDialogSize::Sm { "max-w-xs" } else { "" };
+        self.dialog.class(size).class(&self.class).build(theme, layer);
     }
 }
 

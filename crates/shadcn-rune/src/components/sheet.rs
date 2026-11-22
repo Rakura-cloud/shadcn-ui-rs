@@ -7,7 +7,8 @@
 
 use rune::{Edge, El, Transition, col, row};
 
-use super::dialog::{Close, close_button, scrim};
+use super::dialog::{Close, close_button};
+use super::overlay;
 use super::part::part;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -122,7 +123,7 @@ impl Sheet {
         if !self.open {
             return;
         }
-        layer.push(scrim(&self.key, theme));
+        layer.push(overlay::backdrop(&self.key, theme));
 
         let side_classes = match self.side {
             SheetSide::Right => RIGHT,

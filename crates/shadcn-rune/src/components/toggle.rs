@@ -79,6 +79,8 @@ pub struct Toggle {
     pressed: bool,
     disabled: bool,
     corners: Option<[f32; 4]>,
+    /// A `ToggleGroup`'s item classes: after the size, before the caller's `class`, as in the TSX `cn()`.
+    group_class: String,
     acts: Vec<Act>,
 }
 
@@ -94,6 +96,7 @@ impl Toggle {
             pressed: false,
             disabled: false,
             corners: None,
+            group_class: String::new(),
             acts: Vec::new(),
         }
     }
@@ -159,13 +162,20 @@ impl Toggle {
         self
     }
 
-    pub fn on_toggle_tx<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
-        self.acts.push(Box::new(move |el, _| el.on_press_tx(f)));
+    /// [`Self::on_toggle`] with the transaction: called with the new state and the `Tx`.
+    pub fn on_toggle_tx<S: 'static>(mut self, f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self {
+        self.acts.push(Box::new(move |el, pressed| el.on_press_tx(move |s: &mut S, tx: &mut Tx| f(s, !pressed, tx))));
+        self
+    }
+
+    /// Set by `ToggleGroup` for its items.
+    pub(crate) fn group_class(mut self, class: &str) -> Self {
+        self.group_class = merge_classes([self.group_class.as_str(), class]);
         self
     }
 
     pub fn classes(&self) -> String {
-        let classes = merge_classes([BASE_CLASSES, self.variant.classes(), self.size.classes(), &self.class]);
+        let classes = merge_classes([BASE_CLASSES, self.variant.classes(), self.size.classes(), &self.group_class, &self.class]);
         with_state(&classes, if self.pressed { "on" } else { "off" })
     }
 

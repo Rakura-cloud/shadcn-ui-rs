@@ -6,8 +6,9 @@
 
 use std::rc::Rc;
 
-use rune::{Color, Cursor, El, Transition, Vec2, col, el, icon, row};
+use rune::{Cursor, El, Transition, Vec2, col, el, icon, row};
 
+use super::overlay;
 use super::part::part;
 use crate::icons;
 use crate::theme::Theme;
@@ -87,7 +88,7 @@ impl Dialog {
         if !self.open {
             return;
         }
-        layer.push(scrim(&self.key, theme));
+        layer.push(overlay::backdrop(&self.key, theme));
 
         let style = Style::parse(&merge_classes([CONTENT_CLASSES, &self.class]), theme);
         // `fixed top-1/2 left-1/2 -translate-1/2 w-full max-w-…`: centred, 16 pt from the window's
@@ -141,12 +142,6 @@ pub(super) fn close_button(theme: &Theme, press: Option<&Close>) -> El {
         Some(press) => press(button),
         None => button,
     }
-}
-
-/// The `fixed inset-0 bg-black/50` overlay under a dialog or sheet.
-pub(super) fn scrim(key: &str, theme: &Theme) -> El {
-    let fill = Style::parse(OVERLAY_CLASSES, theme).background.unwrap_or(Color::BLACK.alpha(0.5));
-    el().key(format!("{key}-scrim")).absolute(0.0, 0.0).w_full().h_full().fill(fill).a11y_hidden().transition(crate::motion::backdrop())
 }
 
 #[cfg(test)]

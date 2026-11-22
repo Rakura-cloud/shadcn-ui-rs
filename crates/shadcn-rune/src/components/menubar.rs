@@ -90,14 +90,18 @@ impl Menubar {
         self
     }
 
+    /// `layer` is unused: the open menu mounts inside the bar, anchored to its trigger. It is taken
+    /// so the Menubar builds like the other popups.
     pub fn build(self, theme: &Theme, _layer: &mut Vec<El>) -> El {
         let bar_style = Style::parse(&crate::tw::merge_classes([BAR_CLASSES, &self.class]), theme);
         let trigger_style = Style::parse(TRIGGER_CLASSES, theme);
-        let mut bar = bar_style.apply(row(), theme).key(self.key.clone()).role("menubar");
+        // Tab reaches the bar, Left and Right move between its triggers, Enter opens one.
+        let mut bar = bar_style.apply(row(), theme).key(self.key.clone()).role("menubar").focus_group();
         let mut open_content = None;
-        for MenubarMenu { value, label, menu } in self.menus {
+        let none_open = !self.menus.iter().any(|m| self.value.as_deref() == Some(m.value.as_str()));
+        for (i, MenubarMenu { value, label, menu }) in self.menus.into_iter().enumerate() {
             let is_open = self.value.as_deref() == Some(value.as_str());
-            let anchor = format!("{}-{}", self.key, value);
+            let anchor = format!("{}-trigger-{}", self.key, value);
             let color = if is_open { theme.colors.accent_foreground } else { trigger_style.resolved_text_color(theme) };
             let mut trigger = trigger_style
                 .apply(row(), theme)
@@ -106,6 +110,12 @@ impl Menubar {
                 .label(label.clone())
                 .expanded(is_open)
                 .cursor(Cursor::Default)
+                // `focus:bg-accent`.
+                .focusable(true)
+                .focus_fill(theme.colors.accent)
+                .no_focus_ring()
+                // The group's Tab stop: the open menu's trigger, else the first.
+                .focus_selected(is_open || (none_open && i == 0))
                 .child(text(label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden());
             if is_open {
                 trigger = trigger.fill(theme.colors.accent);

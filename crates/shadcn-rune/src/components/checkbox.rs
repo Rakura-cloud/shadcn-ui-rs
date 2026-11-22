@@ -80,9 +80,9 @@ impl Checkbox {
         self
     }
 
-    /// [`El::on_press`] with the transaction.
-    pub fn on_toggle_tx<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
-        self.acts.push(Box::new(move |el, _| el.on_press_tx(f)));
+    /// [`Self::on_toggle`] with the transaction: called with the new state and the `Tx`.
+    pub fn on_toggle_tx<S: 'static>(mut self, f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self {
+        self.acts.push(Box::new(move |el, checked| el.on_press_tx(move |s: &mut S, tx: &mut Tx| f(s, !checked, tx))));
         self
     }
 
@@ -229,7 +229,7 @@ mod tests {
             .on_toggle(|_: &mut (), checked: bool| {
                 let _ = checked;
             })
-            .on_toggle_tx(|_: &mut (), _: &mut Tx| {})
+            .on_toggle_tx(|_: &mut (), _: bool, _: &mut Tx| {})
             .build(&theme);
         let _ = el;
     }

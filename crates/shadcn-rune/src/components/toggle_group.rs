@@ -69,11 +69,11 @@ impl ToggleGroup {
         let joined = self.spacing == 0.0;
         let last = self.items.len().saturating_sub(1);
         for (i, item) in self.items.into_iter().enumerate() {
-            let mut item = item.variant(self.variant).size(self.size).class(ITEM_CLASSES);
+            let mut item = item.variant(self.variant).size(self.size).group_class(ITEM_CLASSES);
             if joined {
                 let left = if i == 0 { radius } else { 0.0 };
                 let right = if i == last { radius } else { 0.0 };
-                item = item.corners([left, right, right, left]).class("shadow-none");
+                item = item.corners([left, right, right, left]).group_class("shadow-none");
             }
             let mut el = item.build(theme);
             if joined && self.variant == Variant::Outline && i > 0 {
@@ -94,6 +94,12 @@ impl Default for ToggleGroup {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_callers_item_class_wins_over_the_groups() {
+        let classes = Toggle::new("A").class("px-1").group_class(ITEM_CLASSES).classes();
+        assert!(classes.ends_with("px-1"), "{classes}");
+    }
 
     #[test]
     fn builds_joined_and_spaced() {

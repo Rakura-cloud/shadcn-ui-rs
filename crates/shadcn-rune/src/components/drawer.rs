@@ -10,7 +10,7 @@ use std::rc::Rc;
 
 use rune::{Edge, El, Phase, Transition, col, el, row};
 
-use super::dialog::scrim;
+use super::overlay;
 use super::part::part;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -176,7 +176,7 @@ impl Drawer {
         if !self.open {
             return;
         }
-        layer.push(scrim(&self.key, theme));
+        layer.push(overlay::backdrop(&self.key, theme));
         let placement = if matches!(self.side, DrawerSide::Left | DrawerSide::Right) { SIDE } else { EDGE };
         let style = Style::parse(&merge_classes([BASE, placement, &self.class]), theme);
         let radius = theme.radius;

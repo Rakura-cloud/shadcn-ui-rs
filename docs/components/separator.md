@@ -4,9 +4,9 @@ Visually or semantically separates content.
 
 Rust port of the shadcn/ui Separator. Source: [`separator.rs`](../../crates/shadcn-rune/src/components/separator.rs).
 
-![Separator](../screenshots/scenes/display.png)
+![Separator](../screenshots/scenes/scrollarea.png)
 
-_Shown in the `display` gallery scene (full page, click to open)._
+_The `scrollarea` gallery scene, light theme._
 
 ## Usage
 

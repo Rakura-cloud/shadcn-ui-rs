@@ -5,7 +5,7 @@
 //! `[a]:hover:bg-accent/50` is [`Item::on_press`]: an item with a handler is the link item, with the hover fill on
 //! `duration-100`.
 
-use rune::{Cursor, Curve, Easing, El, Icon, icon, row};
+use rune::{Cursor, El, Icon, icon, row};
 
 use super::part::part;
 use super::separator::Separator;
@@ -146,7 +146,7 @@ impl Item {
             // `transition-colors duration-100`: 100 ms on Tailwind's curve.
             let hover = theme.colors.accent.alpha(0.5);
             el = press(el.role("link").focusable(true).cursor(Cursor::Pointer).hover(hover))
-                .hover_motion(Curve::Tween { duration: 0.1, easing: Easing::cubic(0.4, 0.0, 0.2, 1.0) }, Curve::Tween { duration: 0.1, easing: Easing::cubic(0.4, 0.0, 0.2, 1.0) });
+                .hover_motion(crate::motion::transition_curve(0.1), crate::motion::transition_curve(0.1));
         }
         for child in self.children {
             el = el.child(child);

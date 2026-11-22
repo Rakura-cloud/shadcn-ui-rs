@@ -1,6 +1,6 @@
 //! shadcn/ui `Slider` (horizontal, single value).
 
-use rune::{Color, Drag, El, Tx, el, row};
+use rune::{Drag, El, Tx, el, row};
 
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -8,13 +8,15 @@ use crate::tw::{Style, merge_classes};
 pub const ROOT_CLASSES: &str = "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50";
 pub const TRACK_CLASSES: &str = "relative grow overflow-hidden rounded-full bg-muted h-1.5 w-full";
 pub const RANGE_CLASSES: &str = "absolute bg-primary h-full";
+/// The thumb's TSX classes less `transition-[color,box-shadow]`, the focus ring and `hover:ring-4` (the halo below).
 pub const THUMB_CLASSES: &str = "block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm";
 
-/// A handler attached at build time, given the `(min, max, step)` the builder ended with.
-/// `(min, max, step, value)`.
+/// A handler attached at build time, given the `(min, max, step, value)` the builder ended with.
 type Act = Box<dyn FnOnce(El, (f32, f32, f32, f32)) -> El>;
 
 pub fn snap_value(raw: f32, min: f32, max: f32, step: f32) -> f32 {
+    // `f32::clamp` panics when min > max; a `min(150)` with the default `max(100)` is an empty range.
+    let max = max.max(min);
     let clamped = raw.clamp(min, max);
     if step <= 0.0 { return clamped; }
     let steps = ((clamped - min) / step).round();
@@ -118,7 +120,7 @@ impl Slider {
         // back by `fraction` of its own width so it stays inside the track ends, as Radix keeps it.
         // `hover:ring-4 ring-ring/50`: a 4pt halo that fades in with the hover, 150 ms.
         let halo = el().absolute(-4.0, -4.0).size(24.0, 24.0).radius(12.0).fill(theme.colors.ring.alpha(0.5)).group_opacity(0.0, 1.0);
-        let knob = el().size(16.0, 16.0).radius(8.0).fill(Color::WHITE).border(1.0, theme.colors.primary);
+        let knob = Style::parse(THUMB_CLASSES, theme).apply(el(), theme);
         let thumb = crate::motion::hover_transition(
             el().key("slider-thumb").size(16.0, 16.0).ml(-16.0 * fraction).hover_group().child(halo).child(knob),
         );
@@ -149,6 +151,12 @@ mod tests {
         assert_eq!(snap_value(0.0, 0.0, 100.0, 10.0), 0.0);
         assert_eq!(snap_value(25.0, 0.0, 100.0, 10.0), 30.0);
         assert_eq!(snap_value(100.0, 0.0, 100.0, 10.0), 100.0);
+    }
+
+    #[test]
+    fn an_empty_range_does_not_panic() {
+        assert_eq!(snap_value(120.0, 150.0, 100.0, 1.0), 150.0);
+        assert_eq!(value_from_pointer(50.0, 100.0, 150.0, 100.0, 1.0), 150.0);
     }
 
     #[test]

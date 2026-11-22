@@ -3,7 +3,7 @@
 //! The list's `text-sm text-muted-foreground` is inherited by its items in CSS; here the link
 //! and page parts carry it.
 
-use rune::{El, col, icon, row, text};
+use rune::{Cursor, El, col, icon, row, text};
 
 use super::part::part;
 use crate::icons::{CHEVRON_RIGHT, ELLIPSIS};
@@ -40,8 +40,9 @@ impl BreadcrumbLink {
         self
     }
 
+    /// Makes it a working link: focusable, a pointer cursor, `f` on press (and Enter).
     pub fn on_press<S: 'static>(mut self, f: impl Fn(&mut S) + 'static) -> Self {
-        self.acts.push(Box::new(move |el| el.on_press(f)));
+        self.acts.push(Box::new(move |el| el.focusable(true).cursor(Cursor::Pointer).on_press(f)));
         self
     }
 
@@ -51,7 +52,7 @@ impl BreadcrumbLink {
             .font(style.text_style())
             .color(style.resolved_text_color(theme))
             .single_line();
-        let mut el = row().role("link");
+        let mut el = style.apply(row(), theme).role("link");
         if let Some(hover) = style.hover.foreground {
             el = crate::motion::hover_transition(el).hover_group();
             label = label.group_color(hover);
