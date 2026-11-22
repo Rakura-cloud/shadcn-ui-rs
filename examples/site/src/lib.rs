@@ -57,6 +57,9 @@ pub struct State {
     search_open: bool,
     /// The sidebar should scroll the current page's entry into view (on load and when the page changes).
     reveal: bool,
+    /// How far the page's rust has spread (0 clean, `rust::STAGES` done) and when the next stage is due (0: not started).
+    rust_stage: usize,
+    rust_next: f64,
     search_q: TextEdit,
     search_active: Option<String>,
     /// Examples (page, block) showing their code instead of the preview.
@@ -121,6 +124,9 @@ impl State {
             menu_open: false,
             search_open: false,
             reveal: true,
+            // The browser page starts clean and rusts a stage at a time (`poll`); a native window shows it all.
+            rust_stage: if cfg!(target_arch = "wasm32") { 0 } else { rust::STAGES },
+            rust_next: 0.0,
             search_q: TextEdit::new(""),
             search_active: None,
             code_tabs: HashSet::new(),
@@ -558,7 +564,7 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     root.key("site-root")
         .w_full()
         .fill(c.background)
-        .child(rust::corners(dark))
+        .child(rust::corners(dark, s.rust_stage))
         .child(page.child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body))
         .child(announce)
         .children(layer)
@@ -588,6 +594,19 @@ fn poll(s: &mut State, clock: f64, tx: &mut Tx) -> bool {
             s.due[i] = 0.0;
             s.open[i] = false;
             changed = true;
+        }
+    }
+    // The page starts clean; after a pause the rust spreads one stage at a time.
+    if s.rust_stage < rust::STAGES {
+        if s.rust_next == 0.0 {
+            s.rust_next = clock + rust::FIRST_DELAY;
+        } else if clock >= s.rust_next {
+            s.rust_stage += 1;
+            s.rust_next = clock + rust::STAGE_GAP;
+            changed = true;
+        }
+        if s.rust_stage < rust::STAGES {
+            tx.wake_at(s.rust_next);
         }
     }
     let Some(hash) = web::hash() else { return changed };
