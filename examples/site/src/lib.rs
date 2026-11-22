@@ -564,7 +564,7 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     root.key("site-root")
         .w_full()
         .fill(c.background)
-        .child(rust::corners(dark, s.rust_stage))
+        .child(rust::corners(dark, s.rust_stage, cx.layout_size("site-root").map_or(0.0, |size| size[1])))
         .child(page.child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body))
         .child(announce)
         .children(layer)
