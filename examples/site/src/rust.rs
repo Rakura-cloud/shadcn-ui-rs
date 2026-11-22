@@ -8,9 +8,9 @@
 //! never changes.
 //!
 //! The page starts clean and rusts later: each patch is built in [`LAYERS`] layers, from its heart
-//! outward, and the site's clock mounts them one after another, all patches together (`stage`),
-//! each popping in (a fade on that many canvases is heavy for a phone, and many small steps read as
-//! growth), at an accelerating pace ([`gap`]). See [`STAGES`] and `poll` in `lib.rs`.
+//! outward. After a pause (`poll` in `lib.rs`) every layer mounts at once and each fades in after its
+//! own delay, at an accelerating pace ([`gap`]), all patches together. The runtime plays the delays
+//! and fades frame by frame; the view is not rebuilt per step.
 //!
 //! Look: blotchy patches with ragged edges in dull brown, red-brown and tan, a few dark pits. No
 //! glow, no gradient, no bright orange (that reads as fire, not rust).
@@ -19,6 +19,7 @@ use std::sync::OnceLock;
 
 use rune::color::hex;
 use rune::{Color, El, LineCap, Path, Shape, Transition, canvas, col, el, row};
+use shadcn_rune::motion::pair;
 
 /// Width and height of one patch, in points. Two of them and a gap fit a 390 pt phone.
 const SIZE: f32 = 190.0;
@@ -35,19 +36,26 @@ const DARK: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", 
 const LIGHT: [&str; 7] = ["#a8420f", "#b7410e", "#c4501a", "#cf6a2a", "#dd9a5c", "#e8b57e", "#7c3112"];
 
 /// Layers a patch is built in. Layer 0 is the densest part around its heart; the last is the thin edge.
-pub const LAYERS: usize = 12;
-/// Stages in all. Every patch rusts at the same time: stage `n` shows each patch's first `n` layers.
-pub const STAGES: usize = LAYERS;
+pub const LAYERS: usize = 24;
+/// Stages in all: 0 is clean, 1 mounts every layer, each held back by its own delay.
+pub const STAGES: usize = 1;
 /// Seconds clean after the page loads.
 pub const FIRST_DELAY: f64 = 1.0;
 /// Seconds before the second stage; each gap after it is [`DECAY`] times the one before, so the
 /// rust starts slowly and then takes over, as it does.
-const FIRST_GAP: f64 = 0.7;
-const DECAY: f64 = 0.84;
+const FIRST_GAP: f64 = 0.5;
+const DECAY: f64 = 0.9;
+/// Seconds a layer takes to fade in. Layers are small and overlap, so the growth has no visible steps.
+const FADE: f32 = 0.45;
 
-/// Seconds from stage `stage` to the next one.
-pub fn gap(stage: usize) -> f64 {
-    FIRST_GAP * DECAY.powi(stage as i32)
+/// Seconds between layer `layer` appearing and the next one.
+pub fn gap(layer: usize) -> f64 {
+    FIRST_GAP * DECAY.powi(layer as i32)
+}
+
+/// Seconds after the rust starts that layer `layer` begins to fade in.
+fn delay(layer: usize) -> f32 {
+    (0..layer).map(gap).sum::<f64>() as f32
 }
 
 /// One patch of grain.
@@ -119,14 +127,17 @@ pub fn corners(dark: bool, stage: usize, height: f32) -> El {
         let mut cell = if c == 1 { el().w(0.0).h(SIZE) } else { el().w(SIZE).h(SIZE) };
         if let Some(layers) = &shapes[id][c] {
             let left = if c == 1 { -SIZE / 2.0 } else { 0.0 };
-            for (layer, shape) in layers.iter().enumerate().take(stage) {
+            // Stage 0 is clean. At stage 1 every layer mounts at once and the runtime plays each one's delayed
+            // fade-in frame by frame, with no view rebuild in between (a rebuild per step was choppy on a phone).
+            for (layer, shape) in layers.iter().enumerate().take(if stage == 0 { 0 } else { LAYERS }) {
                 cell = cell.child(
                     canvas(shape.clone().view_box(SIZE, SIZE))
                         .key(format!("rust-{r}-{c}-{layer}"))
                         .absolute(left, 0.0)
                         .w(SIZE)
                         .h(SIZE)
-                        .transition(Transition::none()),
+                        .transition(Transition::opacity().springs(pair(FADE, FADE)))
+                        .enter_delay(delay(layer)),
                 );
             }
         }
@@ -218,8 +229,9 @@ mod tests {
 
     #[test]
     fn the_rust_speeds_up_and_is_done_in_seconds() {
-        assert!((0..STAGES).all(|n| gap(n + 1) < gap(n)));
-        let total: f64 = FIRST_DELAY + (0..STAGES).map(gap).sum::<f64>();
+        assert!((0..LAYERS).all(|n| gap(n + 1) < gap(n)));
+        assert!(delay(LAYERS - 1) > delay(1));
+        let total: f64 = FIRST_DELAY + (0..LAYERS).map(gap).sum::<f64>() + f64::from(FADE);
         assert!(total < 8.0, "{total} s");
     }
 

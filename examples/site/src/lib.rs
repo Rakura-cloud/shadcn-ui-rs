@@ -57,7 +57,7 @@ pub struct State {
     search_open: bool,
     /// The sidebar should scroll the current page's entry into view (on load and when the page changes).
     reveal: bool,
-    /// How far the page's rust has spread (0 clean, `rust::STAGES` done) and when the next stage is due (0: not started).
+    /// Whether the page's rust has started (0 clean, `rust::STAGES` started) and when it starts (0: not scheduled yet).
     rust_stage: usize,
     rust_next: f64,
     search_q: TextEdit,
@@ -596,13 +596,12 @@ fn poll(s: &mut State, clock: f64, tx: &mut Tx) -> bool {
             changed = true;
         }
     }
-    // The page starts clean; after a pause the rust spreads one stage at a time.
+    // The page starts clean; after a pause the rust starts (its layers then fade in on their own delays).
     if s.rust_stage < rust::STAGES {
         if s.rust_next == 0.0 {
             s.rust_next = clock + rust::FIRST_DELAY;
         } else if clock >= s.rust_next {
             s.rust_stage += 1;
-            s.rust_next = clock + rust::gap(s.rust_stage);
             changed = true;
         }
         if s.rust_stage < rust::STAGES {
