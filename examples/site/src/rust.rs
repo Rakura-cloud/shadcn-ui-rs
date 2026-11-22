@@ -21,8 +21,10 @@ const STEP: f32 = 5.0;
 /// Stroke width of one `+` arm.
 const ARM: f32 = 0.9;
 
-/// Palette as (hex, used for): index 0..4 rust, 4..6 tan, 6 pit.
-const COLORS: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", "#b0764a", "#4a2418"];
+/// Palette as (hex, used for): index 0..4 rust, 4..6 tan, 6 pit. Dull browns read as rust on black;
+/// on white they turn to mud, so the light page gets the orange-brown of fresh rust instead.
+const DARK: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", "#b0764a", "#4a2418"];
+const LIGHT: [&str; 7] = ["#a8420f", "#b7410e", "#c4501a", "#cf6a2a", "#dd9a5c", "#e8b57e", "#7c3112"];
 
 /// One patch of grain.
 struct Patch {
@@ -47,21 +49,22 @@ const PATCHES: [Patch; 7] = [
     Patch { slot: 8, focus: (1.0, 1.0), reach: 125.0 },
 ];
 
-/// The patches, to sit behind the page's content. On a light page the grain is a little softer.
+/// The patches, to sit behind the page's content. It has its own palette on a light page.
 pub fn corners(dark: bool) -> El {
-    static SHAPES: OnceLock<Vec<Shape>> = OnceLock::new();
-    let shapes = SHAPES.get_or_init(|| PATCHES.iter().map(shape).collect());
+    static SHAPES: OnceLock<[Vec<Shape>; 2]> = OnceLock::new();
+    let both = SHAPES.get_or_init(|| [LIGHT, DARK].map(|colors| PATCHES.iter().map(|p| shape(p, &colors)).collect()));
+    let shapes = &both[usize::from(dark)];
     let slot = |n: usize| match PATCHES.iter().position(|p| p.slot == n) {
         Some(i) => canvas(shapes[i].clone().view_box(SIZE, SIZE)).w(SIZE).h(SIZE),
         None => el().w(SIZE).h(SIZE),
     };
     let band = |r: usize| row().w_full().justify_between().children((0..3).map(|c| slot(r * 3 + c)));
-    col().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).opacity(if dark { 1.0 } else { 0.9 }).justify_between().children((0..3).map(band))
+    col().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).justify_between().children((0..3).map(band))
 }
 
 /// One patch; its slot seeds the noise so no two are copies of each other.
-fn shape(patch: &Patch) -> Shape {
-    let colors: Vec<Color> = COLORS.iter().map(|c| hex(c).unwrap_or(Color::TRANSPARENT)).collect();
+fn shape(patch: &Patch, palette: &[&str; 7]) -> Shape {
+    let colors: Vec<Color> = palette.iter().map(|c| hex(c).unwrap_or(Color::TRANSPARENT)).collect();
     let mut paths = vec![Path::new(); colors.len()];
     let cells = (SIZE / STEP) as i32;
     let seed = patch.slot as u32 * 7919 + 1;
@@ -122,7 +125,7 @@ mod tests {
 
     #[test]
     fn every_patch_has_grain_and_they_differ() {
-        let shapes: Vec<Shape> = PATCHES.iter().map(shape).collect();
+        let shapes: Vec<Shape> = PATCHES.iter().map(|p| shape(p, &DARK)).collect();
         assert!(shapes.iter().all(|s| s != &Shape::new()), "a patch came out empty");
         assert_ne!(shapes[0], shapes[1]);
     }
@@ -135,7 +138,7 @@ mod tests {
 
     #[test]
     fn every_palette_colour_parses() {
-        assert!(COLORS.iter().all(|c| hex(c).is_some()));
+        assert!(DARK.iter().chain(&LIGHT).all(|c| hex(c).is_some()));
     }
 
     #[test]
