@@ -247,7 +247,7 @@ impl InputGroup {
         let inline: Vec<El> = inline_start.into_iter().chain(control).chain(inline_end).collect();
 
         let ring = if self.invalid {
-            theme.colors.destructive.alpha(if theme.dark { 0.4 } else { 0.2 })
+            theme.invalid_ring()
         } else {
             theme.colors.ring.alpha(0.5)
         };

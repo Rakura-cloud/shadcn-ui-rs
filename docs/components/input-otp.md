@@ -25,7 +25,7 @@ InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.valu
 ```rust
 use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
+InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)
 ```
 
 ### Disabled
@@ -33,7 +33,7 @@ InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
 ```rust
 use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
+InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)
 ```
 
 ## Differences from React
@@ -51,6 +51,7 @@ border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
 | Method | Description |
 |---|---|
 | `new(length: usize) -> InputOTP` | Creates it with the given arguments. |
+| `key(key: impl Into<String>) -> Self` | Sets `key`. |
 | `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `value(value: impl Into<String>) -> Self` | The current value. The caller owns this state. |
 | `groups(groups: impl IntoIterator<Item = usize>) -> Self` | Sets `groups`. |

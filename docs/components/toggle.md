@@ -56,7 +56,7 @@ Toggle::new("Disabled").disabled(true).build(theme)
 
 The pressed state lives in the caller's state and comes in with `Toggle::pressed`;
 `Toggle::on_toggle` reports the state a press flipped it to. `data-[state=on]:` classes are
-applied as plain classes while pressed.
+resolved by `with_state`.
 
 ## API reference
 

@@ -11,11 +11,11 @@ use rune::{Align, Cursor, El, Side, col, el, icon, row, text};
 use super::overlay;
 use crate::icons;
 use crate::theme::Theme;
-use crate::tw::{Flow, Style, merge_classes};
+use crate::tw::{Flow, Style, merge_classes, with_invalid};
 
 pub const TRIGGER_CLASSES: &str = "flex w-fit items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40";
 /// `NativeSelect`'s `<select>`: a plain box with `pr-9` for the chevron, which sits `right-3.5`.
-pub const NATIVE_CLASSES: &str = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 pr-9 text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:hover:bg-input/50";
+pub const NATIVE_CLASSES: &str = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 pr-9 text-sm shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30 dark:hover:bg-input/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40";
 pub const CONTENT_CLASSES: &str = "relative z-50 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md";
 pub const VIEWPORT_CLASSES: &str = "p-1";
 /// The tallest the list grows before it scrolls, in points.
@@ -207,7 +207,7 @@ impl Select {
             (true, _) => "",
             _ => self.size.classes(),
         };
-        let trigger_style = Style::parse(&merge_classes([base, size, if self.invalid { "border-destructive" } else { "" }, &self.class]), theme);
+        let trigger_style = Style::parse(&with_invalid(&merge_classes([base, size, &self.class]), self.invalid), theme);
         let selected = self.value.as_ref().and_then(|v| {
             self.entries.iter().find_map(|e| match e {
                 Entry::Item { value, label, .. } if value == v => Some(label.clone()),
@@ -219,7 +219,7 @@ impl Select {
             _ => 36.0,
         };
         let anchor = format!("{}-trigger", self.key);
-        let mut trigger = build_trigger(&trigger_style, &selected, &self.placeholder, self.disabled, self.open, self.native, theme).key(anchor.clone());
+        let mut trigger = build_trigger(&trigger_style, &selected, &self.placeholder, self.disabled, self.open, self.native, theme).key(anchor.clone()).invalid(self.invalid);
         if !self.disabled
             && let Some(toggle) = &self.toggle {
                 trigger = toggle(trigger, !self.open);

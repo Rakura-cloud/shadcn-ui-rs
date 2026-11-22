@@ -168,6 +168,18 @@ fn data_state_variants_resolve_for_the_drawn_state() {
 }
 
 #[test]
+fn aria_invalid_variants_resolve_for_the_flag() {
+    use super::with_invalid;
+    let classes = "border-input focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40";
+    assert_eq!(with_invalid(classes, false), "border-input focus-visible:ring-ring/50");
+    let s = Style::parse(&with_invalid(classes, true), &light());
+    assert_eq!(s.border_color, Some(light().colors.destructive));
+    assert_eq!(s.focus.ring_color, Some(light().colors.destructive.alpha(light().colors.destructive.a * 0.2)));
+    let s = Style::parse(&with_invalid(classes, true), &dark());
+    assert_eq!(s.focus.ring_color, Some(dark().colors.destructive.alpha(dark().colors.destructive.a * 0.4)));
+}
+
+#[test]
 fn merge_keeps_side_borders_and_separate_flex_groups() {
     assert_eq!(merge_classes(["border-b border-input"]), "border-b border-input");
     assert_eq!(merge_classes(["border-b border-2"]), "border-2");

@@ -113,6 +113,12 @@ impl Theme {
         self.radius * 0.6
     }
 
+    /// The focus ring of an invalid field, `aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40`,
+    /// for the parts that draw their ring by hand (a class string goes through `tw::with_invalid`).
+    pub fn invalid_ring(&self) -> Color {
+        self.colors.destructive.alpha(self.colors.destructive.a * if self.dark { 0.4 } else { 0.2 })
+    }
+
     /// `--radius-md`: `calc(var(--radius) * 0.8)`.
     pub fn radius_md(&self) -> f32 {
         self.radius * 0.8

@@ -7,7 +7,7 @@
 use rune::{El, Tx, el, icon};
 
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes, with_state};
+use crate::tw::{Style, merge_classes, with_invalid, with_state};
 
 /// The TSX file's `checkboxVariants` base string, character for character. Its `data-[state=…]`
 /// variants are resolved by [`with_state`] for the state being drawn.
@@ -106,13 +106,7 @@ impl Checkbox {
 
     /// Parse the classes for `theme` without building the element.
     pub fn resolved_style(&self, theme: &Theme) -> Style {
-        // The tw parser drops `aria-invalid:` classes, so an invalid checkbox takes the border
-        // utility directly (it comes last, so it wins over `border-input`).
-        let mut classes = self.classes();
-        if self.invalid {
-            classes.push_str(" border-destructive");
-        }
-        Style::parse(&classes, theme)
+        Style::parse(&with_invalid(&self.classes(), self.invalid), theme)
     }
 
     pub fn build(self, theme: &Theme) -> El {

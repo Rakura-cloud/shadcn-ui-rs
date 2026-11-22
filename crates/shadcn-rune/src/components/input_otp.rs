@@ -27,10 +27,11 @@ pub const CONTAINER_CLASSES: &str = "flex items-center gap-2 has-disabled:opacit
 /// The TSX slot's class string (with its `data-[active=true]` states, which the focus ring replaces).
 pub const SLOT_CLASSES: &str = "relative flex h-9 w-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md dark:bg-input/30";
 
-/// Wires one slot: `(slot element, the value so far, index)`.
-type Act = Box<dyn FnOnce(El, &str, usize) -> El>;
+/// Wires the root: `(root element, the value so far, length, the OTP's key)`.
+type Act = Box<dyn FnOnce(El, &str, usize, &str) -> El>;
 
 pub struct InputOTP {
+    key: String,
     value: String,
     length: usize,
     groups: Vec<usize>,
@@ -44,7 +45,14 @@ pub struct InputOTP {
 impl InputOTP {
     /// `length` slots in one group; split them with [`InputOTP::groups`].
     pub fn new(length: usize) -> InputOTP {
-        InputOTP { value: String::new(), length, groups: vec![length], disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+        InputOTP { key: "otp".to_string(), value: String::new(), length, groups: vec![length], disabled: false, invalid: false, aria_label: None, class: String::new(), acts: Vec::new() }
+    }
+
+    /// Names this input; its slot keys start with it (default `otp`). Give each OTP on a page its
+    /// own, or typing moves focus into whichever was built first.
+    pub fn key(mut self, key: impl Into<String>) -> Self {
+        self.key = key.into();
+        self
     }
 
     /// The accessible name; the default is "One-time code".
@@ -88,8 +96,8 @@ impl InputOTP {
 
     /// Called with the new value as characters are typed or deleted.
     pub fn on_change<S: 'static>(mut self, f: impl Fn(&mut S, String) + 'static) -> Self {
-        self.acts.push(Box::new(move |el, value, length| {
-            let value = value.to_string();
+        self.acts.push(Box::new(move |el, value, length, key| {
+            let (value, scope) = (value.to_string(), key.to_string());
             el.on_key(move |s: &mut S, key, tx: &mut Tx| {
                 if key.mods.cmd || key.mods.ctrl {
                     return false;
@@ -113,7 +121,7 @@ impl InputOTP {
                 };
                 let focus = next.chars().count().min(length.saturating_sub(1));
                 f(s, next);
-                tx.focus(format!("otp-{focus}"), true);
+                tx.focus(format!("{scope}-{focus}"), true);
                 true
             })
         }));
@@ -123,10 +131,10 @@ impl InputOTP {
     pub fn build(self, theme: &Theme) -> El {
         let container = Style::parse(&merge_classes([CONTAINER_CLASSES, &self.class]), theme);
         let slot_style = Style::parse(SLOT_CLASSES, theme);
-        let ring = if self.invalid { theme.colors.destructive.alpha(if theme.dark { 0.4 } else { 0.2 }) } else { theme.colors.ring.alpha(0.5) };
+        let ring = if self.invalid { theme.invalid_ring() } else { theme.colors.ring.alpha(0.5) };
         let radius = theme.radius_md();
         let chars: Vec<char> = self.value.chars().collect();
-        let mut root = container.apply(row(), theme).role("group").key("otp").label(self.aria_label.clone().unwrap_or_else(|| "One-time code".to_string()));
+        let mut root = container.apply(row(), theme).role("group").key(self.key.clone()).label(self.aria_label.clone().unwrap_or_else(|| "One-time code".to_string()));
         if self.disabled {
             root = root.layer_opacity(container.disabled_opacity.unwrap_or(0.5));
         }
@@ -138,7 +146,7 @@ impl InputOTP {
             let mut group = row().items_center();
             for k in 0..*size {
                 let (first, last) = (k == 0, k + 1 == *size);
-                let mut slot = slot_style.apply(col(), theme).key(format!("otp-{index}")).items_center().justify_center();
+                let mut slot = slot_style.apply(col(), theme).key(format!("{}-{index}", self.key)).items_center().justify_center();
                 // Slots after the first draw their left border over the neighbour's right one.
                 slot = if first { slot.size(36.0, 36.0) } else { slot.size(37.0, 36.0).ml(-1.0) };
                 slot = slot.corners([if first { radius } else { 0.0 }, if last { radius } else { 0.0 }, if last { radius } else { 0.0 }, if first { radius } else { 0.0 }]);
@@ -167,7 +175,7 @@ impl InputOTP {
         }
         if !self.disabled {
             for act in self.acts {
-                root = act(root, &self.value, self.length);
+                root = act(root, &self.value, self.length, &self.key);
             }
         }
         root

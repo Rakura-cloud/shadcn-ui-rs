@@ -492,7 +492,7 @@ mod calendar_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(state.month)
+            Calendar::new(state.month).key("range")
                 .range(state.range)
                 .class("rounded-md border shadow-sm")
                 .on_select(|s: &mut State, day: Date| s.range = s.range.pick(day))
@@ -509,7 +509,7 @@ mod calendar_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(state.month)
+            Calendar::new(state.month).key("outside")
                 .show_outside_days(false)
                 .selected(state.day)
                 .class("rounded-md border shadow-sm")
@@ -527,7 +527,7 @@ mod calendar_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(state.month)
+            Calendar::new(state.month).key("disabled")
                 .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
                 .selected(state.day)
                 .class("rounded-md border shadow-sm")
@@ -545,7 +545,7 @@ mod calendar_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(state.month)
+            Calendar::new(state.month).key("months")
                 .months(2)
                 .selected(state.day)
                 .class("rounded-md border shadow-sm")
@@ -563,7 +563,7 @@ mod calendar_5 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Calendar::new(state.month)
+            Calendar::new(state.month).key("dropdowns")
                 .caption_dropdowns(
                     2015..=2035,
                     match state.pick.as_deref() { Some("month") => Some(CaptionMenu::Month), Some("year") => Some(CaptionMenu::Year), _ => None },
@@ -1564,7 +1564,7 @@ mod input_otp_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
+            InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)
             
         };
     }
@@ -1576,7 +1576,7 @@ mod input_otp_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
+            InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)
             
         };
     }

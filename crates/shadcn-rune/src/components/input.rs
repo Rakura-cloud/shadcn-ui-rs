@@ -3,7 +3,7 @@
 use rune::{El, TextEdit, Tx, text_input};
 
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes};
+use crate::tw::{Style, merge_classes, with_invalid};
 
 pub const BASE_CLASSES: &str = "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40";
 
@@ -80,11 +80,7 @@ impl Input {
     }
 
     pub fn resolved_style(&self, theme: &Theme) -> Style {
-        let mut classes = self.classes();
-        if self.invalid {
-            classes.push_str(" border-destructive");
-        }
-        Style::parse(&classes, theme)
+        Style::parse(&with_invalid(&self.classes(), self.invalid), theme)
     }
 
     pub fn build(self, theme: &Theme) -> El {
@@ -111,6 +107,7 @@ impl Input {
         if let Some(name) = name {
             field = field.label(name);
         }
+        field = field.invalid(self.invalid);
         if self.disabled {
             field = field.disabled(true);
         }

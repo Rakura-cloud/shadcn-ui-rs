@@ -464,7 +464,7 @@ mod ex_calendar_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(state.month[29])
+Calendar::new(state.month[29]).key("range")
     .range(state.range[29])
     .class("rounded-md border shadow-sm")
     .on_select(|s: &mut State, day: Date| s.range[29] = s.range[29].pick(day))
@@ -480,7 +480,7 @@ mod ex_calendar_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(state.month[30])
+Calendar::new(state.month[30]).key("outside")
     .show_outside_days(false)
     .selected(state.day[30])
     .class("rounded-md border shadow-sm")
@@ -497,7 +497,7 @@ mod ex_calendar_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(state.month[31])
+Calendar::new(state.month[31]).key("disabled")
     .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
     .selected(state.day[31])
     .class("rounded-md border shadow-sm")
@@ -514,7 +514,7 @@ mod ex_calendar_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(state.month[32])
+Calendar::new(state.month[32]).key("months")
     .months(2)
     .selected(state.day[32])
     .class("rounded-md border shadow-sm")
@@ -531,7 +531,7 @@ mod ex_calendar_5 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Calendar::new(state.month[33])
+Calendar::new(state.month[33]).key("dropdowns")
     .caption_dropdowns(
         2015..=2035,
         match state.pick[33].as_deref() { Some("month") => Some(CaptionMenu::Month), Some("year") => Some(CaptionMenu::Year), _ => None },
@@ -1485,7 +1485,7 @@ mod ex_input_otp_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
+InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)
         })
     }
 }
@@ -1496,7 +1496,7 @@ mod ex_input_otp_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
+InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)
         })
     }
 }
@@ -3231,7 +3231,7 @@ ButtonGroup::new()
         Block::Lead(r####"A date field component that allows users to enter and edit a date."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Calendar. Source: calendar.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
-        Block::P(r####"Calendar::new(month) shows the month that holds this date. The shown month and the selected day are your state."####, &[(0, 20, 0)]),
+        Block::P(r####"Calendar::new(month) shows the month that holds this date. The shown month and the selected day are your state. Give each calendar on a page its own .key(...): the arrow keys move focus by key."####, &[(0, 20, 0), (149, 158, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
 
 Calendar::new(state.month)
@@ -3246,7 +3246,7 @@ Calendar::new(state.month)
         Block::P(r####"Hold a DateRange in your state and let it work out what a pressed day does to it."####, &[(7, 16, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date, DateRange};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("range")
     .range(state.range)
     .class("rounded-md border shadow-sm")
     .on_select(|s: &mut State, day: Date| s.range = s.range.pick(day))
@@ -3255,7 +3255,7 @@ Calendar::new(state.month)
         Block::H3(r####"Outside days"####),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("outside")
     .show_outside_days(false)
     .selected(state.day)
     .class("rounded-md border shadow-sm")
@@ -3266,7 +3266,7 @@ Calendar::new(state.month)
         Block::P(r####"disabled takes a matcher: those days are dimmed and can't be picked. Here the weekends."####, &[(0, 8, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("disabled")
     .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
     .selected(state.day)
     .class("rounded-md border shadow-sm")
@@ -3277,7 +3277,7 @@ Calendar::new(state.month)
         Block::P(r####"numberOfMonths: months side by side; the arrows move all of them."####, &[(0, 14, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("months")
     .months(2)
     .selected(state.day)
     .class("rounded-md border shadow-sm")
@@ -3288,7 +3288,7 @@ Calendar::new(state.month)
         Block::P(r####"captionLayout="dropdown": month and year selects in the caption. Their lists go into the layer, so build with build_in."####, &[(0, 24, 0), (110, 118, 0)]),
         Block::Example(r####"use shadcn_rune::components::{Calendar, CaptionMenu, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("dropdowns")
     .caption_dropdowns(
         2015..=2035,
         match state.pick.as_deref() { Some("month") => Some(CaptionMenu::Month), Some("year") => Some(CaptionMenu::Year), _ => None },
@@ -3304,7 +3304,7 @@ Calendar::new(state.month)
         Block::P(r####"Weeks start on Sunday and outside days show (one month by default, Calendar::months for several): mode="single" through Calendar::selected and mode="range" through Calendar::range (with Range::pick applying react-day-picker's rules to a pressed day). The shown month, the selection and today are the caller's state: Rune has no clock on every target, so today is passed in. Calendar::disabled is react-day-picker's disabled matcher: those days are dimmed and take no press. captionLayout="dropdown" is Calendar::caption_dropdowns: month and year super::Selects in place of the label, which push their lists into the layer, so build with Calendar::build_in. Gaps: week numbers, and keyboard movement beyond Rune's arrow-key focus group (it does not cross months)."####, &[(67, 83, 0), (98, 111, 0), (120, 138, 0), (143, 155, 0), (164, 179, 0), (186, 197, 0), (286, 291, 0), (354, 359, 0), (374, 392, 0), (415, 423, 0), (474, 498, 0), (502, 529, 0), (546, 559, 0), (637, 655, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Calendar"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(month: Date) -> Calendar"####,r####"Creates it with the given arguments."####],&[r####"caption_dropdowns<S: 'static>(years: RangeInclusive<i32>, open: Option<CaptionMenu>, on_open: impl Fn(&mut S, Option<CaptionMenu>) + 'static, on_month: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Sets caption_dropdowns."####],&[r####"months(months: u32) -> Self"####,r####"Sets months."####],&[r####"disabled(off: impl Fn(Date) -> bool + 'static) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"today(today: Date) -> Self"####,r####"Sets today."####],&[r####"selected(selected: Option<Date>) -> Self"####,r####"Which entry is selected."####],&[r####"range(range: Range) -> Self"####,r####"Sets range."####],&[r####"show_outside_days(show: bool) -> Self"####,r####"Sets show_outside_days."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Called when an entry is picked."####],&[r####"on_month_change<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Handler for month change. Receives the app state."####],&[r####"build_in(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Sets build_in."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(month: Date) -> Calendar"####,r####"Creates it with the given arguments."####],&[r####"caption_dropdowns<S: 'static>(years: RangeInclusive<i32>, open: Option<CaptionMenu>, on_open: impl Fn(&mut S, Option<CaptionMenu>) + 'static, on_month: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Sets caption_dropdowns."####],&[r####"key(key: impl Into<String>) -> Self"####,r####"Sets key."####],&[r####"months(months: u32) -> Self"####,r####"Sets months."####],&[r####"disabled(off: impl Fn(Date) -> bool + 'static) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"today(today: Date) -> Self"####,r####"Sets today."####],&[r####"selected(selected: Option<Date>) -> Self"####,r####"Which entry is selected."####],&[r####"range(range: Range) -> Self"####,r####"Sets range."####],&[r####"show_outside_days(show: bool) -> Self"####,r####"Sets show_outside_days."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Called when an entry is picked."####],&[r####"on_month_change<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Handler for month change. Receives the app state."####],&[r####"build_in(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Sets build_in."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Date"####),
         Block::P(r####"A calendar day (proleptic Gregorian)."####, &[]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(year: i32, month: u32, day: u32) -> Date"####,r####"Creates it with the given arguments."####],&[r####"weekday() -> u32"####,r####"Sets weekday."####],&[r####"first_of_month() -> Date"####,r####"Sets first_of_month."####],&[r####"add_months(delta: i32) -> Date"####,r####"Sets add_months."####]]),
@@ -4226,16 +4226,16 @@ InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.valu
         Block::H3(r####"Invalid"####),
         Block::Example(r####"use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)"####, ex_input_otp_1::f),
+InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)"####, ex_input_otp_1::f),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).aria_label("Code").disabled(true).build(theme)"####, ex_input_otp_2::f),
+InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)"####, ex_input_otp_2::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The web component is one hidden <input> drawn as slots. Here each slot is a focusable box and the group handles keys while focus is inside it: typed text is appended (up to the length), Backspace removes the last character, and focus follows to the next empty slot. The value is the caller's state. Differences: the active slot's border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops."####, &[(32, 39, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"InputOTP"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(length: usize) -> InputOTP"####,r####"Creates it with the given arguments."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(value: impl Into<String>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"groups(groups: impl IntoIterator<Item = usize>) -> Self"####,r####"Sets groups."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(length: usize) -> InputOTP"####,r####"Creates it with the given arguments."####],&[r####"key(key: impl Into<String>) -> Self"####,r####"Sets key."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(value: impl Into<String>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"groups(groups: impl IntoIterator<Item = usize>) -> Self"####,r####"Sets groups."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
     ] },
     Page { slug: r####"item"####, title: r####"Item"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A versatile component for displaying content with media, title, description, and actions."####, &[]),
@@ -5325,7 +5325,7 @@ Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)"####, ex_
 
 Toggle::new("Disabled").disabled(true).build(theme)"####, ex_toggle_4::f),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"The pressed state lives in the caller's state and comes in with Toggle::pressed; Toggle::on_toggle reports the state a press flipped it to. data-[state=on]: classes are applied as plain classes while pressed."####, &[(64, 79, 0), (81, 98, 0), (140, 156, 0)]),
+        Block::P(r####"The pressed state lives in the caller's state and comes in with Toggle::pressed; Toggle::on_toggle reports the state a press flipped it to. data-[state=on]: classes are resolved by with_state."####, &[(64, 79, 0), (81, 98, 0), (140, 156, 0), (181, 191, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Toggle"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Toggle"####,r####"Creates it with the given arguments."####],&[r####"icon_only(icon: &'static Icon) -> Toggle"####,r####"Shows only the icon."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"variant(variant: Variant) -> Self"####,r####"The variant prop."####],&[r####"size(size: Size) -> Self"####,r####"The size prop."####],&[r####"pressed(pressed: bool) -> Self"####,r####"Sets pressed."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"corners(corners: [f32; 4]) -> Self"####,r####"Sets corners."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"on_toggle_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Like on_toggle, with a Tx for scheduling work."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),

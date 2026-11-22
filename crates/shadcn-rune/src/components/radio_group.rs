@@ -7,7 +7,7 @@
 use rune::{El, Icon, Tx, el, icon};
 
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes};
+use crate::tw::{Style, merge_classes, with_invalid};
 
 /// `grid gap-3`; its items take arrow keys (Rune's focus group selects as it moves).
 pub struct RadioGroup(super::part::Part);
@@ -111,12 +111,7 @@ impl RadioGroupItem {
     }
 
     pub fn resolved_style(&self, theme: &Theme) -> Style {
-        // The tw parser drops `aria-invalid:` classes; the border utility comes last and wins.
-        let mut classes = merge_classes([ITEM_CLASSES, &self.class]);
-        if self.invalid {
-            classes.push_str(" border-destructive");
-        }
-        Style::parse(&classes, theme)
+        Style::parse(&with_invalid(&merge_classes([ITEM_CLASSES, &self.class]), self.invalid), theme)
     }
 
     pub fn build(self, theme: &Theme) -> El {

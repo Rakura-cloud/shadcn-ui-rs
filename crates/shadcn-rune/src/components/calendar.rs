@@ -139,11 +139,19 @@ pub enum CaptionMenu {
 }
 
 /// Builds the caption's selects for the shown month, given which list is open.
-type Dropdowns = Rc<dyn Fn(&Theme, &mut Vec<El>, Date, Option<CaptionMenu>) -> El>;
-type Press = Rc<dyn Fn(El, Date) -> El>;
+/// `(theme, layer, shown month, open menu, calendar key)` -> the caption row.
+type Dropdowns = Rc<dyn Fn(&Theme, &mut Vec<El>, Date, Option<CaptionMenu>, &str) -> El>;
+/// `(day button, day, calendar key)` -> the button, wired.
+type Press = Rc<dyn Fn(El, Date, &str) -> El>;
+/// The key of `day`'s button: the arrow keys focus a day by it.
+fn day_key(calendar: &str, day: Date) -> String {
+    format!("{calendar}-day-{}-{}-{}", day.year, day.month, day.day)
+}
+
 type Nav = Rc<dyn Fn(El, Date) -> El>;
 
 pub struct Calendar {
+    key: String,
     month: Date,
     today: Option<Date>,
     selection: Selection,
@@ -161,7 +169,7 @@ pub struct Calendar {
 impl Calendar {
     /// Shows the month containing `month`.
     pub fn new(month: Date) -> Calendar {
-        Calendar { month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None, dropdowns: None, open_menu: None, months: 1 }
+        Calendar { key: "calendar".to_string(), month: month.first_of_month(), today: None, selection: Selection::Single(None), show_outside_days: true, tab_stop: None, class: String::new(), press: None, nav: None, off: None, dropdowns: None, open_menu: None, months: 1 }
     }
 
     /// `captionLayout="dropdown"` over `years`: `open` is the list that is showing (the caller's state), `on_open` asks to
@@ -175,9 +183,9 @@ impl Calendar {
     ) -> Self {
         let (on_open, on_month) = (Rc::new(on_open), Rc::new(on_month));
         self.open_menu = open;
-        self.dropdowns = Some(Rc::new(move |theme, layer, month, open| {
+        self.dropdowns = Some(Rc::new(move |theme, layer, month, open, key| {
             // `h-8 rounded-md border border-input pr-1 pl-2 text-sm shadow-xs`, the chevron at `size-3.5`.
-            let select = |which: CaptionMenu, key: &str, value: String, items: Vec<(String, String)>, layer: &mut Vec<El>| {
+            let select = |which: CaptionMenu, key: String, value: String, items: Vec<(String, String)>, layer: &mut Vec<El>| {
                 let mut select = Select::new(key).size(SelectSize::Sm).class("w-fit gap-1 pl-2 pr-1 shadow-xs").value(Some(&value)).open(open == Some(which));
                 for (v, label) in items {
                     select = select.item(v, label);
@@ -200,9 +208,16 @@ impl Calendar {
             // The arrows can leave `years`; the shown year stays in the list so the select never goes blank.
             let all_years = (*years.start().min(&month.year)..=*years.end().max(&month.year)).map(|y| (y.to_string(), y.to_string())).collect();
             row().w_full().h(CELL).items_center().justify_center().gap(6.0)
-                .child(select(CaptionMenu::Month, "calendar-month", month.month.to_string(), months, layer))
-                .child(select(CaptionMenu::Year, "calendar-year", month.year.to_string(), all_years, layer))
+                .child(select(CaptionMenu::Month, format!("{key}-month"), month.month.to_string(), months, layer))
+                .child(select(CaptionMenu::Year, format!("{key}-year"), month.year.to_string(), all_years, layer))
         }));
+        self
+    }
+
+    /// Names this calendar; its day and dropdown keys start with it (default `calendar`). Give each
+    /// calendar on a page its own, or the arrow keys move focus into whichever was built first.
+    pub fn key(mut self, key: impl Into<String>) -> Self {
+        self.key = key.into();
         self
     }
 
@@ -252,8 +267,8 @@ impl Calendar {
     /// Called with the pressed day.
     pub fn on_select<S: 'static>(mut self, f: impl Fn(&mut S, Date) + 'static) -> Self {
         let f = Rc::new(f);
-        self.press = Some(Rc::new(move |el, day| {
-            let f = f.clone();
+        self.press = Some(Rc::new(move |el, day, key| {
+            let (f, scope) = (f.clone(), key.to_string());
             // ArrowUp / ArrowDown move a week, as react-day-picker does; Left / Right use the focus group.
             el.on_press(move |s: &mut S| f(s, day)).on_key(move |_: &mut S, key, tx| {
                 let days = match key.key {
@@ -262,7 +277,7 @@ impl Calendar {
                     _ => return false,
                 };
                 let to = day.plus_days(days);
-                tx.focus(format!("day-{}-{}-{}", to.year, to.month, to.day), true);
+                tx.focus(day_key(&scope, to), true);
                 true
             })
         }));
@@ -285,12 +300,13 @@ impl Calendar {
     }
 
     pub fn build(self, theme: &Theme) -> El {
+        debug_assert!(self.dropdowns.is_none(), "a Calendar with caption_dropdowns needs build_in(theme, layer): build() has nowhere to put the open list");
         self.build_with(theme, &mut Vec::new())
     }
 
     fn build_with(self, theme: &Theme, layer: &mut Vec<El>) -> El {
         let root_style = Style::parse(&merge_classes([ROOT_CLASSES, &self.class]), theme);
-        let root = root_style.apply(col(), theme).key("calendar").role("group");
+        let root = root_style.apply(col(), theme).key(self.key.clone()).role("group");
 
         let step = |delta: i32, glyph, name: &str| {
             let button = Button::icon_only(glyph).variant(Variant::Ghost).size(Size::Icon).class("size-8 p-0").aria_label(name).build(theme);
@@ -322,7 +338,7 @@ impl Calendar {
         // `month_caption`: `h-8 px-8` around the centred label.
         let label = format!("{} {}", MONTHS[month.month as usize - 1], month.year);
         let caption = match (&self.dropdowns, many) {
-            (Some(dropdowns), false) => dropdowns(theme, layer, month, self.open_menu),
+            (Some(dropdowns), false) => dropdowns(theme, layer, month, self.open_menu, &self.key),
             _ => row().w_full().h(CELL).items_center().justify_center().child(text(label).font(TextStyle::new(14.0, 500.0).lh(21.0)).color(theme.colors.foreground).single_line()),
         };
 
@@ -400,7 +416,7 @@ impl Calendar {
             (true, 6) => Some([0.0, radius, radius, 0.0]),
             _ => None,
         };
-        let mut button = row().transition(Transition::none()).key(format!("day-{}-{}-{}", day.year, day.month, day.day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(if off { Cursor::Default } else { Cursor::Pointer }).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
+        let mut button = row().transition(Transition::none()).key(day_key(&self.key, day)).role("gridcell").label(format!("{} {}", MONTHS[day.month as usize - 1], day.day)).w(CELL).h(CELL).items_center().justify_center().radius(button_radius).cursor(if off { Cursor::Default } else { Cursor::Pointer }).focusable(true).focus_ring(3.0, 0.0, c.ring.alpha(0.5)).checked(selected).focus_selected(self.tab_stop == Some(day));
         if let Some(corners) = edge_corners {
             button = button.corners(corners);
         }
@@ -417,7 +433,7 @@ impl Calendar {
             // `disabled: text-muted-foreground opacity-50`, and the ghost Button's `disabled:pointer-events-none`.
             button = button.disabled(true).layer_opacity(0.5);
         } else if let Some(press) = &self.press {
-            button = press(button, day);
+            button = press(button, day, &self.key);
         }
         td.child(button)
     }

@@ -298,6 +298,31 @@ pub fn with_state(classes: &str, state: &str) -> String {
     plain.join(" ")
 }
 
+/// Resolves shadcn's `aria-invalid:` variants for a field's `invalid` flag, before
+/// [`Style::parse`] (which drops any it is handed). When invalid, the prefix goes and the class
+/// moves to the end, as with [`with_state`]; the ring colour becomes a `focus-visible:` one, since a
+/// ring only shows while focused (`aria-invalid:ring-destructive/20` only recolours the focus ring).
+/// The element should also say so to screen readers: `el.invalid(invalid)`.
+pub fn with_invalid(classes: &str, invalid: bool) -> String {
+    let (mut plain, mut keyed) = (Vec::new(), Vec::new());
+    for class in classes.split_whitespace() {
+        let parts = parser::split_variants(class);
+        let Some(i) = parts[..parts.len() - 1].iter().position(|v| *v == "aria-invalid") else {
+            plain.push(class.to_string());
+            continue;
+        };
+        if invalid {
+            let mut rest: Vec<&str> = parts.iter().enumerate().filter(|(j, _)| *j != i).map(|(_, p)| *p).collect();
+            if rest.last().is_some_and(|u| u.starts_with("ring-")) {
+                rest.insert(rest.len() - 1, "focus-visible");
+            }
+            keyed.push(rest.join(":"));
+        }
+    }
+    plain.extend(keyed);
+    plain.join(" ")
+}
+
 /// `text-xs` … `text-4xl`: one list (the parser's), so the merger and the parser can't disagree.
 pub(crate) fn is_text_size(name: &str) -> bool {
     parser::text_size(name).is_some()

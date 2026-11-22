@@ -5,7 +5,7 @@
 use rune::{El, TextEdit, Tx, text_input};
 
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes};
+use crate::tw::{Style, merge_classes, with_invalid};
 
 pub const BASE_CLASSES: &str = "flex field-sizing-content min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40";
 
@@ -82,11 +82,7 @@ impl Textarea {
     }
 
     pub fn resolved_style(&self, theme: &Theme) -> Style {
-        let mut classes = self.classes();
-        if self.invalid {
-            classes.push_str(" border-destructive");
-        }
-        Style::parse(&classes, theme)
+        Style::parse(&with_invalid(&self.classes(), self.invalid), theme)
     }
 
     pub fn build(self, theme: &Theme) -> El {
@@ -103,6 +99,7 @@ impl Textarea {
         if let Some(name) = name {
             field = field.label(name);
         }
+        field = field.invalid(self.invalid);
         if self.disabled {
             field = field.disabled(true);
         }

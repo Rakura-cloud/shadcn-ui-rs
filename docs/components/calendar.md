@@ -10,7 +10,7 @@ _The `calendar` gallery scene, light theme._
 
 ## Usage
 
-`Calendar::new(month)` shows the month that holds this date. The shown month and the selected day are your state.
+`Calendar::new(month)` shows the month that holds this date. The shown month and the selected day are your state. Give each calendar on a page its own `.key(...)`: the arrow keys move focus by key.
 
 ```rust
 use shadcn_rune::components::{Calendar, Date};
@@ -33,7 +33,7 @@ Hold a `DateRange` in your state and let it work out what a pressed day does to 
 ```rust
 use shadcn_rune::components::{Calendar, Date, DateRange};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("range")
     .range(state.range)
     .class("rounded-md border shadow-sm")
     .on_select(|s: &mut State, day: Date| s.range = s.range.pick(day))
@@ -46,7 +46,7 @@ Calendar::new(state.month)
 ```rust
 use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("outside")
     .show_outside_days(false)
     .selected(state.day)
     .class("rounded-md border shadow-sm")
@@ -62,7 +62,7 @@ Calendar::new(state.month)
 ```rust
 use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("disabled")
     .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
     .selected(state.day)
     .class("rounded-md border shadow-sm")
@@ -78,7 +78,7 @@ Calendar::new(state.month)
 ```rust
 use shadcn_rune::components::{Calendar, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("months")
     .months(2)
     .selected(state.day)
     .class("rounded-md border shadow-sm")
@@ -94,7 +94,7 @@ Calendar::new(state.month)
 ```rust
 use shadcn_rune::components::{Calendar, CaptionMenu, Date};
 
-Calendar::new(state.month)
+Calendar::new(state.month).key("dropdowns")
     .caption_dropdowns(
         2015..=2035,
         match state.pick.as_deref() { Some("month") => Some(CaptionMenu::Month), Some("year") => Some(CaptionMenu::Year), _ => None },
@@ -129,6 +129,7 @@ months).
 |---|---|
 | `new(month: Date) -> Calendar` | Creates it with the given arguments. |
 | `caption_dropdowns<S: 'static>(years: RangeInclusive<i32>, open: Option<CaptionMenu>, on_open: impl Fn(&mut S, Option<CaptionMenu>) + 'static, on_month: impl Fn(&mut S, Date) + 'static) -> Self` | Sets `caption_dropdowns`. |
+| `key(key: impl Into<String>) -> Self` | Sets `key`. |
 | `months(months: u32) -> Self` | Sets `months`. |
 | `disabled(off: impl Fn(Date) -> bool + 'static) -> Self` | Disables it: 50% opacity and no pointer events. |
 | `today(today: Date) -> Self` | Sets `today`. |

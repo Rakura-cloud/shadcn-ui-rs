@@ -17,7 +17,7 @@ InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.valu
 ```rust
 use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
+InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)
 ```
 
 ### Disabled
@@ -25,5 +25,5 @@ InputOTP::new(4).aria_label("Code").value("12").invalid(true).build(theme)
 ```rust
 use shadcn_rune::components::InputOTP;
 
-InputOTP::new(4).aria_label("Code").disabled(true).build(theme)
+InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)
 ```
