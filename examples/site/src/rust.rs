@@ -18,6 +18,9 @@ use rune::{Color, El, LineCap, Path, Shape, canvas, col, el, row};
 const SIZE: f32 = 130.0;
 /// Distance between two `+`.
 const STEP: f32 = 5.0;
+/// Space kept clear at the bottom of the page: Safari's floating toolbar covers about this much of
+/// a phone, and a patch under it is never seen.
+const BOTTOM_INSET: f32 = 64.0;
 /// Stroke width of one `+` arm.
 const ARM: f32 = 0.9;
 
@@ -38,15 +41,16 @@ struct Patch {
     reach: f32,
 }
 
-/// Slots not listed stay clear. Corners differ in weight; of the sides only left and bottom get one.
+/// The bottom patches are centred above their box's lower edge (see [`BOTTOM_INSET`]) so they fade
+/// out before it instead of being cut flat. Slots not listed stay clear. Corners differ in weight; of the sides only left and bottom get one.
 const PATCHES: [Patch; 7] = [
     Patch { slot: 0, focus: (0.0, 0.0), reach: 125.0 },
     Patch { slot: 2, focus: (1.0, 0.0), reach: 80.0 },
     Patch { slot: 3, focus: (0.0, 0.5), reach: 64.0 },
     Patch { slot: 4, focus: (0.5, 0.5), reach: 55.0 },
-    Patch { slot: 6, focus: (0.0, 1.0), reach: 105.0 },
-    Patch { slot: 7, focus: (0.5, 1.0), reach: 60.0 },
-    Patch { slot: 8, focus: (1.0, 1.0), reach: 125.0 },
+    Patch { slot: 6, focus: (0.0, 0.55), reach: 68.0 },
+    Patch { slot: 7, focus: (0.5, 0.55), reach: 55.0 },
+    Patch { slot: 8, focus: (1.0, 0.55), reach: 72.0 },
 ];
 
 /// The patches, to sit behind the page's content. It has its own palette on a light page.
@@ -59,7 +63,7 @@ pub fn corners(dark: bool) -> El {
         None => el().w(SIZE).h(SIZE),
     };
     let band = |r: usize| row().w_full().justify_between().children((0..3).map(|c| slot(r * 3 + c)));
-    col().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).justify_between().children((0..3).map(band))
+    col().pin(Some(0.0), Some(0.0), Some(0.0), Some(BOTTOM_INSET)).justify_between().children((0..3).map(band))
 }
 
 /// One patch; its slot seeds the noise so no two are copies of each other.
