@@ -86,7 +86,7 @@ pub fn corners(dark: bool, stage: usize) -> El {
                         .absolute(0.0, 0.0)
                         .w(SIZE)
                         .h(SIZE)
-                        .transition(fade.clone()),
+                        .transition(fade),
                 );
             }
         }
