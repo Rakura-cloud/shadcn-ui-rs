@@ -30,20 +30,6 @@ for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
     sed -i '0,/^    return h;$/s//    iosKeyboard(h, listen);\n    return h;/' "$bridge"
     cat scripts/web/ios-keyboard.js >> "$bridge"
 done
-# Pinch zoom, as on a normal web page. Rune's page forbids it three ways: the viewport meta (`maximum-scale=1,
-# user-scalable=no`), `touch-action:none` on html and body (an element's touch-action is the intersection with
-# its ancestors', so it cancels the canvas's own `pan-y pinch-zoom`), and a `gesturestart` listener in the
-# bridge that stops Safari's pinch. Rune's canvas already follows the visual viewport, so the page reflows
-# at the zoomed size like a desktop browser's zoom does.
-if [[ -f $out/index.html ]]; then
-    patch_check 'maximum-scale=1,user-scalable=no'
-    patch_check 'overscroll-behavior:none;touch-action:none'
-    sed -i 's|,maximum-scale=1,user-scalable=no||; s|overscroll-behavior:none;touch-action:none|overscroll-behavior:none;touch-action:pan-x pan-y pinch-zoom|' "$out/index.html"
-fi
-for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
-    grep -q "listen(document, 'gesturestart', event => event.preventDefault(), { passive: false });" "$bridge" || { echo "web-build.sh: $bridge has no gesturestart listener to remove; update this script" >&2; exit 1; }
-    sed -i "/listen(document, 'gesturestart', event => event.preventDefault(), { passive: false });/d" "$bridge"
-done
 # The servers (scripts/serve.sh, python http.server) serve preview/: put the build there, next to the files
 # that stay (preview/site/nogpu.html).
 mkdir -p "preview/$dir" && cp -r "$out"/. "preview/$dir"/
