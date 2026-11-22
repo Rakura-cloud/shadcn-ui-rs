@@ -8,8 +8,11 @@ use super::{Display, Items, Justify, Length, Style};
 
 impl Style {
     /// Apply layout, paint and typography to `el`. Text children still need
-    /// [`Style::text_style`] and [`Style::resolved_text_color`]; call `el.pt/…` yourself when
-    /// using [`Style::has_svg_padding`] to override `px`.
+    /// [`Style::text_style`] and [`Style::resolved_text_color`].
+    ///
+    /// The padding it sets includes the border width (Rune's border draws inside the padding box,
+    /// CSS's outside it), so padding you set afterwards, e.g. from [`Style::has_svg_padding`],
+    /// must add `border_width` itself.
     pub fn apply(&self, mut el: El, theme: &Theme) -> El {
         if let Some(w) = self.width {
             el = set_width(el, w);

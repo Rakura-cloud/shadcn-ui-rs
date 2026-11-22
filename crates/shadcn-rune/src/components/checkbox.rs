@@ -7,16 +7,11 @@
 use rune::{El, Tx, el, icon};
 
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes};
+use crate::tw::{Style, merge_classes, with_state};
 
-/// The TSX file's `checkboxVariants` base string, character for character. The `data-[state=…]`
-/// overrides ride along: a checked build merges [`CHECKED_CLASSES`] over it, and the unchecked
-/// build writes the base without the checked-keyed utilities, which only apply while checked.
+/// The TSX file's `checkboxVariants` base string, character for character. Its `data-[state=…]`
+/// variants are resolved by [`with_state`] for the state being drawn.
 pub const BASE_CLASSES: &str = r#"peer size-4 shrink-0 rounded-[4px] border border-input shadow-xs transition-shadow outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:data-[state=checked]:bg-primary"#;
-
-/// The checked state: the input border and fill swap to the primary tokens, and the mark takes
-/// the primary foreground.
-pub const CHECKED_CLASSES: &str = "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground dark:data-[state=checked]:bg-primary";
 
 
 /// A handler attached at build time, given the checked state the builder ended with.
@@ -91,21 +86,15 @@ impl Checkbox {
         self
     }
 
-    /// The class string handed to the Tailwind subset: base, then the checked overrides when
-    /// the checkbox is checked (not indeterminate: its data-state differs), then consumer.
+    /// The class string handed to the Tailwind subset: base then consumer, resolved for
+    /// `data-state` (`indeterminate` is its own state in Radix, so it takes no checked styles).
     pub fn classes(&self) -> String {
-        if self.checked && !self.indeterminate {
-            merge_classes([BASE_CLASSES, CHECKED_CLASSES, self.class.as_str()])
-        } else {
-            // Unchecked: the base without the checked-keyed overrides, which only apply while
-            // checked, so the fill and border stay at the unchecked tokens.
-            let base = BASE_CLASSES
-                .split_whitespace()
-                .filter(|c| !c.starts_with("data-[state=checked]") && !c.starts_with("dark:data-[state=checked]"))
-                .collect::<Vec<_>>()
-                .join(" ");
-            merge_classes([base.as_str(), self.class.as_str()])
-        }
+        let state = match (self.checked, self.indeterminate) {
+            (_, true) => "indeterminate",
+            (true, false) => "checked",
+            (false, false) => "unchecked",
+        };
+        with_state(&merge_classes([BASE_CLASSES, self.class.as_str()]), state)
     }
 
     /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to

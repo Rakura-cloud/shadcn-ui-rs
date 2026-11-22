@@ -43,13 +43,14 @@ fn property(utility: &str) -> Option<&'static str> {
             return Some("display");
         }
         "flex-row" | "flex-col" => return Some("flex-direction"),
-        "shrink" | "shrink-0" | "grow" | "grow-0" => return Some("flex"),
+        "shrink" | "shrink-0" => return Some("shrink"),
+        // The parser reads `flex-1` as `grow`.
+        "grow" | "grow-0" | "flex-1" => return Some("grow"),
         "aspect-square" | "aspect-video" => return Some("aspect"),
         "border" => return Some("border-width"),
         "rounded" => return Some("radius"),
         "ring" => return Some("ring-width"),
         "shadow" => return Some("shadow"),
-        "truncate" | "whitespace-nowrap" | "outline-none" => return None,
         _ => {}
     }
     if utility.starts_with("items-") {
@@ -84,6 +85,13 @@ fn property(utility: &str) -> Option<&'static str> {
         if is_width(v) {
             return Some("border-width");
         }
+        // `border-b`, `border-x-2`: one side's width, which `border-2` overrides but a colour doesn't.
+        let (side, width) = v.split_once('-').map_or((v, None), |(s, w)| (s, Some(w)));
+        if width.is_none_or(is_width) {
+            if let Some(group) = ["t", "r", "b", "l", "x", "y"].iter().position(|s| *s == side) {
+                return Some(["border-t", "border-r", "border-b", "border-l", "border-x", "border-y"][group]);
+            }
+        }
         return Some("border-color");
     }
     if utility.starts_with("bg-") {
@@ -108,7 +116,7 @@ fn property(utility: &str) -> Option<&'static str> {
     if let Some(v) = utility.strip_prefix("text-") {
         // `text-sm/relaxed` is a size with its line height.
         let size = v.split_once('/').map_or(v, |(size, _)| size);
-        return Some(if is_text_size(size) || is_length(v) {
+        return Some(if super::is_text_size(size) || is_length(v) {
             "text-size"
         } else if matches!(v, "left" | "center" | "right" | "justify" | "start" | "end") {
             "text-align"
@@ -123,6 +131,9 @@ fn property(utility: &str) -> Option<&'static str> {
     }
     if utility.starts_with("opacity-") {
         return Some("opacity");
+    }
+    if utility.starts_with("ring-offset-") {
+        return Some("ring-offset");
     }
     if let Some(v) = utility.strip_prefix("ring-") {
         return Some(if is_width(v) { "ring-width" } else { "ring-color" });
@@ -170,7 +181,8 @@ fn conflicts(group: &str) -> &'static [&'static str] {
         "size" => &["size", "w", "h"],
         "display" => &["display"],
         "flex-direction" => &["flex-direction"],
-        "flex" => &["flex"],
+        "grow" => &["grow"],
+        "shrink" => &["shrink"],
         "items" => &["items"],
         "justify" => &["justify"],
         "gap" => &["gap"],
@@ -182,6 +194,12 @@ fn conflicts(group: &str) -> &'static [&'static str] {
         "h" => &["h"],
         "radius" => &["radius"],
         "border-width" => &["border-width", "border-x", "border-y", "border-t", "border-r", "border-b", "border-l"],
+        "border-x" => &["border-x", "border-r", "border-l"],
+        "border-y" => &["border-y", "border-t", "border-b"],
+        "border-t" => &["border-t"],
+        "border-r" => &["border-r"],
+        "border-b" => &["border-b"],
+        "border-l" => &["border-l"],
         "border-color" => &["border-color"],
         "background" => &["background"],
         "font-weight" => &["font-weight"],
@@ -196,22 +214,20 @@ fn conflicts(group: &str) -> &'static [&'static str] {
         "opacity" => &["opacity"],
         "ring-width" => &["ring-width"],
         "ring-color" => &["ring-color"],
+        "ring-offset" => &["ring-offset"],
         _ => &[],
     }
 }
 
+/// A border or ring width, exactly as the parser reads one.
 fn is_width(spec: &str) -> bool {
-    matches!(spec, "0" | "1" | "2" | "4" | "8") || is_length(spec)
+    super::parser::parse_width(spec).is_some()
 }
 
 /// A `[12px]` arbitrary length (as opposed to a `[#fff]` arbitrary colour).
 fn is_length(spec: &str) -> bool {
     let Some(inner) = spec.strip_prefix('[').and_then(|s| s.strip_suffix(']')) else { return false };
     inner.trim().chars().next().is_some_and(|c| c.is_ascii_digit() || c == '.')
-}
-
-fn is_text_size(name: &str) -> bool {
-    matches!(name, "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "4xl")
 }
 
 /// The variant prefix (`hover:dark`) and the utility, splitting only on top-level colons.

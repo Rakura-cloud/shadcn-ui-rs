@@ -2,18 +2,15 @@
 //!
 //! The pressed state lives in the caller's state and comes in with [`Toggle::pressed`];
 //! [`Toggle::on_toggle`] reports the state a press flipped it to. `data-[state=on]:` classes are
-//! applied as plain classes while pressed.
+//! resolved by [`with_state`].
 
 use rune::{Cursor, El, Icon, Tx, col, icon, row, text};
 
 use crate::theme::Theme;
-use crate::tw::{Flow, Style, merge_classes};
+use crate::tw::{Flow, Style, merge_classes, with_state};
 
 /// The TSX `toggleVariants` base string, character for character.
 pub const BASE_CLASSES: &str = "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow] outline-none hover:bg-muted hover:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
-
-/// What `data-[state=on]:` adds while pressed.
-const ON_CLASSES: &str = "bg-accent text-accent-foreground";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Variant {
@@ -168,11 +165,8 @@ impl Toggle {
     }
 
     pub fn classes(&self) -> String {
-        let mut classes = merge_classes([BASE_CLASSES, self.variant.classes(), self.size.classes()]);
-        if self.pressed {
-            classes = merge_classes([classes.as_str(), ON_CLASSES]);
-        }
-        merge_classes([classes.as_str(), &self.class])
+        let classes = merge_classes([BASE_CLASSES, self.variant.classes(), self.size.classes(), &self.class]);
+        with_state(&classes, if self.pressed { "on" } else { "off" })
     }
 
     pub fn resolved_style(&self, theme: &Theme) -> Style {

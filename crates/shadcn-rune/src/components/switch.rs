@@ -7,15 +7,12 @@
 use rune::{El, Tx, el};
 
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes};
+use crate::tw::{Style, merge_classes, with_state};
 
-/// The TSX file's `switchVariants` base string, character for character. The `data-[size=…]` and
-/// `data-[state=…]` overrides ride along; the size ones this subset skips, and the component
-/// sets the track geometry itself.
+/// The TSX file's `switchVariants` base string, character for character. Its `data-[state=…]`
+/// variants are resolved by [`with_state`]; the `data-[size=…]` ones are dropped by the parser and
+/// the component sets the track geometry itself.
 pub const BASE_CLASSES: &str = "peer group/switch inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-[1.15rem] data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-6 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80";
-
-/// The checked state: the track fills with the primary token.
-pub const CHECKED_CLASSES: &str = "data-[state=checked]:bg-primary";
 
 /// `sm` / `default`, the TSX `size` prop.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -98,21 +95,9 @@ impl Switch {
         self
     }
 
-    /// The class string handed to the Tailwind subset: base, then the checked override when the
-    /// switch is checked, then consumer.
+    /// The class string handed to the Tailwind subset: base then consumer, resolved for `data-state`.
     pub fn classes(&self) -> String {
-        if self.checked {
-            merge_classes([BASE_CLASSES, CHECKED_CLASSES, self.class.as_str()])
-        } else {
-            // Unchecked: the base without the checked-keyed override, which only applies while
-            // checked, so the fill lands on the unchecked token.
-            let base = BASE_CLASSES
-                .split_whitespace()
-                .filter(|c| !c.starts_with("data-[state=checked]"))
-                .collect::<Vec<_>>()
-                .join(" ");
-            merge_classes([base.as_str(), self.class.as_str()])
-        }
+        with_state(&merge_classes([BASE_CLASSES, self.class.as_str()]), if self.checked { "checked" } else { "unchecked" })
     }
 
     /// The accessible name, for a screen reader: the text of a `Label` beside it is not linked to

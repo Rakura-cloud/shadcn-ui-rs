@@ -1,7 +1,7 @@
 //! shadcn/ui components for Rune.
 //!
-//! Every component lives in its own file here and is re-exported below; adding one means adding
-//! the file, one line in [`components`], and a gallery scene.
+//! Every component lives in its own file in [`components`], registered there with a `pub mod` and
+//! its `pub use` lines. `CONTRIBUTING.md` at the repo root lists the rest of adding one.
 
 // A failing unwrap is the failure in a test.
 #![cfg_attr(test, allow(clippy::unwrap_used))]

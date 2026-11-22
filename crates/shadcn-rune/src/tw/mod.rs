@@ -25,8 +25,8 @@ use rune::{Color, TextStyle};
 
 use crate::theme::Theme;
 
-/// Rune's equivalent of `display`. Layout is always flexbox; `block` and `hidden` are
-/// approximations (a column, and zero opacity while keeping layout).
+/// Rune's equivalent of `display`. Layout is always flexbox; `block` and `grid` are approximated
+/// as a column, `hidden` as zero opacity that keeps its layout.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Display {
     #[default]
@@ -155,11 +155,10 @@ pub struct Style {
     pub font_weight: Option<f32>,
     pub font_mono: bool,
     pub line_height: Option<f32>,
-    /// `leading-none`: the line height is the font size, whatever the size resolves to.
-    pub leading_none: bool,
     /// `tracking-tight` (-0.025) … `tracking-widest` (0.1): tracking in em, resolved against the font size.
     pub tracking: Option<f32>,
-    /// `leading-snug` / `text-sm/relaxed`: line height as a multiple of the font size.
+    /// `leading-none` / `leading-snug` / `text-sm/relaxed`: line height as a multiple of the font size;
+    /// it beats the `text-*` size's own line height whatever the order, as in Tailwind v4.
     pub leading: Option<f32>,
     /// `text-center` / `text-right`: Rune aligns on the text element, so text parts read this.
     pub text_align: Option<rune::Align>,
@@ -210,7 +209,6 @@ impl Default for Style {
             font_weight: None,
             font_mono: false,
             line_height: None,
-            leading_none: false,
             tracking: None,
             leading: None,
             text_align: None,
@@ -240,14 +238,11 @@ impl Style {
         style
     }
 
-    /// Font size, weight and line height for text children. Defaults to `text-sm` (14/17.5,
-    /// weight 400) so a bare `Style` still typesets like a small Tailwind default.
+    /// Font size, weight and line height for text children. Defaults to the CSS default
+    /// (16/24, weight 400, Tailwind preflight's line-height 1.5).
     pub fn text_style(&self) -> TextStyle {
-        // CSS defaults: 16px text, line-height 1.5 inherited from Tailwind's preflight.
         let size = self.font_size.unwrap_or(16.0);
-        let line_height = if self.leading_none {
-            size
-        } else if let Some(multiple) = self.leading {
+        let line_height = if let Some(multiple) = self.leading {
             size * multiple
         } else {
             self.line_height.unwrap_or(size * 1.5)
@@ -275,9 +270,37 @@ impl Style {
     }
 }
 
-/// `text-xs` … `text-4xl`, shared by the parser and the class merger.
+/// Resolves shadcn's `data-[state=…]:` variants for the state a component is drawing, before
+/// [`Style::parse`] (which drops any it is handed). A class keyed to `state` loses the prefix and
+/// moves to the end, since an attribute selector beats a plain class in CSS; a class keyed to any
+/// other state is dropped. Run it on the merged string, so the consumer's own
+/// `data-[state=…]:` classes resolve too.
+///
+/// ```ignore
+/// assert_eq!(with_state("bg-input data-[state=checked]:bg-primary", "checked"), "bg-input bg-primary");
+/// ```
+pub fn with_state(classes: &str, state: &str) -> String {
+    let key = format!("data-[state={state}]");
+    let (mut plain, mut keyed) = (Vec::new(), Vec::new());
+    for class in classes.split_whitespace() {
+        let parts = parser::split_variants(class);
+        let variants = &parts[..parts.len() - 1];
+        match variants.iter().position(|v| v.starts_with("data-[state=")) {
+            None => plain.push(class.to_string()),
+            Some(i) if variants[i] == key => {
+                let rest: Vec<&str> = parts.iter().enumerate().filter(|(j, _)| *j != i).map(|(_, p)| *p).collect();
+                keyed.push(rest.join(":"));
+            }
+            Some(_) => {}
+        }
+    }
+    plain.extend(keyed);
+    plain.join(" ")
+}
+
+/// `text-xs` … `text-4xl`: one list (the parser's), so the merger and the parser can't disagree.
 pub(crate) fn is_text_size(name: &str) -> bool {
-    matches!(name, "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "4xl")
+    parser::text_size(name).is_some()
 }
 
 #[cfg(test)]

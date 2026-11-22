@@ -10,7 +10,7 @@ use rune::{El, col, el, row, text};
 
 use super::part::Part;
 use crate::theme::Theme;
-use crate::tw::{Style, merge_classes};
+use crate::tw::{Style, merge_classes, with_state};
 
 const TABLE_CLASSES: &str = "w-full caption-bottom text-sm";
 const ROW_CLASSES: &str = "border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted";
@@ -88,11 +88,8 @@ impl TableRow {
     }
 
     fn build(self, theme: &Theme, columns: &[Column], rule: bool, cell_class: &str, fill: Option<rune::Color>) -> El {
-        let mut classes = merge_classes([ROW_CLASSES, &self.class]);
-        if self.selected {
-            classes.push_str(" bg-muted");
-        }
-        let style = Style::parse(&classes, theme);
+        let classes = merge_classes([ROW_CLASSES, &self.class]);
+        let style = Style::parse(&with_state(&classes, if self.selected { "selected" } else { "" }), theme);
         let mut cells = row().w_full();
         for (i, cell) in self.cells.into_iter().enumerate() {
             let mut cell = cell.build_with(theme, cell_class);
@@ -107,8 +104,7 @@ impl TableRow {
         if let Some(color) = fill {
             outer = outer.fill(color);
         }
-        let background = if self.selected { style.background } else { None };
-        if let Some(color) = background {
+        if let Some(color) = style.background {
             outer = outer.fill(color);
         }
         // The hover tint is the CSS `bg-muted/50` over the page.

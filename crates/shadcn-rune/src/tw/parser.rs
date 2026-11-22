@@ -7,14 +7,6 @@ use crate::theme::Theme;
 
 use super::{Display, Flow, Items, Justify, Length, ShadowKind, Style};
 
-/// The `data-[state=checked]` / `data-[state=unchecked]` a data-prefixed utility styles for.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-enum DataState {
-    #[default]
-    Unchecked,
-    Checked,
-}
-
 /// Which utility variant (`hover:`, `dark:`, …) a class is in.
 #[derive(Clone, Copy, Default)]
 struct Context {
@@ -25,17 +17,11 @@ struct Context {
     svg: bool,
     /// `[&_svg…]:`.
     icon: bool,
-    /// The `data-[state=…]` a `data-…:` utility styles for; `None` for a plain utility.
-    data: Option<DataState>,
-    /// `aria-invalid:` — shadcn's red border and ring for a failing field.
-    invalid: bool,
-    /// A modifier this subset does not implement; the whole class is dropped.
-    skip: bool,
 }
 
 impl Context {
-    /// Returns false when the class is inactive for this theme or uses a modifier this subset
-    /// does not implement.
+    /// Returns false when the whole class is dropped: inactive for this theme, or a modifier this
+    /// subset does not implement (silently when it is a known one, with a debug warning otherwise).
     fn modifier(&mut self, modifier: &str, class: &str, theme: &Theme) -> bool {
         match modifier {
             "hover" => self.hover = true,
@@ -51,20 +37,23 @@ impl Context {
             "sm" | "md" => {}
             "has-[>svg]" => self.svg = true,
             m if m.starts_with("[&_svg") => self.icon = true,
-            "data-[state=checked]" => self.data = Some(DataState::Checked),
-            "data-[state=unchecked]" => self.data = Some(DataState::Unchecked),
-            "aria-invalid" => self.skip = true,
-            // Selectors and data/state variants this subset does not implement. Dropping the
-            // whole class is what shadcn's own fallback does: the component supplies the style.
-            "[a&]" | "has-data-[slot=card-action]" | "[.border-b]" | "[.border-t]"
-            | "[&>svg]" | "[&_p]" | "*" 
-            | "data-[orientation=horizontal]" | "data-[orientation=vertical]"
-            | "data-[size=lg]" | "data-[size=sm]" | "data-[size=default]" => self.skip = true,
-            m if m.starts_with("group-data-[size=")
+            // Selectors and variants this subset does not implement: the component supplies the
+            // style itself. `aria-invalid:` is the component's `invalid` flag (`Theme::invalid_ring`),
+            // and `data-[state=…]:` is resolved before parsing by `tw::with_state`.
+            "aria-invalid" | "[a&]" | "has-data-[slot=card-action]" | "[.border-b]" | "[.border-t]"
+            | "[&>svg]" | "[&_p]" | "*" => return false,
+            // Native-input pseudo elements and sibling/group disabled states: Rune's text field and
+            // the components' own `disabled` flags cover them.
+            "placeholder" | "selection" | "file" | "peer-disabled" | "group-data-[disabled=true]"
+            | "data-[disabled]" | "first" | "last" => return false,
+            m if m.starts_with("data-[state=")
+                || m.starts_with("data-[orientation=")
+                || m.starts_with("data-[size=")
+                || m.starts_with("group-data-[size=")
                 || m.starts_with("group-has-data-[size=")
                 || m.starts_with("data-[slot=") =>
             {
-                self.skip = true;
+                return false;
             }
             _ => {
                 warn(class);
@@ -104,9 +93,6 @@ pub(crate) fn apply_class(style: &mut Style, class: &str, theme: &Theme) {
             return;
         }
     }
-    if ctx.skip {
-        return;
-    }
     let utility = parts[parts.len() - 1];
     if ctx.icon {
         if let Some(size) = utility.strip_prefix("size-") {
@@ -123,7 +109,7 @@ pub(crate) fn apply_class(style: &mut Style, class: &str, theme: &Theme) {
         return;
     }
     if ctx.focus {
-        focus_utility(style, utility, theme);
+        focus_utility(style, utility, class, theme);
         return;
     }
     if ctx.disabled {
@@ -135,30 +121,13 @@ pub(crate) fn apply_class(style: &mut Style, class: &str, theme: &Theme) {
         return;
     }
     if ctx.hover {
-        hover_utility(style, utility, theme);
-        return;
-    }
-    // shadcn's `aria-invalid:ring-*` / `aria-invalid:border-*`: the ring/border colour a
-    // failing field draws. The width comes from the focus-visible ring, as the stylesheet
-    // writes it. Consume these here so they don't bleed into the base style.
-    if ctx.invalid {
-        if let Some(rest) = utility.strip_prefix("ring-") {
-            if let Some(color) = parse_color(rest, theme) {
-                style.focus.ring_color = Some(color);
-            }
-        } else if let Some(rest) = utility.strip_prefix("border-") {
-            if let Some(color) = parse_color(rest, theme) {
-                style.border_color = Some(color);
-            }
-        } else if !is_ignored(utility) {
-            warn(class);
-        }
+        hover_utility(style, utility, class, theme);
         return;
     }
     utility_class(style, utility, class, theme);
 }
 
-fn focus_utility(style: &mut Style, utility: &str, theme: &Theme) {
+fn focus_utility(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
     if utility == "ring" {
         style.focus.ring_width = Some(1.0);
     } else if let Some(width) = utility.strip_prefix("ring-") {
@@ -169,20 +138,20 @@ fn focus_utility(style: &mut Style, utility: &str, theme: &Theme) {
         } else if width.starts_with("offset-") {
             // `ring-offset-*`: Rune focus rings take an offset, but shadcn uses 0.
         } else {
-            warn(utility);
+            warn(class);
         }
     } else if utility == "border-ring" {
         // `focus-visible:border-ring`: approximated by the ring itself in Rune.
     } else if !is_ignored(utility) {
-        warn(utility);
+        warn(class);
     }
 }
 
-fn hover_utility(style: &mut Style, utility: &str, theme: &Theme) {
+fn hover_utility(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
     if let Some(v) = utility.strip_prefix("bg-") {
         match parse_color(v, theme) {
             Some(color) => style.hover.background = Some(color),
-            None => warn(utility),
+            None => warn(class),
         }
     } else if let Some(v) = utility.strip_prefix("text-") {
         if super::is_text_size(v) {
@@ -190,12 +159,12 @@ fn hover_utility(style: &mut Style, utility: &str, theme: &Theme) {
         } else if let Some(color) = parse_color(v, theme) {
             style.hover.foreground = Some(color);
         } else {
-            warn(utility);
+            warn(class);
         }
     } else if utility == "underline" {
         style.hover.underline = true;
     } else if !is_ignored(utility) {
-        warn(utility);
+        warn(class);
     }
 }
 
@@ -211,7 +180,9 @@ fn utility_class(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
             return;
         }
         "block" => {
+            // Block children stack, as in a bare grid.
             style.display = Display::Block;
+            style.flow = Flow::Column;
             return;
         }
         "inline-block" => {
@@ -360,13 +331,9 @@ fn utility_class(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
     }
 
     // Spacing. `-m*` is negative margin.
-    if let Some((value, negative)) = strip_negative(utility) {
-        if let Some((edge, amount)) = parse_spacing_utility(value) {
-            apply_spacing(style, edge, if negative { -amount } else { amount });
-            return;
-        }
-    } else if let Some((edge, amount)) = parse_spacing_utility(utility) {
-        apply_spacing(style, edge, amount);
+    let (value, sign) = utility.strip_prefix('-').map_or((utility, 1.0), |v| (v, -1.0));
+    if let Some((edge, amount)) = parse_spacing_utility(value) {
+        apply_spacing(style, edge, sign * amount);
         return;
     }
 
@@ -459,10 +426,6 @@ fn utility_class(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
     }
 
     // Line height and tracking, resolved against the font size in `text_style`.
-    if utility == "leading-none" {
-        style.leading_none = true;
-        return;
-    }
     if let Some(multiple) = utility.strip_prefix("leading-").and_then(leading_multiple) {
         style.leading = Some(multiple);
         return;
@@ -537,10 +500,6 @@ fn apply_spacing(style: &mut Style, edge: Edge, amount: f32) {
         Edge::MarginBottom => style.margin[2] = Some(amount),
         Edge::MarginLeft => style.margin[3] = Some(amount),
     }
-}
-
-fn strip_negative(utility: &str) -> Option<(&str, bool)> {
-    utility.strip_prefix('-').map(|rest| (rest, true))
 }
 
 fn parse_spacing_utility(utility: &str) -> Option<(Edge, f32)> {
@@ -645,7 +604,7 @@ fn bracket(spec: &str) -> Option<&str> {
     spec.strip_prefix('[')?.strip_suffix(']')
 }
 
-fn parse_width(spec: &str) -> Option<f32> {
+pub(super) fn parse_width(spec: &str) -> Option<f32> {
     match spec {
         "0" => Some(0.0),
         "1" => Some(1.0),
@@ -687,11 +646,8 @@ pub(crate) fn parse_color(spec: &str, theme: &Theme) -> Option<Color> {
     };
     let mut color = theme.color(name).or_else(|| parse_color_name(name))?;
     if let Some(opacity) = opacity {
-        let factor = if let Some(v) = opacity.strip_suffix('%') {
-            v.parse::<f32>().ok()? / 100.0
-        } else {
-            opacity.parse::<f32>().ok()? / 100.0
-        };
+        // `/50` and `/50%` are the same.
+        let factor = opacity.trim_end_matches('%').parse::<f32>().ok()? / 100.0;
         color = color.alpha((color.a * factor).clamp(0.0, 1.0));
     }
     Some(color)
@@ -729,7 +685,7 @@ fn parse_color_name(name: &str) -> Option<Color> {
     })
 }
 
-fn text_size(name: &str) -> Option<(f32, f32)> {
+pub(super) fn text_size(name: &str) -> Option<(f32, f32)> {
     Some(match name {
         "xs" => (12.0, 16.0),
         "sm" => (14.0, 20.0),
@@ -746,6 +702,7 @@ fn text_size(name: &str) -> Option<(f32, f32)> {
 /// Tailwind's named line heights, as multiples of the font size.
 fn leading_multiple(name: &str) -> Option<f32> {
     Some(match name {
+        "none" => 1.0,
         "tight" => 1.25,
         "snug" => 1.375,
         "normal" => 1.5,
@@ -759,13 +716,20 @@ fn leading_multiple(name: &str) -> Option<f32> {
 /// hover, and the layout/animation work the components do themselves (clipping, pulses, grid
 /// placement).
 fn is_ignored(utility: &str) -> bool {
-    utility == "outline-none"
+    // Group and peer markers only name an element for `group-*:` / `peer-*:` selectors.
+    utility == "group"
+        || utility.starts_with("group/")
+        || utility.starts_with("peer/")
+        || utility == "touch-none"
+        || utility.starts_with("cursor-")
+        || utility.starts_with("scroll-p")
+        || utility.starts_with("scroll-m")
+        || utility == "outline-none"
         || utility == "whitespace-nowrap"
         || utility == "shrink-0"
         || utility == "pointer-events-none"
         || utility == "select-none"
         || utility == "truncate"
-        || utility == "overflow-hidden"
         || utility == "relative"
         || utility == "animate-pulse"
         || utility == "animate-spin"
@@ -775,11 +739,7 @@ fn is_ignored(utility: &str) -> bool {
         || utility == "sr-only"
         || utility.starts_with("line-clamp-")
         || utility.starts_with("basis-")
-        || utility == "line-clamp-1"
-        || utility == "justify-items-start"
-        || utility == "group/avatar"
         || utility == "peer"
-        || utility == "group/avatar-group"
         || utility == "@container/card-header"
         || utility == "self-start"
         || utility == "self-end"
@@ -798,8 +758,6 @@ fn is_ignored(utility: &str) -> bool {
         || utility.starts_with("justify-self-")
         || utility.starts_with("gap-x-")
         || utility.starts_with("gap-y-")
-        || utility == "cursor-not-allowed"
-        || utility == "cursor-default"
         || utility == "outline-hidden"
         || utility.starts_with("overflow-")
         || utility.starts_with("z-")
@@ -807,7 +765,7 @@ fn is_ignored(utility: &str) -> bool {
 
 /// Split `hover:dark:bg-x` on top-level `:`, leaving bracket interiors (`[&_svg:not(...)]`)
 /// alone.
-fn split_variants(class: &str) -> Vec<&str> {
+pub(super) fn split_variants(class: &str) -> Vec<&str> {
     let mut parts = Vec::new();
     let mut depth = 0i32;
     let mut start = 0;
@@ -826,9 +784,17 @@ fn split_variants(class: &str) -> Vec<&str> {
     parts
 }
 
+/// Debug builds report an unsupported class once per run, so a new one stands out.
 fn warn(class: &str) {
     #[cfg(debug_assertions)]
-    eprintln!("shadcn-rune tw: ignoring unsupported class `{class}`");
+    {
+        thread_local!(static SEEN: std::cell::RefCell<std::collections::HashSet<String>> = Default::default());
+        if SEEN.with(|seen| seen.borrow_mut().insert(class.to_string())) {
+            eprintln!("shadcn-rune tw: ignoring unsupported class `{class}`");
+        }
+    }
+    #[cfg(not(debug_assertions))]
+    let _ = class;
 }
 
 #[cfg(test)]

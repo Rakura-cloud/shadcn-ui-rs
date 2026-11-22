@@ -147,7 +147,7 @@ fn unknowns_do_not_panic_and_keep_the_rest() {
 }
 
 #[test]
-fn aria_invalid_variants_are_inactive() {
+fn unknown_data_variants_drop_the_class() {
     // A selector/data modifier this subset does not implement drops the whole class.
     let s = Style::parse("group-data-[disabled=true]:opacity-50 w-4", &light());
     assert_eq!(s.opacity, None);
@@ -155,16 +155,34 @@ fn aria_invalid_variants_are_inactive() {
 }
 
 #[test]
-fn data_state_variants_key_their_utility() {
-    let s = Style::parse("data-[state=checked]:bg-primary", &light());
-    assert_eq!(s.background, Some(light().colors.primary));
-    let s = Style::parse("data-[state=unchecked]:bg-input", &light());
-    assert_eq!(s.background, Some(light().colors.input));
-    let s = Style::parse("dark:data-[state=checked]:bg-primary", &dark());
-    assert_eq!(s.background, Some(dark().colors.primary));
-    // A plain later utility still wins, as in the stylesheet's cascade.
-    let s = Style::parse("data-[state=checked]:bg-primary bg-background", &light());
-    assert_eq!(s.background, Some(light().colors.background));
+fn data_state_variants_resolve_for_the_drawn_state() {
+    use super::with_state;
+    let classes = "data-[state=checked]:bg-primary bg-input dark:data-[state=checked]:bg-primary data-[state=unchecked]:border-input";
+    assert_eq!(with_state(classes, "checked"), "bg-input bg-primary dark:bg-primary");
+    assert_eq!(with_state(classes, "unchecked"), "bg-input border-input");
+    // The keyed class beats a plain one whatever the order, as an attribute selector does in CSS.
+    let s = Style::parse(&with_state("data-[state=on]:bg-accent bg-background", "on"), &light());
+    assert_eq!(s.background, Some(light().colors.accent));
+    // Unresolved, the parser drops it.
+    assert_eq!(Style::parse("data-[state=checked]:bg-primary", &light()).background, None);
+}
+
+#[test]
+fn merge_keeps_side_borders_and_separate_flex_groups() {
+    assert_eq!(merge_classes(["border-b border-input"]), "border-b border-input");
+    assert_eq!(merge_classes(["border-b border-2"]), "border-2");
+    assert_eq!(merge_classes(["border-l border-x-2"]), "border-x-2");
+    assert_eq!(merge_classes(["grow shrink-0"]), "grow shrink-0");
+    assert_eq!(merge_classes(["flex-1 grow-0"]), "grow-0");
+    assert_eq!(merge_classes(["ring-2 ring-offset-2 ring-ring"]), "ring-2 ring-offset-2 ring-ring");
+}
+
+#[test]
+fn the_last_leading_wins() {
+    let s = Style::parse("text-sm leading-none leading-snug", &light());
+    assert_eq!(s.text_style().line_height, 14.0 * 1.375);
+    let s = Style::parse("leading-none text-sm", &light());
+    assert_eq!(s.text_style().line_height, 14.0);
 }
 
 #[test]
