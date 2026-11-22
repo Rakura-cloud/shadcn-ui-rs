@@ -20,7 +20,7 @@ mod imp {
         function paint() {
             if (!bar) return;
             const [fg, line] = dark ? ['#fafafa', '#262626'] : ['#0a0a0a', '#e5e5e5'];
-            // 20% black over a blur of the page behind it, in both themes.
+            // 20% black over a light blur of the page behind it, in both themes.
             bar.style.background = 'rgba(0,0,0,0.2)';
             bar.style.color = fg;
             bar.style.borderColor = line;
@@ -46,7 +46,7 @@ mod imp {
             icons = { menu: svg(menu), search: svg(search), sun: svg(sun), moon: svg(moon) };
             bar = document.createElement('div');
             bar.setAttribute('role', 'banner');
-            bar.style.cssText = 'position:fixed;top:0;left:0;right:0;height:56px;z-index:5;display:flex;align-items:center;gap:8px;padding:0 28px;box-sizing:border-box;border-bottom:1px solid;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 16px system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation';
+            bar.style.cssText = 'position:fixed;top:0;left:0;right:0;height:56px;z-index:5;display:flex;align-items:center;gap:8px;padding:0 28px;box-sizing:border-box;border-bottom:1px solid;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 16px system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation';
             const button = (action, label, html) => {
                 const b = document.createElement('button');
                 b.type = 'button';
