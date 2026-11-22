@@ -7,8 +7,8 @@
 //! once; every cell comes from a hash of its position, so it never changes.
 //!
 //! The page starts clean and rusts later: each patch is built in [`LAYERS`] layers, from its heart
-//! outward, and the site's clock mounts them one after another (`stage`), each fading in. See
-//! [`STAGES`] and `poll` in `lib.rs`.
+//! outward, and the site's clock mounts them one after another (`stage`), each fading in, at an
+//! accelerating pace ([`gap`]). See [`STAGES`] and `poll` in `lib.rs`.
 //!
 //! Look: blotchy patches with ragged edges in dull brown, red-brown and tan, a few dark pits. No
 //! glow, no gradient, no bright orange (that reads as fire, not rust).
@@ -36,11 +36,19 @@ pub const LAYERS: usize = 4;
 /// Stages in all: the latest patch to start, plus its layers. Stage `n` shows every layer whose
 /// patch `start` plus layer number is below `n`.
 pub const STAGES: usize = 5 + LAYERS;
-/// Seconds clean after the page loads, and between stages.
-pub const FIRST_DELAY: f64 = 2.5;
-pub const STAGE_GAP: f64 = 3.0;
+/// Seconds clean after the page loads.
+pub const FIRST_DELAY: f64 = 1.0;
+/// Seconds before the second stage; each gap after it is [`DECAY`] times the one before, so the
+/// rust starts slowly and then takes over, as it does.
+const FIRST_GAP: f64 = 1.4;
+const DECAY: f64 = 0.75;
 /// Seconds a layer takes to fade in.
-const FADE: f32 = 2.5;
+const FADE: f32 = 1.2;
+
+/// Seconds from stage `stage` to the next one.
+pub fn gap(stage: usize) -> f64 {
+    FIRST_GAP * DECAY.powi(stage as i32)
+}
 
 /// One patch of grain.
 struct Patch {
@@ -182,6 +190,13 @@ mod tests {
     #[test]
     fn the_last_patch_finishes_at_the_last_stage() {
         assert_eq!(STAGES, PATCHES.iter().map(|p| p.start + LAYERS).max().unwrap_or(0));
+    }
+
+    #[test]
+    fn the_rust_speeds_up_and_is_done_in_seconds() {
+        assert!((0..STAGES).all(|n| gap(n + 1) < gap(n)));
+        let total: f64 = FIRST_DELAY + (0..STAGES).map(gap).sum::<f64>();
+        assert!(total < 8.0, "{total} s");
     }
 
     #[test]

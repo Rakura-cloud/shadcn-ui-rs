@@ -602,7 +602,7 @@ fn poll(s: &mut State, clock: f64, tx: &mut Tx) -> bool {
             s.rust_next = clock + rust::FIRST_DELAY;
         } else if clock >= s.rust_next {
             s.rust_stage += 1;
-            s.rust_next = clock + rust::STAGE_GAP;
+            s.rust_next = clock + rust::gap(s.rust_stage);
             changed = true;
         }
         if s.rust_stage < rust::STAGES {
