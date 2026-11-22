@@ -19,8 +19,9 @@ mod imp {
         let bar = null, themeButton = null, icons = null, queue = [], dark = false;
         function paint() {
             if (!bar) return;
-            const [bg, fg, line] = dark ? ['#0a0a0a', '#fafafa', '#262626'] : ['#ffffff', '#0a0a0a', '#e5e5e5'];
-            bar.style.background = bg;
+            const [fg, line] = dark ? ['#fafafa', '#262626'] : ['#0a0a0a', '#e5e5e5'];
+            // 20% black over a blur of the page behind it, in both themes.
+            bar.style.background = 'rgba(0,0,0,0.2)';
             bar.style.color = fg;
             bar.style.borderColor = line;
             themeButton.innerHTML = icons[dark ? 'sun' : 'moon'];
@@ -45,7 +46,7 @@ mod imp {
             icons = { menu: svg(menu), search: svg(search), sun: svg(sun), moon: svg(moon) };
             bar = document.createElement('div');
             bar.setAttribute('role', 'banner');
-            bar.style.cssText = 'position:fixed;top:0;left:0;right:0;height:56px;z-index:5;display:flex;align-items:center;gap:8px;padding:0 28px;box-sizing:border-box;border-bottom:1px solid;font:600 16px system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation';
+            bar.style.cssText = 'position:fixed;top:0;left:0;right:0;height:56px;z-index:5;display:flex;align-items:center;gap:8px;padding:0 28px;box-sizing:border-box;border-bottom:1px solid;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 16px system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation';
             const button = (action, label, html) => {
                 const b = document.createElement('button');
                 b.type = 'button';
