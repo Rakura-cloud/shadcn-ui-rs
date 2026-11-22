@@ -429,7 +429,9 @@ fn doc_page(theme: &Theme, s: &State, wide: bool, i: usize, layer: &mut Vec<El>)
     page_shell(wide, body)
 }
 
-fn components_page(theme: &Theme, wide: bool) -> El {
+/// `touch`: the pointer can't hover. A page full of `<a href>` links cannot be scrolled by dragging on a phone
+/// (the browser gives the touch to the link, see `nav_item`), so there the entries are plain buttons.
+fn components_page(theme: &Theme, wide: bool, touch: bool) -> El {
     let c = &theme.colors;
     let mut body = vec![
         heading(theme, 1, "Components", 30.0, 600.0, 36.0),
@@ -446,14 +448,12 @@ fn components_page(theme: &Theme, wide: bool) -> El {
     for chunk in items.chunks(per_row) {
         let mut r = row().w_full().gap(8.0).mt(10.0);
         for (i, p) in chunk {
-            r = r.child(
-                Button::new(p.title.to_string())
-                    .variant(Variant::Link)
-                    .class("flex-1 justify-start px-0 text-base font-medium text-foreground")
-                    .on_press(go(Route::Doc(*i)))
-                    .build(theme)
-                    .href(hash_of(Route::Doc(*i))),
-            );
+            let entry = Button::new(p.title.to_string())
+                .variant(Variant::Link)
+                .class("flex-1 justify-start px-0 text-base font-medium text-foreground")
+                .on_press(go(Route::Doc(*i)))
+                .build(theme);
+            r = r.child(if touch { entry } else { entry.href(hash_of(Route::Doc(*i))) });
         }
         body.push(r);
     }
@@ -522,7 +522,7 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
 
     let main = match s.route {
         Route::Home => home_page(&theme, s, wide, &mut layer),
-        Route::Components => components_page(&theme, wide),
+        Route::Components => components_page(&theme, wide, cx.hover_none()),
         Route::Doc(i) => doc_page(&theme, s, wide, i, &mut layer),
     };
     let main = col().key(format!("main-{}", s.route.id())).role("main").grow(1.0).min_w(0.0).h_full().scroll(SCROLL).child(main);
