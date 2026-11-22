@@ -25,6 +25,13 @@ const LABEL: &str = "px-2 py-1.5 text-sm font-medium";
 const SEPARATOR: &str = "-mx-1 my-1 h-px bg-border";
 /// The tallest a menu grows before it scrolls, in points.
 const MAX_H: f32 = 384.0;
+/// What the scroll cap estimates a menu's height with, from the class strings (the test below checks
+/// them): an item, sub trigger or label is `py-1.5` around `text-sm`'s 20 pt line, a separator `h-px my-1`,
+/// and the content adds its `p-1` and 1 pt border at each end. A sub menu moves up by that inset so
+/// its first entry lines up with its trigger.
+const ROW_H: f32 = 32.0;
+const SEPARATOR_H: f32 = 9.0;
+const CONTENT_INSET: f32 = 5.0;
 const SHORTCUT: &str = "ml-auto text-xs tracking-widest text-muted-foreground";
 const SUB_CONTENT: &str = "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg";
 
@@ -324,8 +331,8 @@ pub(crate) fn surface(theme: &Theme, kind: MenuKind, class: &str, key: &str, men
     let style = Style::parse(&merge_classes([kind.content_classes(), class]), theme);
     let mut content = style.apply(col(), theme).key(format!("{key}-content")).role("menu").focus_group();
     // Radix caps the content at the window's free height (`max-h-(--radix-*-content-available-height) overflow-y-auto`).
-    // Rune has no such variable: a menu taller than `MAX_H` scrolls. Rows and labels are 32 pt, separators 9.
-    let height: f32 = menu.entries.iter().map(|e| match e { Entry::Label(..) => 32.0, Entry::Separator => 9.0, _ => 32.0 }).sum::<f32>() + 10.0;
+    // Rune has no such variable: a menu taller than `MAX_H` scrolls.
+    let height: f32 = menu.entries.iter().map(|e| if matches!(e, Entry::Separator) { SEPARATOR_H } else { ROW_H }).sum::<f32>() + 2.0 * CONTENT_INSET;
     if height > MAX_H {
         content = content.max_h(MAX_H).scroll(rune::ScrollSpec { stick_bottom: false });
     }
@@ -427,7 +434,7 @@ fn indicator_row(style: &Style, theme: &Theme, label: String, shortcut: Option<S
 
 fn check_row(theme: &Theme, kind: MenuKind, item: MenuCheckboxItem, wire: Option<&Wire>) -> El {
     let style = Style::parse(&merge_classes([CHECK_ITEM, kind.check_radius()]), theme);
-    let indicator = item.checked.then(|| icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.foreground).mr(0.0).transition(rune::Transition::none()));
+    let indicator = item.checked.then(|| icon(&icons::CHECK, 16.0).a11y_hidden().color(theme.colors.foreground).transition(rune::Transition::none()));
     let row_el = indicator_row(&style, theme, item.label, item.shortcut, indicator, item.disabled).role("menuitemcheckbox").checked(item.checked);
     if item.disabled { row_el } else { wired(row_el, item.press, wire) }
 }
@@ -476,8 +483,26 @@ fn sub_row(theme: &Theme, kind: MenuKind, key: &str, sub: MenuSub, wire: Option<
             Some(keys) => keys(content, true, key.to_string()),
             None => content,
         };
-        // `sideOffset 0`, and the first entry lines up with the trigger: -(border + padding).
-        subs.push(overlay::anchored(content, key, Side::Right, Align::Start, 0.0).mt(-5.0));
+        // `sideOffset 0`, and the first entry lines up with the trigger.
+        subs.push(overlay::anchored(content, key, Side::Right, Align::Start, 0.0).mt(-CONTENT_INSET));
     }
     trigger
+}
+
+#[cfg(test)]
+mod height_tests {
+    use super::*;
+
+    #[test]
+    fn the_height_estimate_matches_the_classes() {
+        let theme = Theme::light();
+        for classes in [ITEM, CHECK_ITEM, SUB_TRIGGER, LABEL] {
+            let s = Style::parse(classes, &theme);
+            assert_eq!(s.padding[0].unwrap() + s.padding[2].unwrap() + s.text_style().line_height, ROW_H, "{classes}");
+        }
+        let rule = Style::parse(SEPARATOR, &theme);
+        assert_eq!(rule.margin[0].unwrap() + rule.margin[2].unwrap() + 1.0, SEPARATOR_H);
+        let content = Style::parse(MenuKind::Dropdown.content_classes(), &theme);
+        assert_eq!(content.padding[0].unwrap() + content.border_width.unwrap(), CONTENT_INSET);
+    }
 }

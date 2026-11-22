@@ -12,8 +12,7 @@ use crate::tw::{Flow, Style, merge_classes};
 /// The TSX file's `badgeVariants` base string, character for character.
 pub const BASE_CLASSES: &str = r#"inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3"#;
 
-/// `variants.variant` in the TSX file. The web also has `ghost` and `link`; this port covers the
-/// four filled/outlined badges.
+/// `variants.variant` in the TSX file.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Variant {
     #[default]

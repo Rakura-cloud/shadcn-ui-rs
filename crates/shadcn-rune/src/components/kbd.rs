@@ -1,7 +1,7 @@
 //! shadcn/ui `Kbd` and `KbdGroup`, ported from `ref/ui/apps/v4/registry/new-york-v4/ui/kbd.tsx`.
 //!
-//! The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; there is
-//! no Tooltip yet, so they are left out.
+//! The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; Tooltip
+//! does not restyle its children, so they are left out.
 
 use super::part::part;
 

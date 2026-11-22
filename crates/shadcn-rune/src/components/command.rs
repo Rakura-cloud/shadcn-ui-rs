@@ -129,6 +129,16 @@ impl CommandItem {
 }
 
 /// The input's keys: Up / Down / Home / End move the active item (through `report`), Enter runs it.
+/// The scrolling list's key; the arrow keys scroll an item into view inside it.
+fn list_key(command: &str) -> String {
+    format!("{command}-list")
+}
+
+/// An item row's key.
+fn item_key(command: &str, value: &str) -> String {
+    format!("{command}-item-{value}")
+}
+
 fn keys<S: 'static>(report: Option<Report<S>>, scope: String) -> KeyWire {
     Rc::new(move |el, items, active| {
         let (report, scope) = (report.clone(), scope.clone());
@@ -154,7 +164,7 @@ fn keys<S: 'static>(report: Option<Report<S>>, scope: String) -> KeyWire {
                 report(s, &items[to].0);
             }
             // `scroll-py-1`: cmdk scrolls the active item into view.
-            tx.scroll_into_view_in(format!("{scope}-list"), format!("{scope}-item-{}", items[to].0));
+            tx.scroll_into_view_in(list_key(&scope), item_key(&scope, &items[to].0));
             true
         })
     })
@@ -359,7 +369,7 @@ impl Command {
         // `border-b`: the tw parser has no one-sided borders, so the rule is drawn by hand.
         root = root.child(wrapper.apply(row(), theme).border_sides([0.0, 0.0, 1.0, 0.0], theme.colors.border).border_layout().child(search).child(field));
 
-        let mut list = Style::parse(LIST_CLASSES, theme).apply(col(), theme).key(format!("{}-list", self.key)).role("listbox").max_h(300.0).scroll(ScrollSpec { stick_bottom: false });
+        let mut list = Style::parse(LIST_CLASSES, theme).apply(col(), theme).key(list_key(&self.key)).role("listbox").max_h(300.0).scroll(ScrollSpec { stick_bottom: false });
         let mut shown = false;
         let last = groups.len();
         for (i, entry) in groups.into_iter().enumerate() {
@@ -402,7 +412,7 @@ fn item_el(theme: &Theme, key: &str, item: CommandItem, active: bool, wire: Opti
     let selected = active && !item.disabled;
     // `data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground`.
     let color = if selected { theme.colors.accent_foreground } else { style.resolved_text_color(theme) };
-    let mut el = style.apply(row(), theme).key(format!("{key}-item-{value}")).role("option").label(item.label.clone()).w_full().checked(selected).cursor(Cursor::Default);
+    let mut el = style.apply(row(), theme).key(item_key(key, value)).role("option").label(item.label.clone()).w_full().checked(selected).cursor(Cursor::Default);
     if selected {
         el = el.fill(theme.colors.accent);
     }

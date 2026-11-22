@@ -235,33 +235,22 @@ impl Select {
         let item_h = item_style.padding[0].unwrap_or(6.0) + item_style.padding[2].unwrap_or(6.0) + item_style.text_style().line_height;
         let label_h = label_style.padding[0].unwrap_or(6.0) + label_style.padding[2].unwrap_or(6.0) + label_style.text_style().line_height;
         let rule_h = 1.0 + 2.0 * separator.margin[0].unwrap_or(4.0);
-        let aligned_value = selected.as_ref().and(self.value.as_ref());
-        let mut offset = 0.0;
-        let mut found = false;
-        let mut first_item_offset = None;
-        for entry in &self.entries {
-            match entry {
-                Entry::Label(_) if !found => offset += label_h,
-                Entry::Separator if !found => offset += rule_h,
-                Entry::Item { value, .. } => {
-                    first_item_offset.get_or_insert(offset);
-                    if aligned_value == Some(value) {
-                        found = true;
-                    } else if !found {
-                        offset += item_h;
-                    }
-                }
-                _ => {}
-            }
-        }
-        if !found {
-            offset = first_item_offset.unwrap_or(0.0);
-        }
+        let row_h = |e: &Entry| match e {
+            Entry::Label(_) => label_h,
+            Entry::Separator => rule_h,
+            Entry::Item { .. } => item_h,
+        };
+        // The row lined up with the trigger: the selected item, else the first item.
+        let is_selected = |e: &Entry| matches!(e, Entry::Item { value, .. } if self.value.as_deref() == Some(value.as_str()));
+        let target = (self.entries.iter().position(is_selected))
+            .or_else(|| self.entries.iter().position(|e| matches!(e, Entry::Item { .. })))
+            .unwrap_or(0);
+        let offset: f32 = self.entries[..target].iter().map(row_h).sum();
         let border = content_style.border_width.unwrap_or(1.0);
         let pad = viewport.padding[0].unwrap_or(4.0);
         // Radix caps the content at the room the window leaves (`max-h-(--radix-select-content-available-height)`);
         // Rune has no such variable, so a list past `MAX_H` scrolls, and sits just under the trigger instead of aligned.
-        let total: f32 = self.entries.iter().map(|e| match e { Entry::Label(_) => label_h, Entry::Separator => rule_h, Entry::Item { .. } => item_h }).sum::<f32>() + 2.0 * (pad + border);
+        let total: f32 = self.entries.iter().map(row_h).sum::<f32>() + 2.0 * (pad + border);
         let scrolls = total > MAX_H;
         let gap = if scrolls { 4.0 } else { -(trigger_h / 2.0) - border - pad - offset - item_h / 2.0 };
 

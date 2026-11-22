@@ -4,7 +4,7 @@
 //! width is 16rem and `collapsible="icon"`'s is 3rem ([`Sidebar::collapsed`]). Rune has no context,
 //! so the collapsed flag is passed to the parts that change with it ([`SidebarGroup::collapsed`],
 //! [`SidebarMenuButton::collapsed`], [`SidebarMenuSub::collapsed`]), and the open state is the
-//! caller's: [`SidebarTrigger`] only reports a press. The `--sidebar-*` colours are
+//! caller's: [`sidebar_trigger`] only reports a press. The `--sidebar-*` colours are
 //! [`SidebarColors`]. The `floating` and `inset` variants are [`Sidebar::variant`] with
 //! [`sidebar_inset_card`] for the page, and the mobile sidebar is [`Sidebar::build_sheet`] (a left
 //! `Sheet` 18 rem wide; the caller decides when the window is mobile). Gaps: the `offcanvas`

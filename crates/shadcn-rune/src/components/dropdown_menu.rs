@@ -123,7 +123,7 @@ mod tests {
     use super::super::menu::{MenuItem, MenuSub};
 
     #[test]
-    fn open_menu_mounts_scrim_and_surface_and_an_open_sub_menu() {
+    fn open_menu_mounts_its_surface_and_an_open_sub_menu() {
         let theme = Theme::light();
         let mut layer = Vec::new();
         let menu = || Menu::new().item(MenuItem::new("A")).sub(MenuSub::new("More", Menu::new().item(MenuItem::new("B"))).open(true));

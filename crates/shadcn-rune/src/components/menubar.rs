@@ -10,7 +10,7 @@ use std::rc::Rc;
 use rune::{Align, Cursor, El, Side, col, row, text};
 
 use super::menu::{self, Menu, MenuKind, Wire};
-use super::overlay;
+use super::overlay::{self, OpenOn};
 use crate::theme::Theme;
 use crate::tw::Style;
 
@@ -32,7 +32,8 @@ impl MenubarMenu {
 
 /// Wires a trigger's press to report `target`: its value, or `None` to close. With `true` it wires
 /// the hover instead, which switches to `target`.
-type Open = Rc<dyn Fn(El, Option<String>, bool) -> El>;
+/// `(trigger, the menu it opens, what opens it)`.
+type Open = Rc<dyn Fn(El, Option<String>, OpenOn) -> El>;
 
 pub struct Menubar {
     key: String,
@@ -71,9 +72,9 @@ impl Menubar {
         let close = f.clone();
         self.wire = Some(menu::wire(Rc::new(move |s: &mut S| close(s, None))));
         let open = f.clone();
-        self.open = Some(Rc::new(move |el, target: Option<String>, hover| {
+        self.open = Some(Rc::new(move |el, target: Option<String>, open_on| {
             let open = open.clone();
-            if hover {
+            if open_on == OpenOn::Hover {
                 el.on_hover_change(move |s: &mut S, hovered, _| {
                     if hovered {
                         open(s, target.as_deref())
@@ -122,9 +123,9 @@ impl Menubar {
             }
             if let Some(open) = &self.open {
                 // Radix opens on pointer-down and never toggles: a press on the open menu's trigger keeps it open.
-                trigger = open(trigger, Some(value.clone()), false);
+                trigger = open(trigger, Some(value.clone()), OpenOn::Press);
                 if self.value.is_some() && !is_open {
-                    trigger = open(trigger, Some(value.clone()), true);
+                    trigger = open(trigger, Some(value.clone()), OpenOn::Hover);
                 }
             }
             if is_open {

@@ -25,6 +25,14 @@ fn origin(side: Side, align: Align) -> Vec2 {
     }
 }
 
+/// What opens a menu from its trigger: a press, or the pointer entering it (Menubar while another
+/// menu is open, NavigationMenu always).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum OpenOn {
+    Press,
+    Hover,
+}
+
 /// Mounts `content` `gap` points from the element keyed `anchor`, flipping when it does not fit,
 /// and enters and leaves as the TSX's `animate-in fade-in-0 zoom-in-95 slide-in-from-…-2` does ([`motion::popup`]).
 pub(crate) fn anchored(content: El, anchor: &str, side: Side, align: Align, gap: f32) -> El {

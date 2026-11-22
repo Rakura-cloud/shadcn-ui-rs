@@ -38,8 +38,8 @@ Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)
 
 ## Differences from React
 
-The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; there is
-no Tooltip yet, so they are left out.
+The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; Tooltip
+does not restyle its children, so they are left out.
 
 ## API reference
 

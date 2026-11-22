@@ -42,7 +42,7 @@ impl Progress {
 
     /// The indicator's width as a fraction of the track.
     pub fn fraction(&self) -> f32 {
-        (self.value.clamp(0.0, 100.0) / 100.0).clamp(0.0, 1.0)
+        self.value.clamp(0.0, 100.0) / 100.0
     }
 
     pub fn build(self, theme: &Theme) -> El {

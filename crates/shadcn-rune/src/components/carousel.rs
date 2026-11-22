@@ -24,8 +24,18 @@ const GAP: f32 = 16.0;
 const SWIPE: f32 = 0.2;
 
 type Change = Rc<dyn Fn(El, usize) -> El>;
-type Keys = Rc<dyn Fn(El, usize, usize, usize, bool, bool) -> El>;
-type Swipe = Rc<dyn Fn(El, usize, usize, usize, f32, bool, bool) -> El>;
+type Keys = Rc<dyn Fn(El, Moves) -> El>;
+/// `(viewport, moves, one slide's step in points)`.
+type Swipe = Rc<dyn Fn(El, Moves, f32) -> El>;
+
+/// Where the controls can go from the shown position, worked out once in `build`.
+#[derive(Clone, Copy)]
+struct Moves {
+    /// The position "previous" goes to: none at the start unless the carousel wraps.
+    prev: Option<usize>,
+    next: Option<usize>,
+    vertical: bool,
+}
 
 /// The last position: with `per_view` slides showing, the one that ends on the last slide.
 fn last(count: usize, per_view: usize) -> usize {
@@ -117,25 +127,25 @@ impl Carousel {
             el.on_press(move |s: &mut S| press(s, to))
         }));
         let key = f.clone();
-        self.keys = Some(Rc::new(move |el, index, count, view, vertical, wrap| {
+        self.keys = Some(Rc::new(move |el, moves: Moves| {
             let key = key.clone();
-            let (back, forth) = if vertical { (Key::Up, Key::Down) } else { (Key::Left, Key::Right) };
+            let (back, forth) = if moves.vertical { (Key::Up, Key::Down) } else { (Key::Left, Key::Right) };
             el.on_key(move |s: &mut S, ev, _| {
-                let to = if ev.key == back { before(index, count, view, wrap) } else if ev.key == forth { after(index, count, view, wrap) } else { None };
+                let to = if ev.key == back { moves.prev } else if ev.key == forth { moves.next } else { None };
                 match to {
                     Some(to) => { key(s, to); true }
                     None => false,
                 }
             })
         }));
-        self.swipe = Some(Rc::new(move |el, index, count, view, step, vertical, wrap| {
+        self.swipe = Some(Rc::new(move |el, moves: Moves, step| {
             let f = f.clone();
             el.on_drag(move |s: &mut S, d, _| {
                 if d.phase != Phase::Up || d.cancelled() {
                     return;
                 }
-                let along = if vertical { d.dy } else { d.dx };
-                let to = if along < -step * SWIPE { after(index, count, view, wrap) } else if along > step * SWIPE { before(index, count, view, wrap) } else { None };
+                let along = if moves.vertical { d.dy } else { d.dx };
+                let to = if along < -step * SWIPE { moves.next } else if along > step * SWIPE { moves.prev } else { None };
                 if let Some(to) = to {
                     f(s, to);
                 }
@@ -148,6 +158,7 @@ impl Carousel {
         let count = self.items.len();
         let view = self.per_view;
         let index = self.index.min(last(count, view));
+        let moves = Moves { prev: before(index, count, view, self.wrap), next: after(index, count, view, self.wrap), vertical: self.vertical };
         // `basis-1/n` of the content, which is `-ml-4` wider than the viewport, minus each item's `pl-4`.
         let step = (self.length + GAP) / view as f32;
         let slide = step - GAP;
@@ -166,7 +177,7 @@ impl Carousel {
         let mut viewport = if self.vertical { col().w_full().h(self.length) } else { row().w_full() };
         viewport = viewport.clip_rounded(0.0).child(track);
         if let Some(swipe) = &self.swipe {
-            viewport = swipe(viewport, index, count, view, step, self.vertical, self.wrap);
+            viewport = swipe(viewport, moves, step);
         }
 
         // `CarouselPrevious` / `CarouselNext`: `size-8 rounded-full`, 48 pt outside the viewport.
@@ -179,8 +190,8 @@ impl Carousel {
         };
         // Vertical: `rotate-90` on the arrows, which turns left into up and right into down; swapped icons need no turned layer.
         let (back, forward) = if self.vertical { (&icons::ARROW_UP, &icons::ARROW_DOWN) } else { (&icons::ARROW_LEFT, &icons::ARROW_RIGHT) };
-        let prev = button(back, "Previous slide", before(index, count, view, self.wrap));
-        let next = button(forward, "Next slide", after(index, count, view, self.wrap));
+        let prev = button(back, "Previous slide", moves.prev);
+        let next = button(forward, "Next slide", moves.next);
         let buttons = if self.vertical {
             col().absolute(0.0, 0.0).w_full().h_full().items_center().justify_between().child(prev.mt(-48.0)).child(next.mb(-48.0))
         } else {
@@ -189,7 +200,7 @@ impl Carousel {
 
         let root = root_style.apply(col(), theme).role("region").child(viewport).child(buttons);
         match &self.keys {
-            Some(keys) => keys(root, index, count, view, self.vertical, self.wrap),
+            Some(keys) => keys(root, moves),
             None => root,
         }
     }

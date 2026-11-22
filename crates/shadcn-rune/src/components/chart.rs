@@ -41,7 +41,11 @@ impl ChartSeries {
     }
 }
 
-type Hover = Rc<dyn Fn(El, Option<usize>) -> El>;
+/// Wires the hover region of data point `usize`.
+type Hover = Rc<dyn Fn(El, usize) -> El>;
+
+/// `ChartTooltipContent`'s `min-w-[8rem]`.
+const TOOLTIP_MIN_W: f32 = 128.0;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ChartKind {
@@ -87,7 +91,8 @@ impl Chart {
         self
     }
 
-    /// `margin={{ left, right }}` (the shadcn line and area examples use 12).
+    /// `margin={{ left, right }}` (the shadcn line and area examples use 12). Lines and areas only:
+    /// bars fill their bands edge to edge, as recharts' band scale does.
     pub fn margin_x(mut self, x: f32) -> Self {
         self.margin_x = x;
         self
@@ -127,7 +132,7 @@ impl Chart {
         let f = Rc::new(f);
         self.hover = Some(Rc::new(move |el, index| {
             let f = f.clone();
-            el.on_hover_change(move |s: &mut S, hovered, _| f(s, hovered.then_some(index).flatten()))
+            el.on_hover_change(move |s: &mut S, hovered, _| f(s, hovered.then_some(index)))
         }));
         self
     }
@@ -170,7 +175,7 @@ impl Chart {
             chart = chart.child(el().absolute(left, y.min(h - 1.0)).w(plot_w).h(1.0).fill(c.border.alpha(c.border.a * 0.5)));
             if self.y_axis {
                 // `tick` text: 12 px, right-aligned against the plot, centred on the gridline.
-                chart = chart.child(row().absolute(self.margin_x, y - 8.0).w(Y_AXIS - Y_TICK).justify_end().child(text(group_digits(t as f32 * step)).font(TextStyle::new(12.0, 400.0).lh(16.0)).color(c.muted_foreground).single_line().a11y_hidden()));
+                chart = chart.child(row().absolute(left - y_w, y - 8.0).w(Y_AXIS - Y_TICK).justify_end().child(text(group_digits(t as f32 * step)).font(font).color(c.muted_foreground).single_line().a11y_hidden()));
             }
         }
 
@@ -236,7 +241,7 @@ impl Chart {
             if let Some(hover) = &self.hover {
                 // The edge regions are clipped, not shifted, so neighbours never overlap.
                 let (x0, x1) = ((center(i) - band / 2.0).max(0.0), (center(i) + band / 2.0).min(w));
-                chart = chart.child(hover(el().absolute(x0, self.margin_top).w(x1 - x0).h(plot_h), Some(i)));
+                chart = chart.child(hover(el().absolute(x0, self.margin_top).w(x1 - x0).h(plot_h), i));
             }
         }
 
@@ -250,7 +255,7 @@ impl Chart {
             // not known here, so `min-w-[8rem]` stands in (shortcut: wider tooltips flip late).
             let card = tooltip(theme, label, &self.series, values);
             let x = center(i) + 10.0;
-            chart = chart.child(if x + 128.0 > w {
+            chart = chart.child(if x + TOOLTIP_MIN_W > w {
                 row().absolute(0.0, self.margin_top + 17.0).w((center(i) - 10.0).max(0.0)).justify_end().child(card)
             } else {
                 card.absolute(x, self.margin_top + 17.0)
@@ -269,6 +274,8 @@ impl Chart {
         let (cx, cy, outer) = (w / 2.0, room / 2.0, 0.8 * w.min(room) / 2.0);
         let inner = outer * self.donut;
         let values: Vec<f32> = self.data.iter().map(|(_, v)| v.first().copied().unwrap_or(0.0).max(0.0)).collect();
+        // Slice `i` takes series `i`'s colour, cycling when there are more slices than series.
+        let slice_color = |i: usize| self.series.get(i % self.series.len().max(1)).map_or(c.primary, |s| s.color);
         let total: f32 = values.iter().sum();
         let mut shape = Shape::new();
         if total > 0.0 {
@@ -286,7 +293,7 @@ impl Chart {
                     arc(Path::new().move_to([cx, cy]).line_to(point(outer, start)), cx, cy, outer, start, end)
                 };
                 let path = if inner > 0.0 { arc(path, cx, cy, inner, end, start).close() } else { path.close() };
-                let color = self.series.get(i % self.series.len().max(1)).map_or(c.primary, |s| s.color);
+                let color = slice_color(i);
                 // `[&_.recharts-sector[stroke='#fff']]:stroke-transparent`: shadcn's container hides recharts' white outline.
                 shape = shape.fill_path(&path, color);
                 start = end;
@@ -296,7 +303,7 @@ impl Chart {
         chart = chart.child(canvas(shape.view_box(w, h)).absolute(0.0, 0.0).w(w).h(h).transition(Transition::draw().springs(crate::motion::pair(1.5, 0.15))));
         if self.legend {
             // `ChartLegend nameKey`: one entry per slice.
-            let slices: Vec<ChartSeries> = self.data.iter().enumerate().map(|(i, (label, _))| ChartSeries::new(label.clone(), self.series.get(i % self.series.len().max(1)).map_or(c.primary, |s| s.color))).collect();
+            let slices: Vec<ChartSeries> = self.data.iter().enumerate().map(|(i, (label, _))| ChartSeries::new(label.clone(), slice_color(i))).collect();
             chart = chart.child(legend(theme, &slices, w, h));
         }
         chart
@@ -398,7 +405,7 @@ fn tooltip(theme: &Theme, label: &str, series: &[ChartSeries], values: &[f32]) -
     // `text-xs` gives the title 16 pt; the rows are `leading-none`, 12 pt.
     let font = TextStyle::new(12.0, 400.0).lh(12.0);
     let mut card = col()
-        .min_w(128.0)
+        .min_w(TOOLTIP_MIN_W)
         .gap(6.0)
         .px(10.0)
         // Measured against the browser: the rows sit 1.5 pt higher than a plain `py-1.5` puts them.

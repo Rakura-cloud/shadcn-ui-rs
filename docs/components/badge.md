@@ -78,8 +78,7 @@ A shadcn Badge. Build it with `Badge::build`.
 
 ### `Variant`
 
-`variants.variant` in the TSX file. The web also has `ghost` and `link`; this port covers the
-four filled/outlined badges.
+`variants.variant` in the TSX file.
 
 Variants: `Default`, `Secondary`, `Destructive`, `Outline`, `Ghost`, `Link`.
 

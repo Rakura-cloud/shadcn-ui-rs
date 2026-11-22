@@ -13,7 +13,7 @@ use std::time::Duration;
 
 use rune::{Align, Cursor, El, Side, Transition, Vec2, col, icon, row, text};
 
-use super::overlay;
+use super::overlay::{self, OpenOn};
 use crate::icons;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
@@ -117,7 +117,8 @@ impl NavigationMenuItem {
 }
 
 /// Wires a trigger: its press (`true`) or its hover (`false`, reported after the `Duration`).
-type Change = Rc<dyn Fn(El, Option<String>, bool, Duration) -> El>;
+/// `(trigger, the item it opens or None to close, what opens it, hover delay)`.
+type Change = Rc<dyn Fn(El, Option<String>, OpenOn, Duration) -> El>;
 
 /// Runs when the pointer leaves the menu: `(element, the open item)`.
 type Leave = Rc<dyn Fn(El, Option<String>) -> El>;
@@ -162,9 +163,9 @@ impl NavigationMenu {
     pub fn on_change<S: 'static>(mut self, f: impl Fn(&mut S, Option<&str>) + 'static) -> Self {
         let f = Rc::new(f);
         let on = f.clone();
-        self.change = Some(Rc::new(move |el, target: Option<String>, press, delay| {
+        self.change = Some(Rc::new(move |el, target: Option<String>, open_on, delay| {
             let on = on.clone();
-            if press {
+            if open_on == OpenOn::Press {
                 el.on_press(move |s: &mut S| on(s, target.as_deref()))
             } else {
                 el.on_hover_change(move |s: &mut S, hovered, _tx| {
@@ -242,8 +243,8 @@ impl NavigationMenu {
                 .child(chevron);
             if let Some(change) = &self.change {
                 let delay = if self.value.is_some() { Duration::ZERO } else { Duration::from_millis(200) };
-                trigger = change(trigger, (!is_open).then(|| item.value.clone()), true, Duration::ZERO);
-                trigger = change(trigger, Some(item.value.clone()), false, delay);
+                trigger = change(trigger, (!is_open).then(|| item.value.clone()), OpenOn::Press, Duration::ZERO);
+                trigger = change(trigger, Some(item.value.clone()), OpenOn::Hover, delay);
             }
             if is_open {
                 open = item.content.map(|c| (anchor, c));
@@ -258,10 +259,11 @@ impl NavigationMenu {
             return root;
         };
         let body = Style::parse(CONTENT_CLASSES, theme).apply(col(), theme).child(content);
-        let (surface, anchor, align) = if self.viewport {
-            (Style::parse(VIEWPORT_CLASSES, theme), self.key.as_str(), Align::Start)
+        // With the viewport the content hangs from the menu's left edge, else from its trigger's.
+        let (surface, anchor) = if self.viewport {
+            (Style::parse(VIEWPORT_CLASSES, theme), self.key.as_str())
         } else {
-            (Style::parse(BARE_CONTENT_CLASSES, theme), trigger_key.as_str(), Align::Start)
+            (Style::parse(BARE_CONTENT_CLASSES, theme), trigger_key.as_str())
         };
         // `mt-1.5`: the 6 pt gap belongs to the area the pointer may cross without leaving.
         let area = col().pt(6.0).child(surface.apply(col(), theme).key(format!("{}-content", self.key)).role("region").child(body));
@@ -277,7 +279,7 @@ impl NavigationMenu {
         } else {
             Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(crate::motion::pair(0.2, 0.2))
         };
-        layer.push(overlay::anchored(area, anchor, Side::Bottom, align, 0.0).transition(motion));
+        layer.push(overlay::anchored(area, anchor, Side::Bottom, Align::Start, 0.0).transition(motion));
         root
     }
 }

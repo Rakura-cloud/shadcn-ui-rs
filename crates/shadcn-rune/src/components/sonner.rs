@@ -23,6 +23,8 @@ const WIDTH: f32 = 356.0;
 const OFFSET: f32 = 24.0;
 const GAP: f32 = 14.0;
 const VISIBLE: usize = 3;
+/// sonner's styles.css: `transition: transform 400ms, opacity 400ms, height 400ms` (default `ease`).
+const DURATION: f32 = 0.4;
 /// `--scale: n * 0.05`: each toast behind the front one is this much smaller.
 const STEP: f32 = 0.05;
 /// `SWIPE_THRESHOLD`.
@@ -155,7 +157,7 @@ impl Toaster {
         let skip = self.toasts.len().saturating_sub(VISIBLE);
         // `transition: transform 400ms, opacity 400ms, height 400ms` (sonner's styles.css, default `ease`): the toasts below
         // the one that left close the gap on the same 400 ms.
-        let mut stack = col().gap(GAP).items_end().motion(crate::motion::css(0.4)).transition(crate::motion::holder(0.4, 0.4));
+        let mut stack = col().gap(GAP).items_end().motion(crate::motion::css(DURATION)).transition(crate::motion::holder(DURATION, DURATION));
         if self.stack && !self.hovered {
             // `data-expanded='false'`: the front toast sets the size, the ones behind are its shape, scaled and lifted
             // (their content is `opacity: 0`).
@@ -178,7 +180,7 @@ impl Toaster {
         if let Some(hover) = &self.hover {
             stack = hover(stack);
         }
-        layer.push(row().key("toaster").transition(crate::motion::holder(0.4, 0.4)).absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
+        layer.push(row().key("toaster").transition(crate::motion::holder(DURATION, DURATION)).absolute(0.0, 0.0).w_full().h_full().justify_end().items_end().child(stack.mr(OFFSET).mb(OFFSET)).role("region").label("Notifications"));
     }
 }
 
@@ -209,7 +211,7 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
         .radius(theme.radius)
         .shadow(4.0, 12.0, Color::BLACK.alpha(0.1))
         // `data-mounted` / `data-removed`: in from and out to the bottom edge, fading, 400 ms.
-        .transition(Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(0.4, 0.4)));
+        .transition(Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(DURATION, DURATION)));
     if let Some(dismiss) = toast.dismiss {
         el = dismiss(el);
     }

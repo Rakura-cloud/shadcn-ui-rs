@@ -93,7 +93,9 @@ impl ResizablePanelGroup {
 
     /// `minSize` and `maxSize` of the panel added last, in percent.
     pub fn limits(mut self, min: f32, max: f32) -> Self {
-        if let Some(Item::Panel { min: lo, max: hi, .. }) = self.items.iter_mut().rev().find(|i| matches!(i, Item::Panel { .. })) {
+        let last = self.items.iter_mut().rev().find(|i| matches!(i, Item::Panel { .. }));
+        debug_assert!(last.is_some(), "ResizablePanelGroup::limits applies to the panel added last: call it after panel()");
+        if let Some(Item::Panel { min: lo, max: hi, .. }) = last {
             (*lo, *hi) = (min, max);
         }
         self
@@ -105,7 +107,7 @@ impl ResizablePanelGroup {
         self
     }
 
-    /// The panels' current sizes in percent, one per panel.
+    /// The panels' current sizes in percent, one per panel; an empty slice means the defaults.
     pub fn sizes(mut self, sizes: &[f32]) -> Self {
         self.sizes = Some(sizes.to_vec());
         self
@@ -159,8 +161,10 @@ impl ResizablePanelGroup {
         let mut group = style.apply(if self.vertical { col() } else { row() }, theme).role("group").motion(rune::Spring::NONE);
         let defaults: Vec<f32> = self.items.iter().filter_map(|i| if let Item::Panel { default, .. } = i { Some(*default) } else { None }).collect();
         let limits: Vec<(f32, f32)> = self.items.iter().filter_map(|i| if let Item::Panel { min, max, .. } = i { Some((*min, *max)) } else { None }).collect();
+        debug_assert!(self.sizes.as_ref().is_none_or(|s| s.is_empty() || s.len() == defaults.len()), "ResizablePanelGroup::sizes needs one size per panel; using the defaults");
         let sizes = self.sizes.filter(|s| s.len() == defaults.len()).unwrap_or(defaults);
-        let (mut panel, mut handle) = (0, 0);
+        // Panels placed so far: a handle resizes the one before it and the one after it.
+        let mut panel = 0;
         for item in self.items {
             match item {
                 Item::Panel { content, .. } => {
@@ -177,11 +181,11 @@ impl ResizablePanelGroup {
                     // `relative flex w-px items-center justify-center bg-border` (`h-px w-full` when vertical).
                     let mut line = if self.vertical { row().w_full().h(1.0) } else { col().h_full().w(1.0) };
                     line = line.fill(theme.colors.border).items_center().justify_center().role("separator").focusable(true);
-                    // A handle with no panel after it has nothing to resize.
-                    if let (Some(resize), true) = (&self.resize, handle + 1 < sizes.len()) {
-                        (hit, line) = resize(hit, line, handle, sizes.clone(), limits.clone(), self.length, self.vertical);
+                    // A handle with no panel on either side has nothing to resize.
+                    let pair = panel.checked_sub(1).filter(|i| i + 1 < sizes.len());
+                    if let (Some(resize), Some(pair)) = (&self.resize, pair) {
+                        (hit, line) = resize(hit, line, pair, sizes.clone(), limits.clone(), self.length, self.vertical);
                     }
-                    handle += 1;
                     line = line.child(hit);
                     if grip {
                         let box_style = Style::parse(GRIP_CLASSES, theme);
