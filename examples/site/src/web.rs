@@ -11,6 +11,8 @@ mod imp {
         export function get_hash() { return location.hash; }
         export function push_hash(h) { if (location.hash !== h) history.pushState(null, '', h); }
         export function set_title(t) { document.title = t; }
+        export function is_phone() { return location.search.includes('doc') || matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768; }
+        export function scroll_top() { scrollTo(0, 0); }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
         let chrome = '';
         export function set_chrome(bg, dark) {
@@ -27,6 +29,8 @@ mod imp {
     ")]
     extern "C" {
         pub fn get_hash() -> String;
+        pub fn is_phone() -> bool;
+        pub fn scroll_top();
         pub fn push_hash(hash: &str);
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
@@ -68,4 +72,18 @@ pub fn listen(_wake: Waker) {
 pub fn chrome(_dark: bool) {
     #[cfg(target_arch = "wasm32")]
     imp::set_chrome(if _dark { "#0a0a0a" } else { "#ffffff" }, _dark);
+}
+
+/// A phone (a touch screen under 768 pt): the site is a scrolling document there, see `lib.rs::start`.
+pub fn is_phone() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    return imp::is_phone();
+    #[cfg(not(target_arch = "wasm32"))]
+    false
+}
+
+/// A new page starts at the top (a document keeps its scroll position across pages, unlike a scroll area keyed by page).
+pub fn scroll_top() {
+    #[cfg(target_arch = "wasm32")]
+    imp::scroll_top();
 }

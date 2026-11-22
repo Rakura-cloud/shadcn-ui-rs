@@ -7,6 +7,7 @@
 //! ```
 
 use std::collections::HashSet;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use rune::{AppSpec, Cx, El, LiveRegion, ScrollSpec, Span, TextEdit, TextStyle, Tx, Waker, col, el, rich, row, rule, text};
 use shadcn_rune::components::*;
@@ -24,6 +25,8 @@ use pages::{PAGES, SCENES};
 
 /// The sidebar shows from this window width; narrower windows get a menu button and a sheet.
 const WIDE: f32 = 1024.0;
+/// Set once at start: the page is a document the browser scrolls (and zooms), not a window of scroll areas.
+static DOCUMENT: AtomicBool = AtomicBool::new(false);
 const SCROLL: ScrollSpec = ScrollSpec { stick_bottom: false };
 
 #[derive(Clone, Copy, PartialEq)]
@@ -182,6 +185,7 @@ fn go(route: Route) -> impl Fn(&mut State) + Clone + 'static {
         s.reveal = true;
         s.synced = hash_of(route);
         web::push(&s.synced);
+        web::scroll_top();
         web::title(&title_of(route));
         s.menu_open = false;
         s.search_open = false;
@@ -515,7 +519,8 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     let dark = s.dark.unwrap_or_else(|| cx.system_dark());
     let theme = if dark { Theme::dark() } else { Theme::light() };
     web::chrome(dark);
-    let wide = cx.layout_size("site-root").is_none_or(|size| size[0] >= WIDE);
+    let document = DOCUMENT.load(Ordering::Relaxed);
+    let wide = !document && cx.layout_size("site-root").is_none_or(|size| size[0] >= WIDE);
     let c = theme.colors;
     cx.foreground(c.foreground);
     let mut layer = Vec::new();
@@ -525,8 +530,10 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
         Route::Components => components_page(&theme, wide, cx.hover_none()),
         Route::Doc(i) => doc_page(&theme, s, wide, i, &mut layer),
     };
-    let main = col().key(format!("main-{}", s.route.id())).role("main").grow(1.0).min_w(0.0).h_full().scroll(SCROLL).child(main);
-    let mut body = row().w_full().grow(1.0).min_h(0.0);
+    // A document is as tall as its content and the browser scrolls it; a window gives the main column its own scroll area.
+    let main = col().key(format!("main-{}", s.route.id())).role("main").min_w(0.0).child(main);
+    let main = if document { main.w_full() } else { main.grow(1.0).h_full().scroll(SCROLL) };
+    let mut body = if document { col().w_full() } else { row().w_full().grow(1.0).min_h(0.0) };
     if wide {
         body = body.child(col().key("sidebar").w(256.0).h_full().scroll(SCROLL).child(nav(&theme, s.route)));
     } else {
@@ -547,12 +554,12 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
         .role("status")
         .live_region(LiveRegion::Polite)
         .child(text(title_of(s.route)).font(TextStyle::new(1.0, 400.0).lh(1.0)).color(rune::Color::TRANSPARENT));
-    el().key("site-root")
+    let (root, page) = if document { (el(), col().w_full()) } else { (el().h_full(), col().w_full().h_full()) };
+    root.key("site-root")
         .w_full()
-        .h_full()
         .fill(c.background)
         .child(rust::corners(dark))
-        .child(col().w_full().h_full().child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body))
+        .child(page.child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body))
         .child(announce)
         .children(layer)
 }
@@ -590,6 +597,7 @@ fn poll(s: &mut State, clock: f64, tx: &mut Tx) -> bool {
     s.synced = hash.clone();
     let route = route_of(&hash);
     web::title(&title_of(route));
+    web::scroll_top();
     s.menu_open = false;
     s.search_open = false;
     s.reveal = true;
@@ -609,5 +617,9 @@ pub fn spec() -> AppSpec<State> {
 
 #[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen(start))]
 pub fn start() {
-    rune::run(spec());
+    // A phone gets Rune's web document mode: the browser scrolls and zooms the page and a drag on a link scrolls.
+    let document = web::is_phone();
+    DOCUMENT.store(document, Ordering::Relaxed);
+    let app = rune::App::new(spec());
+    (if document { app.web_document() } else { app }).run();
 }
