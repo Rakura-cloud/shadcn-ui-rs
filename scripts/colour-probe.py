@@ -4,6 +4,8 @@ transition with the CSS one (Tailwind's `transition-*`: 150 ms, `cubic-bezier(0.
 
     scripts/colour-probe.py SCENE ROLE LABEL ACTION [times=0.55,0.6,...] [nth=0] [px=X,Y]
     ACTION: tap:X,Y | move:X,Y   (at 0.5 s)
+
+It runs target/debug/site as it is: `cargo build -p site` first.
 """
 import json, subprocess, sys, os, tempfile
 SITE = os.path.join(os.path.dirname(__file__), "..", "target", "debug", "site")

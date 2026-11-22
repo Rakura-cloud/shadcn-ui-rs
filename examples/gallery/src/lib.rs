@@ -1,13 +1,14 @@
 //! The shadcn-rune gallery: every component in both appearances. Native by default; on wasm it
 //! is the `gallery` cdylib's start function, ready for `scripts/web-build.sh`.
 //!
-//! One file per section (`buttons.rs`, `forms.rs`, `inputs.rs`, `display.rs`), each with its own `State` and a
-//! `section(&Theme, &State) -> El`. Handlers take the root [`State`] and reach their section's
+//! One file per section (`buttons.rs`, `forms.rs`, `display.rs`, `popups.rs`, …), each with its own `State`
+//! and a `section(&Theme, &State) -> El` (popups also take the overlay `layer`). Handlers take the root [`State`] and reach their section's
 //! state through the matching field, e.g. `|s: &mut State| s.forms.agree = !s.forms.agree`.
 //!
 //! ```sh
 //! cargo run -p gallery
-//! cargo run -p gallery -- --snap docs/screenshots/forms-light.png --scene forms --theme light --size 420x1800
+//! cargo run -p gallery -- --snap /tmp/forms.png --scene forms --theme light --size 420x1800
+//! cargo run -p gallery -- --list-scenes
 //! ```
 
 use rune::{AppSpec, Cx, El, ScrollSpec, TextStyle, col, el, text};

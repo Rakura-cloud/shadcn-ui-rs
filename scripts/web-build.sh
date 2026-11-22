@@ -7,15 +7,20 @@
 #   scripts/web-build.sh --watch      # rebuild on source changes
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# PACKAGE=site OUT=site builds the docs site instead of the gallery (OUT names the folder in target/ and preview/; --watch never reaches the copy).
-out="target/${OUT:-web}"
-ref/rune/scripts/web-build.sh "${PACKAGE:-gallery}" "$@" --out "$out"
+# PACKAGE=site builds the docs site instead of the gallery. OUT names the folder in target/ and preview/:
+# `web` for the gallery, the package name otherwise. (--watch never reaches the copy at the end.)
+pkg=${PACKAGE:-gallery}
+dir=${OUT:-$([ "$pkg" = gallery ] && echo web || echo "$pkg")}
+out="target/$dir"
+ref/rune/scripts/web-build.sh "$pkg" "$@" --out "$out"
 # Rune's page stops at `!navigator.gpu`, which a browser hides on plain http from another machine
 # (a phone on http://<lan-ip>:8000). The app falls back to drawing on the CPU by itself, so drop the guard.
-[[ -f $out/index.html ]] && sed -i "/if (!navigator.gpu) throw/d" "$out/index.html"
+# Each patch below fails loudly if Rune's output changed under it, instead of silently doing nothing.
+patch_check() { grep -q "$1" "$out/index.html" || { echo "web-build.sh: $out/index.html has no '$1' to patch; update this script" >&2; exit 1; }; }
+if [[ -f $out/index.html ]]; then patch_check 'if (!navigator.gpu) throw'; sed -i "/if (!navigator.gpu) throw/d" "$out/index.html"; fi
 # Without WebGPU the page paints on the CPU, and a phone at 3x repaints about 9x the pixels of 1x on every
 # scroll step. Draw at no more than 2x there (a little softer, a lot cheaper).
-[[ -f $out/index.html ]] && sed -i "s|<script type=\"module\">|<script>if (!navigator.gpu \&\& window.devicePixelRatio > 2) Object.defineProperty(window, 'devicePixelRatio', { get: () => 2 });</script>\n<script type=\"module\">|" "$out/index.html"
+[[ -f $out/index.html ]] && patch_check '<script type="module">' && sed -i "s|<script type=\"module\">|<script>if (!navigator.gpu \&\& window.devicePixelRatio > 2) Object.defineProperty(window, 'devicePixelRatio', { get: () => 2 });</script>\n<script type=\"module\">|" "$out/index.html"
 # A tap on a Rune text field raises the iPhone's keyboard (see scripts/web/ios-keyboard.js): hook it into the
 # bridge's `mount`, just before its `return h;`.
 for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
@@ -26,4 +31,4 @@ for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
 done
 # The servers (scripts/serve.sh, python http.server) serve preview/: put the build there, next to the files
 # that stay (preview/site/nogpu.html).
-mkdir -p "preview/${OUT:-web}" && cp -r "$out"/. "preview/${OUT:-web}"/
+mkdir -p "preview/$dir" && cp -r "$out"/. "preview/$dir"/

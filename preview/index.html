@@ -10,24 +10,10 @@ main{max-width:520px;margin:0 auto;display:grid;gap:28px}
 h1{font-size:24px;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 8px}
 p{margin:0;color:var(--mut)}
 a.go{display:block;text-align:center;padding:14px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none}
-.bar{display:flex;gap:8px;flex-wrap:wrap}
-button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);padding:8px 14px;border-radius:6px}
-button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 </style>
 <main>
-<header><h1>shadcn-rune</h1><p>shadcn/ui in Rust on Rune. Button, form, input and display components.</p></header>
+<header><h1>shadcn-rune</h1><p>shadcn/ui in Rust on Rune.</p></header>
 <section><h2>shadcn vs Rune</h2><a class="go" href="compare/">Side-by-side comparison</a> <a class="go" href="shadcn/">Real shadcn (React)</a></section>
-<section><h2>Live web build</h2><a class="go" href="web/">Open the interactive gallery</a>
-<p style="margin-top:8px;font-size:13px">Needs WebGPU (recent Chrome/Safari). Click buttons, checkboxes, switches; drag sliders.</p></section>
-<section><h2>Screenshots</h2>
-<div class="bar" id="t"></div>
-<div id="s" style="display:grid;gap:16px;margin-top:12px"></div></section>
+<section><h2>Live web builds</h2><a class="go" href="site/">Docs site</a> <a class="go" href="web/">Interactive gallery</a>
+<p style="margin-top:8px;font-size:13px">Built by <code>PACKAGE=site scripts/web-build.sh</code> and <code>scripts/web-build.sh</code>. WebGPU when the browser has it, the CPU painter otherwise.</p></section>
 </main>
-<script>
-var names=["button","forms","inputs","display"],mode=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-function draw(){document.getElementById("t").innerHTML=["light","dark"].map(function(m){return '<button aria-pressed="'+(m==mode)+'" data-m="'+m+'">'+m+'</button>'}).join("");
-document.getElementById("s").innerHTML=names.map(function(n){return '<div><h2>'+n+'</h2><img loading="lazy" src="'+n+'-'+mode+'.png" alt="'+n+'"></div>'}).join("");
-document.querySelectorAll("#t button").forEach(function(b){b.onclick=function(){mode=b.dataset.m;draw()}})}
-draw();
-</script>

@@ -3,6 +3,8 @@
 
     scripts/motion-probe.py SCENE open=X,Y [close=key:Escape|X,Y] [size=1280x800] [pick=NAME] [theme=light]
 
+It runs target/debug/site as it is: `cargo build -p site` first.
+
 Taps (X, Y) at 0.5 s, closes at 2.0 s, and reads `--trace` (per-frame rect and opacity of every element).
 The probed element is the largest one that appears after the open tap (or the one whose trace name
 contains NAME). Prints, for open and for close, the ms from the input to 10 / 50 / 90 / 99 % of its

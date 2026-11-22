@@ -1,4 +1,4 @@
-"""Serves /slow.png after 1 s on port 8001, so a reference page can hold its load event (and so
+"""Serves /slow.png after 1 s on port 8002 (8001 is the preview server), so a reference page can hold its load event (and so
 the headless screenshot) until components that mount after a measuring pass have rendered."""
 import base64, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,4 +19,4 @@ class Slow(BaseHTTPRequestHandler):
         pass
 
 
-ThreadingHTTPServer(("127.0.0.1", 8001), Slow).serve_forever()
+ThreadingHTTPServer(("127.0.0.1", 8002), Slow).serve_forever()

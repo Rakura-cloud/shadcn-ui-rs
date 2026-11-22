@@ -5,12 +5,16 @@ class string. Runs native and in the browser (WebGPU canvas).
 
 ## Setup
 
-`ref/` is not part of this repo. Clone the two upstream projects into it first:
+`ref/` is not part of this repo. Clone the two upstream projects into it first, at the revisions
+this port was made against (`Cargo.toml` patches Rune's vendored crates by path, so a newer Rune
+may not build):
 
 ```sh
-git clone https://github.com/anomalyco/rune ref/rune
-git clone https://github.com/shadcn-ui/ui ref/ui
+git clone https://github.com/anomalyco/rune ref/rune && git -C ref/rune checkout 09ab92a
+git clone https://github.com/shadcn-ui/ui ref/ui && git -C ref/ui checkout e62c943
 ```
+
+`ref/` is read-only: never edit it. Before changing code here, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Screenshots
 
@@ -37,14 +41,14 @@ The docs are also a website, built with these components (`examples/site`): side
 
 ```sh
 cargo run -p site                                   # native window
-PACKAGE=site OUT=site scripts/web-build.sh      # browser build in target/site, copied to preview/site (--watch does not copy)
+PACKAGE=site scripts/web-build.sh                   # browser build in target/site, copied to preview/site (--watch does not copy)
 python3 scripts/gen-docs.py                         # regenerate docs/ and the site's pages.rs
 ```
 
 ## Checks
 
 ```sh
-scripts/check.sh    # tests, clippy on this repo's crates, generated docs up to date
+scripts/check.sh    # generated docs up to date, tests (every docs snippet compiles), clippy, rustfmt
 ```
 
 Other notes: [animations](docs/animations.md), [accessibility](docs/accessibility.md) (`scripts/a11y-audit.py`), the open work list in [night shift 2](docs/night-shift-2.md).
@@ -54,17 +58,19 @@ Other notes: [animations](docs/animations.md), [accessibility](docs/accessibilit
 ```sh
 cargo run -p gallery
 # headless screenshot:
-cargo run -p gallery -- --snap docs/screenshots/button-light.png --scene buttons --theme light --size 980x900
+cargo run -p gallery -- --snap /tmp/buttons.png --scene buttons --theme light --size 980x900
 ```
 
 ## Build (web)
 
-Requires the `wasm32-unknown-unknown` target and `wasm-bindgen-cli` (0.2.128):
+Requires the `wasm32-unknown-unknown` target and `wasm-bindgen-cli` at exactly the version in
+`Cargo.lock` (0.2.129 today; the build script prints the command if it differs):
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo install --locked wasm-bindgen-cli   # if missing
-scripts/web-build.sh                      # output: target/web
+cargo install wasm-bindgen-cli --version 0.2.129 --locked
+scripts/web-build.sh                      # output: target/web, copied to preview/web
+scripts/serve.sh                          # https://localhost:8000 (scripts/serve.sh trust, once)
 ```
 
 ## Components
@@ -75,12 +81,7 @@ One file per component in `crates/shadcn-rune/src/components/`: accordion, alert
 
 ## Adding a component
 
-1. Read the source in `ref/ui/apps/v4/registry/new-york-v4/ui/<name>.tsx`.
-2. Create `crates/shadcn-rune/src/components/<name>.rs`; copy the exact class strings.
-3. Use the same prop names in `snake_case`, same variants/sizes.
-4. Add `pub mod <name>;` and `pub use <name>::...;` to `components/mod.rs` (one per line, sorted).
-5. Add a scene in `examples/gallery/src/lib.rs`.
-6. Add unit tests for the parser/merge if new classes are used.
+See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-component): the steps, and the rules the code follows.
 
 ## Tailwind subset (`shadcn_rune::tw`)
 
@@ -95,6 +96,6 @@ One file per component in `crates/shadcn-rune/src/components/`: accordion, alert
 | Colors | `bg-*`, `text-*` (theme tokens + Tailwind palette + hex) with `/opacity` |
 | Type | `text-xs..4xl`, `font-thin..black`, `font-sans/mono` |
 | Effects | `shadow-xs/sm/md`, `opacity-*` |
-| Variants | `hover:`, `focus-visible:`, `disabled:`, `dark:`, `has-[>svg]:`, `[&_svg...]:` |
+| Variants | `hover:`, `focus-visible:`, `disabled:`, `dark:`, `has-[>svg]:`, `[&_svg...]:`; `data-[state=…]:` through `tw::with_state`, `aria-invalid:` through `tw::with_invalid` |
 
-Unknown classes warn in debug builds and never panic.
+Unknown classes warn once in debug builds and never panic.

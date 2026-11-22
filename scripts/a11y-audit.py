@@ -29,7 +29,12 @@ def main(binary, scenes):
     problems = []
     for scene in scenes:
         out = os.path.join(tempfile.gettempdir(), f'a11y-{scene}.json')
-        subprocess.run([binary, '--tree', out, '--scene', scene, '--size', '980x1400'], capture_output=True)
+        if os.path.exists(out):
+            os.remove(out)  # never read an older run's tree
+        run = subprocess.run([binary, '--tree', out, '--scene', scene, '--size', '980x1400'], capture_output=True, text=True)
+        if run.returncode != 0:
+            problems.append(f'{scene}: {binary} failed: {run.stderr.strip().splitlines()[-1:] or run.returncode}')
+            continue
         try:
             tree = json.load(open(out))['accessibility']
         except (OSError, ValueError, KeyError):

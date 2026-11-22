@@ -204,8 +204,9 @@ fn nav(theme: &Theme, current: Route) -> El {
     let mut list = col().role("navigation").label("Documentation").w_full().gap(2.0).padding(12.0).child(label("Get Started"));
     list = list.child(nav_item(theme, "Introduction", Route::Home, current)).child(nav_item(theme, "Components", Route::Components, current));
     for (i, p) in PAGES.iter().enumerate() {
-        if i == 1 {
-            list = list.child(label("Components"));
+        // A heading where the group changes ("Get started" is the first page's, under the label above).
+        if i > 0 && p.group != PAGES[i - 1].group {
+            list = list.child(label(p.group));
         }
         list = list.child(nav_item(theme, p.title, Route::Doc(i), current));
     }
@@ -272,7 +273,8 @@ fn table(theme: &Theme, head: &[&str], rows: &[&[&str]]) -> El {
 }
 
 /// A live example over its code, in tabs, like shadcn's `ComponentPreview`.
-/// Pages whose popups belong to the whole window: a modal makes the window inert, so it is drawn
+/// Pages whose popups belong to the whole window (add a new modal component's slug here, or it opens
+/// inside the small preview box): a modal makes the window inert, so it is drawn
 /// over everything (as in shadcn), not inside the small preview box where it can sit off screen,
 /// and toasts appear at the window's corner. A context menu opens at the pointer, in window coordinates.
 const MODAL: &[&str] = &["alert-dialog", "dialog", "sheet", "drawer", "sonner", "getting-started", "sidebar", "context-menu"];
@@ -356,7 +358,7 @@ fn components_page(theme: &Theme, wide: bool) -> El {
         heading(theme, 2, "All Components", 20.0, 600.0, 28.0).mt(40.0),
     ];
     let per_row = if wide { 3 } else { 2 };
-    let items: Vec<(usize, &Page)> = PAGES.iter().enumerate().skip(1).collect();
+    let items: Vec<(usize, &Page)> = PAGES.iter().enumerate().filter(|(_, p)| p.group == "Components").collect();
     for chunk in items.chunks(per_row) {
         let mut r = row().w_full().gap(8.0).mt(10.0);
         for (i, p) in chunk {
@@ -384,7 +386,10 @@ fn home_page(theme: &Theme, s: &State, wide: bool, layer: &mut Vec<El>) -> El {
             .child(Button::new("View Components").variant(Variant::Ghost).size(Size::Sm).on_press(go(Route::Components)).build(theme)),
     ];
     for slug in ["card", "tabs", "alert", "badge"] {
-        let Route::Doc(pi) = find(slug) else { continue };
+        let Route::Doc(pi) = find(slug) else {
+            debug_assert!(false, "the home page shows {slug}'s first example, but there is no {slug} page");
+            continue;
+        };
         if let Some((bi, Block::Example(src, build))) = PAGES[pi].blocks.iter().enumerate().find(|(_, b)| matches!(b, Block::Example(..))) {
             body.push(example(theme, s, (pi, bi), src, *build, layer).mt(32.0));
         }
