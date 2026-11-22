@@ -7,7 +7,7 @@
 //! once; every cell comes from a hash of its position, so it never changes.
 //!
 //! The page starts clean and rusts later: each patch is built in [`LAYERS`] layers, from its heart
-//! outward, and the site's clock mounts them one after another (`stage`), each fading in, at an
+//! outward, and the site's clock mounts them one after another, all patches together (`stage`), each fading in, at an
 //! accelerating pace ([`gap`]). See [`STAGES`] and `poll` in `lib.rs`.
 //!
 //! Look: blotchy patches with ragged edges in dull brown, red-brown and tan, a few dark pits. No
@@ -32,10 +32,9 @@ const DARK: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", 
 const LIGHT: [&str; 7] = ["#a8420f", "#b7410e", "#c4501a", "#cf6a2a", "#dd9a5c", "#e8b57e", "#7c3112"];
 
 /// Layers a patch is built in. Layer 0 is the densest part around its heart; the last is the thin edge.
-pub const LAYERS: usize = 4;
-/// Stages in all: the latest patch to start, plus its layers. Stage `n` shows every layer whose
-/// patch `start` plus layer number is below `n`.
-pub const STAGES: usize = 5 + LAYERS;
+pub const LAYERS: usize = 6;
+/// Stages in all. Every patch rusts at the same time: stage `n` shows each patch's first `n` layers.
+pub const STAGES: usize = LAYERS;
 /// Seconds clean after the page loads.
 pub const FIRST_DELAY: f64 = 1.0;
 /// Seconds before the second stage; each gap after it is [`DECAY`] times the one before, so the
@@ -60,19 +59,17 @@ struct Patch {
     /// How far from the heart the grain reaches, in points. Keep it under what the box holds on
     /// the sides that are not the page edge (half of [`SIZE`] for a middle slot), or it is cut off.
     reach: f32,
-    /// The stage its first layer appears at (0 is the first thing to rust).
-    start: usize,
 }
 
 /// Slots not listed stay clear. Corners differ in weight; of the sides only left and bottom get one.
 const PATCHES: [Patch; 7] = [
-    Patch { slot: 0, focus: (0.0, 0.0), reach: 125.0, start: 0 },
-    Patch { slot: 2, focus: (1.0, 0.0), reach: 80.0, start: 3 },
-    Patch { slot: 3, focus: (0.0, 0.5), reach: 64.0, start: 2 },
-    Patch { slot: 4, focus: (0.5, 0.5), reach: 55.0, start: 4 },
-    Patch { slot: 6, focus: (0.0, 1.0), reach: 105.0, start: 1 },
-    Patch { slot: 7, focus: (0.5, 1.0), reach: 60.0, start: 5 },
-    Patch { slot: 8, focus: (1.0, 1.0), reach: 125.0, start: 2 },
+    Patch { slot: 0, focus: (0.0, 0.0), reach: 125.0 },
+    Patch { slot: 2, focus: (1.0, 0.0), reach: 80.0 },
+    Patch { slot: 3, focus: (0.0, 0.5), reach: 64.0 },
+    Patch { slot: 4, focus: (0.5, 0.5), reach: 55.0 },
+    Patch { slot: 6, focus: (0.0, 1.0), reach: 105.0 },
+    Patch { slot: 7, focus: (0.5, 1.0), reach: 60.0 },
+    Patch { slot: 8, focus: (1.0, 1.0), reach: 125.0 },
 ];
 
 /// The patches, to sit behind the page's content, as far along as `stage` (0 is clean, [`STAGES`] is
@@ -86,8 +83,7 @@ pub fn corners(dark: bool, stage: usize) -> El {
     let slot = |n: usize| {
         let mut cell = el().w(SIZE).h(SIZE);
         if let Some(i) = PATCHES.iter().position(|p| p.slot == n) {
-            let patch = &PATCHES[i];
-            for (layer, shape) in shapes[i].iter().enumerate().take_while(|(layer, _)| patch.start + layer < stage) {
+            for (layer, shape) in shapes[i].iter().enumerate().take(stage) {
                 cell = cell.child(
                     canvas(shape.clone().view_box(SIZE, SIZE))
                         .key(format!("rust-{n}-{layer}"))
@@ -185,11 +181,6 @@ mod tests {
         let shapes: Vec<Vec<Shape>> = PATCHES.iter().map(|p| shape(p, &DARK)).collect();
         assert!(shapes.iter().all(|layers| layers.len() == LAYERS && layers.iter().any(|s| s != &Shape::new())), "a patch came out empty");
         assert_ne!(shapes[0], shapes[1]);
-    }
-
-    #[test]
-    fn the_last_patch_finishes_at_the_last_stage() {
-        assert_eq!(STAGES, PATCHES.iter().map(|p| p.start + LAYERS).max().unwrap_or(0));
     }
 
     #[test]
