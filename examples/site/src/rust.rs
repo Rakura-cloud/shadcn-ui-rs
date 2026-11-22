@@ -7,7 +7,7 @@
 //! once; every cell comes from a hash of its position, so it never changes.
 //!
 //! The page starts clean and rusts later: each patch is built in [`LAYERS`] layers, from its heart
-//! outward, and the site's clock mounts them one after another, all patches together (`stage`), each fading in, at an
+//! outward, and the site's clock mounts them one after another, all patches together (`stage`), each popping in (a fade on that many canvases is heavy for a phone, and many small steps read as growth), at an
 //! accelerating pace ([`gap`]). See [`STAGES`] and `poll` in `lib.rs`.
 //!
 //! Look: blotchy patches with ragged edges in dull brown, red-brown and tan, a few dark pits. No
@@ -17,7 +17,6 @@ use std::sync::OnceLock;
 
 use rune::color::hex;
 use rune::{Color, El, LineCap, Path, Shape, Transition, canvas, col, el, row};
-use shadcn_rune::motion::pair;
 
 /// Width and height of one patch, in points.
 const SIZE: f32 = 130.0;
@@ -32,17 +31,15 @@ const DARK: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", 
 const LIGHT: [&str; 7] = ["#a8420f", "#b7410e", "#c4501a", "#cf6a2a", "#dd9a5c", "#e8b57e", "#7c3112"];
 
 /// Layers a patch is built in. Layer 0 is the densest part around its heart; the last is the thin edge.
-pub const LAYERS: usize = 6;
+pub const LAYERS: usize = 16;
 /// Stages in all. Every patch rusts at the same time: stage `n` shows each patch's first `n` layers.
 pub const STAGES: usize = LAYERS;
 /// Seconds clean after the page loads.
 pub const FIRST_DELAY: f64 = 1.0;
 /// Seconds before the second stage; each gap after it is [`DECAY`] times the one before, so the
 /// rust starts slowly and then takes over, as it does.
-const FIRST_GAP: f64 = 1.4;
-const DECAY: f64 = 0.75;
-/// Seconds a layer takes to fade in.
-const FADE: f32 = 1.2;
+const FIRST_GAP: f64 = 0.6;
+const DECAY: f64 = 0.88;
 
 /// Seconds from stage `stage` to the next one.
 pub fn gap(stage: usize) -> f64 {
@@ -79,7 +76,6 @@ pub fn corners(dark: bool, stage: usize) -> El {
     static SHAPES: OnceLock<[Vec<Vec<Shape>>; 2]> = OnceLock::new();
     let both = SHAPES.get_or_init(|| [LIGHT, DARK].map(|colors| PATCHES.iter().map(|p| shape(p, &colors)).collect()));
     let shapes = &both[usize::from(dark)];
-    let fade = Transition::opacity().springs(pair(FADE, FADE));
     let slot = |n: usize| {
         let mut cell = el().w(SIZE).h(SIZE);
         if let Some(i) = PATCHES.iter().position(|p| p.slot == n) {
@@ -90,7 +86,7 @@ pub fn corners(dark: bool, stage: usize) -> El {
                         .absolute(0.0, 0.0)
                         .w(SIZE)
                         .h(SIZE)
-                        .transition(fade),
+                        .transition(Transition::none()),
                 );
             }
         }
