@@ -30,6 +30,14 @@ for bridge in "$out"/snippets/rune-*/src/platform/web/bridge.js; do
     sed -i '0,/^    return h;$/s//    iosKeyboard(h, listen);\n    return h;/' "$bridge"
     cat scripts/web/ios-keyboard.js >> "$bridge"
 done
+# A phone runs the site as a web document (`App::web_document`): the browser scrolls and zooms the page, which
+# Rune's page forbids twice: `maximum-scale=1,user-scalable=no`, and `overflow:hidden` on html and body. Rune
+# sets the body's overflow and margin itself when it runs as a fixed window, so the page needs neither.
+if [[ -f $out/index.html ]]; then
+    patch_check 'maximum-scale=1,user-scalable=no'
+    patch_check 'html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}'
+    sed -i 's|,maximum-scale=1,user-scalable=no||; s|html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}|html,body{margin:0}|' "$out/index.html"
+fi
 # The servers (scripts/serve.sh, python http.server) serve preview/: put the build there, next to the files
 # that stay (preview/site/nogpu.html).
 mkdir -p "preview/$dir" && cp -r "$out"/. "preview/$dir"/
