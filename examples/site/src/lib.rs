@@ -53,6 +53,8 @@ pub struct State {
     /// The address-bar hash last read or written, to tell a back-button change from our own.
     synced: String,
     dark: Option<bool>,
+    /// The theme the last view drew, for the fixed header's toggle (the view only reads the state).
+    dark_seen: std::cell::Cell<bool>,
     menu_open: bool,
     search_open: bool,
     /// The sidebar should scroll the current page's entry into view (on load and when the page changes).
@@ -125,6 +127,7 @@ impl State {
             route,
             synced: hash,
             dark: None,
+            dark_seen: std::cell::Cell::new(false),
             menu_open: false,
             search_open: false,
             reveal: true,
@@ -529,6 +532,7 @@ fn search(theme: &Theme, s: &State, layer: &mut Vec<El>) {
 
 fn view(s: &State, cx: &mut Cx<State>) -> El {
     let dark = s.dark.unwrap_or_else(|| cx.system_dark());
+    s.dark_seen.set(dark);
     let theme = if dark { Theme::dark() } else { Theme::light() }.touch(cx.hover_none());
     web::chrome(dark);
     let document = DOCUMENT.load(Ordering::Relaxed);
@@ -566,12 +570,14 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
         .role("status")
         .live_region(LiveRegion::Polite)
         .child(text(title_of(s.route)).font(TextStyle::new(1.0, 400.0).lh(1.0)).color(rune::Color::TRANSPARENT));
+    // A document's header is the fixed one on the page (`web::mount_bar`); leave its room.
+    let top = if document { el().w_full().h(56.0) } else { col().w_full().child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)) };
     let (root, page) = if document { (el(), col().w_full()) } else { (el().h_full(), col().w_full().h_full()) };
     root.key("site-root")
         .w_full()
         .fill(c.background)
         .child(rust::corners(dark, s.rust_stage, cx.layout_size("site-root").map_or(0.0, |size| size[1]), &s.rust_spread, s.rust_variant))
-        .child(page.child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)).child(body))
+        .child(page.child(top).child(body))
         .child(announce)
         .children(layer)
 }
@@ -584,6 +590,9 @@ fn scene_menu(s: &mut State) {
 }
 
 fn setup(_: &mut State, wake: Waker) {
+    if DOCUMENT.load(Ordering::Relaxed) {
+        web::mount_bar(wake.clone());
+    }
     web::listen(wake);
 }
 
@@ -601,6 +610,16 @@ fn poll(s: &mut State, clock: f64, tx: &mut Tx) -> bool {
             s.open[i] = false;
             changed = true;
         }
+    }
+    // Presses on the fixed header (a document has none of its own drawn).
+    while let Some(action) = web::take_action() {
+        match action.as_str() {
+            "menu" => s.menu_open = !s.menu_open,
+            "search" => s.search_open = true,
+            "theme" => s.dark = Some(!s.dark_seen.get()),
+            _ => {}
+        }
+        changed = true;
     }
     // The page starts clean; after a pause the rust starts (its layers then fade in on their own delays).
     if s.rust_stage < rust::STAGES {

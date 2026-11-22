@@ -16,7 +16,18 @@ mod imp {
         export function random_u32() { return (Math.random() * 4294967296) >>> 0; }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
         let chrome = '';
-        export function set_chrome(bg, dark) {
+        let bar = null, themeButton = null, icons = null, queue = [], dark = false;
+        function paint() {
+            if (!bar) return;
+            const [bg, fg, line] = dark ? ['#0a0a0a', '#fafafa', '#262626'] : ['#ffffff', '#0a0a0a', '#e5e5e5'];
+            bar.style.background = bg;
+            bar.style.color = fg;
+            bar.style.borderColor = line;
+            themeButton.innerHTML = icons[dark ? 'sun' : 'moon'];
+        }
+        export function set_chrome(bg, isDark) {
+            dark = isDark;
+            paint();
             if (chrome === bg) return;
             chrome = bg;
             document.documentElement.style.background = bg;
@@ -25,8 +36,37 @@ mod imp {
             if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
             m.content = bg;
             const cs = document.querySelector('meta[name=color-scheme]');
-            if (cs) cs.content = dark ? 'dark' : 'light';
+            if (cs) cs.content = isDark ? 'dark' : 'light';
         }
+        // The header of the phone's document: the browser scrolls the canvas, so a header drawn on it would
+        // scroll away. This one is a fixed page element; what it is told to do waits in `queue` for `take_action`.
+        export function mount_bar(menu, search, sun, moon, wake) {
+            const svg = (body) => `<svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'>${body}</svg>`;
+            icons = { menu: svg(menu), search: svg(search), sun: svg(sun), moon: svg(moon) };
+            bar = document.createElement('div');
+            bar.setAttribute('role', 'banner');
+            bar.style.cssText = 'position:fixed;top:0;left:0;right:0;height:56px;z-index:5;display:flex;align-items:center;gap:8px;padding:0 28px;box-sizing:border-box;border-bottom:1px solid;font:600 16px system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation';
+            const button = (action, label, html) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', label);
+                b.innerHTML = html;
+                b.style.cssText = 'all:unset;box-sizing:border-box;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;-webkit-tap-highlight-color:transparent';
+                b.addEventListener('click', () => { queue.push(action); wake(); });
+                return b;
+            };
+            const title = document.createElement('a');
+            title.href = '#/';
+            title.textContent = 'shadcn-rune';
+            title.style.cssText = 'color:inherit;text-decoration:none;padding:0 8px;-webkit-tap-highlight-color:transparent';
+            const spacer = document.createElement('div');
+            spacer.style.flex = '1';
+            themeButton = button('theme', 'Toggle theme', '');
+            bar.append(button('menu', 'Toggle menu', icons.menu), title, spacer, button('search', 'Search documentation', icons.search), themeButton);
+            document.body.append(bar);
+            paint();
+        }
+        export function take_action() { return queue.shift() ?? ''; }
     ")]
     extern "C" {
         pub fn get_hash() -> String;
@@ -37,6 +77,8 @@ mod imp {
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
         pub fn set_chrome(bg: &str, dark: bool);
+        pub fn mount_bar(menu: &str, search: &str, sun: &str, moon: &str, wake: &Closure<dyn FnMut()>);
+        pub fn take_action() -> String;
     }
 }
 
@@ -96,4 +138,23 @@ pub fn random() -> u32 {
     return imp::random_u32();
     #[cfg(not(target_arch = "wasm32"))]
     0
+}
+
+/// Puts the phone's fixed header on the page (see `mount_bar` above). `wake` runs when a button is pressed.
+pub fn mount_bar(_wake: Waker) {
+    #[cfg(target_arch = "wasm32")]
+    {
+        use shadcn_rune::icons;
+        let cb = wasm_bindgen::closure::Closure::wrap(Box::new(move || _wake()) as Box<dyn FnMut()>);
+        imp::mount_bar(icons::MENU.body, icons::SEARCH.body, icons::SUN.body, icons::MOON.body, &cb);
+        cb.forget();
+    }
+}
+
+/// The next press on the fixed header: "menu", "search" or "theme".
+pub fn take_action() -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    return Some(imp::take_action()).filter(|a| !a.is_empty());
+    #[cfg(not(target_arch = "wasm32"))]
+    None
 }
