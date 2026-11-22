@@ -68,10 +68,17 @@ mod imp {
             paint();
         }
         export function take_action() { return queue.shift() ?? ''; }
-        // While a sheet or the search is open the page behind it must not scroll with it.
+        // While a sheet or the search is open the page behind it must not scroll with it. Overflow:hidden on the page
+        // also stopped the sheet's own scrolling, so the canvas (and its text copy) stop taking the browser's pan
+        // instead: touches reach Rune, which scrolls the sheet, and the page stays put.
+        let locked = false;
         export function lock_scroll(on) {
-            document.documentElement.style.overflow = on ? 'hidden' : '';
-            document.body.style.overflow = on ? 'hidden' : '';
+            if (locked === on) return;
+            locked = on;
+            for (const el of document.querySelectorAll('canvas, [data-rune-a11y]')) {
+                if (el.dataset.touchAction === undefined) el.dataset.touchAction = el.style.touchAction;
+                el.style.touchAction = on ? 'none' : el.dataset.touchAction;
+            }
         }
     ")]
     extern "C" {
