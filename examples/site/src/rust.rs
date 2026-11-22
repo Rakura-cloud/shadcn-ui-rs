@@ -1,8 +1,10 @@
-//! Rust-coloured grain in the four corners of the page, drawn as a grid of small `+` signs.
+//! Rust-coloured grain scattered around the page, drawn as a grid of small `+` signs.
 //!
-//! It is the site's mark that this is shadcn/ui for Rune, not the React original. Each corner is
-//! one canvas of fixed size, laid out by pinning to the edge, so it needs no window size. The
-//! pattern is computed once; every cell comes from a hash of its position, so it never changes.
+//! It is the site's mark that this is shadcn/ui for Rune, not the React original. The page is a
+//! 3x3 grid of slots; [`PATCHES`] says which slots get a patch, where its heart is and how far it
+//! reaches, so some corners are heavier than others, two sides get one and the centre a little.
+//! Each patch is one canvas of fixed size, so layout needs no window size. A patch is computed
+//! once; every cell comes from a hash of its position, so it never changes.
 //!
 //! Look: blotchy patches with ragged edges in dull brown, red-brown and tan, a few dark pits. No
 //! glow, no gradient, no bright orange (that reads as fire, not rust).
@@ -10,47 +12,63 @@
 use std::sync::OnceLock;
 
 use rune::color::hex;
-use rune::{Color, El, LineCap, Path, Shape, canvas, el};
+use rune::{Color, El, LineCap, Path, Shape, canvas, col, el, row};
 
-/// Width and height of one corner, in points.
+/// Width and height of one patch, in points.
 const SIZE: f32 = 130.0;
 /// Distance between two `+`.
 const STEP: f32 = 5.0;
-/// How far from the corner the grain reaches before it fades out.
-const REACH: f32 = 125.0;
 /// Stroke width of one `+` arm.
 const ARM: f32 = 0.9;
 
 /// Palette as (hex, used for): index 0..4 rust, 4..6 tan, 6 pit.
 const COLORS: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", "#b0764a", "#4a2418"];
 
-/// The four corners, to sit behind the page's content. On a light page the grain is a little softer.
-pub fn corners(dark: bool) -> El {
-    static SHAPES: OnceLock<[Shape; 4]> = OnceLock::new();
-    let shapes = SHAPES.get_or_init(|| [0, 1, 2, 3].map(shape));
-    let corner = |i: usize, left: bool, top: bool| {
-        let pin = (left.then_some(0.0), top.then_some(0.0), (!left).then_some(0.0), (!top).then_some(0.0));
-        canvas(shapes[i].clone().view_box(SIZE, SIZE)).pin(pin.0, pin.1, pin.2, pin.3).w(SIZE).h(SIZE)
-    };
-    el().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
-        .opacity(if dark { 1.0 } else { 0.9 })
-        .child(corner(0, true, true))
-        .child(corner(1, false, true))
-        .child(corner(2, true, false))
-        .child(corner(3, false, false))
+/// One patch of grain.
+struct Patch {
+    /// Where on the page, 0..9 row by row: 0 top left, 1 top middle, 2 top right, 3 left middle,
+    /// 4 centre, 5 right middle, 6 bottom left, 7 bottom middle, 8 bottom right.
+    slot: usize,
+    /// The patch's heart as a share of its box (0, 0 is its top left corner).
+    focus: (f32, f32),
+    /// How far from the heart the grain reaches, in points. Keep it under what the box holds on
+    /// the sides that are not the page edge (half of [`SIZE`] for a middle slot), or it is cut off.
+    reach: f32,
 }
 
-/// One corner as seen from its own origin; `corner` 1..3 mirror it and change the seed so the
-/// four are not copies of each other.
-fn shape(corner: u32) -> Shape {
+/// Slots not listed stay clear. Corners differ in weight; of the sides only left and bottom get one.
+const PATCHES: [Patch; 7] = [
+    Patch { slot: 0, focus: (0.0, 0.0), reach: 125.0 },
+    Patch { slot: 2, focus: (1.0, 0.0), reach: 80.0 },
+    Patch { slot: 3, focus: (0.0, 0.5), reach: 64.0 },
+    Patch { slot: 4, focus: (0.5, 0.5), reach: 55.0 },
+    Patch { slot: 6, focus: (0.0, 1.0), reach: 105.0 },
+    Patch { slot: 7, focus: (0.5, 1.0), reach: 60.0 },
+    Patch { slot: 8, focus: (1.0, 1.0), reach: 125.0 },
+];
+
+/// The patches, to sit behind the page's content. On a light page the grain is a little softer.
+pub fn corners(dark: bool) -> El {
+    static SHAPES: OnceLock<Vec<Shape>> = OnceLock::new();
+    let shapes = SHAPES.get_or_init(|| PATCHES.iter().map(shape).collect());
+    let slot = |n: usize| match PATCHES.iter().position(|p| p.slot == n) {
+        Some(i) => canvas(shapes[i].clone().view_box(SIZE, SIZE)).w(SIZE).h(SIZE),
+        None => el().w(SIZE).h(SIZE),
+    };
+    let band = |r: usize| row().w_full().justify_between().children((0..3).map(|c| slot(r * 3 + c)));
+    col().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).opacity(if dark { 1.0 } else { 0.9 }).justify_between().children((0..3).map(band))
+}
+
+/// One patch; its slot seeds the noise so no two are copies of each other.
+fn shape(patch: &Patch) -> Shape {
     let colors: Vec<Color> = COLORS.iter().map(|c| hex(c).unwrap_or(Color::TRANSPARENT)).collect();
     let mut paths = vec![Path::new(); colors.len()];
     let cells = (SIZE / STEP) as i32;
-    let seed = corner * 7919;
+    let seed = patch.slot as u32 * 7919 + 1;
     for j in 0..cells {
         for i in 0..cells {
             let (x, y) = ((i as f32 + 0.5) * STEP, (j as f32 + 0.5) * STEP);
-            let reach = 1.0 - x.hypot(y) / REACH;
+            let reach = 1.0 - (x - patch.focus.0 * SIZE).hypot(y - patch.focus.1 * SIZE) / patch.reach;
             let (cx, cy) = (x / 26.0 + seed as f32, y / 26.0);
             let v = reach * 0.9 + (fbm(cx, cy, seed) - 0.5) * 0.9;
             let m = fbm(x / 9.0 + 50.0, y / 9.0 + 50.0, seed);
@@ -67,10 +85,8 @@ fn shape(corner: u32) -> Shape {
                 continue;
             };
             let arm = radius * STEP * 0.5 * 0.95;
-            // Mirror to the corner this one is for: 1 right, 2 bottom, 3 both.
-            let at = |px: f32, py: f32| [if corner & 1 == 1 { SIZE - px } else { px }, if corner & 2 == 2 { SIZE - py } else { py }];
             let path = std::mem::take(&mut paths[color]);
-            paths[color] = path.move_to(at(x - arm, y)).line_to(at(x + arm, y)).move_to(at(x, y - arm)).line_to(at(x, y + arm));
+            paths[color] = path.move_to([x - arm, y]).line_to([x + arm, y]).move_to([x, y - arm]).line_to([x, y + arm]);
         }
     }
     paths.iter().zip(&colors).fold(Shape::new(), |shape, (path, color)| shape.stroke_path(path, ARM, LineCap::Butt, *color))
@@ -105,10 +121,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_four_corners_have_grain_and_differ() {
-        let shapes: Vec<Shape> = (0..4).map(shape).collect();
-        assert!(shapes.iter().all(|s| s != &Shape::new()), "a corner came out empty");
+    fn every_patch_has_grain_and_they_differ() {
+        let shapes: Vec<Shape> = PATCHES.iter().map(shape).collect();
+        assert!(shapes.iter().all(|s| s != &Shape::new()), "a patch came out empty");
         assert_ne!(shapes[0], shapes[1]);
+    }
+
+    #[test]
+    fn slots_are_on_the_grid_and_unique() {
+        assert!(PATCHES.iter().all(|p| p.slot < 9));
+        assert!(PATCHES.iter().enumerate().all(|(i, p)| PATCHES[..i].iter().all(|q| q.slot != p.slot)));
     }
 
     #[test]
