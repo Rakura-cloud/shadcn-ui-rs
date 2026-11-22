@@ -546,7 +546,6 @@ fn search(theme: &Theme, s: &State, layer: &mut Vec<El>) {
 fn view(s: &State, cx: &mut Cx<State>) -> El {
     let dark = s.dark.unwrap_or_else(|| cx.system_dark());
     s.dark_seen.set(dark);
-    web::lock_scroll(DOCUMENT.load(Ordering::Relaxed) && s.search_open);
     let theme = if dark { Theme::dark() } else { Theme::light() }.touch(cx.hover_none());
     web::chrome(dark);
     let document = DOCUMENT.load(Ordering::Relaxed);
@@ -586,6 +585,19 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
         .child(text(title_of(s.route)).font(TextStyle::new(1.0, 400.0).lh(1.0)).color(rune::Color::TRANSPARENT));
     // A document's header is the fixed one on the page (`web::mount_bar`); leave its room.
     let top = if document { el().w_full().h(56.0) } else { col().w_full().child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)) };
+    // In a document the window is all of it, so a dialog centred in the window would be centred in the whole page,
+    // wherever that is. Window-level popups go in a frame over the part that is visible now, below the fixed
+    // header, and the page stays put while one is open. (A context menu opens at the pointer, which is already
+    // in page coordinates, and a toast must not lock the page.)
+    let at_pointer = matches!(s.route, Route::Doc(i) if PAGES[i].slug == "context-menu");
+    let toast = matches!(s.route, Route::Doc(i) if PAGES[i].slug == "sonner");
+    web::lock_scroll(document && !toast && !layer.is_empty());
+    let layer = if document && !at_pointer && !layer.is_empty() {
+        let (scrolled, tall) = web::visible();
+        vec![el().key("overlays").pin(Some(0.0), Some(scrolled + 56.0), Some(0.0), None).h((tall - 56.0).max(0.0)).children(layer)]
+    } else {
+        layer
+    };
     let (root, page) = if document { (el(), col().w_full()) } else { (el().h_full(), col().w_full().h_full()) };
     root.key("site-root")
         .w_full()

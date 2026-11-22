@@ -110,6 +110,8 @@ mod imp {
             paint();
         }
         export function take_action() { return queue.shift() ?? ''; }
+        export function scroll_y() { return window.scrollY || 0; }
+        export function viewport_h() { return window.visualViewport ? window.visualViewport.height : innerHeight; }
         // While a sheet or the search is open the page behind it must not scroll with it. Overflow:hidden on the page
         // also stopped the sheet's own scrolling, so the canvas (and its text copy) stop taking the browser's pan
         // instead: touches reach Rune, which scrolls the sheet, and the page stays put.
@@ -134,6 +136,8 @@ mod imp {
         pub fn set_chrome(bg: &str, dark: bool);
         pub fn mount_bar(menu: &str, search: &str, sun: &str, moon: &str, nav: &str, wake: &Closure<dyn FnMut()>);
         pub fn take_action() -> String;
+        pub fn scroll_y() -> f32;
+        pub fn viewport_h() -> f32;
         pub fn lock_scroll(on: bool);
     }
 }
@@ -220,4 +224,13 @@ pub fn take_action() -> Option<String> {
 pub fn lock_scroll(_on: bool) {
     #[cfg(target_arch = "wasm32")]
     imp::lock_scroll(_on);
+}
+
+/// How far the page is scrolled and how tall the visible part is: where a window-level popup belongs in a
+/// document (a native window has no scroll, so it is the whole of an 800 pt window).
+pub fn visible() -> (f32, f32) {
+    #[cfg(target_arch = "wasm32")]
+    return (imp::scroll_y(), imp::viewport_h());
+    #[cfg(not(target_arch = "wasm32"))]
+    (0.0, 800.0)
 }
