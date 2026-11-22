@@ -332,7 +332,14 @@ fn table(theme: &Theme, head: &[&str], rows: &[&[&str]]) -> El {
     for r in rows {
         t = t.child(line(r, false));
     }
-    col().w_full().border(1.0, c.border).border_layout().radius(theme.radius_lg()).clip_rounded(theme.radius_lg()).child(t)
+    col()
+        .w_full()
+        .fill(c.background)
+        .border(1.0, c.border)
+        .border_layout()
+        .radius(theme.radius_lg())
+        .clip_rounded(theme.radius_lg())
+        .child(t)
 }
 
 /// A live example over its code, in tabs, like shadcn's `ComponentPreview`.
@@ -386,7 +393,14 @@ fn example(
             }
         })
         .build(theme);
-    col().w_full().border(1.0, c.border).border_layout().radius(theme.radius_lg()).clip_rounded(theme.radius_lg()).child(tabs)
+    col()
+        .w_full()
+        .fill(c.background)
+        .border(1.0, c.border)
+        .border_layout()
+        .radius(theme.radius_lg())
+        .clip_rounded(theme.radius_lg())
+        .child(tabs)
 }
 
 fn block(theme: &Theme, s: &State, pi: usize, bi: usize, b: &'static Block, layer: &mut Vec<El>) -> El {

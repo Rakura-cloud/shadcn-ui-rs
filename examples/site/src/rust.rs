@@ -13,19 +13,18 @@ use rune::color::hex;
 use rune::{Color, El, LineCap, Path, Shape, canvas, el};
 
 /// Width and height of one corner, in points.
-const SIZE: f32 = 180.0;
+const SIZE: f32 = 130.0;
 /// Distance between two `+`.
 const STEP: f32 = 5.0;
 /// How far from the corner the grain reaches before it fades out.
-const REACH: f32 = 175.0;
+const REACH: f32 = 125.0;
 /// Stroke width of one `+` arm.
 const ARM: f32 = 0.9;
 
 /// Palette as (hex, used for): index 0..4 rust, 4..6 tan, 6 pit.
-const COLORS: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", "#b0764a", "#2c1812"];
+const COLORS: [&str; 7] = ["#5c281a", "#702f1e", "#843e24", "#944828", "#a0643a", "#b0764a", "#4a2418"];
 
-/// The four corners, to sit behind the page's content. On a light page the grain is toned down:
-/// the same colours are much louder on white than on black.
+/// The four corners, to sit behind the page's content. On a light page the grain is a little softer.
 pub fn corners(dark: bool) -> El {
     static SHAPES: OnceLock<[Shape; 4]> = OnceLock::new();
     let shapes = SHAPES.get_or_init(|| [0, 1, 2, 3].map(shape));
@@ -34,7 +33,7 @@ pub fn corners(dark: bool) -> El {
         canvas(shapes[i].clone().view_box(SIZE, SIZE)).pin(pin.0, pin.1, pin.2, pin.3).w(SIZE).h(SIZE)
     };
     el().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
-        .opacity(if dark { 1.0 } else { 0.45 })
+        .opacity(if dark { 1.0 } else { 0.9 })
         .child(corner(0, true, true))
         .child(corner(1, false, true))
         .child(corner(2, true, false))
