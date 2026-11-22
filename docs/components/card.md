@@ -56,16 +56,15 @@ which is where the grid's `1fr auto` columns put them.
 
 ### `Card`
 
-A shadcn Card: a column with 24 pt gaps, 14 pt corners, a border and a small shadow.
+Base classes: `(see source)`.
 
 | Method | Description |
 |---|---|
-| `new() -> Card` | Creates it with shadcn's defaults. |
+| `new() -> Self` | Creates the container. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
-| `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
-| `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 
 ### `CardHeader`
@@ -119,7 +118,8 @@ A grid-placed action; the header parks it at the top right.
 
 ### `CardContent`
 
-The card's content: 24 pt horizontal padding.
+The card's content: 24 pt horizontal padding. A block `div`, so its children stack; for a row,
+give it one `row()` child (a `flex-row` class does not turn it into one).
 
 | Method | Description |
 |---|---|
@@ -131,12 +131,13 @@ The card's content: 24 pt horizontal padding.
 
 ### `CardFooter`
 
-The card's footer: a centered row with 24 pt horizontal padding.
+Base classes: `(see source)`.
 
 | Method | Description |
 |---|---|
-| `new() -> CardFooter` | Creates it with shadcn's defaults. |
+| `new() -> Self` | Creates the container. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
+| `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |

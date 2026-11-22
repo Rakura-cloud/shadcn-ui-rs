@@ -10,7 +10,7 @@ use rune::{El, col, row, text};
 use super::label::Label;
 use super::part::part;
 use crate::theme::Theme;
-use crate::tw::Style;
+use crate::tw::{Style, merge_classes};
 
 part!(
     /// `variant="legend"`; for `variant="label"` use [`field_legend_label`].
@@ -43,13 +43,7 @@ impl FieldSet {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -147,13 +141,7 @@ impl Field {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 

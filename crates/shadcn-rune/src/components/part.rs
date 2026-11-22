@@ -30,13 +30,7 @@ impl Part {
 
     /// Consumer classes, applied after the base so they win conflicts.
     pub fn class(mut self, class: impl AsRef<str>) -> Part {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 

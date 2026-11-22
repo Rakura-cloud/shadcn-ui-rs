@@ -6,8 +6,9 @@
 
 use rune::{El, col, row, text};
 
+use super::part::part;
 use crate::theme::Theme;
-use crate::tw::{Flow, Style, merge_classes};
+use crate::tw::{Style, merge_classes};
 
 /// `Card`'s class string.
 pub const CARD_CLASSES: &str = "flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm";
@@ -24,63 +25,10 @@ pub const CARD_CONTENT_CLASSES: &str = "px-6";
 /// `CardFooter`'s class string.
 pub const CARD_FOOTER_CLASSES: &str = "flex items-center px-6 [.border-t]:pt-6";
 
-/// A shadcn Card: a column with 24 pt gaps, 14 pt corners, a border and a small shadow.
-pub struct Card {
-    class: String,
-    children: Vec<El>,
-}
-
-impl Card {
-    pub fn new() -> Card {
-        Card { class: String::new(), children: Vec::new() }
-    }
-
-    /// Consumer classes, applied after the base so they win conflicts.
-    pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
-        self
-    }
-
-    pub fn child(mut self, child: El) -> Self {
-        self.children.push(child);
-        self
-    }
-
-    pub fn children(mut self, children: impl IntoIterator<Item = El>) -> Self {
-        self.children.extend(children);
-        self
-    }
-
-    pub fn classes(&self) -> String {
-        merge_classes([CARD_CLASSES, &self.class])
-    }
-
-    pub fn resolved_style(&self, theme: &Theme) -> Style {
-        Style::parse(&self.classes(), theme)
-    }
-
-    pub fn build(self, theme: &Theme) -> El {
-        let style = self.resolved_style(theme);
-        let mut el = if style.flow == Flow::Column { col() } else { row() };
-        el = style.apply(el, theme);
-        for child in self.children {
-            el = el.child(child);
-        }
-        el
-    }
-}
-
-impl Default for Card {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+part!(
+    /// A shadcn Card: a column with 24 pt gaps, 14 pt corners, a border and a small shadow.
+    box Card, CARD_CLASSES
+);
 
 /// The card's header. Children stack on the left; [`CardHeader::action`]s sit at the top right.
 pub struct CardHeader {
@@ -95,13 +43,7 @@ impl CardHeader {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -169,13 +111,7 @@ impl CardTitle {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -211,13 +147,7 @@ impl CardDescription {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -229,7 +159,7 @@ impl CardDescription {
     pub fn build(self, theme: &Theme) -> El {
         let style = Style::parse(&merge_classes([CARD_DESCRIPTION_CLASSES, &self.class]), theme);
         let color = style.resolved_text_color(theme);
-        let mut el = col().gap(4.0).items_start();
+        let mut el = style.apply(col().gap(4.0).items_start(), theme);
         if let Some(label) = self.label {
             el = el.child(text(label).key("description").font(style.text_style()).color(color).wrap());
         }
@@ -252,13 +182,7 @@ impl CardAction {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -283,7 +207,8 @@ impl Default for CardAction {
     }
 }
 
-/// The card's content: 24 pt horizontal padding.
+/// The card's content: 24 pt horizontal padding. A block `div`, so its children stack; for a row,
+/// give it one `row()` child (a `flex-row` class does not turn it into one).
 pub struct CardContent {
     class: String,
     children: Vec<El>,
@@ -295,13 +220,7 @@ impl CardContent {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -331,54 +250,10 @@ impl Default for CardContent {
     }
 }
 
-/// The card's footer: a centered row with 24 pt horizontal padding.
-pub struct CardFooter {
-    class: String,
-    children: Vec<El>,
-}
-
-impl CardFooter {
-    pub fn new() -> CardFooter {
-        CardFooter { class: String::new(), children: Vec::new() }
-    }
-
-    pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
-        self
-    }
-
-    pub fn child(mut self, child: El) -> Self {
-        self.children.push(child);
-        self
-    }
-
-    pub fn children(mut self, children: impl IntoIterator<Item = El>) -> Self {
-        self.children.extend(children);
-        self
-    }
-
-    pub fn build(self, theme: &Theme) -> El {
-        let style = Style::parse(&merge_classes([CARD_FOOTER_CLASSES, &self.class]), theme);
-        let mut el = if style.flow == Flow::Column { col() } else { row() };
-        el = style.apply(el, theme);
-        for child in self.children {
-            el = el.child(child);
-        }
-        el
-    }
-}
-
-impl Default for CardFooter {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+part!(
+    /// The card's footer: a centered row with 24 pt horizontal padding.
+    box CardFooter, CARD_FOOTER_CLASSES
+);
 
 #[cfg(test)]
 mod tests {
@@ -392,7 +267,7 @@ mod tests {
     #[test]
     fn card_metrics_match_shadcn() {
         let theme = light();
-        let s = Card::new().resolved_style(&theme);
+        let s = Card::new().style(&theme);
         assert_eq!(s.flow, crate::tw::Flow::Column);
         assert_eq!(s.gap, Some(24.0));
         assert_eq!(s.radius, Some(14.0));

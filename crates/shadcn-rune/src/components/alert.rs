@@ -66,13 +66,7 @@ impl Alert {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -137,13 +131,7 @@ impl AlertTitle {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -188,13 +176,7 @@ impl AlertDescription {
     }
 
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
-        let class = class.as_ref();
-        if !class.is_empty() {
-            if !self.class.is_empty() {
-                self.class.push(' ');
-            }
-            self.class.push_str(class);
-        }
+        self.class = merge_classes([self.class.as_str(), class.as_ref()]);
         self
     }
 
@@ -213,7 +195,7 @@ impl AlertDescription {
     pub fn build(self, theme: &Theme) -> El {
         let style = Style::parse(&merge_classes([DESCRIPTION_CLASSES, &self.class]), theme);
         let color = self.color.unwrap_or_else(|| style.resolved_text_color(theme));
-        let mut el = col().gap(4.0).items_start();
+        let mut el = style.apply(col().gap(4.0).items_start(), theme);
         if let Some(label) = self.label {
             el = el.child(text(label).key("description").font(style.text_style()).color(color).wrap().w_full());
         }

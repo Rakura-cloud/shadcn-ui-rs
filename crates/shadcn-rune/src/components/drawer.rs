@@ -8,12 +8,15 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use rune::{Edge, El, Phase, Transition, col, el, row};
+use rune::{Edge, El, Phase, col, el, row};
 
 use super::overlay;
 use super::part::part;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
+
+/// Vaul: `transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)`, which passes 50 and 90 % as a 0.3 s spring does.
+const SLIDE: f32 = 0.3;
 
 /// vaul's `CLOSE_THRESHOLD`: the fraction of the panel a drag must cover to close it.
 const CLOSE_THRESHOLD: f32 = 0.25;
@@ -205,8 +208,7 @@ impl Drawer {
             DrawerSide::Top => Edge::Top,
             DrawerSide::Bottom => Edge::Bottom,
         };
-        // Vaul: `transform 0.5s cubic-bezier(0.32, 0.72, 0, 1)`, which passes 50 and 90 % as a 0.3 s spring does.
-        panel = panel.children(self.content).transition(Transition::move_edge(edge).springs(crate::motion::pair(0.3, 0.3)));
+        panel = panel.children(self.content);
         if let Some(drag) = &self.drag {
             let dragged = DRAGGED.get();
             panel = drag(panel, self.side).offset(
@@ -226,21 +228,7 @@ impl Drawer {
             Some(modal) => modal(panel),
             None => panel,
         };
-        // Left and right: the panel is what the layer holds, pinned to its edge, so the node that leaves is the one that
-        // slides and its exit plays. A top or bottom panel has no height to pin by, so a full-window layer holds it and
-        // slides out in its place (further than the panel is tall, over the same time).
-        let (enter, leave) = (0.3, 0.3);
-        let hold = || crate::motion::holder(0.3, 0.3);
-        let layer_el = |edge| {
-            let leaves = Transition::move_edge(edge).springs(crate::motion::pair(enter, leave));
-            rune::el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().transition(Transition::asymmetric(hold(), leaves))
-        };
-        layer.push(match self.side {
-            DrawerSide::Right => panel.pin(None, Some(0.0), Some(0.0), Some(0.0)),
-            DrawerSide::Left => panel.pin(Some(0.0), Some(0.0), None, Some(0.0)),
-            DrawerSide::Top => layer_el(Edge::Top).child(col().w_full().h_full().transition(hold()).child(panel)),
-            DrawerSide::Bottom => layer_el(Edge::Bottom).child(col().w_full().h_full().transition(hold()).justify_end().child(panel)),
-        });
+        layer.push(overlay::docked(panel, &self.key, edge, SLIDE, SLIDE));
     }
 }
 

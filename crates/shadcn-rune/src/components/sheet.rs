@@ -5,13 +5,20 @@
 //! (`border-l` …) is a one-sided Rune border. `sm:max-w-sm` is taken as met (desktop widths), and
 //! the slide uses Rune's move-from-edge transition.
 
-use rune::{Edge, El, Transition, col, row};
+use std::rc::Rc;
+
+use rune::{Edge, El, col, row};
 
 use super::dialog::{Close, close_button};
 use super::overlay;
 use super::part::part;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
+
+/// `ease-in-out data-[state=open]:duration-500 data-[state=closed]:duration-300`. A spring has no
+/// slow start; 0.65 and 0.4 s reach 90 % where the 500 and 300 ms curves do.
+const ENTER: f32 = 0.65;
+const LEAVE: f32 = 0.4;
 
 const BASE: &str = "fixed z-50 flex flex-col gap-4 bg-background shadow-lg transition ease-in-out";
 const RIGHT: &str = "inset-y-0 right-0 h-full w-3/4 sm:max-w-sm";
@@ -72,7 +79,6 @@ pub struct Sheet {
     modal: Option<Rc<dyn Fn(El) -> El>>,
 }
 
-use std::rc::Rc;
 
 impl Sheet {
     pub fn new(key: impl Into<String>) -> Sheet {
@@ -156,28 +162,11 @@ impl Sheet {
             SheetSide::Top => Edge::Top,
             SheetSide::Bottom => Edge::Bottom,
         };
-        // `ease-in-out data-[state=open]:duration-500 data-[state=closed]:duration-300`. A spring has no
-        // slow start; 0.65 and 0.4 s reach 90 % where the 500 and 300 ms curves do.
-        panel = panel.transition(Transition::move_edge(edge).springs(crate::motion::pair(0.65, 0.4)));
         let panel = match self.modal {
             Some(modal) => modal(panel),
             None => panel,
         };
-        // Left and right: the panel is what the layer holds, pinned to its edge, so the node that leaves is the one that
-        // slides and its exit plays. A top or bottom panel has no height to pin by, so a full-window layer holds it and
-        // slides out in its place (further than the panel is tall, over the same time).
-        let (enter, leave) = (0.65, 0.4);
-        let hold = || crate::motion::holder(0.65, 0.4);
-        let layer_el = |edge| {
-            let leaves = Transition::move_edge(edge).springs(crate::motion::pair(enter, leave));
-            rune::el().key(format!("{}-layer", self.key)).absolute(0.0, 0.0).w_full().h_full().transition(Transition::asymmetric(hold(), leaves))
-        };
-        layer.push(match self.side {
-            SheetSide::Right => panel.pin(None, Some(0.0), Some(0.0), Some(0.0)),
-            SheetSide::Left => panel.pin(Some(0.0), Some(0.0), None, Some(0.0)),
-            SheetSide::Top => layer_el(Edge::Top).child(col().w_full().h_full().transition(hold()).child(panel)),
-            SheetSide::Bottom => layer_el(Edge::Bottom).child(col().w_full().h_full().transition(hold()).justify_end().child(panel)),
-        });
+        layer.push(overlay::docked(panel, &self.key, edge, ENTER, LEAVE));
     }
 }
 
