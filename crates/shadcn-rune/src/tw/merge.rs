@@ -81,12 +81,16 @@ fn property(utility: &str) -> Option<&'static str> {
         }
         // `border-b`, `border-x-2`: one side's width, which `border-2` overrides but a colour doesn't.
         let (side, width) = v.split_once('-').map_or((v, None), |(s, w)| (s, Some(w)));
-        if width.is_none_or(is_width) {
-            if let Some(group) = ["t", "r", "b", "l", "x", "y"].iter().position(|s| *s == side) {
-                return Some(["border-t", "border-r", "border-b", "border-l", "border-x", "border-y"][group]);
-            }
-        }
-        return Some("border-color");
+        let side_group = match side {
+            "t" => "border-t",
+            "r" => "border-r",
+            "b" => "border-b",
+            "l" => "border-l",
+            "x" => "border-x",
+            "y" => "border-y",
+            _ => "border-color",
+        };
+        return Some(if width.is_none_or(is_width) { side_group } else { "border-color" });
     }
     if utility.starts_with("bg-") {
         return Some("background");
