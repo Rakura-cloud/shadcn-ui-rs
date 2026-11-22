@@ -7,6 +7,9 @@
 //! fixed size; a patch is computed once and every cell comes from a hash of its position, so it
 //! never changes.
 //!
+//! Each page load picks one of [`VARIANTS`] looks (blotch shapes, left and right swapped, which middle
+//! rows come first, how far each patch reaches), so it is not the same every time but it does repeat.
+//!
 //! The page starts clean and rusts later. After a pause (`poll` in `lib.rs`) every patch mounts and
 //! a [`Tween`] grows how much of it is drawn, from nothing to all of it, in the order the crosses were
 //! laid down: from the patch's heart outward, a few at first and then more, as the rings get wider.
@@ -49,8 +52,10 @@ const SPREAD: f64 = 4.5;
 
 /// The track that spreads the rust: how much of each patch is drawn, `[from, to]` as fractions of its
 /// strokes. Keep one in the site's state and pass it to [`corners`]; it starts when the patches mount.
-pub fn spread() -> Tween<[f32; 2]> {
-    Tween::linear([0.0, 0.0], [0.0, 1.0], Duration::from_secs_f64(SPREAD))
+/// Without `animate` it is all drawn from the first frame (a native window, a snapshot).
+pub fn spread(animate: bool) -> Tween<[f32; 2]> {
+    let from = if animate { 0.0 } else { 1.0 };
+    Tween::linear([0.0, from], [0.0, 1.0], Duration::from_secs_f64(if animate { SPREAD } else { 0.0 }))
 }
 
 /// One patch of grain.
@@ -71,6 +76,9 @@ const fn patch(x: f32, y: f32, reach: f32) -> Option<Patch> {
 type Row = [Option<Patch>; 3];
 /// The shape of each patch of a row, for each of the six row designs, in one palette.
 type Shapes = Vec<[Option<Shape>; 3]>;
+
+/// How many different looks a page load can pick from; one is chosen at random when the site starts.
+pub const VARIANTS: u32 = 16;
 
 /// The first row: heavy top left, lighter top right.
 const TOP: Row = [patch(0.0, 0.0, 175.0), None, patch(1.0, 0.0, 115.0)];
@@ -93,30 +101,52 @@ fn row_patches(id: usize) -> &'static Row {
     }
 }
 
-/// Which row design row number `r` of `rows` uses: the first and last are fixed, the rest cycle.
-fn row_id(r: usize, rows: usize) -> usize {
+/// Which row design row number `r` of `rows` uses: the first and last are fixed, the middle ones
+/// cycle, starting at a different one for each look.
+fn row_id(r: usize, rows: usize, variant: u32) -> usize {
     if r == 0 {
         0
     } else if r == rows - 1 {
         5
     } else {
-        1 + (r - 1) % MIDDLE.len()
+        1 + (r - 1 + (variant >> 1) as usize) % MIDDLE.len()
     }
+}
+
+/// Row design `id` as look `variant` has it: swapped left to right on odd looks, and each patch's
+/// reach 15% either way by a hash of the look and its place. A middle patch stays inside its box.
+fn row_for(id: usize, variant: u32) -> Row {
+    let base = row_patches(id);
+    let flip = |p: Option<Patch>| p.map(|p| Patch { focus: (1.0 - p.focus.0, p.focus.1), ..p });
+    let mut row = if variant & 1 == 1 { [flip(base[2]), base[1], flip(base[0])] } else { *base };
+    let max = if (1..=4).contains(&id) { SIZE / 2.0 } else { SIZE - 5.0 };
+    for (c, p) in row.iter_mut().enumerate() {
+        if let Some(p) = p {
+            p.reach = (p.reach * (0.85 + 0.3 * hash(variant * 31 + 7, (id * 3 + c) as u32))).min(max);
+        }
+    }
+    row
+}
+
+/// The noise seed of the patch in row design `id`, column `c`, of look `variant`.
+fn seed(variant: u32, id: usize, c: usize) -> u32 {
+    (variant * 131 + id as u32 * 3 + c as u32) * 7919 + 1
 }
 
 /// The patches, to sit behind the page's content, as far along as `stage` (0 is clean, [`STAGES`] is
 /// done), for a page `height` points tall (a taller page has more rows). A layer that is not there
 /// yet is not in the tree, so it is added when its stage comes. On a light page the grain has its
 /// own palette.
-pub fn corners(dark: bool, stage: usize, height: f32, spread: &Tween<[f32; 2]>) -> El {
-    static SHAPES: OnceLock<[Shapes; 2]> = OnceLock::new();
-    let both = SHAPES.get_or_init(|| {
-        [LIGHT, DARK].map(|colors| (0..6).map(|id| row_patches(id).each_ref().map(|p| p.map(|p| shape(p, id, &colors)))).collect())
-    });
+pub fn corners(dark: bool, stage: usize, height: f32, spread: &Tween<[f32; 2]>, variant: u32) -> El {
+    // Built once, for the look this page load picked (it never changes within one).
+    static SHAPES: OnceLock<(u32, [Shapes; 2])> = OnceLock::new();
+    let (built_for, both) =
+        SHAPES.get_or_init(|| (variant, [LIGHT, DARK].map(|colors| (0..6).map(|id| row_shapes(id, variant, &colors)).collect())));
+    debug_assert_eq!(*built_for, variant, "the look is fixed for a page load");
     let shapes = &both[usize::from(dark)];
     let rows = ((height / (SIZE * 1.1)) as usize).clamp(2, MAX_ROWS);
     let patch_at = |r: usize, c: usize| {
-        let id = row_id(r, rows);
+        let id = row_id(r, rows, variant);
         // The centre cell has no width, so the left and right ones sit at the edges whatever the width; its
         // canvases hang half a patch to the left.
         let mut cell = if c == 1 { el().w(0.0).h(SIZE) } else { el().w(SIZE).h(SIZE) };
@@ -139,12 +169,17 @@ pub fn corners(dark: bool, stage: usize, height: f32, spread: &Tween<[f32; 2]>) 
     col().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).justify_between().children((0..rows).map(band))
 }
 
-/// One patch, its crosses ordered by layer; its row and place seed the noise so no two are copies of each other.
-fn shape(patch: Patch, row_id: usize, palette: &[&str; 7]) -> Shape {
+/// The shapes of row design `id` in look `variant`, in one palette.
+fn row_shapes(id: usize, variant: u32, palette: &[&str; 7]) -> [Option<Shape>; 3] {
+    let row = row_for(id, variant);
+    std::array::from_fn(|c| row[c].map(|p| shape(p, seed(variant, id, c), palette)))
+}
+
+/// One patch, its crosses ordered by layer; `seed` (see [`seed`]) makes no two patches copies of each other.
+fn shape(patch: Patch, seed: u32, palette: &[&str; 7]) -> Shape {
     let colors: Vec<Color> = palette.iter().map(|c| hex(c).unwrap_or(Color::TRANSPARENT)).collect();
     let mut paths = vec![vec![Path::new(); colors.len()]; LAYERS];
     let cells = (SIZE / STEP) as i32;
-    let seed = (row_id as u32 * 3 + (patch.focus.0 * 2.0) as u32) * 7919 + 1;
     for j in 0..cells {
         for i in 0..cells {
             let (x, y) = ((i as f32 + 0.5) * STEP, (j as f32 + 0.5) * STEP);
@@ -208,7 +243,7 @@ mod tests {
 
     #[test]
     fn every_patch_has_grain_and_they_differ() {
-        let all: Vec<Shape> = (0..6).flat_map(|id| row_patches(id).iter().flatten().map(move |p| shape(*p, id, &DARK))).collect();
+        let all: Vec<Shape> = (0..6).flat_map(|id| row_shapes(id, 0, &DARK)).flatten().collect();
         assert!(all.iter().all(|s| s != &Shape::new()), "a patch came out empty");
         assert_ne!(all[0], all[1]);
     }
@@ -220,18 +255,29 @@ mod tests {
 
     #[test]
     fn row_ids_run_top_middle_bottom() {
-        assert_eq!((0..2).map(|r| row_id(r, 2)).collect::<Vec<_>>(), [0, 5]);
-        assert_eq!((0..7).map(|r| row_id(r, 7)).collect::<Vec<_>>(), [0, 1, 2, 3, 4, 1, 5]);
+        assert_eq!((0..2).map(|r| row_id(r, 2, 0)).collect::<Vec<_>>(), [0, 5]);
+        assert_eq!((0..7).map(|r| row_id(r, 7, 0)).collect::<Vec<_>>(), [0, 1, 2, 3, 4, 1, 5]);
+        assert_eq!((0..7).map(|r| row_id(r, 7, 2)).collect::<Vec<_>>(), [0, 2, 3, 4, 1, 2, 5], "an even look starting one row on");
     }
 
     #[test]
-    fn a_middle_patch_fits_its_box() {
+    fn a_middle_patch_fits_its_box_in_every_look() {
         // Reach past half a box on a side that is not the page edge is cut off flat.
-        for row in &MIDDLE {
-            for p in row.iter().flatten() {
-                assert!(p.reach <= SIZE / 2.0, "{}", p.reach);
+        for variant in 0..VARIANTS {
+            for id in 1..=4 {
+                for p in row_for(id, variant).iter().flatten() {
+                    assert!(p.reach <= SIZE / 2.0, "look {variant} row {id}: {}", p.reach);
+                }
             }
         }
+    }
+
+    #[test]
+    fn looks_differ_and_odd_ones_are_mirrored() {
+        let top = |v| row_for(0, v);
+        assert_ne!(row_shapes(0, 0, &DARK), row_shapes(0, 2, &DARK), "the noise differs");
+        let (a, b) = (top(0), top(1));
+        assert_eq!(a[0].map(|p| p.focus), b[2].map(|p| (1.0 - p.focus.0, p.focus.1)));
     }
 
     #[test]

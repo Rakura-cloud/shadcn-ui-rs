@@ -13,6 +13,7 @@ mod imp {
         export function set_title(t) { document.title = t; }
         export function is_phone() { return location.search.includes('doc') || matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768; }
         export function scroll_top() { scrollTo(0, 0); }
+        export function random_u32() { return (Math.random() * 4294967296) >>> 0; }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
         let chrome = '';
         export function set_chrome(bg, dark) {
@@ -31,6 +32,7 @@ mod imp {
         pub fn get_hash() -> String;
         pub fn is_phone() -> bool;
         pub fn scroll_top();
+        pub fn random_u32() -> u32;
         pub fn push_hash(hash: &str);
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
@@ -86,4 +88,12 @@ pub fn is_phone() -> bool {
 pub fn scroll_top() {
     #[cfg(target_arch = "wasm32")]
     imp::scroll_top();
+}
+
+/// A random number, to pick this page load's look. Native builds always get 0, so a snapshot is the same every time.
+pub fn random() -> u32 {
+    #[cfg(target_arch = "wasm32")]
+    return imp::random_u32();
+    #[cfg(not(target_arch = "wasm32"))]
+    0
 }
