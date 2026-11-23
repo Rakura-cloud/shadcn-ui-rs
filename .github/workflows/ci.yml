@@ -1,0 +1,28 @@
+# scripts/check.sh on every pull request and every push to main: the generated docs are up to date, the tests pass
+# (every docs snippet builds), and clippy and rustfmt are clean. Dokploy's preview covers the web build.
+# A push to dev runs it through its pull request; a push to main also fills the cache pull requests start from.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Rune links these on Linux (its README, "Linux").
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev
+      # The toolchain, clippy and rustfmt rust-toolchain.toml names.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: scripts/check.sh
