@@ -13,7 +13,9 @@ export PATH="$HOME/.cargo/bin:$PATH"
 pkg=${PACKAGE:-gallery}
 dir=${OUT:-$([ "$pkg" = gallery ] && echo web || echo "$pkg")}
 out="target/$dir"
-ref/rune/scripts/web-build.sh "$pkg" "$@" --out "$out"
+# Rune's own script, from the checkout Cargo fetched at the pinned revision (Cargo.toml).
+rune_manifest=$(cargo metadata --format-version 1 | python3 -c 'import json, sys; print(next(p["manifest_path"] for p in json.load(sys.stdin)["packages"] if p["name"] == "rune"))')
+"$(dirname "$rune_manifest")/../../scripts/web-build.sh" "$pkg" "$@" --out "$out"
 # Rune's page stops at `!navigator.gpu`, which a browser hides on plain http from another machine
 # (a phone on http://<lan-ip>:8000). The app falls back to drawing on the CPU by itself, so drop the guard.
 # Each patch below fails loudly if Rune's output changed under it, instead of silently doing nothing.

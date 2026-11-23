@@ -4,10 +4,14 @@ version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 description = "shadcn/ui components for Rune, styled with Tailwind-like class strings"
+repository = "https://github.com/Rakura-cloud/shadcn-rs"
+readme = "../../README.md"
+keywords = ["shadcn", "ui", "components", "gui", "rune"]
+categories = ["gui", "wasm"]
 
 [dependencies]
-rune = { path = "../../ref/rune/crates/rune" }
-rune-kit = { path = "../../ref/rune/crates/rune-kit" }
+rune.workspace = true
+rune-kit.workspace = true
 
 [lints]
 workspace = true

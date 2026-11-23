@@ -9,7 +9,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-rune = { path = "../../ref/rune/crates/rune" }
+rune.workspace = true
 shadcn-rune = { path = "../../crates/shadcn-rune" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]

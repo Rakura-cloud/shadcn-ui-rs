@@ -21,7 +21,7 @@ fi
 # 2. Tests: unit tests, and tests/docs.rs, which builds every ```rust block of docs/src.
 cargo test --workspace
 
-# 3. Clippy. Warnings from the upstream checkout (ref/rune) are not ours: fail only on crates/ and examples/.
+# 3. Clippy. Warnings from Rune itself are not ours: fail only on crates/ and examples/.
 if cargo clippy --workspace --all-targets 2>&1 | grep -E '^\s+--> (crates|examples)/'; then
   echo "clippy: warnings above in this repo" >&2
   exit 1

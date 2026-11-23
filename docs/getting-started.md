@@ -6,12 +6,18 @@ shadcn-rune is the shadcn/ui component set for [Rune](https://github.com/anomaly
 
 ## Installation
 
-Clone this repo and the two upstream projects into `ref/` (see the README), then depend on the crate by path, next to `rune`:
+Neither crate is on crates.io yet, so both come from git. Pin Rune to the revision shadcn-rune is built against, and repeat Rune's patched dependencies (Cargo applies a dependency's `[patch]` only in its own workspace):
 
 ```toml
 [dependencies]
-rune = { path = "ref/rune/crates/rune" }
-shadcn-rune = { path = "crates/shadcn-rune" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+shadcn-rune = { git = "https://github.com/Rakura-cloud/shadcn-rs", tag = "v0.1.0" }
+
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
 ```
 
 ## A first app

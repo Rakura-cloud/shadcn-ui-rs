@@ -2,17 +2,22 @@
 resolver = "3"
 members = ["crates/shadcn-rune", "examples/gallery", "examples/site"]
 # `ref/` is the read-only upstream checkout. It is a workspace of its own and is only used as a
-# path dependency (and patch source), so keep its packages and tests out of this workspace.
+# comparison and generator source, so keep its packages and tests out of this workspace.
 exclude = ["ref"]
 
 # Rune's published dependencies carry small patches for its renderer, window and text stack.
 # Cargo patches from a dependency's own workspace don't apply here, so an app that builds Rune
-# repeats them (see ref/rune/Cargo.toml).
+# repeats them (see Rune's Cargo.toml).
 [patch.crates-io]
-wgpu-hal = { path = "ref/rune/vendor/wgpu-hal" }
-winit = { path = "ref/rune/vendor/winit" }
-parley_engine = { path = "ref/rune/vendor/parley_engine" }
-accesskit_windows = { path = "ref/rune/vendor/accesskit_windows" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+
+# Rune is not on crates.io yet: it comes from its repository, at the revision this port was made against.
+[workspace.dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
 
 [workspace.package]
 edition = "2024"

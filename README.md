@@ -3,15 +3,19 @@
 shadcn/ui components for the [Rune](https://github.com/anomalyco/rune) UI framework, styled with a Tailwind-like
 class string. Runs native and in the browser (WebGPU canvas).
 
-## Setup
+## Install
 
-`ref/` is not part of this repo. Clone the two upstream projects into it first, at the revisions
-this port was made against (`Cargo.toml` patches Rune's vendored crates by path, so a newer Rune
-may not build):
+Not on crates.io yet (Rune isn't either): depend on it from git, next to Rune at the pinned revision, and copy Rune's
+`[patch.crates-io]` lines. The whole snippet is in [Getting started](docs/getting-started.md#installation).
+
+## Working on this repo
+
+Cargo fetches Rune by itself (`Cargo.toml` pins revision `09ab92a`). The upstream sources the port is made from and
+compared with go in `ref/`, which is not part of this repo; the generators and comparison scripts read them:
 
 ```sh
-git clone https://github.com/anomalyco/rune ref/rune && git -C ref/rune checkout 09ab92a
 git clone https://github.com/shadcn-ui/ui ref/ui && git -C ref/ui checkout e62c943
+git clone https://github.com/anomalyco/rune ref/rune && git -C ref/rune checkout 09ab92a   # to read Rune's source
 ```
 
 `ref/` is read-only: never edit it. Before changing code here, read [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -59,7 +63,7 @@ python3 scripts/gen-docs.py                         # regenerate docs/ and the s
 scripts/check.sh    # generated docs up to date, tests (every docs snippet compiles), clippy, rustfmt
 ```
 
-Other notes: [animations](docs/animations.md), [accessibility](docs/accessibility.md) (`scripts/a11y-audit.py`), the open work list in [night shift 2](docs/night-shift-2.md).
+Other notes: [animations](docs/animations.md), [accessibility](docs/accessibility.md) (`scripts/a11y-audit.py`).
 
 ## Build (native)
 
@@ -107,3 +111,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-component): the steps, and the ru
 | Variants | `hover:`, `focus-visible:`, `disabled:`, `dark:`, `has-[>svg]:`, `[&_svg...]:`; `data-[state=…]:` through `tw::with_state`, `aria-invalid:` through `tw::with_invalid` |
 
 Unknown classes warn once in debug builds and never panic.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Ported from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT), with
+[Lucide](https://lucide.dev) icons (ISC) and the Geist fonts (SIL OFL 1.1): see [NOTICE](NOTICE). Changes: [CHANGELOG.md](CHANGELOG.md).

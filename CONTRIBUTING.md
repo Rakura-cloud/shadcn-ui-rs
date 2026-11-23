@@ -34,7 +34,7 @@ checkout; if it fails, the message says what to do.
 | `examples/site` | The docs website; `pages.rs` is generated |
 | `docs/src/*.md` | The docs you edit. `docs/components/`, `docs/README.md`, `docs/getting-started.md` are generated |
 | `scripts/` | `check.sh`, `gen-docs.py`, `compare.sh` (React vs Rune screenshots), `web-build.sh`, `a11y-audit.py`, `motion-probe.py`, `colour-probe.py` |
-| `ref/` | Upstream Rune and shadcn/ui, cloned at pinned revisions (README). **Read-only: never edit it.** |
+| `ref/` | Upstream shadcn/ui and Rune, cloned at pinned revisions (README) to port from and compare with. Builds don't use it: Cargo fetches Rune from git. **Read-only: never edit it.** |
 
 ## Rules for component code
 
