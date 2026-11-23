@@ -1,0 +1,8 @@
+# The image builds the site from the sources; none of these are read.
+.git
+target*
+ref
+preview
+reference
+docs/animations
+docs/screenshots

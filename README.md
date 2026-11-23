@@ -57,6 +57,9 @@ PACKAGE=site scripts/web-build.sh                   # browser build in target/si
 cargo xtask gen-docs                                # regenerate docs/ and the site's pages.rs
 ```
 
+To host it: `docker build -t shadcn-ui-rs-site .`, then `docker run -p 8080:80 shadcn-ui-rs-site` (the `Dockerfile` says how
+to serve it over HTTPS on a domain).
+
 ## Checks
 
 ```sh
