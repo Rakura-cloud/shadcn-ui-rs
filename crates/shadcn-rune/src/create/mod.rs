@@ -119,10 +119,54 @@ impl Config {
         theme
     }
 
+    /// A short code for this design (base 36, for a button and a message): the position of each choice in its list.
+    /// It is only as stable as the lists, which follow the registry, so keep a copy of the exported file for a design you care about.
+    pub fn code(&self) -> String {
+        let index = |names: &[&str], name: &str| names.iter().position(|n| *n == name).unwrap_or(0);
+        let themes: Vec<&str> = THEMES.iter().map(|t| t.name).collect();
+        let base = index(BASE_COLORS, self.base_color);
+        let theme = index(&themes, self.theme);
+        let chart = index(&themes, self.chart_color);
+        let radius = index(&RADII.map(|r| r.0), self.radius);
+        let accent = usize::from(self.menu_accent == MenuAccent::Bold);
+        let n = (((base * THEMES.len() + theme) * THEMES.len() + chart) * RADII.len() + radius) * 2 + accent;
+        to_base36(n)
+    }
+
+    /// The design a [`Config::code`] names, if it names one that is valid.
+    pub fn from_code(code: &str) -> Option<Config> {
+        let mut n = usize::from_str_radix(code.trim(), 36).ok()?;
+        let accent = n % 2;
+        n /= 2;
+        let radius = n % RADII.len();
+        n /= RADII.len();
+        let chart = n % THEMES.len();
+        n /= THEMES.len();
+        let theme = n % THEMES.len();
+        n /= THEMES.len();
+        let config = Config {
+            base_color: BASE_COLORS.get(n)?,
+            theme: THEMES[theme].name,
+            chart_color: THEMES[chart].name,
+            radius: RADII[radius].0,
+            menu_accent: if accent == 1 { MenuAccent::Bold } else { MenuAccent::Subtle },
+        };
+        config.is_valid().then_some(config)
+    }
+
     /// The Rust source of this design: a `theme.rs` with `light()` and `dark()` (see [`rust_source`]).
     pub fn rust_source(&self) -> String {
         rust_source(self)
     }
+}
+
+fn to_base36(mut n: usize) -> String {
+    let mut digits = Vec::new();
+    while n > 0 || digits.is_empty() {
+        digits.push(char::from_digit((n % 36) as u32, 36).unwrap_or('0'));
+        n /= 36;
+    }
+    digits.iter().rev().collect()
 }
 
 fn pick_var(vars: &[(&'static str, String)], key: &str) -> Option<String> {

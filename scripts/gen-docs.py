@@ -321,7 +321,7 @@ for n,r in names: g.append(f'fn scene_{n.replace("-","_")}(s: &mut State) {{ s.r
 g.append('/// Every page as a headless scene: `--scene button`.')
 g.append('pub static SCENES: &[(&str, fn(&mut State))] = &[')
 g+=[f'    ({rs(n)}, scene_{n.replace("-","_")}),' for n,_ in names]
-g+=['    ("search", crate::scene_search),','    ("nav", crate::scene_menu),','    ("create-dark", crate::scene_create_dark),','    ("create-code", crate::scene_create_code),','];']
+g+=['    ("search", crate::scene_search),','    ("nav", crate::scene_menu),','    ("create-dark", crate::scene_create_dark),','    ("create-code", crate::scene_create_code),','    ("create-preset", crate::scene_create_preset),','];']
 os.makedirs('examples/site/src',exist_ok=True)
 open('examples/site/src/pages.rs','w').write('\n'.join(g)+'\n')
 print('site pages:',len(pages))

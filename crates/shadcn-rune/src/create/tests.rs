@@ -90,3 +90,42 @@ fn the_source_names_both_appearances_and_every_token() {
     assert!(source.contains("sidebar_ring:"));
     assert!(source.contains("..Theme::dark().colors"));
 }
+
+#[test]
+fn a_design_round_trips_through_its_code() {
+    let designs = [
+        Config::default(),
+        Config { base_color: "zinc", theme: "blue", chart_color: "amber", radius: "large", menu_accent: MenuAccent::Bold },
+        Config { base_color: "taupe", theme: "yellow", chart_color: "taupe", radius: "none", menu_accent: MenuAccent::Subtle },
+    ];
+    for design in designs {
+        let code = design.code();
+        assert!(code.len() <= 4, "{code}");
+        assert_eq!(Config::from_code(&code), Some(design));
+    }
+}
+
+#[test]
+fn every_valid_design_round_trips() {
+    for base in BASE_COLORS {
+        for theme in themes_for(base) {
+            for chart in themes_for(base) {
+                let design = Config {
+                    base_color: base,
+                    theme: theme.name,
+                    chart_color: chart.name,
+                    radius: "medium",
+                    menu_accent: MenuAccent::Bold,
+                };
+                assert_eq!(Config::from_code(&design.code()), Some(design.clone()), "{design:?}");
+            }
+        }
+    }
+}
+
+#[test]
+fn a_code_that_names_no_design_is_refused() {
+    assert_eq!(Config::from_code(""), None);
+    assert_eq!(Config::from_code("not a code"), None);
+    assert_eq!(Config::from_code("zzzzzz"), None, "past the end of the lists");
+}
