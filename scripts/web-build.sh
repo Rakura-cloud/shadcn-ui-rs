@@ -14,7 +14,11 @@ pkg=${PACKAGE:-gallery}
 dir=${OUT:-$([ "$pkg" = gallery ] && echo web || echo "$pkg")}
 out="target/$dir"
 # Rune's own script, from the checkout Cargo fetched at the pinned revision (Cargo.toml).
-"$(cargo xtask rune-dir)/scripts/web-build.sh" "$pkg" "$@" --out "$out"
+rune=$(cargo xtask rune-dir)
+"$rune/scripts/web-build.sh" "$pkg" "$@" --out "$out"
+# Rune's script finds its full Inter faces (fetched after the first frame) through Cargo's dependency file, which
+# leaves out git dependencies: copy them from the checkout.
+cp "$rune"/crates/rune/assets/web/Inter-*.ttf "$out/"
 # Rune's page stops at `!navigator.gpu`, which a browser hides on plain http from another machine
 # (a phone on http://<lan-ip>:8000). The app falls back to drawing on the CPU by itself, so drop the guard.
 # Each patch below fails loudly if Rune's output changed under it, instead of silently doing nothing.
