@@ -5505,5 +5505,4 @@ pub static SCENES: &[(&str, fn(&mut State))] = &[
     ("nav", crate::scene_menu),
     ("create-dark", crate::scene_create_dark),
     ("create-code", crate::scene_create_code),
-    ("create-preset", crate::scene_create_preset),
 ];

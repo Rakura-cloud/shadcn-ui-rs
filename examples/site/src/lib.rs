@@ -571,13 +571,17 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     let main = match s.route {
         Route::Home => home_page(&theme, s, wide, &mut layer),
         Route::Components => components_page(&theme, wide, cx.hover_none()),
-        Route::Create => create::page(&theme, s, wide, cx.layout_size("site-root").map_or(1280.0, |size| size[0]), &mut layer),
+        // On a phone the page is one screen below the fixed header; the browser has nothing to scroll.
+        Route::Create => {
+            let height = document.then(|| (web::visible().1 - 56.0).max(320.0));
+            create::page(&theme, s, wide, cx.layout_size("site-root").map_or(1280.0, |size| size[0]), height, &mut layer)
+        }
         Route::Doc(i) => doc_page(&theme, s, wide, i, &mut layer),
     };
     // A document is as tall as its content and the browser scrolls it; a window gives the main column its own scroll area.
-    // The create page is a designer on a wide window: it fills the window below the header, without the sidebar,
-    // and its two panes scroll by themselves.
-    let designer = wide && s.route == Route::Create;
+    // The create page is a designer: it fills the window below the header, without the sidebar, and its parts
+    // scroll by themselves.
+    let designer = s.route == Route::Create;
     let main = col().key(format!("main-{}", s.route.id())).role("main").min_w(0.0).child(main);
     let main = if document {
         main.w_full()
@@ -587,7 +591,7 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
         main.grow(1.0).h_full().scroll(SCROLL)
     };
     let mut body = if document { col().w_full() } else { row().w_full().grow(1.0).min_h(0.0) };
-    if designer {
+    if designer && wide {
         // no sidebar
     } else if wide {
         body = body.child(col().key("sidebar").w(256.0).h_full().scroll(SCROLL).child(nav(&theme, s.route)));
@@ -617,7 +621,9 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     // in page coordinates, and a toast must not lock the page.)
     let at_pointer = matches!(s.route, Route::Doc(i) if PAGES[i].slug == "context-menu");
     let toast = matches!(s.route, Route::Doc(i) if PAGES[i].slug == "sonner");
-    web::lock_scroll(document && !toast && !layer.is_empty());
+    // The create page's stage scrolls inside, so Rune takes the touches there.
+    web::lock_scroll(document && (designer || !toast && !layer.is_empty()));
+    web::pin_page(document && designer);
     let layer = if document && !at_pointer && !layer.is_empty() {
         let (scrolled, tall) = web::visible();
         vec![el().key("overlays").pin(Some(0.0), Some(scrolled + 56.0), Some(0.0), None).h((tall - 56.0).max(0.0)).children(layer)]
@@ -639,17 +645,13 @@ fn scene_search(s: &mut State) {
 }
 fn scene_create_dark(s: &mut State) {
     s.route = Route::Create;
+    s.dark = Some(true);
     s.create.show_dark();
 }
 
 fn scene_create_code(s: &mut State) {
     s.route = Route::Create;
     s.create.show_code();
-}
-
-fn scene_create_preset(s: &mut State) {
-    s.route = Route::Create;
-    s.create.show_preset();
 }
 
 fn scene_menu(s: &mut State) {

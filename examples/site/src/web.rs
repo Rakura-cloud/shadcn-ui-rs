@@ -124,6 +124,18 @@ mod imp {
                 el.style.touchAction = on ? 'none' : el.dataset.touchAction;
             }
         }
+        // A page one screen tall (the create page): Rune's canvas is taller than the screen, so without this the
+        // browser scrolls past the page's end.
+        let pinned = false;
+        export function pin_page(on) {
+            if (pinned === on) return;
+            pinned = on;
+            for (const el of [document.documentElement, document.body]) {
+                el.style.overflow = on ? 'hidden' : '';
+                el.style.overscrollBehavior = on ? 'none' : '';
+            }
+            if (on) scrollTo(0, 0);
+        }
     ")]
     extern "C" {
         pub fn get_hash() -> String;
@@ -139,6 +151,7 @@ mod imp {
         pub fn scroll_y() -> f32;
         pub fn viewport_h() -> f32;
         pub fn lock_scroll(on: bool);
+        pub fn pin_page(on: bool);
     }
 }
 
@@ -224,6 +237,12 @@ pub fn take_action() -> Option<String> {
 pub fn lock_scroll(_on: bool) {
     #[cfg(target_arch = "wasm32")]
     imp::lock_scroll(_on);
+}
+
+/// Keeps the browser from scrolling the document at all, for a page exactly one screen tall.
+pub fn pin_page(_on: bool) {
+    #[cfg(target_arch = "wasm32")]
+    imp::pin_page(_on);
 }
 
 /// How far the page is scrolled and how tall the visible part is: where a window-level popup belongs in a
