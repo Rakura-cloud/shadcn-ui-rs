@@ -1,9 +1,9 @@
 //! Button section of the gallery.
 
 use rune::{El, TextStyle, col, row, text};
-use shadcn_rune::components::{Button, Size, Variant};
-use shadcn_rune::icons::{ARROW_RIGHT, PLUS};
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::{Button, Size, Variant};
+use shadcn_ui_rs::icons::{ARROW_RIGHT, PLUS};
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, caption, section_title};
 

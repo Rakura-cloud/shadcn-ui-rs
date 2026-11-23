@@ -3,7 +3,7 @@ Pagination with page navigation, next and previous links.
 ## Usage
 
 ```rust
-use shadcn_rune::components::{
+use shadcn_ui_rs::components::{
     Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
 };
 

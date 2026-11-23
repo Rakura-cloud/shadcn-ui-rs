@@ -1,8 +1,8 @@
 //! Native select, scroll area, resizable panels and carousel: each scene shows one over the page.
 
 use rune::{El, TextStyle, col, row, text};
-use shadcn_rune::components::*;
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::theme::Theme;
 
 use crate::State as App;
 use crate::menus::page;
@@ -219,7 +219,7 @@ pub fn sidebar_page(theme: &Theme, state: &State, scene: &str, layer: &mut Vec<E
         .fill(c.primary)
         .items_center()
         .justify_center()
-        .child(rune::icon(&shadcn_rune::icons::COMMAND, 16.0).color(c.primary_foreground));
+        .child(rune::icon(&shadcn_ui_rs::icons::COMMAND, 16.0).color(c.primary_foreground));
     let header = sidebar_section([sidebar_menu([sidebar_menu_item(
         theme,
         SidebarMenuButton::new()
@@ -233,11 +233,11 @@ pub fn sidebar_page(theme: &Theme, state: &State, scene: &str, layer: &mut Vec<E
         None,
     )])]);
     let nav = [
-        ("Home", &shadcn_rune::icons::HOUSE, true, None),
-        ("Inbox", &shadcn_rune::icons::INBOX, false, Some("12")),
-        ("Calendar", &shadcn_rune::icons::CALENDAR, false, None),
-        ("Search", &shadcn_rune::icons::SEARCH, false, None),
-        ("Settings", &shadcn_rune::icons::SETTINGS, false, None),
+        ("Home", &shadcn_ui_rs::icons::HOUSE, true, None),
+        ("Inbox", &shadcn_ui_rs::icons::INBOX, false, Some("12")),
+        ("Calendar", &shadcn_ui_rs::icons::CALENDAR, false, None),
+        ("Search", &shadcn_ui_rs::icons::SEARCH, false, None),
+        ("Settings", &shadcn_ui_rs::icons::SETTINGS, false, None),
     ];
     let application = SidebarGroup::new().label("Application").collapsed(collapsed).child(sidebar_menu(nav.iter().map(
         |(title, glyph, active, badge)| {
@@ -257,7 +257,7 @@ pub fn sidebar_page(theme: &Theme, state: &State, scene: &str, layer: &mut Vec<E
     );
     let projects = SidebarGroup::new().label("Projects").collapsed(collapsed).child(sidebar_menu([sidebar_menu_item(
         theme,
-        SidebarMenuButton::new().icon(&shadcn_rune::icons::FOLDER_KANBAN).label("Design Engineering").collapsed(collapsed).build(theme),
+        SidebarMenuButton::new().icon(&shadcn_ui_rs::icons::FOLDER_KANBAN).label("Design Engineering").collapsed(collapsed).build(theme),
         None,
         Some(sub),
     )]));
@@ -271,7 +271,7 @@ pub fn sidebar_page(theme: &Theme, state: &State, scene: &str, layer: &mut Vec<E
         .child(text("CN").font(font(12.0, 400.0, 16.0)).color(theme.colors.foreground).single_line());
     let mut user =
         SidebarMenuButton::new().size(SidebarMenuSize::Lg).collapsed(collapsed).child(avatar).child(two_lines("shadcn", "m@example.com"));
-    user = user.child(rune::icon(&shadcn_rune::icons::CHEVRONS_UP_DOWN, 16.0).color(c.foreground));
+    user = user.child(rune::icon(&shadcn_ui_rs::icons::CHEVRONS_UP_DOWN, 16.0).color(c.foreground));
     let footer = sidebar_section([sidebar_menu([sidebar_menu_item(theme, user.build(theme), None, None)])]);
     let sidebar = Sidebar::new()
         .variant(variant)

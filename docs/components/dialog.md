@@ -4,7 +4,7 @@
 
 A window overlaid on the primary window, rendering the content underneath inert.
 
-Rust port of the shadcn/ui Dialog. Source: [`dialog.rs`](../../crates/shadcn-rune/src/components/dialog.rs).
+Rust port of the shadcn/ui Dialog. Source: [`dialog.rs`](../../crates/shadcn-ui-rs/src/components/dialog.rs).
 
 ![Dialog](../screenshots/scenes/dialogs.png)
 
@@ -15,7 +15,7 @@ _The `dialogs` gallery scene, light theme._
 Whether it is open is your state. It is pushed into the overlay `layer` and draws a dimmed backdrop. Escape and a press outside call `on_close`.
 
 ```rust
-use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
+use shadcn_ui_rs::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
 
 Dialog::new("profile")
     .aria_label("Edit profile")
@@ -43,7 +43,7 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 ### Without a close button
 
 ```rust
-use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("plain")
     .aria_label("Plain dialog")
@@ -58,7 +58,7 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 ### Only the buttons close it
 
 ```rust
-use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("sticky")
     .aria_label("Pick an option")

@@ -3,7 +3,7 @@ Use to show a placeholder while content is loading.
 ## Usage
 
 ```rust
-use shadcn_rune::components::Skeleton;
+use shadcn_ui_rs::components::Skeleton;
 
 row()
     .gap(16.0)

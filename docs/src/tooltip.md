@@ -5,7 +5,7 @@ A popup that displays information related to an element when it receives keyboar
 Hover state is yours: set `open` in `on_open_change`.
 
 ```rust
-use shadcn_rune::components::{Button, Tooltip, Variant};
+use shadcn_ui_rs::components::{Button, Tooltip, Variant};
 
 Tooltip::new("add")
     .open(state.open)

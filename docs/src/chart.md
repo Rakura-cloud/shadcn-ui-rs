@@ -6,7 +6,7 @@ Give the chart its kind, its series and its data: one `(label, values)` row per 
 
 ```rust
 use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(
     ChartKind::Bar,
@@ -30,7 +30,7 @@ Chart::new(
 
 ```rust
 use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(ChartKind::Line, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0]), ("Mar".to_string(), vec![2.0])])
     .margin_x(12.0)
@@ -41,7 +41,7 @@ Chart::new(ChartKind::Line, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
 
 ```rust
 use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0])])
     .margin_x(12.0)
@@ -54,7 +54,7 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
 
 ```rust
 use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(
     ChartKind::Bar,
@@ -73,7 +73,7 @@ One slice per row: `series[i]` names and colours slice `i`, and the row's first 
 
 ```rust
 use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(
     ChartKind::Pie,

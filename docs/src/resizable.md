@@ -6,7 +6,7 @@ Panel sizes (percentages) are your state; `on_resize` reports the new ones while
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str, height: f32| {
     row()
@@ -45,7 +45,7 @@ ResizablePanelGroup::new()
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str| {
     row()
@@ -74,7 +74,7 @@ ResizablePanelGroup::new()
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str| {
     row()
@@ -101,7 +101,7 @@ ResizablePanelGroup::new()
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str| {
     row().w_full().h(120.0).items_center().justify_center().child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))

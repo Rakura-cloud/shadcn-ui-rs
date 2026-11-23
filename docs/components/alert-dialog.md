@@ -4,7 +4,7 @@
 
 A modal dialog that interrupts the user with important content and expects a response.
 
-Rust port of the shadcn/ui Alert Dialog. Source: [`alert_dialog.rs`](../../crates/shadcn-rune/src/components/alert_dialog.rs).
+Rust port of the shadcn/ui Alert Dialog. Source: [`alert_dialog.rs`](../../crates/shadcn-ui-rs/src/components/alert_dialog.rs).
 
 ![Alert Dialog](../screenshots/scenes/alert.png)
 
@@ -15,7 +15,7 @@ _The `alert` gallery scene, light theme._
 An alert dialog is pushed into the app's overlay `layer`, which is drawn above the page. Whether it is open is your state.
 
 ```rust
-use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+use shadcn_ui_rs::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("delete-account")
     .aria_label("Are you absolutely sure?")
@@ -45,7 +45,7 @@ Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 The `sm` size is narrower and stacks the footer buttons in a grid.
 
 ```rust
-use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+use shadcn_ui_rs::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("small")
     .aria_label("Allow accessory to connect?")

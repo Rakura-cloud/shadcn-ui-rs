@@ -1,4 +1,4 @@
-//! The shadcn/ui docs website, built with shadcn-rune. Pages come from `docs/` through
+//! The shadcn/ui docs website, built with shadcn-ui-rs. Pages come from `docs/` through
 //! `scripts/gen-docs.py` (`pages.rs`); every snippet on them is built live.
 //!
 //! ```sh
@@ -10,8 +10,8 @@ use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use rune::{AppSpec, Cx, El, LiveRegion, ScrollSpec, Span, TextEdit, TextStyle, Tx, Waker, col, el, rich, row, rule, text};
-use shadcn_rune::components::*;
-use shadcn_rune::{Theme, icons};
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::{Theme, icons};
 
 mod create;
 mod highlight;
@@ -195,10 +195,10 @@ fn route_of(hash: &str) -> Route {
 
 fn title_of(route: Route) -> String {
     match route {
-        Route::Home => "shadcn-rune".to_string(),
-        Route::Components => "Components - shadcn-rune".to_string(),
-        Route::Create => "Create - shadcn-rune".to_string(),
-        Route::Doc(i) => format!("{} - shadcn-rune", PAGES[i].title),
+        Route::Home => "shadcn-ui-rs".to_string(),
+        Route::Components => "Components - shadcn-ui-rs".to_string(),
+        Route::Create => "Create - shadcn-ui-rs".to_string(),
+        Route::Doc(i) => format!("{} - shadcn-ui-rs", PAGES[i].title),
     }
 }
 
@@ -296,7 +296,7 @@ fn header(theme: &Theme, s: &State, dark: bool, wide: bool) -> El {
         );
     }
     bar = bar.child(
-        Button::new("shadcn-rune")
+        Button::new("shadcn-ui-rs")
             .variant(Variant::Ghost)
             .class("text-base font-semibold")
             .on_press(go(Route::Home))
@@ -719,10 +719,10 @@ pub fn spec() -> AppSpec<State> {
     AppSpec {
         setup: Some(setup),
         poll: Some(poll),
-        fonts: shadcn_rune::fonts::GEIST,
-        families: shadcn_rune::fonts::FAMILIES,
+        fonts: shadcn_ui_rs::fonts::GEIST,
+        families: shadcn_ui_rs::fonts::FAMILIES,
         scenes: SCENES,
-        ..AppSpec::new("shadcn-rune", (1280.0, 800.0), State::new, view)
+        ..AppSpec::new("shadcn-ui-rs", (1280.0, 800.0), State::new, view)
     }
 }
 

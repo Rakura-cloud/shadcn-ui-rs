@@ -800,7 +800,7 @@ fn warn(class: &str) {
     {
         thread_local!(static SEEN: std::cell::RefCell<std::collections::HashSet<String>> = Default::default());
         if SEEN.with(|seen| seen.borrow_mut().insert(class.to_string())) {
-            eprintln!("shadcn-rune tw: ignoring unsupported class `{class}`");
+            eprintln!("shadcn-ui-rs tw: ignoring unsupported class `{class}`");
         }
     }
     #[cfg(not(debug_assertions))]

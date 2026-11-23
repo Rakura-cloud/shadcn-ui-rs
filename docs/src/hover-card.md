@@ -6,7 +6,7 @@ Hover state is yours: set `open` in `on_open_change`. Put the card's content in 
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
+use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
 
 HoverCard::new("nextjs")
     .open(state.open)

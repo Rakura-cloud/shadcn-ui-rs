@@ -4,7 +4,7 @@
 
 An indicator that can be used to show a loading state.
 
-Rust port of the shadcn/ui Spinner. Source: [`spinner.rs`](../../crates/shadcn-rune/src/components/spinner.rs).
+Rust port of the shadcn/ui Spinner. Source: [`spinner.rs`](../../crates/shadcn-ui-rs/src/components/spinner.rs).
 
 ![Spinner](../screenshots/scenes/blocks.png)
 
@@ -13,7 +13,7 @@ _Shown in the `blocks` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::components::Spinner;
+use shadcn_ui_rs::components::Spinner;
 
 Spinner::new().build(theme)
 ```
@@ -23,7 +23,7 @@ Spinner::new().build(theme)
 ### Size and color
 
 ```rust
-use shadcn_rune::components::Spinner;
+use shadcn_ui_rs::components::Spinner;
 
 Spinner::new().class("size-8 text-primary").build(theme)
 ```

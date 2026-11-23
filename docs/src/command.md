@@ -5,7 +5,7 @@ Fast, composable command menu: a search field over a grouped list.
 The search text and the highlighted item are your state. The list filters itself as the text changes.
 
 ```rust
-use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
+use shadcn_ui_rs::{components::{Command, CommandGroup, CommandItem}, icons};
 
 Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
@@ -39,7 +39,7 @@ Command::new("command")
 The list scrolls at 300 pt and the arrow keys keep the active item in view.
 
 ```rust
-use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
 
 Command::new("many")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
@@ -79,7 +79,7 @@ Command::new("many")
 `keywords` make an item match searches that its label doesn't contain.
 
 ```rust
-use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
 
 Command::new("keywords")
     .query(&state.search)

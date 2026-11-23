@@ -1,10 +1,10 @@
-Third-party material in shadcn-rune
+Third-party material in shadcn-ui-rs
 ===================================
 
 shadcn/ui
 ---------
 The components, their styles, the docs examples and the create page's presets
-(crates/shadcn-rune/src/create/presets.rs) are ported from shadcn/ui,
+(crates/shadcn-ui-rs/src/create/presets.rs) are ported from shadcn/ui,
 https://github.com/shadcn-ui/ui, under this license:
 
 MIT License
@@ -31,13 +31,13 @@ SOFTWARE.
 
 Geist fonts
 -----------
-crates/shadcn-rune/assets/fonts/ bundles Geist and Geist Mono by Vercel under the
+crates/shadcn-ui-rs/assets/fonts/ bundles Geist and Geist Mono by Vercel under the
 SIL Open Font License 1.1, whose full text is in
-crates/shadcn-rune/assets/fonts/Geist-LICENSE.txt.
+crates/shadcn-ui-rs/assets/fonts/Geist-LICENSE.txt.
 
 Lucide icons
 ------------
-crates/shadcn-rune/src/icons.rs holds icon paths from lucide-react,
+crates/shadcn-ui-rs/src/icons.rs holds icon paths from lucide-react,
 https://github.com/lucide-icons/lucide, under this license:
 
 ISC License

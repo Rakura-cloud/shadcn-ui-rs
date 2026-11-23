@@ -1,9 +1,9 @@
 //! Alert dialogs and sheets: each scene shows one open over the page.
 
 use rune::{TextEdit, TextStyle, col, icon, text};
-use shadcn_rune::components::*;
-use shadcn_rune::icons;
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::icons;
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, caption};
 

@@ -4,7 +4,7 @@
 
 A text input field.
 
-Rust port of the shadcn/ui Input. Source: [`input.rs`](../../crates/shadcn-rune/src/components/input.rs).
+Rust port of the shadcn/ui Input. Source: [`input.rs`](../../crates/shadcn-ui-rs/src/components/input.rs).
 
 ![Input](../screenshots/scenes/controls.png)
 
@@ -15,7 +15,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 A text field's content lives in a `TextEdit` that you keep in your state. `value` shows it and `on_edit` tells the input where to find it, so typing, selection and undo all work.
 
 ```rust
-use shadcn_rune::components::Input;
+use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email")
     .value(&state.email)
@@ -30,7 +30,7 @@ Input::new().aria_label("Email")
 
 ```rust
 use rune::TextEdit;
-use shadcn_rune::components::Input;
+use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)
 ```
@@ -38,7 +38,7 @@ Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true
 ### Invalid
 
 ```rust
-use shadcn_rune::components::Input;
+use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &mut State| &mut s.name).build(theme)
 ```
@@ -46,7 +46,7 @@ Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &m
 ### Reacting to changes and Enter
 
 ```rust
-use shadcn_rune::components::Input;
+use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email")
     .value(&state.message)

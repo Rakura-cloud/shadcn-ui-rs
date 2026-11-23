@@ -4,7 +4,7 @@
 
 An opinionated toast component.
 
-Rust port of the shadcn/ui Sonner. Source: [`sonner.rs`](../../crates/shadcn-rune/src/components/sonner.rs).
+Rust port of the shadcn/ui Sonner. Source: [`sonner.rs`](../../crates/shadcn-ui-rs/src/components/sonner.rs).
 
 ![Sonner](../screenshots/scenes/sonner.png)
 
@@ -15,7 +15,7 @@ _The `sonner` gallery scene, light theme._
 The list of toasts is your state: add a `Toast` to show one, drop it to hide it. `Toaster` stacks them at the bottom right of the window and shows at most three. The button below also sets a deadline with `tx.wake_at`; the site's `AppSpec::poll` drops the toast when it passes.
 
 ```rust
-use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
 
 Toaster::new()
     .toasts(state.open.then(|| {
@@ -42,7 +42,7 @@ Button::new("Show Toast")
 `Toaster::stack(true)` is sonner's default: older toasts peek out behind the newest and the list opens while the pointer is over it (`hovered` and `on_hover` are your state). A swipe to the right dismisses (`Toast::on_dismiss`).
 
 ```rust
-use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
 
 Toaster::new()
     .stack(true)
@@ -66,7 +66,7 @@ Button::new("Show Stack")
 `ToastKind::Success`, `Info`, `Warning`, `Error` and `Loading` (a spinning icon).
 
 ```rust
-use shadcn_rune::components::{Button, Toast, ToastKind, Toaster, Variant};
+use shadcn_ui_rs::components::{Button, Toast, ToastKind, Toaster, Variant};
 
 Toaster::new()
     .toasts(state.open.then(|| Toast::new("success", "Event has been created").kind(ToastKind::Success)).into_iter().chain(

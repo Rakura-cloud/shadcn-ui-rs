@@ -4,7 +4,7 @@
 
 Autocomplete input and command palette with a list of suggestions.
 
-Rust port of the shadcn/ui Combobox. Source: [`combobox.rs`](../../crates/shadcn-rune/src/components/combobox.rs).
+Rust port of the shadcn/ui Combobox. Source: [`combobox.rs`](../../crates/shadcn-ui-rs/src/components/combobox.rs).
 
 ![Combobox](../screenshots/scenes/combobox.png)
 
@@ -15,7 +15,7 @@ _The `combobox` gallery scene, light theme._
 A combobox is a button that opens a popover with a searchable list. You own the value, the open flag, the search text and the highlighted row. It is pushed into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::Combobox;
+use shadcn_ui_rs::components::Combobox;
 
 Combobox::new("framework")
     .options([("next.js", "Next.js"), ("sveltekit", "SvelteKit"), ("nuxt.js", "Nuxt.js"), ("remix", "Remix"), ("astro", "Astro")])

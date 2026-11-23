@@ -3,9 +3,9 @@
 //! Each sample in `tests/exported/` is a real export. It is compiled here as a module (so a file that
 //! does not build fails this test), its `light()` and `dark()` are compared with the same design built
 //! in memory, and the file is compared with what the generator writes today. Refresh the files after
-//! changing the generator with `BLESS=1 cargo test -p shadcn-rune --test exported_theme`.
+//! changing the generator with `BLESS=1 cargo test -p shadcn-ui-rs --test exported_theme`.
 
-use shadcn_rune::create::{Config, MenuAccent};
+use shadcn_ui_rs::create::{Config, MenuAccent};
 
 #[path = "exported/neutral.rs"]
 mod neutral;
@@ -37,7 +37,7 @@ fn the_exported_files_are_what_the_generator_writes() {
             assert!(std::fs::write(&path, &fresh).is_ok(), "write {path}");
         }
         let on_disk = std::fs::read_to_string(&path).unwrap_or_default();
-        assert_eq!(on_disk, fresh, "{path} is stale: BLESS=1 cargo test -p shadcn-rune --test exported_theme");
+        assert_eq!(on_disk, fresh, "{path} is stale: BLESS=1 cargo test -p shadcn-ui-rs --test exported_theme");
     }
 }
 
@@ -57,7 +57,7 @@ fn the_exported_themes_equal_the_designs_they_came_from() {
 
 #[test]
 fn components_build_with_an_exported_theme() {
-    use shadcn_rune::components::{Button, Card, CardContent, CardHeader, CardTitle, Chart, ChartKind, ChartSeries, Variant};
+    use shadcn_ui_rs::components::{Button, Card, CardContent, CardHeader, CardTitle, Chart, ChartKind, ChartSeries, Variant};
     for theme in [zinc_blue_bold::light(), zinc_blue_bold::dark(), olive_rose_square::light(), neutral::dark()] {
         let _ = Button::new("Save").variant(Variant::Default).build(&theme);
         let _ = Card::new()

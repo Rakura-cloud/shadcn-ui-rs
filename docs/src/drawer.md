@@ -5,7 +5,7 @@ A panel that slides in from the edge of the screen.
 Whether it is open is your state. It is pushed into the overlay `layer`. `side` picks the edge; the title and description take the same `side`.
 
 ```rust
-use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
+use shadcn_ui_rs::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
 
 Drawer::new("goal")
     .aria_label("Move Goal")
@@ -34,7 +34,7 @@ Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.
 ### Right side
 
 ```rust
-use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
+use shadcn_ui_rs::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
 
 Drawer::new("right")
     .aria_label("Settings")

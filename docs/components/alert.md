@@ -4,7 +4,7 @@
 
 Displays a callout for user attention.
 
-Rust port of the shadcn/ui Alert. Source: [`alert.rs`](../../crates/shadcn-rune/src/components/alert.rs).
+Rust port of the shadcn/ui Alert. Source: [`alert.rs`](../../crates/shadcn-ui-rs/src/components/alert.rs).
 
 ![Alert](../screenshots/scenes/display.png)
 
@@ -13,7 +13,7 @@ _Shown in the `display` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle}, icons};
+use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle}, icons};
 
 Alert::new()
     .icon(&icons::INFO)
@@ -27,7 +27,7 @@ Alert::new()
 ### Destructive
 
 ```rust
-use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
+use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
 
 Alert::new()
     .variant(AlertVariant::Destructive)
@@ -40,7 +40,7 @@ Alert::new()
 ### Without an icon
 
 ```rust
-use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
+use shadcn_ui_rs::components::{Alert, AlertDescription, AlertTitle};
 
 Alert::new()
     .child(AlertTitle::new("Your trial ends in three days").build(theme))

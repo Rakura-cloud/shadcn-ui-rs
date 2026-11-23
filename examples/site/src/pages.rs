@@ -2,15 +2,15 @@
 #![allow(unused, clippy::all)]
 
 use rune::{El, col, row, text, TextEdit};
-use shadcn_rune::{Theme, icons};
-use shadcn_rune::components::{Date, DateRange};
+use shadcn_ui_rs::{Theme, icons};
+use shadcn_ui_rs::components::{Date, DateRange};
 
 use crate::page::{Block, Page, Preview};
 use crate::State;
 
 mod ex_accordion_0 {
     use super::*;
-    use shadcn_rune::components::{Accordion, AccordionItem};
+    use shadcn_ui_rs::components::{Accordion, AccordionItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -31,7 +31,7 @@ Accordion::new()
 
 mod ex_accordion_1 {
     use super::*;
-    use shadcn_rune::components::{Accordion, AccordionItem};
+    use shadcn_ui_rs::components::{Accordion, AccordionItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -50,7 +50,7 @@ Accordion::new()
 
 mod ex_accordion_2 {
     use super::*;
-    use shadcn_rune::components::{Accordion, AccordionItem};
+    use shadcn_ui_rs::components::{Accordion, AccordionItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -64,7 +64,7 @@ Accordion::new()
 
 mod ex_alert_0 {
     use super::*;
-    use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle}, icons};
+    use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -79,7 +79,7 @@ Alert::new()
 
 mod ex_alert_1 {
     use super::*;
-    use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
+    use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -95,7 +95,7 @@ Alert::new()
 
 mod ex_alert_2 {
     use super::*;
-    use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
+    use shadcn_ui_rs::components::{Alert, AlertDescription, AlertTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -109,7 +109,7 @@ Alert::new()
 
 mod ex_alert_dialog_0 {
     use super::*;
-    use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -138,7 +138,7 @@ Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 
 mod ex_alert_dialog_1 {
     use super::*;
-    use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -157,7 +157,7 @@ Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 
 mod ex_aspect_ratio_0 {
     use super::*;
-    use shadcn_rune::components::AspectRatio;
+    use shadcn_ui_rs::components::AspectRatio;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -172,7 +172,7 @@ AspectRatio::new(16.0 / 9.0)
 
 mod ex_aspect_ratio_1 {
     use super::*;
-    use shadcn_rune::components::AspectRatio;
+    use shadcn_ui_rs::components::AspectRatio;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -183,7 +183,7 @@ AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)
 
 mod ex_avatar_0 {
     use super::*;
-    use shadcn_rune::components::{Avatar, AvatarFallback};
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -194,7 +194,7 @@ Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
 
 mod ex_avatar_1 {
     use super::*;
-    use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, AvatarSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -209,7 +209,7 @@ row()
 
 mod ex_badge_0 {
     use super::*;
-    use shadcn_rune::components::Badge;
+    use shadcn_ui_rs::components::Badge;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -220,7 +220,7 @@ Badge::new("Badge").build(theme)
 
 mod ex_badge_1 {
     use super::*;
-    use shadcn_rune::components::{Badge, BadgeVariant};
+    use shadcn_ui_rs::components::{Badge, BadgeVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -238,7 +238,7 @@ row()
 
 mod ex_badge_2 {
     use super::*;
-    use shadcn_rune::{components::{Badge, BadgeVariant}, icons};
+    use shadcn_ui_rs::{components::{Badge, BadgeVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -249,7 +249,7 @@ Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHEC
 
 mod ex_badge_3 {
     use super::*;
-    use shadcn_rune::components::Badge;
+    use shadcn_ui_rs::components::Badge;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -260,7 +260,7 @@ Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabu
 
 mod ex_breadcrumb_0 {
     use super::*;
-    use shadcn_rune::components::{
+    use shadcn_ui_rs::components::{
         Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, breadcrumb_separator,
     };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
@@ -286,7 +286,7 @@ Breadcrumb::new()
 
 mod ex_breadcrumb_1 {
     use super::*;
-    use shadcn_rune::components::{
+    use shadcn_ui_rs::components::{
         Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, breadcrumb_ellipsis, breadcrumb_separator,
     };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
@@ -307,7 +307,7 @@ Breadcrumb::new()
 
 mod ex_button_0 {
     use super::*;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -318,7 +318,7 @@ Button::new("Button").on_press(|s: &mut State| s.count[18] += 1).build(theme)
 
 mod ex_button_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Variant};
+    use shadcn_ui_rs::components::{Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -338,7 +338,7 @@ row()
 
 mod ex_button_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Size, Variant};
+    use shadcn_ui_rs::components::{Button, Size, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -353,7 +353,7 @@ row()
 
 mod ex_button_3 {
     use super::*;
-    use shadcn_rune::{components::{Button, Variant}, icons};
+    use shadcn_ui_rs::{components::{Button, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -364,7 +364,7 @@ Button::new("New").variant(Variant::Outline).icon(&icons::PLUS).build(theme)
 
 mod ex_button_4 {
     use super::*;
-    use shadcn_rune::{components::{Button, Size, Variant}, icons};
+    use shadcn_ui_rs::{components::{Button, Size, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -375,7 +375,7 @@ Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(Size::Icon).aria_
 
 mod ex_button_5 {
     use super::*;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -387,7 +387,7 @@ Button::new("Disabled").disabled(true).build(theme)
 mod ex_button_6 {
     use super::*;
     use std::time::Duration;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -398,7 +398,7 @@ Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on[24] = true; tx.wake_a
 
 mod ex_button_group_0 {
     use super::*;
-    use shadcn_rune::components::{Button, ButtonGroup, Variant};
+    use shadcn_ui_rs::components::{Button, ButtonGroup, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -413,7 +413,7 @@ ButtonGroup::new()
 
 mod ex_button_group_1 {
     use super::*;
-    use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
+    use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -428,7 +428,7 @@ ButtonGroup::new()
 
 mod ex_button_group_2 {
     use super::*;
-    use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
+    use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -443,7 +443,7 @@ ButtonGroup::new()
 
 mod ex_calendar_0 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -460,7 +460,7 @@ Calendar::new(state.month[28])
 
 mod ex_calendar_1 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date, DateRange};
+    use shadcn_ui_rs::components::{Calendar, Date, DateRange};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -476,7 +476,7 @@ Calendar::new(state.month[29]).key("range")
 
 mod ex_calendar_2 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -493,7 +493,7 @@ Calendar::new(state.month[30]).key("outside")
 
 mod ex_calendar_3 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -510,7 +510,7 @@ Calendar::new(state.month[31]).key("disabled")
 
 mod ex_calendar_4 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -527,7 +527,7 @@ Calendar::new(state.month[32]).key("months")
 
 mod ex_calendar_5 {
     use super::*;
-    use shadcn_rune::components::{Calendar, CaptionMenu, Date};
+    use shadcn_ui_rs::components::{Calendar, CaptionMenu, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -549,7 +549,7 @@ Calendar::new(state.month[33]).key("dropdowns")
 
 mod ex_card_0 {
     use super::*;
-    use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+    use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -570,7 +570,7 @@ Card::new()
 
 mod ex_card_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -590,7 +590,7 @@ Card::new()
 mod ex_carousel_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Card, CardContent, Carousel};
+    use shadcn_ui_rs::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -620,7 +620,7 @@ Carousel::new()
 mod ex_carousel_1 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Card, CardContent, Carousel};
+    use shadcn_ui_rs::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -652,7 +652,7 @@ Carousel::new()
 mod ex_carousel_2 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Card, CardContent, Carousel};
+    use shadcn_ui_rs::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -681,7 +681,7 @@ Carousel::new()
 mod ex_chart_0 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -706,7 +706,7 @@ Chart::new(
 mod ex_chart_1 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -720,7 +720,7 @@ Chart::new(ChartKind::Line, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
 mod ex_chart_2 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -734,7 +734,7 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
 mod ex_chart_3 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -754,7 +754,7 @@ Chart::new(
 mod ex_chart_4 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -772,7 +772,7 @@ Chart::new(
 
 mod ex_checkbox_0 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -783,7 +783,7 @@ Checkbox::new().aria_label("Accept terms").checked(state.on[44]).on_toggle(|s: &
 
 mod ex_checkbox_1 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -794,7 +794,7 @@ Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)
 
 mod ex_checkbox_2 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -805,7 +805,7 @@ Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)
 
 mod ex_checkbox_3 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -816,7 +816,7 @@ Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)
 
 mod ex_checkbox_4 {
     use super::*;
-    use shadcn_rune::components::{Checkbox, Label};
+    use shadcn_ui_rs::components::{Checkbox, Label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -831,8 +831,8 @@ row()
 
 mod ex_collapsible_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Collapsible, Size, Variant};
-    use shadcn_rune::icons;
+    use shadcn_ui_rs::components::{Button, Collapsible, Size, Variant};
+    use shadcn_ui_rs::icons;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -867,7 +867,7 @@ Collapsible::new(state.open[49])
 
 mod ex_combobox_0 {
     use super::*;
-    use shadcn_rune::components::Combobox;
+    use shadcn_ui_rs::components::Combobox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -894,7 +894,7 @@ Combobox::new("framework")
 
 mod ex_command_0 {
     use super::*;
-    use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
+    use shadcn_ui_rs::{components::{Command, CommandGroup, CommandItem}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -927,7 +927,7 @@ Command::new("command")
 
 mod ex_command_1 {
     use super::*;
-    use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+    use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -968,7 +968,7 @@ Command::new("many")
 
 mod ex_command_2 {
     use super::*;
-    use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+    use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -983,7 +983,7 @@ Command::new("keywords")
 
 mod ex_context_menu_0 {
     use super::*;
-    use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
+    use shadcn_ui_rs::components::{ContextMenu, Menu, MenuItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1016,7 +1016,7 @@ ContextMenu::new("context")
 
 mod ex_dialog_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1045,7 +1045,7 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 
 mod ex_dialog_1 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1063,7 +1063,7 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 
 mod ex_dialog_2 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1081,7 +1081,7 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 
 mod ex_drawer_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1111,7 +1111,7 @@ Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.
 
 mod ex_drawer_1 {
     use super::*;
-    use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1129,7 +1129,7 @@ Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.
 
 mod ex_dropdown_menu_0 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1152,7 +1152,7 @@ DropdownMenu::new("account")
 
 mod ex_dropdown_menu_1 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1189,7 +1189,7 @@ DropdownMenu::new("long")
 
 mod ex_dropdown_menu_2 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1212,7 +1212,7 @@ DropdownMenu::new("checks")
 
 mod ex_dropdown_menu_3 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1236,7 +1236,7 @@ DropdownMenu::new("radio")
 
 mod ex_dropdown_menu_4 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1259,7 +1259,7 @@ DropdownMenu::new("sub")
 
 mod ex_empty_0 {
     use super::*;
-    use shadcn_rune::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
+    use shadcn_ui_rs::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1274,7 +1274,7 @@ EmptyHeader::new()
 
 mod ex_empty_1 {
     use super::*;
-    use shadcn_rune::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
+    use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1289,7 +1289,7 @@ col()
 
 mod ex_field_0 {
     use super::*;
-    use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
+    use shadcn_ui_rs::components::{Field, FieldDescription, Input, field_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1304,7 +1304,7 @@ Field::new()
 
 mod ex_field_1 {
     use super::*;
-    use shadcn_rune::components::{Checkbox, Field, FieldOrientation, field_label};
+    use shadcn_ui_rs::components::{Checkbox, Field, FieldOrientation, field_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1319,7 +1319,7 @@ Field::new()
 
 mod ex_field_2 {
     use super::*;
-    use shadcn_rune::components::{Field, FieldError, Input, field_label};
+    use shadcn_ui_rs::components::{Field, FieldError, Input, field_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1334,7 +1334,7 @@ Field::new()
 
 mod ex_field_3 {
     use super::*;
-    use shadcn_rune::components::{FieldGroup, FieldSet, field_legend_label};
+    use shadcn_ui_rs::components::{FieldGroup, FieldSet, field_legend_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1346,7 +1346,7 @@ FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGr
 mod ex_hover_card_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1377,7 +1377,7 @@ HoverCard::new("nextjs")
 
 mod ex_input_0 {
     use super::*;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1393,7 +1393,7 @@ Input::new().aria_label("Email")
 mod ex_input_1 {
     use super::*;
     use rune::TextEdit;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1404,7 +1404,7 @@ Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true
 
 mod ex_input_2 {
     use super::*;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1415,7 +1415,7 @@ Input::new().aria_label("Email").value(&state.name[74]).invalid(true).on_edit(|s
 
 mod ex_input_3 {
     use super::*;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1431,7 +1431,7 @@ Input::new().aria_label("Email")
 
 mod ex_input_group_0 {
     use super::*;
-    use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
+    use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1445,7 +1445,7 @@ InputGroup::new()
 
 mod ex_input_group_1 {
     use super::*;
-    use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
+    use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1459,7 +1459,7 @@ InputGroup::new()
 
 mod ex_input_group_2 {
     use super::*;
-    use shadcn_rune::components::{InputGroup, input_group_input};
+    use shadcn_ui_rs::components::{InputGroup, input_group_input};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1470,7 +1470,7 @@ InputGroup::new().invalid(true).control(input_group_input().aria_label("Search")
 
 mod ex_input_otp_0 {
     use super::*;
-    use shadcn_rune::components::InputOTP;
+    use shadcn_ui_rs::components::InputOTP;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1481,7 +1481,7 @@ InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.valu
 
 mod ex_input_otp_1 {
     use super::*;
-    use shadcn_rune::components::InputOTP;
+    use shadcn_ui_rs::components::InputOTP;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1492,7 +1492,7 @@ InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true)
 
 mod ex_input_otp_2 {
     use super::*;
-    use shadcn_rune::components::InputOTP;
+    use shadcn_ui_rs::components::InputOTP;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1503,7 +1503,7 @@ InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(the
 
 mod ex_item_0 {
     use super::*;
-    use shadcn_rune::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+    use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1524,7 +1524,7 @@ Item::new()
 
 mod ex_item_1 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemTitle, ItemVariant};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemTitle, ItemVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1539,7 +1539,7 @@ col()
 
 mod ex_item_2 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1554,7 +1554,7 @@ Item::new()
 
 mod ex_item_3 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemSize, ItemTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1565,7 +1565,7 @@ Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Co
 
 mod ex_item_4 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1580,7 +1580,7 @@ ItemGroup::new()
 
 mod ex_kbd_0 {
     use super::*;
-    use shadcn_rune::components::Kbd;
+    use shadcn_ui_rs::components::Kbd;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1591,7 +1591,7 @@ Kbd::new("⌘K").build(theme)
 
 mod ex_kbd_1 {
     use super::*;
-    use shadcn_rune::components::{Kbd, KbdGroup};
+    use shadcn_ui_rs::components::{Kbd, KbdGroup};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1602,7 +1602,7 @@ KbdGroup::new().child(Kbd::new("Ctrl").build(theme)).child(Kbd::new("B").build(t
 
 mod ex_kbd_2 {
     use super::*;
-    use shadcn_rune::{components::Kbd, icons};
+    use shadcn_ui_rs::{components::Kbd, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1613,7 +1613,7 @@ Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)
 
 mod ex_label_0 {
     use super::*;
-    use shadcn_rune::components::Label;
+    use shadcn_ui_rs::components::Label;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1624,7 +1624,7 @@ Label::new("Your email address").build(theme)
 
 mod ex_label_1 {
     use super::*;
-    use shadcn_rune::components::{Checkbox, Label};
+    use shadcn_ui_rs::components::{Checkbox, Label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1639,7 +1639,7 @@ row()
 
 mod ex_label_2 {
     use super::*;
-    use shadcn_rune::components::Label;
+    use shadcn_ui_rs::components::Label;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1650,7 +1650,7 @@ Label::new("Disabled").disabled(true).build(theme)
 
 mod ex_menu_0 {
     use super::*;
-    use shadcn_rune::{components::{Menu, MenuItem}, icons};
+    use shadcn_ui_rs::{components::{Menu, MenuItem}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1667,7 +1667,7 @@ Menu::new()
 
 mod ex_menu_1 {
     use super::*;
-    use shadcn_rune::components::{Menu, MenuItem};
+    use shadcn_ui_rs::components::{Menu, MenuItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1678,7 +1678,7 @@ Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("I
 
 mod ex_menubar_0 {
     use super::*;
-    use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
+    use shadcn_ui_rs::components::{Menu, MenuItem, Menubar, MenubarMenu};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1695,7 +1695,7 @@ Menubar::new("menubar")
 mod ex_navigation_menu_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
+    use shadcn_ui_rs::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1736,7 +1736,7 @@ NavigationMenu::new("nav")
 
 mod ex_navigation_menu_1 {
     use super::*;
-    use shadcn_rune::components::NavigationMenuLink;
+    use shadcn_ui_rs::components::NavigationMenuLink;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1747,7 +1747,7 @@ NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s
 
 mod ex_pagination_0 {
     use super::*;
-    use shadcn_rune::components::{
+    use shadcn_ui_rs::components::{
         Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
     };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
@@ -1771,7 +1771,7 @@ Pagination::new()
 
 mod ex_popover_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1806,7 +1806,7 @@ Popover::new("dimensions")
 
 mod ex_popover_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Popover};
+    use shadcn_ui_rs::components::{Button, Popover};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1824,7 +1824,7 @@ Popover::new("offset")
 
 mod ex_progress_0 {
     use super::*;
-    use shadcn_rune::components::Progress;
+    use shadcn_ui_rs::components::Progress;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1835,7 +1835,7 @@ Progress::new().value(60.0).class("w-[60%]").build(theme)
 
 mod ex_radio_group_0 {
     use super::*;
-    use shadcn_rune::components::{Label, RadioGroup, RadioGroupItem};
+    use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1853,7 +1853,7 @@ RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(
 
 mod ex_radio_group_1 {
     use super::*;
-    use shadcn_rune::components::RadioGroupItem;
+    use shadcn_ui_rs::components::RadioGroupItem;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1865,7 +1865,7 @@ row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).
 mod ex_resizable_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1905,7 +1905,7 @@ ResizablePanelGroup::new()
 mod ex_resizable_1 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1935,7 +1935,7 @@ ResizablePanelGroup::new()
 mod ex_resizable_2 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1963,7 +1963,7 @@ ResizablePanelGroup::new()
 mod ex_resizable_3 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -1986,7 +1986,7 @@ ResizablePanelGroup::new()
 
 mod ex_scroll_area_0 {
     use super::*;
-    use shadcn_rune::components::ScrollArea;
+    use shadcn_ui_rs::components::ScrollArea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2000,7 +2000,7 @@ ScrollArea::new()
 
 mod ex_scroll_area_1 {
     use super::*;
-    use shadcn_rune::components::ScrollArea;
+    use shadcn_ui_rs::components::ScrollArea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2011,7 +2011,7 @@ ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().g
 
 mod ex_select_0 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2037,7 +2037,7 @@ Select::new("fruit")
 
 mod ex_select_1 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2074,7 +2074,7 @@ Select::new("zones")
 
 mod ex_select_2 {
     use super::*;
-    use shadcn_rune::components::{Select, SelectSize};
+    use shadcn_ui_rs::components::{Select, SelectSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2094,7 +2094,7 @@ Select::new("small")
 
 mod ex_select_3 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2108,7 +2108,7 @@ col()
 
 mod ex_select_4 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2128,7 +2128,7 @@ Select::new("status")
 
 mod ex_separator_0 {
     use super::*;
-    use shadcn_rune::components::Separator;
+    use shadcn_ui_rs::components::Separator;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2139,7 +2139,7 @@ Separator::new().build(theme)
 
 mod ex_separator_1 {
     use super::*;
-    use shadcn_rune::components::{Separator, SeparatorOrientation};
+    use shadcn_ui_rs::components::{Separator, SeparatorOrientation};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2156,7 +2156,7 @@ row()
 
 mod ex_sheet_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2181,7 +2181,7 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
 
 mod ex_sheet_1 {
     use super::*;
-    use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2199,7 +2199,7 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
 
 mod ex_sheet_2 {
     use super::*;
-    use shadcn_rune::components::{Sheet, Button, Variant};
+    use shadcn_ui_rs::components::{Sheet, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2212,7 +2212,7 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
 
 mod ex_sidebar_0 {
     use super::*;
-    use shadcn_rune::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
+    use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 rune::col().h(320.0).child({
@@ -2240,7 +2240,7 @@ Sidebar::new()
 
 mod ex_sidebar_1 {
     use super::*;
-    use shadcn_rune::components::{Sidebar, SidebarVariant};
+    use shadcn_ui_rs::components::{Sidebar, SidebarVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2251,7 +2251,7 @@ Sidebar::new().variant(SidebarVariant::Floating).build(theme)
 
 mod ex_sidebar_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Sidebar, Variant};
+    use shadcn_ui_rs::components::{Button, Sidebar, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2264,7 +2264,7 @@ Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s
 
 mod ex_skeleton_0 {
     use super::*;
-    use shadcn_rune::components::Skeleton;
+    use shadcn_ui_rs::components::Skeleton;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2284,7 +2284,7 @@ row()
 
 mod ex_slider_0 {
     use super::*;
-    use shadcn_rune::components::Slider;
+    use shadcn_ui_rs::components::Slider;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2295,7 +2295,7 @@ Slider::new().aria_label("Volume").value(state.num[124]).class("w-[60%]").on_cha
 
 mod ex_slider_1 {
     use super::*;
-    use shadcn_rune::components::Slider;
+    use shadcn_ui_rs::components::Slider;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2306,7 +2306,7 @@ Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)
 
 mod ex_slider_2 {
     use super::*;
-    use shadcn_rune::components::Slider;
+    use shadcn_ui_rs::components::Slider;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2317,7 +2317,7 @@ Slider::new().value(state.num[126]).disabled(true).build(theme)
 
 mod ex_sonner_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+    use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2343,7 +2343,7 @@ Button::new("Show Toast")
 
 mod ex_sonner_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+    use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2368,7 +2368,7 @@ Button::new("Show Stack")
 
 mod ex_sonner_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Toast, ToastKind, Toaster, Variant};
+    use shadcn_ui_rs::components::{Button, Toast, ToastKind, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2392,7 +2392,7 @@ Button::new("Show Toasts")
 
 mod ex_spinner_0 {
     use super::*;
-    use shadcn_rune::components::Spinner;
+    use shadcn_ui_rs::components::Spinner;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2403,7 +2403,7 @@ Spinner::new().build(theme)
 
 mod ex_spinner_1 {
     use super::*;
-    use shadcn_rune::components::Spinner;
+    use shadcn_ui_rs::components::Spinner;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2414,7 +2414,7 @@ Spinner::new().class("size-8 text-primary").build(theme)
 
 mod ex_switch_0 {
     use super::*;
-    use shadcn_rune::components::Switch;
+    use shadcn_ui_rs::components::Switch;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2425,7 +2425,7 @@ Switch::new().aria_label("Airplane Mode").checked(state.on[132]).on_toggle(|s: &
 
 mod ex_switch_1 {
     use super::*;
-    use shadcn_rune::components::{Switch, SwitchSize};
+    use shadcn_ui_rs::components::{Switch, SwitchSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2436,7 +2436,7 @@ Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
 
 mod ex_switch_2 {
     use super::*;
-    use shadcn_rune::components::Switch;
+    use shadcn_ui_rs::components::Switch;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2447,7 +2447,7 @@ Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(the
 
 mod ex_switch_3 {
     use super::*;
-    use shadcn_rune::components::{Label, Switch};
+    use shadcn_ui_rs::components::{Label, Switch};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2458,7 +2458,7 @@ row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").bu
 
 mod ex_table_0 {
     use super::*;
-    use shadcn_rune::components::{Table, TableCell, TableColumn, TableHead, TableRow};
+    use shadcn_ui_rs::components::{Table, TableCell, TableColumn, TableHead, TableRow};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2476,7 +2476,7 @@ Table::new()
 
 mod ex_tabs_0 {
     use super::*;
-    use shadcn_rune::components::Tabs;
+    use shadcn_ui_rs::components::Tabs;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2494,7 +2494,7 @@ Tabs::new(if state.tab[137].is_empty() { "account" } else { state.tab[137].as_st
 
 mod ex_tabs_1 {
     use super::*;
-    use shadcn_rune::components::{Tabs, TabsVariant};
+    use shadcn_ui_rs::components::{Tabs, TabsVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2512,7 +2512,7 @@ Tabs::new(if state.tab[138].is_empty() { "a" } else { state.tab[138].as_str() })
 
 mod ex_tabs_2 {
     use super::*;
-    use shadcn_rune::components::{Tabs, TabsOrientation};
+    use shadcn_ui_rs::components::{Tabs, TabsOrientation};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2530,7 +2530,7 @@ Tabs::new(if state.tab[139].is_empty() { "a" } else { state.tab[139].as_str() })
 
 mod ex_tabs_3 {
     use super::*;
-    use shadcn_rune::components::Tabs;
+    use shadcn_ui_rs::components::Tabs;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2541,7 +2541,7 @@ Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("
 
 mod ex_textarea_0 {
     use super::*;
-    use shadcn_rune::components::Textarea;
+    use shadcn_ui_rs::components::Textarea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2557,7 +2557,7 @@ Textarea::new().aria_label("Message")
 mod ex_textarea_1 {
     use super::*;
     use rune::TextEdit;
-    use shadcn_rune::components::Textarea;
+    use shadcn_ui_rs::components::Textarea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2571,7 +2571,7 @@ col()
 
 mod ex_toggle_0 {
     use super::*;
-    use shadcn_rune::{components::Toggle, icons};
+    use shadcn_ui_rs::{components::Toggle, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2582,7 +2582,7 @@ Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on[143]).on_toggle(|s: &m
 
 mod ex_toggle_1 {
     use super::*;
-    use shadcn_rune::components::{Toggle, ToggleVariant};
+    use shadcn_ui_rs::components::{Toggle, ToggleVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2593,7 +2593,7 @@ Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
 
 mod ex_toggle_2 {
     use super::*;
-    use shadcn_rune::components::{Toggle, ToggleSize};
+    use shadcn_ui_rs::components::{Toggle, ToggleSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2604,7 +2604,7 @@ row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).chi
 
 mod ex_toggle_3 {
     use super::*;
-    use shadcn_rune::{components::Toggle, icons};
+    use shadcn_ui_rs::{components::Toggle, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2615,7 +2615,7 @@ Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
 
 mod ex_toggle_4 {
     use super::*;
-    use shadcn_rune::components::Toggle;
+    use shadcn_ui_rs::components::Toggle;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2626,7 +2626,7 @@ Toggle::new("Disabled").disabled(true).build(theme)
 
 mod ex_toggle_group_0 {
     use super::*;
-    use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
+    use shadcn_ui_rs::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2641,7 +2641,7 @@ ToggleGroup::new()
 
 mod ex_toggle_group_1 {
     use super::*;
-    use shadcn_rune::components::{Toggle, ToggleGroup, ToggleVariant};
+    use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2652,7 +2652,7 @@ ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new
 
 mod ex_tooltip_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Tooltip, Variant};
+    use shadcn_ui_rs::components::{Button, Tooltip, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2669,7 +2669,7 @@ Tooltip::new("add")
 mod ex_getting_started_0 {
     use super::*;
     use rune::{AppSpec, Cx, El, col};
-    use shadcn_rune::{Theme, components::Button};
+    use shadcn_ui_rs::{Theme, components::Button};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2686,8 +2686,8 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn main() {
     rune::run(AppSpec {
-        fonts: shadcn_rune::fonts::GEIST,
-        families: shadcn_rune::fonts::FAMILIES,
+        fonts: shadcn_ui_rs::fonts::GEIST,
+        families: shadcn_ui_rs::fonts::FAMILIES,
         ..AppSpec::new("My app", (480.0, 320.0), || State { count: 0 }, view)
     });
 }
@@ -2697,7 +2697,7 @@ fn main() {
 
 mod ex_getting_started_1 {
     use super::*;
-    use shadcn_rune::components::Switch;
+    use shadcn_ui_rs::components::Switch;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2708,7 +2708,7 @@ Switch::new().aria_label("Airplane mode").checked(true).on_toggle(|s: &mut State
 
 mod ex_getting_started_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2727,7 +2727,7 @@ Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.op
 mod ex_getting_started_3 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::Theme;
+    use shadcn_ui_rs::Theme;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2738,7 +2738,7 @@ Theme::light().primary(oklch(0.55, 0.2, 260.0)).primary_foreground(oklch(0.985, 
 
 mod ex_getting_started_4 {
     use super::*;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
@@ -2750,12 +2750,12 @@ Button::new("Full width").class("w-full rounded-full").build(theme)
 pub const EXAMPLES: usize = 156;
 pub static PAGES: &[Page] = &[
     Page { slug: r####"getting-started"####, title: r####"Getting started"####, group: r####"Get started"####, blocks: &[
-        Block::P(r####"shadcn-rune is the shadcn/ui component set for Rune, a Rust UI framework that draws with wgpu on desktop and in a browser canvas. The components are plain Rust builders. You keep the state; they draw it."####, &[]),
+        Block::P(r####"shadcn-ui-rs is the shadcn/ui component set for Rune, a Rust UI framework that draws with wgpu on desktop and in a browser canvas. The components are plain Rust builders. You keep the state; they draw it."####, &[]),
         Block::H2(r####"Installation"####),
-        Block::P(r####"Neither crate is on crates.io yet, so both come from git. Pin Rune to the revision shadcn-rune is built against, and repeat Rune's patched dependencies (Cargo applies a dependency's [patch] only in its own workspace):"####, &[(182, 189, 0)]),
+        Block::P(r####"Neither crate is on crates.io yet, so both come from git. Pin Rune to the revision shadcn-ui-rs is built against, and repeat Rune's patched dependencies (Cargo applies a dependency's [patch] only in its own workspace):"####, &[(183, 190, 0)]),
         Block::Code(r####"[dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
-shadcn-rune = { git = "https://github.com/Rakura-cloud/shadcn-rs", tag = "v0.1.0" }
+shadcn-ui-rs = { git = "https://github.com/Rakura-cloud/shadcn-rs", tag = "v0.1.0" }
 
 [patch.crates-io]
 wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
@@ -2765,7 +2765,7 @@ accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "09ab92a"
         Block::H2(r####"A first app"####),
         Block::P(r####"Every component has build(&theme), which returns a Rune El. Handlers such as on_press receive your app state. This is the whole program:"####, &[(20, 33, 0), (56, 58, 0), (77, 85, 0)]),
         Block::Example(r####"use rune::{AppSpec, Cx, El, col};
-use shadcn_rune::{Theme, components::Button};
+use shadcn_ui_rs::{Theme, components::Button};
 
 struct State {
     count: u32,
@@ -2780,21 +2780,21 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn main() {
     rune::run(AppSpec {
-        fonts: shadcn_rune::fonts::GEIST,
-        families: shadcn_rune::fonts::FAMILIES,
+        fonts: shadcn_ui_rs::fonts::GEIST,
+        families: shadcn_ui_rs::fonts::FAMILIES,
         ..AppSpec::new("My app", (480.0, 320.0), || State { count: 0 }, view)
     });
 }"####, ex_getting_started_0::f),
         Block::P(r####"fonts and families load Geist, the typeface shadcn uses."####, &[(0, 5, 0), (10, 18, 0)]),
         Block::H2(r####"State"####),
         Block::P(r####"A component never keeps state of its own. Whether a dialog is open, which tab is active and what is typed in an input are all fields in your state, passed in with a builder call and updated in a handler. It is the same idea as a controlled component in React."####, &[]),
-        Block::Example(r####"use shadcn_rune::components::Switch;
+        Block::Example(r####"use shadcn_ui_rs::components::Switch;
 
 Switch::new().aria_label("Airplane mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_getting_started_1::f),
         Block::P(r####"Text fields keep their text in a rune::TextEdit held in your state. Pass it to value, and tell the field where to find it again with on_edit."####, &[(33, 47, 0), (79, 84, 0), (133, 140, 0)]),
         Block::H2(r####"Popups"####),
         Block::P(r####"Dialogs, sheets, menus, popovers, selects and toasts draw above the page. Their build takes a layer, a Vec<El> that you add after the page content:"####, &[(80, 85, 0), (94, 99, 0), (103, 110, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
 
 Dialog::new("hello")
     .aria_label("Hello")
@@ -2807,12 +2807,12 @@ Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.op
         Block::H2(r####"Theming"####),
         Block::P(r####"Theme holds the same tokens as shadcn's globals.css (primary, muted_foreground, ring and so on) and the --radius scale. Theme::light() and Theme::dark() are shadcn's own values. Change a token with the builder of the same name."####, &[(0, 5, 0), (40, 51, 0), (53, 60, 0), (62, 78, 0), (80, 84, 0), (104, 112, 0), (120, 134, 0), (139, 152, 0)]),
         Block::Example(r####"use rune::oklch;
-use shadcn_rune::Theme;
+use shadcn_ui_rs::Theme;
 
 Theme::light().primary(oklch(0.55, 0.2, 260.0)).primary_foreground(oklch(0.985, 0.0, 0.0)).radius(12.0)"####, ex_getting_started_3::f),
         Block::P(r####"Pass the theme you want to each build. Different parts of the page can use different themes, which is the equivalent of putting .dark on one element."####, &[(32, 37, 0), (128, 133, 0)]),
         Block::P(r####"Every component also takes class, with the Tailwind classes shadcn uses. They are merged after the component's own, like className in React."####, &[(27, 32, 0), (121, 130, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Button;
+        Block::Example(r####"use shadcn_ui_rs::components::Button;
 
 Button::new("Full width").class("w-full rounded-full").build(theme)"####, ex_getting_started_4::f),
         Block::P(r####"What is not themeable yet: there is no import from a CSS file, the sidebar colors and the chart colors are not tokens on Theme, and the font is fixed to Geist."####, &[(121, 126, 0)]),
@@ -2824,7 +2824,7 @@ Button::new("Full width").class("w-full rounded-full").build(theme)"####, ex_get
         Block::P(r####"Rust port of the shadcn/ui Accordion. Source: accordion.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The list of open items is your state. Pass it to open, and update it in on_toggle."####, &[(49, 53, 0), (72, 81, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Accordion, AccordionItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
@@ -2840,7 +2840,7 @@ Accordion::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"Several items open at once"####),
         Block::P(r####"open takes any list of item values, so more than one section can be open."####, &[(0, 4, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Accordion, AccordionItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
@@ -2852,7 +2852,7 @@ Accordion::new()
     })
     .build(theme)"####, ex_accordion_1::f),
         Block::H3(r####"Disabled item"####),
-        Block::Example(r####"use shadcn_rune::components::{Accordion, AccordionItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
@@ -2870,7 +2870,7 @@ Accordion::new()
         Block::Lead(r####"Displays a callout for user attention."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Alert. Source: alert.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle}, icons};
 
 Alert::new()
     .icon(&icons::INFO)
@@ -2879,7 +2879,7 @@ Alert::new()
     .build(theme)"####, ex_alert_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Destructive"####),
-        Block::Example(r####"use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
 
 Alert::new()
     .variant(AlertVariant::Destructive)
@@ -2888,7 +2888,7 @@ Alert::new()
     .child(AlertDescription::new("Please verify your billing information and try again.").color(theme.colors.destructive).build(theme))
     .build(theme)"####, ex_alert_1::f),
         Block::H3(r####"Without an icon"####),
-        Block::Example(r####"use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
+        Block::Example(r####"use shadcn_ui_rs::components::{Alert, AlertDescription, AlertTitle};
 
 Alert::new()
     .child(AlertTitle::new("Your trial ends in three days").build(theme))
@@ -2916,7 +2916,7 @@ Alert::new()
         Block::P(r####"Rust port of the shadcn/ui Alert Dialog. Source: alert_dialog.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"An alert dialog is pushed into the app's overlay layer, which is drawn above the page. Whether it is open is your state."####, &[(49, 54, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("delete-account")
     .aria_label("Are you absolutely sure?")
@@ -2940,7 +2940,7 @@ Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::H2(r####"Examples"####),
         Block::H3(r####"Small"####),
         Block::P(r####"The sm size is narrower and stacks the footer buttons in a grid."####, &[(4, 6, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("small")
     .aria_label("Allow accessory to connect?")
@@ -2977,7 +2977,7 @@ Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::P(r####"Rust port of the shadcn/ui Aspect Ratio. Source: aspect_ratio.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"AspectRatio::new(ratio) takes width divided by height. It fills the width it is given and sets its own height."####, &[(0, 23, 0)]),
-        Block::Example(r####"use shadcn_rune::components::AspectRatio;
+        Block::Example(r####"use shadcn_ui_rs::components::AspectRatio;
 
 AspectRatio::new(16.0 / 9.0)
     .child(text("16:9"))
@@ -2986,7 +2986,7 @@ AspectRatio::new(16.0 / 9.0)
     .fill(theme.colors.muted)"####, ex_aspect_ratio_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Square"####),
-        Block::Example(r####"use shadcn_rune::components::AspectRatio;
+        Block::Example(r####"use shadcn_ui_rs::components::AspectRatio;
 
 AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)"####, ex_aspect_ratio_1::f),
         Block::H2(r####"Differences from React"####),
@@ -2999,12 +2999,12 @@ AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)"####, 
         Block::Lead(r####"An image element with a fallback for representing the user."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Avatar. Source: avatar.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::{Avatar, AvatarFallback};
+        Block::Example(r####"use shadcn_ui_rs::components::{Avatar, AvatarFallback};
 
 Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)"####, ex_avatar_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Sizes"####),
-        Block::Example(r####"use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
+        Block::Example(r####"use shadcn_ui_rs::components::{Avatar, AvatarFallback, AvatarSize};
 
 row()
     .gap(12.0)
@@ -3029,12 +3029,12 @@ row()
         Block::Lead(r####"Displays a badge or a component that looks like a badge."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Badge. Source: badge.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::Badge;
+        Block::Example(r####"use shadcn_ui_rs::components::Badge;
 
 Badge::new("Badge").build(theme)"####, ex_badge_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Variants"####),
-        Block::Example(r####"use shadcn_rune::components::{Badge, BadgeVariant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Badge, BadgeVariant};
 
 row()
     .gap(8.0)
@@ -3045,12 +3045,12 @@ row()
     .child(Badge::new("Ghost").variant(BadgeVariant::Ghost).build(theme))
     .child(Badge::new("Link").variant(BadgeVariant::Link).build(theme))"####, ex_badge_1::f),
         Block::H3(r####"With an icon"####),
-        Block::Example(r####"use shadcn_rune::{components::{Badge, BadgeVariant}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Badge, BadgeVariant}, icons};
 
 Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHECK).build(theme)"####, ex_badge_2::f),
         Block::H3(r####"Custom colors"####),
         Block::P(r####"Pass Tailwind classes with class. They are merged after the badge's own."####, &[(27, 32, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Badge;
+        Block::Example(r####"use shadcn_ui_rs::components::Badge;
 
 Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)"####, ex_badge_3::f),
         Block::H2(r####"Differences from React"####),
@@ -3069,7 +3069,7 @@ Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabu
         Block::P(r####"Rust port of the shadcn/ui Breadcrumb. Source: breadcrumb.rs."####, &[(47, 60, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A breadcrumb is built from parts: Breadcrumb wraps a BreadcrumbList, which holds BreadcrumbItems with a breadcrumb_separator between them."####, &[(34, 44, 0), (53, 67, 0), (81, 95, 0), (104, 124, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{
+        Block::Example(r####"use shadcn_ui_rs::components::{
     Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, breadcrumb_separator,
 };
 
@@ -3090,7 +3090,7 @@ Breadcrumb::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"Collapsed"####),
         Block::P(r####"Use breadcrumb_ellipsis in place of the middle links."####, &[(4, 23, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{
+        Block::Example(r####"use shadcn_ui_rs::components::{
     Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, breadcrumb_ellipsis, breadcrumb_separator,
 };
 
@@ -3128,12 +3128,12 @@ Breadcrumb::new()
         Block::P(r####"Rust port of the shadcn/ui Button. Source: button.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Button::new(label) takes the text. Pass handlers with on_press; they receive your app state, the same one you pass to AppSpec."####, &[(0, 18, 0), (54, 62, 0), (118, 125, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Button;
+        Block::Example(r####"use shadcn_ui_rs::components::Button;
 
 Button::new("Button").on_press(|s: &mut State| s.count += 1).build(theme)"####, ex_button_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Variants"####),
-        Block::Example(r####"use shadcn_rune::components::{Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Variant};
 
 row()
     .gap(8.0)
@@ -3147,7 +3147,7 @@ row()
     .child(Button::new("Link").variant(Variant::Link).build(theme))"####, ex_button_1::f),
         Block::H3(r####"Sizes"####),
         Block::P(r####"Size::Xs, Sm, Default and Lg are text sizes. Icon, IconXs, IconSm and IconLg are square, for buttons that hold only an icon."####, &[(0, 8, 0), (10, 12, 0), (14, 21, 0), (26, 28, 0), (45, 49, 0), (51, 57, 0), (59, 65, 0), (70, 76, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Size, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Size, Variant};
 
 row()
     .gap(8.0)
@@ -3155,22 +3155,22 @@ row()
     .child(Button::new("Default").variant(Variant::Outline).build(theme))
     .child(Button::new("Large").variant(Variant::Outline).size(Size::Lg).build(theme))"####, ex_button_2::f),
         Block::H3(r####"With an icon"####),
-        Block::Example(r####"use shadcn_rune::{components::{Button, Variant}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Button, Variant}, icons};
 
 Button::new("New").variant(Variant::Outline).icon(&icons::PLUS).build(theme)"####, ex_button_3::f),
         Block::H3(r####"Icon only"####),
         Block::P(r####"icon_only makes a square icon button. Give it an accessible name with aria_label."####, &[(0, 9, 0), (70, 80, 0)]),
-        Block::Example(r####"use shadcn_rune::{components::{Button, Size, Variant}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Button, Size, Variant}, icons};
 
 Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(Size::Icon).aria_label("Add").build(theme)"####, ex_button_4::f),
         Block::H3(r####"Disabled"####),
-        Block::Example(r####"use shadcn_rune::components::Button;
+        Block::Example(r####"use shadcn_ui_rs::components::Button;
 
 Button::new("Disabled").disabled(true).build(theme)"####, ex_button_5::f),
         Block::H3(r####"Async work"####),
         Block::P(r####"on_press_tx also gives you the Tx, to schedule follow-up work such as a timer."####, &[(0, 11, 0), (31, 33, 0)]),
         Block::Example(r####"use std::time::Duration;
-use shadcn_rune::components::Button;
+use shadcn_ui_rs::components::Button;
 
 Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after(Duration::from_secs(2)); }).build(theme)"####, ex_button_6::f),
         Block::H2(r####"Differences from React"####),
@@ -3195,7 +3195,7 @@ Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after
         Block::Lead(r####"A container that groups related buttons together with consistent styling."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Button Group. Source: button_group.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::{Button, ButtonGroup, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, ButtonGroup, Variant};
 
 ButtonGroup::new()
     .child(Button::new("Archive").variant(Variant::Outline).build(theme))
@@ -3204,7 +3204,7 @@ ButtonGroup::new()
     .build(theme)"####, ex_button_group_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Vertical"####),
-        Block::Example(r####"use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
 
 ButtonGroup::new()
     .orientation(ButtonGroupOrientation::Vertical)
@@ -3213,7 +3213,7 @@ ButtonGroup::new()
     .build(theme)"####, ex_button_group_1::f),
         Block::H3(r####"Separator"####),
         Block::P(r####"Use button_group_separator between buttons that don't have borders, such as secondary buttons."####, &[(4, 26, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
 
 ButtonGroup::new()
     .child(Button::new("Copy").variant(Variant::Secondary).build(theme))
@@ -3238,7 +3238,7 @@ ButtonGroup::new()
         Block::P(r####"Rust port of the shadcn/ui Calendar. Source: calendar.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Calendar::new(month) shows the month that holds this date. The shown month and the selected day are your state. Give each calendar on a page its own .key(...): the arrow keys move focus by key."####, &[(0, 20, 0), (149, 158, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
+        Block::Example(r####"use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month)
     .today(Date::new(2026, 11, 15))
@@ -3250,7 +3250,7 @@ Calendar::new(state.month)
         Block::H2(r####"Examples"####),
         Block::H3(r####"Range"####),
         Block::P(r####"Hold a DateRange in your state and let it work out what a pressed day does to it."####, &[(7, 16, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Calendar, Date, DateRange};
+        Block::Example(r####"use shadcn_ui_rs::components::{Calendar, Date, DateRange};
 
 Calendar::new(state.month).key("range")
     .range(state.range)
@@ -3259,7 +3259,7 @@ Calendar::new(state.month).key("range")
     .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build(theme)"####, ex_calendar_1::f),
         Block::H3(r####"Outside days"####),
-        Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
+        Block::Example(r####"use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month).key("outside")
     .show_outside_days(false)
@@ -3270,7 +3270,7 @@ Calendar::new(state.month).key("outside")
     .build(theme)"####, ex_calendar_2::f),
         Block::H3(r####"Disabled days"####),
         Block::P(r####"disabled takes a matcher: those days are dimmed and can't be picked. Here the weekends."####, &[(0, 8, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
+        Block::Example(r####"use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month).key("disabled")
     .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
@@ -3281,7 +3281,7 @@ Calendar::new(state.month).key("disabled")
     .build(theme)"####, ex_calendar_3::f),
         Block::H3(r####"Multiple months"####),
         Block::P(r####"numberOfMonths: months side by side; the arrows move all of them."####, &[(0, 14, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Calendar, Date};
+        Block::Example(r####"use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month).key("months")
     .months(2)
@@ -3292,7 +3292,7 @@ Calendar::new(state.month).key("months")
     .build(theme)"####, ex_calendar_4::f),
         Block::H3(r####"Dropdowns"####),
         Block::P(r####"captionLayout="dropdown": month and year selects in the caption. Their lists go into the layer, so build with build_in."####, &[(0, 24, 0), (110, 118, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Calendar, CaptionMenu, Date};
+        Block::Example(r####"use shadcn_ui_rs::components::{Calendar, CaptionMenu, Date};
 
 Calendar::new(state.month).key("dropdowns")
     .caption_dropdowns(
@@ -3327,7 +3327,7 @@ Calendar::new(state.month).key("dropdowns")
         Block::Lead(r####"Displays a card with header, content, and footer."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Card. Source: card.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+        Block::Example(r####"use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
 
 Card::new()
     .class("w-full max-w-sm")
@@ -3343,7 +3343,7 @@ Card::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"With an action"####),
         Block::P(r####"CardAction sits at the top right of the header."####, &[(0, 10, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
 
 Card::new()
     .class("w-full max-w-sm")
@@ -3385,7 +3385,7 @@ Card::new()
         Block::H2(r####"Usage"####),
         Block::P(r####"The current slide index is your state. Give the carousel its length in points along the scroll axis. The arrows move one slide; so does a swipe or a drag."####, &[(61, 67, 0)]),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(
@@ -3410,7 +3410,7 @@ Carousel::new()
         Block::H3(r####"Sizes"####),
         Block::P(r####"basis-1/2 on every item: per_view(2). wrap(true) is opts.loop. Autoplay is your timer: call carousel_next_slide(index, count, per_view) from it."####, &[(0, 9, 0), (25, 36, 0), (38, 48, 0), (52, 61, 0), (92, 135, 0)]),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(
@@ -3435,7 +3435,7 @@ Carousel::new()
     .build(theme)"####, ex_carousel_1::f),
         Block::H3(r####"Vertical"####),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(
@@ -3469,7 +3469,7 @@ Carousel::new()
         Block::H2(r####"Usage"####),
         Block::P(r####"Give the chart its kind, its series and its data: one (label, values) row per category, with one value per series. The hovered category (shown in the tooltip) is your state."####, &[(54, 69, 0)]),
         Block::Example(r####"use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(
     ChartKind::Bar,
@@ -3488,14 +3488,14 @@ Chart::new(
         Block::H2(r####"Examples"####),
         Block::H3(r####"Line"####),
         Block::Example(r####"use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(ChartKind::Line, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0]), ("Mar".to_string(), vec![2.0])])
     .margin_x(12.0)
     .build(theme)"####, ex_chart_1::f),
         Block::H3(r####"Area"####),
         Block::Example(r####"use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0])])
     .margin_x(12.0)
@@ -3503,7 +3503,7 @@ Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 26
         Block::H3(r####"Y axis and stacked bars"####),
         Block::P(r####"y_axis(true) adds the value labels, stacked(true) is stackId on every bar series."####, &[(0, 12, 0), (36, 49, 0), (53, 60, 0)]),
         Block::Example(r####"use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(
     ChartKind::Bar,
@@ -3517,7 +3517,7 @@ Chart::new(
         Block::H3(r####"Pie"####),
         Block::P(r####"One slice per row: series[i] names and colours slice i, and the row's first value is its size. donut(0.6) cuts the hole."####, &[(19, 28, 0), (53, 54, 0), (95, 105, 0)]),
         Block::Example(r####"use rune::oklch;
-use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
 
 Chart::new(
     ChartKind::Pie,
@@ -3543,24 +3543,24 @@ Chart::new(
         Block::P(r####"Rust port of the shadcn/ui Checkbox. Source: checkbox.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Checkbox;
+        Block::Example(r####"use shadcn_ui_rs::components::Checkbox;
 
 Checkbox::new().aria_label("Accept terms").checked(state.on).on_toggle(|s: &mut State, checked: bool| s.on = checked).build(theme)"####, ex_checkbox_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Indeterminate"####),
-        Block::Example(r####"use shadcn_rune::components::Checkbox;
+        Block::Example(r####"use shadcn_ui_rs::components::Checkbox;
 
 Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)"####, ex_checkbox_1::f),
         Block::H3(r####"Disabled"####),
-        Block::Example(r####"use shadcn_rune::components::Checkbox;
+        Block::Example(r####"use shadcn_ui_rs::components::Checkbox;
 
 Checkbox::new().aria_label("Accept terms").disabled(true).build(theme)"####, ex_checkbox_2::f),
         Block::H3(r####"Invalid"####),
-        Block::Example(r####"use shadcn_rune::components::Checkbox;
+        Block::Example(r####"use shadcn_ui_rs::components::Checkbox;
 
 Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)"####, ex_checkbox_3::f),
         Block::H3(r####"With a label"####),
-        Block::Example(r####"use shadcn_rune::components::{Checkbox, Label};
+        Block::Example(r####"use shadcn_ui_rs::components::{Checkbox, Label};
 
 row()
     .gap(8.0)
@@ -3580,8 +3580,8 @@ row()
         Block::P(r####"Rust port of the shadcn/ui Collapsible. Source: collapsible.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Collapsible::new(open) takes the open state. The first child is always visible (it is the header, with your trigger in it). Each content shows only while open."####, &[(0, 22, 0), (55, 60, 0), (129, 136, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Collapsible, Size, Variant};
-use shadcn_rune::icons;
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Collapsible, Size, Variant};
+use shadcn_ui_rs::icons;
 
 let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
 Collapsible::new(state.open)
@@ -3619,7 +3619,7 @@ Collapsible::new(state.open)
         Block::P(r####"Rust port of the shadcn/ui Combobox. Source: combobox.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A combobox is a button that opens a popover with a searchable list. You own the value, the open flag, the search text and the highlighted row. It is pushed into the overlay layer."####, &[(173, 178, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Combobox;
+        Block::Example(r####"use shadcn_ui_rs::components::Combobox;
 
 Combobox::new("framework")
     .options([("next.js", "Next.js"), ("sveltekit", "SvelteKit"), ("nuxt.js", "Nuxt.js"), ("remix", "Remix"), ("astro", "Astro")])
@@ -3649,7 +3649,7 @@ Combobox::new("framework")
         Block::P(r####"Rust port of the shadcn/ui Command. Source: command.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The search text and the highlighted item are your state. The list filters itself as the text changes."####, &[]),
-        Block::Example(r####"use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Command, CommandGroup, CommandItem}, icons};
 
 Command::new("command")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
@@ -3677,7 +3677,7 @@ Command::new("command")
         Block::H2(r####"Examples"####),
         Block::H3(r####"Many items"####),
         Block::P(r####"The list scrolls at 300 pt and the arrow keys keep the active item in view."####, &[]),
-        Block::Example(r####"use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
 
 Command::new("many")
     .class("rounded-lg border shadow-md md:min-w-[450px]")
@@ -3712,7 +3712,7 @@ Command::new("many")
     .build(theme)"####, ex_command_1::f),
         Block::H3(r####"Keywords"####),
         Block::P(r####"keywords make an item match searches that its label doesn't contain."####, &[(0, 8, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
 
 Command::new("keywords")
     .query(&state.search)
@@ -3734,7 +3734,7 @@ Command::new("keywords")
         Block::P(r####"Rust port of the shadcn/ui Context Menu. Source: context_menu.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The menu position (Some((x, y)) while open, None when closed) is your state. The menu itself is a Menu."####, &[(19, 31, 0), (44, 48, 0), (98, 102, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{ContextMenu, Menu, MenuItem};
 
 ContextMenu::new("context")
     .at(state.at)
@@ -3770,7 +3770,7 @@ ContextMenu::new("context")
         Block::P(r####"Rust port of the shadcn/ui Dialog. Source: dialog.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer and draws a dimmed backdrop. Escape and a press outside call on_close."####, &[(64, 69, 0), (131, 139, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
 
 Dialog::new("profile")
     .aria_label("Edit profile")
@@ -3793,7 +3793,7 @@ Dialog::new("profile")
 Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_dialog_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Without a close button"####),
-        Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("plain")
     .aria_label("Plain dialog")
@@ -3804,7 +3804,7 @@ Dialog::new("plain")
 
 Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_dialog_1::f),
         Block::H3(r####"Only the buttons close it"####),
-        Block::Example(r####"use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
 
 Dialog::new("sticky")
     .aria_label("Pick an option")
@@ -3837,7 +3837,7 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::P(r####"Rust port of the shadcn/ui Drawer. Source: drawer.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer. side picks the edge; the title and description take the same side."####, &[(64, 69, 0), (71, 75, 0), (132, 136, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
 
 Drawer::new("goal")
     .aria_label("Move Goal")
@@ -3861,7 +3861,7 @@ Drawer::new("goal")
 Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_drawer_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Right side"####),
-        Block::Example(r####"use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
 
 Drawer::new("right")
     .aria_label("Settings")
@@ -3896,7 +3896,7 @@ Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::P(r####"Rust port of the shadcn/ui Dropdown Menu. Source: dropdown_menu.rs."####, &[(50, 66, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. The menu itself is a Menu. It is pushed into the overlay layer."####, &[(55, 59, 0), (91, 96, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
 DropdownMenu::new("account")
     .open(state.open)
@@ -3914,7 +3914,7 @@ DropdownMenu::new("account")
         Block::H2(r####"Examples"####),
         Block::H3(r####"Many items"####),
         Block::P(r####"A menu taller than 384 pt scrolls."####, &[]),
-        Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
 DropdownMenu::new("long")
     .open(state.open)
@@ -3944,7 +3944,7 @@ DropdownMenu::new("long")
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_dropdown_menu_1::f),
         Block::H3(r####"Checkboxes"####),
-        Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
 
 DropdownMenu::new("checks")
     .open(state.open)
@@ -3960,7 +3960,7 @@ DropdownMenu::new("checks")
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_dropdown_menu_2::f),
         Block::H3(r####"Radio group"####),
-        Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
 
 DropdownMenu::new("radio")
     .open(state.open)
@@ -3977,7 +3977,7 @@ DropdownMenu::new("radio")
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_dropdown_menu_3::f),
         Block::H3(r####"Submenu"####),
-        Block::Example(r####"use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
 
 DropdownMenu::new("sub")
     .open(state.open)
@@ -4002,7 +4002,7 @@ DropdownMenu::new("sub")
         Block::Lead(r####"Use the Empty component to display an empty state."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Empty. Source: empty.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
 
 EmptyHeader::new()
     .child(EmptyMedia::new().variant(EmptyMediaVariant::Icon).icon(&icons::SEARCH).build(theme))
@@ -4012,7 +4012,7 @@ EmptyHeader::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"With actions"####),
         Block::P(r####"EmptyContent holds buttons under the header."####, &[(0, 12, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
 
 col()
     .items_center()
@@ -4048,7 +4048,7 @@ col()
         Block::Lead(r####"Combine labels, controls, and help text to compose accessible form fields and grouped inputs."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Field. Source: field.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
+        Block::Example(r####"use shadcn_ui_rs::components::{Field, FieldDescription, Input, field_label};
 
 Field::new()
     .child(field_label("Full name").build(theme))
@@ -4057,7 +4057,7 @@ Field::new()
     .build(theme)"####, ex_field_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Horizontal"####),
-        Block::Example(r####"use shadcn_rune::components::{Checkbox, Field, FieldOrientation, field_label};
+        Block::Example(r####"use shadcn_ui_rs::components::{Checkbox, Field, FieldOrientation, field_label};
 
 Field::new()
     .orientation(FieldOrientation::Horizontal)
@@ -4065,7 +4065,7 @@ Field::new()
     .child(field_label("Accept terms").build(theme))
     .build(theme)"####, ex_field_1::f),
         Block::H3(r####"Error"####),
-        Block::Example(r####"use shadcn_rune::components::{Field, FieldError, Input, field_label};
+        Block::Example(r####"use shadcn_ui_rs::components::{Field, FieldError, Input, field_label};
 
 Field::new()
     .child(field_label("Email").build(theme))
@@ -4073,7 +4073,7 @@ Field::new()
     .child(FieldError::new("Enter a valid email address.").build(theme))
     .build(theme)"####, ex_field_2::f),
         Block::H3(r####"Field set"####),
-        Block::Example(r####"use shadcn_rune::components::{FieldGroup, FieldSet, field_legend_label};
+        Block::Example(r####"use shadcn_ui_rs::components::{FieldGroup, FieldSet, field_legend_label};
 
 FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGroup::new().build(theme)).build(theme)"####, ex_field_3::f),
         Block::H2(r####"Differences from React"####),
@@ -4114,7 +4114,7 @@ FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGr
         Block::H2(r####"Usage"####),
         Block::P(r####"Hover state is yours: set open in on_open_change. Put the card's content in child."####, &[(26, 30, 0), (34, 48, 0), (76, 81, 0)]),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
+use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
 
 HoverCard::new("nextjs")
     .open(state.open)
@@ -4148,7 +4148,7 @@ HoverCard::new("nextjs")
         Block::P(r####"Rust port of the shadcn/ui Input. Source: input.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A text field's content lives in a TextEdit that you keep in your state. value shows it and on_edit tells the input where to find it, so typing, selection and undo all work."####, &[(34, 42, 0), (72, 77, 0), (91, 98, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Input;
+        Block::Example(r####"use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email")
     .value(&state.email)
@@ -4158,15 +4158,15 @@ Input::new().aria_label("Email")
         Block::H2(r####"Examples"####),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::Input;
+use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true).build(theme)"####, ex_input_1::f),
         Block::H3(r####"Invalid"####),
-        Block::Example(r####"use shadcn_rune::components::Input;
+        Block::Example(r####"use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &mut State| &mut s.name).build(theme)"####, ex_input_2::f),
         Block::H3(r####"Reacting to changes and Enter"####),
-        Block::Example(r####"use shadcn_rune::components::Input;
+        Block::Example(r####"use shadcn_ui_rs::components::Input;
 
 Input::new().aria_label("Email")
     .value(&state.message)
@@ -4183,7 +4183,7 @@ Input::new().aria_label("Email")
         Block::P(r####"Rust port of the shadcn/ui Input Group. Source: input_group.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"An InputGroup wraps one control and any number of addons. Build the control with input_group_input().aria_label("Search") so it drops its own border."####, &[(3, 13, 0), (81, 121, 0)]),
-        Block::Example(r####"use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
 
 InputGroup::new()
     .control(input_group_input().value(&state.query).placeholder("Search...").on_edit(|s: &mut State| &mut s.query).build(theme))
@@ -4191,14 +4191,14 @@ InputGroup::new()
     .build(theme)"####, ex_input_group_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Addon at the end"####),
-        Block::Example(r####"use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
 
 InputGroup::new()
     .control(input_group_input().value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
     .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(&icons::CIRCLE_CHECK, theme))
     .build(theme)"####, ex_input_group_1::f),
         Block::H3(r####"Invalid"####),
-        Block::Example(r####"use shadcn_rune::components::{InputGroup, input_group_input};
+        Block::Example(r####"use shadcn_ui_rs::components::{InputGroup, input_group_input};
 
 InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)"####, ex_input_group_2::f),
         Block::H2(r####"Differences from React"####),
@@ -4225,16 +4225,16 @@ InputGroup::new().invalid(true).control(input_group_input().aria_label("Search")
         Block::P(r####"Rust port of the shadcn/ui Input OTP. Source: input_otp.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"InputOTP::new(length) takes the number of slots. The value is your state."####, &[(0, 21, 0)]),
-        Block::Example(r####"use shadcn_rune::components::InputOTP;
+        Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
 
 InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)"####, ex_input_otp_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Invalid"####),
-        Block::Example(r####"use shadcn_rune::components::InputOTP;
+        Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
 
 InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)"####, ex_input_otp_1::f),
         Block::H3(r####"Disabled"####),
-        Block::Example(r####"use shadcn_rune::components::InputOTP;
+        Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
 
 InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)"####, ex_input_otp_2::f),
         Block::H2(r####"Differences from React"####),
@@ -4247,7 +4247,7 @@ InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(the
         Block::Lead(r####"A versatile component for displaying content with media, title, description, and actions."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Item. Source: item.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
 
 Item::new()
     .variant(ItemVariant::Outline)
@@ -4262,7 +4262,7 @@ Item::new()
     .build(theme)"####, ex_item_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Variants"####),
-        Block::Example(r####"use shadcn_rune::components::{Item, ItemContent, ItemTitle, ItemVariant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Item, ItemContent, ItemTitle, ItemVariant};
 
 col()
     .gap(8.0)
@@ -4271,7 +4271,7 @@ col()
     .child(Item::new().variant(ItemVariant::Muted).child(ItemContent::new().child(ItemTitle::new("Muted").build(theme)).build(theme)).build(theme))"####, ex_item_1::f),
         Block::H3(r####"Link"####),
         Block::P(r####"An item with on_press is the link item: it takes focus, shows a pointer and fills with bg-accent/50 on hover over 100 ms."####, &[(13, 21, 0), (87, 99, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
 
 Item::new()
     .variant(ItemVariant::Outline)
@@ -4279,11 +4279,11 @@ Item::new()
     .child(ItemContent::new().child(ItemTitle::new("Open the settings").build(theme)).child(ItemDescription::new("Pressed: a link item.").build(theme)).build(theme))
     .build(theme)"####, ex_item_2::f),
         Block::H3(r####"Small"####),
-        Block::Example(r####"use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
+        Block::Example(r####"use shadcn_ui_rs::components::{Item, ItemContent, ItemSize, ItemTitle};
 
 Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Compact item").build(theme)).build(theme)).build(theme)"####, ex_item_3::f),
         Block::H3(r####"Group with separators"####),
-        Block::Example(r####"use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
+        Block::Example(r####"use shadcn_ui_rs::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
 
 ItemGroup::new()
     .child(Item::new().child(ItemContent::new().child(ItemTitle::new("One").build(theme)).build(theme)).build(theme))
@@ -4334,17 +4334,17 @@ ItemGroup::new()
         Block::Lead(r####"Used to display textual user input from keyboard."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Kbd. Source: kbd.rs."####, &[(40, 46, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::Kbd;
+        Block::Example(r####"use shadcn_ui_rs::components::Kbd;
 
 Kbd::new("⌘K").build(theme)"####, ex_kbd_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Group"####),
-        Block::Example(r####"use shadcn_rune::components::{Kbd, KbdGroup};
+        Block::Example(r####"use shadcn_ui_rs::components::{Kbd, KbdGroup};
 
 KbdGroup::new().child(Kbd::new("Ctrl").build(theme)).child(Kbd::new("B").build(theme)).build(theme)"####, ex_kbd_1::f),
         Block::H3(r####"With an icon"####),
         Block::P(r####"Pass an empty label and put the icon in as a child."####, &[]),
-        Block::Example(r####"use shadcn_rune::{components::Kbd, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::Kbd, icons};
 
 Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)"####, ex_kbd_2::f),
         Block::H2(r####"Differences from React"####),
@@ -4361,13 +4361,13 @@ Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)"####, ex_kbd_2
         Block::Lead(r####"Renders an accessible label associated with controls."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Label. Source: label.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::Label;
+        Block::Example(r####"use shadcn_ui_rs::components::Label;
 
 Label::new("Your email address").build(theme)"####, ex_label_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Press to toggle a control"####),
         Block::P(r####"on_press lets a label forward a press to its control, as clicking a <label> does."####, &[(0, 8, 0), (68, 75, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Checkbox, Label};
+        Block::Example(r####"use shadcn_ui_rs::components::{Checkbox, Label};
 
 row()
     .gap(8.0)
@@ -4375,7 +4375,7 @@ row()
     .child(Checkbox::new().aria_label("Accept terms").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))"####, ex_label_1::f),
         Block::H3(r####"Disabled"####),
-        Block::Example(r####"use shadcn_rune::components::Label;
+        Block::Example(r####"use shadcn_ui_rs::components::Label;
 
 Label::new("Disabled").disabled(true).build(theme)"####, ex_label_2::f),
         Block::H2(r####"Differences from React"####),
@@ -4389,7 +4389,7 @@ Label::new("Disabled").disabled(true).build(theme)"####, ex_label_2::f),
         Block::P(r####"Rust port of the shadcn/ui Menu. Source: menu.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Build a Menu once, then hand it to DropdownMenu, ContextMenu or MenubarMenu."####, &[(8, 12, 0), (35, 47, 0), (49, 60, 0), (64, 75, 0)]),
-        Block::Example(r####"use shadcn_rune::{components::{Menu, MenuItem}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Menu, MenuItem}, icons};
 
 Menu::new()
     .label("My Account")
@@ -4401,7 +4401,7 @@ Menu::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"Disabled and inset items"####),
         Block::P(r####"inset lines an item up with items that have an icon."####, &[(0, 5, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Menu, MenuItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{Menu, MenuItem};
 
 Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("Inset").inset())"####, ex_menu_1::f),
         Block::H2(r####"Differences from React"####),
@@ -4433,7 +4433,7 @@ Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("I
         Block::P(r####"Rust port of the shadcn/ui Menubar. Source: menubar.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The open menu's value (None when all are closed) is your state. Each MenubarMenu takes a value, its label and a Menu."####, &[(23, 27, 0), (69, 80, 0), (112, 116, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
+        Block::Example(r####"use shadcn_ui_rs::components::{Menu, MenuItem, Menubar, MenubarMenu};
 
 Menubar::new("menubar")
     .value(state.pick.as_deref())
@@ -4456,7 +4456,7 @@ Menubar::new("menubar")
         Block::H2(r####"Usage"####),
         Block::P(r####"Each item is either a trigger (a label that opens a panel of content) or a plain link. The open item's value is your state. A trigger opens on hover and on a press; on a touch screen (theme.touch, set from Cx::hover_none) only on a tap, and a tap outside the content closes it."####, &[(22, 29, 0), (81, 85, 0), (184, 195, 0), (206, 220, 0)]),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
+use shadcn_ui_rs::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
 
 let entry = |title: &str, description: &str| {
     NavigationMenuLink::new()
@@ -4491,7 +4491,7 @@ NavigationMenu::new("nav")
     .build(theme, layer)"####, ex_navigation_menu_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Link with a handler"####),
-        Block::Example(r####"use shadcn_rune::components::NavigationMenuLink;
+        Block::Example(r####"use shadcn_ui_rs::components::NavigationMenuLink;
 
 NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s.count += 1).build(theme)"####, ex_navigation_menu_1::f),
         Block::H2(r####"Differences from React"####),
@@ -4510,7 +4510,7 @@ NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s
         Block::Lead(r####"Pagination with page navigation, next and previous links."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Pagination. Source: pagination.rs."####, &[(47, 60, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::{
+        Block::Example(r####"use shadcn_ui_rs::components::{
     Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
 };
 
@@ -4545,7 +4545,7 @@ Pagination::new()
         Block::P(r####"Rust port of the shadcn/ui Popover. Source: popover.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer."####, &[(64, 69, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
 
 Popover::new("dimensions")
     .aria_label("Dimensions")
@@ -4574,7 +4574,7 @@ Popover::new("dimensions")
     .build(theme, layer)"####, ex_popover_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Offset"####),
-        Block::Example(r####"use shadcn_rune::components::{Button, Popover};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Popover};
 
 Popover::new("offset")
     .aria_label("Offset")
@@ -4604,7 +4604,7 @@ Popover::new("offset")
         Block::P(r####"Rust port of the shadcn/ui Progress. Source: progress.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"value is a percentage from 0 to 100."####, &[(0, 5, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Progress;
+        Block::Example(r####"use shadcn_ui_rs::components::Progress;
 
 Progress::new().value(60.0).class("w-[60%]").build(theme)"####, ex_progress_0::f),
         Block::H2(r####"Differences from React"####),
@@ -4619,7 +4619,7 @@ Progress::new().value(60.0).class("w-[60%]").build(theme)"####, ex_progress_0::f
         Block::P(r####"Rust port of the shadcn/ui Radio Group. Source: radio_group.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Which item is checked is your state. Give each item checked and an on_select that stores its value."####, &[(52, 59, 0), (67, 76, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Label, RadioGroup, RadioGroupItem};
+        Block::Example(r####"use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
 
 let item = |value: usize, label: &str| {
     row()
@@ -4631,7 +4631,7 @@ let item = |value: usize, label: &str| {
 RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(item(2, "Compact")).build(theme)"####, ex_radio_group_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Disabled and invalid"####),
-        Block::Example(r####"use shadcn_rune::components::RadioGroupItem;
+        Block::Example(r####"use shadcn_ui_rs::components::RadioGroupItem;
 
 row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))"####, ex_radio_group_1::f),
         Block::H2(r####"Differences from React"####),
@@ -4649,7 +4649,7 @@ row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).
         Block::H2(r####"Usage"####),
         Block::P(r####"Panel sizes (percentages) are your state; on_resize reports the new ones while a handle is dragged, and a focused handle moves with the arrow keys. Give the group its length in points along its axis. Groups nest: here a vertical group is the second panel of a horizontal one."####, &[(42, 51, 0), (167, 173, 0)]),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str, height: f32| {
     row()
@@ -4683,7 +4683,7 @@ ResizablePanelGroup::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"Vertical"####),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str| {
     row()
@@ -4707,7 +4707,7 @@ ResizablePanelGroup::new()
         Block::H3(r####"Handle"####),
         Block::P(r####"handle(true) draws the grip, as withHandle does."####, &[(0, 12, 0), (32, 42, 0)]),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str| {
     row()
@@ -4729,7 +4729,7 @@ ResizablePanelGroup::new()
         Block::H3(r####"Limits"####),
         Block::P(r####"limits(min, max) is minSize and maxSize for the panel added last, in percent: this one stays between 30 and 70."####, &[(0, 16, 0), (20, 27, 0), (32, 39, 0)]),
         Block::Example(r####"use rune::TextStyle;
-use shadcn_rune::components::ResizablePanelGroup;
+use shadcn_ui_rs::components::ResizablePanelGroup;
 
 let pane = |label: &str| {
     row().w_full().h(120.0).items_center().justify_center().child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
@@ -4755,7 +4755,7 @@ ResizablePanelGroup::new()
         Block::P(r####"Rust port of the shadcn/ui Scroll Area. Source: scroll_area.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Give the area a fixed size with class, put taller content inside, and it scrolls with a thin overlay scrollbar."####, &[(32, 37, 0)]),
-        Block::Example(r####"use shadcn_rune::components::ScrollArea;
+        Block::Example(r####"use shadcn_ui_rs::components::ScrollArea;
 
 ScrollArea::new()
     .class("h-72 w-48 rounded-md border")
@@ -4763,7 +4763,7 @@ ScrollArea::new()
     .build(theme)"####, ex_scroll_area_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Horizontal"####),
-        Block::Example(r####"use shadcn_rune::components::ScrollArea;
+        Block::Example(r####"use shadcn_ui_rs::components::ScrollArea;
 
 ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().gap(16.0).padding(16.0).child(text("One")).child(text("Two"))).build(theme)"####, ex_scroll_area_1::f),
         Block::H2(r####"Differences from React"####),
@@ -4777,7 +4777,7 @@ ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().g
         Block::P(r####"Rust port of the shadcn/ui Select. Source: select.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The chosen value and the open flag are your state. on_change takes two handlers: one for a picked value, one for open and close. It is pushed into the overlay layer."####, &[(51, 60, 0), (159, 164, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Select;
+        Block::Example(r####"use shadcn_ui_rs::components::Select;
 
 Select::new("fruit")
     .class("w-[180px]")
@@ -4798,7 +4798,7 @@ Select::new("fruit")
         Block::H2(r####"Examples"####),
         Block::H3(r####"Scrollable"####),
         Block::P(r####"A list taller than 320 pt scrolls."####, &[]),
-        Block::Example(r####"use shadcn_rune::components::Select;
+        Block::Example(r####"use shadcn_ui_rs::components::Select;
 
 Select::new("zones")
     .class("w-[240px]")
@@ -4828,7 +4828,7 @@ Select::new("zones")
     .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_select_1::f),
         Block::H3(r####"Small"####),
-        Block::Example(r####"use shadcn_rune::components::{Select, SelectSize};
+        Block::Example(r####"use shadcn_ui_rs::components::{Select, SelectSize};
 
 Select::new("small")
     .size(SelectSize::Sm)
@@ -4841,7 +4841,7 @@ Select::new("small")
     .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_select_2::f),
         Block::H3(r####"Disabled and invalid"####),
-        Block::Example(r####"use shadcn_rune::components::Select;
+        Block::Example(r####"use shadcn_ui_rs::components::Select;
 
 col()
     .gap(8.0)
@@ -4849,7 +4849,7 @@ col()
     .child(Select::new("bad").invalid(true).placeholder("Invalid").build(theme, layer))"####, ex_select_3::f),
         Block::H3(r####"Native"####),
         Block::P(r####"native(true) is shadcn's NativeSelect: a plain bordered box with a chevron."####, &[(0, 12, 0), (25, 37, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Select;
+        Block::Example(r####"use shadcn_ui_rs::components::Select;
 
 Select::new("status")
     .native(true)
@@ -4874,13 +4874,13 @@ Select::new("status")
         Block::Lead(r####"Visually or semantically separates content."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Separator. Source: separator.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::Separator;
+        Block::Example(r####"use shadcn_ui_rs::components::Separator;
 
 Separator::new().build(theme)"####, ex_separator_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Vertical"####),
         Block::P(r####"Vertical separators need a height from their parent."####, &[]),
-        Block::Example(r####"use shadcn_rune::components::{Separator, SeparatorOrientation};
+        Block::Example(r####"use shadcn_ui_rs::components::{Separator, SeparatorOrientation};
 
 row()
     .h(20.0)
@@ -4905,7 +4905,7 @@ row()
         Block::P(r####"Rust port of the shadcn/ui Sheet. Source: sheet.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer."####, &[(64, 69, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
 
 Sheet::new("profile")
     .aria_label("Edit profile")
@@ -4925,7 +4925,7 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
         Block::H2(r####"Examples"####),
         Block::H3(r####"Sides"####),
         Block::P(r####"SheetSide::Top, Right, Bottom and Left."####, &[(0, 14, 0), (16, 21, 0), (23, 29, 0), (34, 38, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
 
 Sheet::new("left")
     .aria_label("Navigation")
@@ -4936,7 +4936,7 @@ Sheet::new("left")
 
 Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_sheet_1::f),
         Block::H3(r####"Without a close button"####),
-        Block::Example(r####"use shadcn_rune::components::{Sheet, Button, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Sheet, Button, Variant};
 
 Sheet::new("plain").aria_label("Plain sheet").open(state.open).on_close(|s: &mut State| s.open = false).show_close_button(false).build(theme, layer);
 
@@ -4966,7 +4966,7 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
         Block::P(r####"Rust port of the shadcn/ui Sidebar. Source: sidebar.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A sidebar is a column of groups of menu buttons. collapsed shrinks it to icons only. Pass the same flag to every part that takes it."####, &[(49, 58, 0)]),
-        Block::Example(r####"use shadcn_rune::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
 
 let collapsed = false;
 let item = |label: &str, active: bool| {
@@ -4987,12 +4987,12 @@ Sidebar::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"Floating and inset"####),
         Block::P(r####"SidebarVariant::Floating draws a bordered, rounded card; Inset puts the page in a card next to the sidebar (build the page with sidebar_inset_card)."####, &[(0, 24, 0), (57, 62, 0), (128, 146, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Sidebar, SidebarVariant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Sidebar, SidebarVariant};
 
 Sidebar::new().variant(SidebarVariant::Floating).build(theme)"####, ex_sidebar_1::f),
         Block::H3(r####"On a phone"####),
         Block::P(r####"On narrow screens shadcn shows the sidebar in a sheet. build_sheet does the same: it pushes it into the overlay layer."####, &[(55, 66, 0), (112, 117, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Sidebar, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Sidebar, Variant};
 
 Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
 
@@ -5028,7 +5028,7 @@ Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s
         Block::Lead(r####"Use to show a placeholder while content is loading."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Skeleton. Source: skeleton.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::Skeleton;
+        Block::Example(r####"use shadcn_ui_rs::components::Skeleton;
 
 row()
     .gap(16.0)
@@ -5052,16 +5052,16 @@ row()
         Block::P(r####"Rust port of the shadcn/ui Slider. Source: slider.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The value is your state. min, max and step default to 0, 100 and 1."####, &[(25, 28, 0), (30, 33, 0), (38, 42, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Slider;
+        Block::Example(r####"use shadcn_ui_rs::components::Slider;
 
 Slider::new().aria_label("Volume").value(state.num).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)"####, ex_slider_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Range and step"####),
-        Block::Example(r####"use shadcn_rune::components::Slider;
+        Block::Example(r####"use shadcn_ui_rs::components::Slider;
 
 Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)"####, ex_slider_1::f),
         Block::H3(r####"Disabled"####),
-        Block::Example(r####"use shadcn_rune::components::Slider;
+        Block::Example(r####"use shadcn_ui_rs::components::Slider;
 
 Slider::new().value(state.num).disabled(true).build(theme)"####, ex_slider_2::f),
         Block::H2(r####"API reference"####),
@@ -5075,7 +5075,7 @@ Slider::new().value(state.num).disabled(true).build(theme)"####, ex_slider_2::f)
         Block::P(r####"Rust port of the shadcn/ui Sonner. Source: sonner.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The list of toasts is your state: add a Toast to show one, drop it to hide it. Toaster stacks them at the bottom right of the window and shows at most three. The button below also sets a deadline with tx.wake_at; the site's AppSpec::poll drops the toast when it passes."####, &[(40, 45, 0), (79, 86, 0), (201, 211, 0), (224, 237, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
 
 Toaster::new()
     .toasts(state.open.then(|| {
@@ -5096,7 +5096,7 @@ Button::new("Show Toast")
         Block::H2(r####"Examples"####),
         Block::H3(r####"Stack"####),
         Block::P(r####"Toaster::stack(true) is sonner's default: older toasts peek out behind the newest and the list opens while the pointer is over it (hovered and on_hover are your state). A swipe to the right dismisses (Toast::on_dismiss)."####, &[(0, 20, 0), (131, 138, 0), (143, 151, 0), (201, 218, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
 
 Toaster::new()
     .stack(true)
@@ -5115,7 +5115,7 @@ Button::new("Show Stack")
     .build(theme)"####, ex_sonner_1::f),
         Block::H3(r####"Types"####),
         Block::P(r####"ToastKind::Success, Info, Warning, Error and Loading (a spinning icon)."####, &[(0, 18, 0), (20, 24, 0), (26, 33, 0), (35, 40, 0), (45, 52, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Toast, ToastKind, Toaster, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Toast, ToastKind, Toaster, Variant};
 
 Toaster::new()
     .toasts(state.open.then(|| Toast::new("success", "Event has been created").kind(ToastKind::Success)).into_iter().chain(
@@ -5145,12 +5145,12 @@ Button::new("Show Toasts")
         Block::Lead(r####"An indicator that can be used to show a loading state."####, &[]),
         Block::P(r####"Rust port of the shadcn/ui Spinner. Source: spinner.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
-        Block::Example(r####"use shadcn_rune::components::Spinner;
+        Block::Example(r####"use shadcn_ui_rs::components::Spinner;
 
 Spinner::new().build(theme)"####, ex_spinner_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Size and color"####),
-        Block::Example(r####"use shadcn_rune::components::Spinner;
+        Block::Example(r####"use shadcn_ui_rs::components::Spinner;
 
 Spinner::new().class("size-8 text-primary").build(theme)"####, ex_spinner_1::f),
         Block::H2(r####"Differences from React"####),
@@ -5164,20 +5164,20 @@ Spinner::new().class("size-8 text-primary").build(theme)"####, ex_spinner_1::f),
         Block::P(r####"Rust port of the shadcn/ui Switch. Source: switch.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Switch;
+        Block::Example(r####"use shadcn_ui_rs::components::Switch;
 
 Switch::new().aria_label("Airplane Mode").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_switch_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Small"####),
-        Block::Example(r####"use shadcn_rune::components::{Switch, SwitchSize};
+        Block::Example(r####"use shadcn_ui_rs::components::{Switch, SwitchSize};
 
 Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)"####, ex_switch_1::f),
         Block::H3(r####"Disabled"####),
-        Block::Example(r####"use shadcn_rune::components::Switch;
+        Block::Example(r####"use shadcn_ui_rs::components::Switch;
 
 Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)"####, ex_switch_2::f),
         Block::H3(r####"With a label"####),
-        Block::Example(r####"use shadcn_rune::components::{Label, Switch};
+        Block::Example(r####"use shadcn_ui_rs::components::{Label, Switch};
 
 row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))"####, ex_switch_3::f),
         Block::H2(r####"Differences from React"####),
@@ -5197,7 +5197,7 @@ row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").bu
         Block::P(r####"Rust port of the shadcn/ui Table. Source: table.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Rune has no table layout, so tell the table its columns: a fixed width in points (Px) or a share of the leftover space (Flex)."####, &[(82, 84, 0), (120, 124, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Table, TableCell, TableColumn, TableHead, TableRow};
+        Block::Example(r####"use shadcn_ui_rs::components::{Table, TableCell, TableColumn, TableHead, TableRow};
 
 Table::new()
     .columns([TableColumn::Px(100.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0)])
@@ -5230,7 +5230,7 @@ Table::new()
         Block::P(r####"Rust port of the shadcn/ui Tabs. Source: tabs.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Tabs::new(value) takes the active tab. Report changes in on_change."####, &[(0, 16, 0), (57, 66, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Tabs;
+        Block::Example(r####"use shadcn_ui_rs::components::Tabs;
 
 Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
     .class("w-full max-w-sm")
@@ -5242,7 +5242,7 @@ Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
     .build(theme)"####, ex_tabs_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Line variant"####),
-        Block::Example(r####"use shadcn_rune::components::{Tabs, TabsVariant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Tabs, TabsVariant};
 
 Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
     .variant(TabsVariant::Line)
@@ -5253,7 +5253,7 @@ Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
     .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
     .build(theme)"####, ex_tabs_1::f),
         Block::H3(r####"Vertical"####),
-        Block::Example(r####"use shadcn_rune::components::{Tabs, TabsOrientation};
+        Block::Example(r####"use shadcn_ui_rs::components::{Tabs, TabsOrientation};
 
 Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
     .orientation(TabsOrientation::Vertical)
@@ -5264,7 +5264,7 @@ Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
     .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
     .build(theme)"####, ex_tabs_2::f),
         Block::H3(r####"Disabled tab"####),
-        Block::Example(r####"use shadcn_rune::components::Tabs;
+        Block::Example(r####"use shadcn_ui_rs::components::Tabs;
 
 Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)"####, ex_tabs_3::f),
         Block::H2(r####"Differences from React"####),
@@ -5283,7 +5283,7 @@ Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("
         Block::P(r####"Rust port of the shadcn/ui Textarea. Source: textarea.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Like Input, the text lives in a TextEdit in your state."####, &[(5, 10, 0), (32, 40, 0)]),
-        Block::Example(r####"use shadcn_rune::components::Textarea;
+        Block::Example(r####"use shadcn_ui_rs::components::Textarea;
 
 Textarea::new().aria_label("Message")
     .value(&state.message)
@@ -5293,7 +5293,7 @@ Textarea::new().aria_label("Message")
         Block::H2(r####"Examples"####),
         Block::H3(r####"Disabled and invalid"####),
         Block::Example(r####"use rune::TextEdit;
-use shadcn_rune::components::Textarea;
+use shadcn_ui_rs::components::Textarea;
 
 col()
     .gap(8.0)
@@ -5310,24 +5310,24 @@ col()
         Block::P(r####"Rust port of the shadcn/ui Toggle. Source: toggle.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is pressed is your state."####, &[]),
-        Block::Example(r####"use shadcn_rune::{components::Toggle, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::Toggle, icons};
 
 Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)"####, ex_toggle_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Outline"####),
-        Block::Example(r####"use shadcn_rune::components::{Toggle, ToggleVariant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Toggle, ToggleVariant};
 
 Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)"####, ex_toggle_1::f),
         Block::H3(r####"Sizes"####),
-        Block::Example(r####"use shadcn_rune::components::{Toggle, ToggleSize};
+        Block::Example(r####"use shadcn_ui_rs::components::{Toggle, ToggleSize};
 
 row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).child(Toggle::new("Large").size(ToggleSize::Lg).build(theme))"####, ex_toggle_2::f),
         Block::H3(r####"Icon only"####),
-        Block::Example(r####"use shadcn_rune::{components::Toggle, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::Toggle, icons};
 
 Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)"####, ex_toggle_3::f),
         Block::H3(r####"Disabled"####),
-        Block::Example(r####"use shadcn_rune::components::Toggle;
+        Block::Example(r####"use shadcn_ui_rs::components::Toggle;
 
 Toggle::new("Disabled").disabled(true).build(theme)"####, ex_toggle_4::f),
         Block::H2(r####"Differences from React"####),
@@ -5347,7 +5347,7 @@ Toggle::new("Disabled").disabled(true).build(theme)"####, ex_toggle_4::f),
         Block::P(r####"Rust port of the shadcn/ui Toggle Group. Source: toggle_group.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Each item is a Toggle; pass them unbuilt."####, &[(15, 21, 0)]),
-        Block::Example(r####"use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
+        Block::Example(r####"use shadcn_ui_rs::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
 
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
@@ -5357,7 +5357,7 @@ ToggleGroup::new()
         Block::H2(r####"Examples"####),
         Block::H3(r####"Spacing"####),
         Block::P(r####"spacing separates the items instead of joining them."####, &[(0, 7, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Toggle, ToggleGroup, ToggleVariant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
 
 ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)"####, ex_toggle_group_1::f),
         Block::H2(r####"Differences from React"####),
@@ -5371,7 +5371,7 @@ ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new
         Block::P(r####"Rust port of the shadcn/ui Tooltip. Source: tooltip.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Hover state is yours: set open in on_open_change."####, &[(26, 30, 0), (34, 48, 0)]),
-        Block::Example(r####"use shadcn_rune::components::{Button, Tooltip, Variant};
+        Block::Example(r####"use shadcn_ui_rs::components::{Button, Tooltip, Variant};
 
 Tooltip::new("add")
     .open(state.open)

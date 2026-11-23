@@ -5,8 +5,8 @@ An interactive component which expands and collapses a panel.
 `Collapsible::new(open)` takes the open state. The first `child` is always visible (it is the header, with your trigger in it). Each `content` shows only while open.
 
 ```rust
-use shadcn_rune::components::{Button, Collapsible, Size, Variant};
-use shadcn_rune::icons;
+use shadcn_ui_rs::components::{Button, Collapsible, Size, Variant};
+use shadcn_ui_rs::icons;
 
 let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
 Collapsible::new(state.open)

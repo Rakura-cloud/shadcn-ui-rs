@@ -1,7 +1,7 @@
 //! The shapes `pages.rs` (generated from `docs/`) is made of.
 
 use rune::El;
-use shadcn_rune::{Theme, components::Menu};
+use shadcn_ui_rs::{Theme, components::Menu};
 
 use crate::State;
 

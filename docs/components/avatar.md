@@ -4,7 +4,7 @@
 
 An image element with a fallback for representing the user.
 
-Rust port of the shadcn/ui Avatar. Source: [`avatar.rs`](../../crates/shadcn-rune/src/components/avatar.rs).
+Rust port of the shadcn/ui Avatar. Source: [`avatar.rs`](../../crates/shadcn-ui-rs/src/components/avatar.rs).
 
 ![Avatar](../screenshots/scenes/display.png)
 
@@ -13,7 +13,7 @@ _Shown in the `display` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::components::{Avatar, AvatarFallback};
+use shadcn_ui_rs::components::{Avatar, AvatarFallback};
 
 Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
 ```
@@ -23,7 +23,7 @@ Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
 ### Sizes
 
 ```rust
-use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
+use shadcn_ui_rs::components::{Avatar, AvatarFallback, AvatarSize};
 
 row()
     .gap(12.0)

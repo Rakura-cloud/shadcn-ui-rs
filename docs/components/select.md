@@ -4,7 +4,7 @@
 
 Displays a list of options for the user to pick from, triggered by a button.
 
-Rust port of the shadcn/ui Select. Source: [`select.rs`](../../crates/shadcn-rune/src/components/select.rs).
+Rust port of the shadcn/ui Select. Source: [`select.rs`](../../crates/shadcn-ui-rs/src/components/select.rs).
 
 ![Select](../screenshots/scenes/popups.png)
 
@@ -15,7 +15,7 @@ _Shown in the `popups` gallery scene (full page, click to open)._
 The chosen value and the open flag are your state. `on_change` takes two handlers: one for a picked value, one for open and close. It is pushed into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::Select;
+use shadcn_ui_rs::components::Select;
 
 Select::new("fruit")
     .class("w-[180px]")
@@ -42,7 +42,7 @@ Select::new("fruit")
 A list taller than 320 pt scrolls.
 
 ```rust
-use shadcn_rune::components::Select;
+use shadcn_ui_rs::components::Select;
 
 Select::new("zones")
     .class("w-[240px]")
@@ -76,7 +76,7 @@ Select::new("zones")
 ### Small
 
 ```rust
-use shadcn_rune::components::{Select, SelectSize};
+use shadcn_ui_rs::components::{Select, SelectSize};
 
 Select::new("small")
     .size(SelectSize::Sm)
@@ -93,7 +93,7 @@ Select::new("small")
 ### Disabled and invalid
 
 ```rust
-use shadcn_rune::components::Select;
+use shadcn_ui_rs::components::Select;
 
 col()
     .gap(8.0)
@@ -106,7 +106,7 @@ col()
 `native(true)` is shadcn's `NativeSelect`: a plain bordered box with a chevron.
 
 ```rust
-use shadcn_rune::components::Select;
+use shadcn_ui_rs::components::Select;
 
 Select::new("status")
     .native(true)

@@ -1,9 +1,9 @@
 //! Controls: textarea, radio group, toggle, toggle group, button group, field.
 
 use rune::{El, TextEdit, TextStyle, col, row, text};
-use shadcn_rune::components::*;
-use shadcn_rune::icons::{BOLD, INFO, ITALIC, UNDERLINE};
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::icons::{BOLD, INFO, ITALIC, UNDERLINE};
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, caption, section_title};
 

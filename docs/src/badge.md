@@ -3,7 +3,7 @@ Displays a badge or a component that looks like a badge.
 ## Usage
 
 ```rust
-use shadcn_rune::components::Badge;
+use shadcn_ui_rs::components::Badge;
 
 Badge::new("Badge").build(theme)
 ```
@@ -13,7 +13,7 @@ Badge::new("Badge").build(theme)
 ### Variants
 
 ```rust
-use shadcn_rune::components::{Badge, BadgeVariant};
+use shadcn_ui_rs::components::{Badge, BadgeVariant};
 
 row()
     .gap(8.0)
@@ -28,7 +28,7 @@ row()
 ### With an icon
 
 ```rust
-use shadcn_rune::{components::{Badge, BadgeVariant}, icons};
+use shadcn_ui_rs::{components::{Badge, BadgeVariant}, icons};
 
 Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHECK).build(theme)
 ```
@@ -38,7 +38,7 @@ Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHEC
 Pass Tailwind classes with `class`. They are merged after the badge's own.
 
 ```rust
-use shadcn_rune::components::Badge;
+use shadcn_ui_rs::components::Badge;
 
 Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)
 ```

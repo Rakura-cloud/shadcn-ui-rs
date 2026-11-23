@@ -3,7 +3,7 @@ A container that groups related buttons together with consistent styling.
 ## Usage
 
 ```rust
-use shadcn_rune::components::{Button, ButtonGroup, Variant};
+use shadcn_ui_rs::components::{Button, ButtonGroup, Variant};
 
 ButtonGroup::new()
     .child(Button::new("Archive").variant(Variant::Outline).build(theme))
@@ -17,7 +17,7 @@ ButtonGroup::new()
 ### Vertical
 
 ```rust
-use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
+use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
 
 ButtonGroup::new()
     .orientation(ButtonGroupOrientation::Vertical)
@@ -31,7 +31,7 @@ ButtonGroup::new()
 Use `button_group_separator` between buttons that don't have borders, such as secondary buttons.
 
 ```rust
-use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
+use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
 
 ButtonGroup::new()
     .child(Button::new("Copy").variant(Variant::Secondary).build(theme))

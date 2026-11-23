@@ -3,7 +3,7 @@ An indicator that can be used to show a loading state.
 ## Usage
 
 ```rust
-use shadcn_rune::components::Spinner;
+use shadcn_ui_rs::components::Spinner;
 
 Spinner::new().build(theme)
 ```
@@ -13,7 +13,7 @@ Spinner::new().build(theme)
 ### Size and color
 
 ```rust
-use shadcn_rune::components::Spinner;
+use shadcn_ui_rs::components::Spinner;
 
 Spinner::new().class("size-8 text-primary").build(theme)
 ```

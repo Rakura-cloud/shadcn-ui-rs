@@ -1010,7 +1010,7 @@ name = "gallery"
 version = "0.1.0"
 dependencies = [
  "rune",
- "shadcn-rune",
+ "shadcn-ui-rs",
  "wasm-bindgen",
 ]
 
@@ -2828,7 +2828,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "shadcn-rune"
+name = "shadcn-ui-rs"
 version = "0.1.0"
 dependencies = [
  "rune",
@@ -2893,7 +2893,7 @@ name = "site"
 version = "0.1.0"
 dependencies = [
  "rune",
- "shadcn-rune",
+ "shadcn-ui-rs",
  "wasm-bindgen",
 ]
 

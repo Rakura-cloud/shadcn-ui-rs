@@ -67,7 +67,7 @@ pub fn rust_source(config: &Config) -> String {
         MenuAccent::Bold => "bold",
     };
     format!(
-        "//! A shadcn-rune theme from the create page: base color {}, theme {}, chart color {}, radius {}, menu accent {accent}.\n\
+        "//! A shadcn-ui-rs theme from the create page: base color {}, theme {}, chart color {}, radius {}, menu accent {accent}.\n\
          //!\n\
          //! ```ignore\n\
          //! let theme = if dark {{ theme::dark() }} else {{ theme::light() }};\n\
@@ -76,7 +76,7 @@ pub fn rust_source(config: &Config) -> String {
          #![cfg_attr(rustfmt, rustfmt::skip)]\n\
          \n\
          use rune::{{oklch, oklcha}};\n\
-         use shadcn_rune::{{Colors, Theme}};\n\
+         use shadcn_ui_rs::{{Colors, Theme}};\n\
          \n\
          {}\n\
          {}",

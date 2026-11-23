@@ -1,9 +1,9 @@
 //! Blocks: kbd, spinner, empty, table, breadcrumb, pagination, aspect ratio, item.
 
 use rune::{El, TextStyle, col, el, row, text};
-use shadcn_rune::components::*;
-use shadcn_rune::icons::{BADGE_CHECK, CHEVRON_RIGHT, INBOX, SHIELD_ALERT};
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::icons::{BADGE_CHECK, CHEVRON_RIGHT, INBOX, SHIELD_ALERT};
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, section_title};
 
@@ -136,7 +136,7 @@ fn items(theme: &Theme) -> El {
                 .child(
                     Button::new("Review")
                         .size(Size::Sm)
-                        .variant(shadcn_rune::components::Variant::Outline)
+                        .variant(shadcn_ui_rs::components::Variant::Outline)
                         .on_press(|_: &mut App| {})
                         .build(theme),
                 )

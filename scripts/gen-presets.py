@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates crates/shadcn-rune/src/create/presets.rs from ref/ui's registry/themes.ts: the base colours
+"""Generates crates/shadcn-ui-rs/src/create/presets.rs from ref/ui's registry/themes.ts: the base colours
 and accent themes of ui.shadcn.com/create, as (css variable, value) lists in both appearances.
 
     python3 scripts/gen-presets.py
@@ -11,7 +11,7 @@ import re, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / "ref/ui/apps/v4/registry/themes.ts").read_text()
 base_colors_src = (root / "ref/ui/apps/v4/registry/base-colors.ts").read_text()
-out = root / "crates/shadcn-rune/src/create/presets.rs"
+out = root / "crates/shadcn-ui-rs/src/create/presets.rs"
 
 def block(text, start):
     """The text inside the braces that open at text[start] == '{', and where they close."""

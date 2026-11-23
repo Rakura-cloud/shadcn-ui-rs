@@ -4,7 +4,7 @@
 
 Displays a card with header, content, and footer.
 
-Rust port of the shadcn/ui Card. Source: [`card.rs`](../../crates/shadcn-rune/src/components/card.rs).
+Rust port of the shadcn/ui Card. Source: [`card.rs`](../../crates/shadcn-ui-rs/src/components/card.rs).
 
 ![Card](../screenshots/scenes/display.png)
 
@@ -13,7 +13,7 @@ _Shown in the `display` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
 
 Card::new()
     .class("w-full max-w-sm")
@@ -35,7 +35,7 @@ Card::new()
 `CardAction` sits at the top right of the header.
 
 ```rust
-use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
+use shadcn_ui_rs::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
 
 Card::new()
     .class("w-full max-w-sm")

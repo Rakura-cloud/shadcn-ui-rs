@@ -5,7 +5,7 @@ A responsive table component.
 Rune has no table layout, so tell the table its columns: a fixed width in points (`Px`) or a share of the leftover space (`Flex`).
 
 ```rust
-use shadcn_rune::components::{Table, TableCell, TableColumn, TableHead, TableRow};
+use shadcn_ui_rs::components::{Table, TableCell, TableColumn, TableHead, TableRow};
 
 Table::new()
     .columns([TableColumn::Px(100.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0)])

@@ -4,7 +4,7 @@
 
 A date field component that allows users to enter and edit a date.
 
-Rust port of the shadcn/ui Calendar. Source: [`calendar.rs`](../../crates/shadcn-rune/src/components/calendar.rs).
+Rust port of the shadcn/ui Calendar. Source: [`calendar.rs`](../../crates/shadcn-ui-rs/src/components/calendar.rs).
 
 ![Calendar](../screenshots/scenes/calendar.png)
 
@@ -15,7 +15,7 @@ _The `calendar` gallery scene, light theme._
 `Calendar::new(month)` shows the month that holds this date. The shown month and the selected day are your state. Give each calendar on a page its own `.key(...)`: the arrow keys move focus by key.
 
 ```rust
-use shadcn_rune::components::{Calendar, Date};
+use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month)
     .today(Date::new(2026, 11, 15))
@@ -33,7 +33,7 @@ Calendar::new(state.month)
 Hold a `DateRange` in your state and let it work out what a pressed day does to it.
 
 ```rust
-use shadcn_rune::components::{Calendar, Date, DateRange};
+use shadcn_ui_rs::components::{Calendar, Date, DateRange};
 
 Calendar::new(state.month).key("range")
     .range(state.range)
@@ -46,7 +46,7 @@ Calendar::new(state.month).key("range")
 ### Outside days
 
 ```rust
-use shadcn_rune::components::{Calendar, Date};
+use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month).key("outside")
     .show_outside_days(false)
@@ -62,7 +62,7 @@ Calendar::new(state.month).key("outside")
 `disabled` takes a matcher: those days are dimmed and can't be picked. Here the weekends.
 
 ```rust
-use shadcn_rune::components::{Calendar, Date};
+use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month).key("disabled")
     .disabled(|d: Date| d.weekday() == 0 || d.weekday() == 6)
@@ -78,7 +78,7 @@ Calendar::new(state.month).key("disabled")
 `numberOfMonths`: months side by side; the arrows move all of them.
 
 ```rust
-use shadcn_rune::components::{Calendar, Date};
+use shadcn_ui_rs::components::{Calendar, Date};
 
 Calendar::new(state.month).key("months")
     .months(2)
@@ -94,7 +94,7 @@ Calendar::new(state.month).key("months")
 `captionLayout="dropdown"`: month and year selects in the caption. Their lists go into the layer, so build with `build_in`.
 
 ```rust
-use shadcn_rune::components::{Calendar, CaptionMenu, Date};
+use shadcn_ui_rs::components::{Calendar, CaptionMenu, Date};
 
 Calendar::new(state.month).key("dropdowns")
     .caption_dropdowns(

@@ -2,10 +2,10 @@
 //! open over the page, like the reference.
 
 use rune::{El, TextStyle, col, el, row, text};
-use shadcn_rune::components::*;
-use shadcn_rune::icons;
-use shadcn_rune::theme::Theme;
-use shadcn_rune::tw::Style;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::icons;
+use shadcn_ui_rs::theme::Theme;
+use shadcn_ui_rs::tw::Style;
 
 use crate::{State as App, caption};
 
@@ -103,7 +103,7 @@ pub fn drawer_section(theme: &Theme, state: &State, all: bool, layer: &mut Vec<E
             Button::icon_only(glyph)
                 .aria_label(label.to_string())
                 .variant(Variant::Outline)
-                .size(shadcn_rune::components::button::Size::Icon)
+                .size(shadcn_ui_rs::components::button::Size::Icon)
                 .class("size-8 shrink-0 rounded-full")
                 .build(theme)
         };

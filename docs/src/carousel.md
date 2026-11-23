@@ -6,7 +6,7 @@ The current slide index is your state. Give the carousel its `length` in points 
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(
@@ -37,7 +37,7 @@ Carousel::new()
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(
@@ -66,7 +66,7 @@ Carousel::new()
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(

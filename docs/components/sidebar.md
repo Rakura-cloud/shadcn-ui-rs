@@ -4,7 +4,7 @@
 
 A composable, themeable and customizable sidebar component.
 
-Rust port of the shadcn/ui Sidebar. Source: [`sidebar.rs`](../../crates/shadcn-rune/src/components/sidebar.rs).
+Rust port of the shadcn/ui Sidebar. Source: [`sidebar.rs`](../../crates/shadcn-ui-rs/src/components/sidebar.rs).
 
 ![Sidebar](../screenshots/scenes/sidebar.png)
 
@@ -15,7 +15,7 @@ _The `sidebar` gallery scene, light theme._
 A sidebar is a column of groups of menu buttons. `collapsed` shrinks it to icons only. Pass the same flag to every part that takes it.
 
 ```rust
-use shadcn_rune::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
+use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
 
 let collapsed = false;
 let item = |label: &str, active: bool| {
@@ -42,7 +42,7 @@ Sidebar::new()
 `SidebarVariant::Floating` draws a bordered, rounded card; `Inset` puts the page in a card next to the sidebar (build the page with `sidebar_inset_card`).
 
 ```rust
-use shadcn_rune::components::{Sidebar, SidebarVariant};
+use shadcn_ui_rs::components::{Sidebar, SidebarVariant};
 
 Sidebar::new().variant(SidebarVariant::Floating).build(theme)
 ```
@@ -52,7 +52,7 @@ Sidebar::new().variant(SidebarVariant::Floating).build(theme)
 On narrow screens shadcn shows the sidebar in a sheet. `build_sheet` does the same: it pushes it into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::{Button, Sidebar, Variant};
+use shadcn_ui_rs::components::{Button, Sidebar, Variant};
 
 Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
 

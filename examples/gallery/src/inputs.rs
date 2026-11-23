@@ -1,8 +1,8 @@
 //! Inputs: slider, input.
 
 use rune::{El, TextEdit, TextStyle, col, text};
-use shadcn_rune::components::{Input, Slider};
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::{Input, Slider};
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, caption, section_title};
 

@@ -4,7 +4,7 @@
 
 An input where the user selects a value from within a given range.
 
-Rust port of the shadcn/ui Slider. Source: [`slider.rs`](../../crates/shadcn-rune/src/components/slider.rs).
+Rust port of the shadcn/ui Slider. Source: [`slider.rs`](../../crates/shadcn-ui-rs/src/components/slider.rs).
 
 ![Slider](../screenshots/scenes/inputs.png)
 
@@ -15,7 +15,7 @@ _Shown in the `inputs` gallery scene (full page, click to open)._
 The value is your state. `min`, `max` and `step` default to 0, 100 and 1.
 
 ```rust
-use shadcn_rune::components::Slider;
+use shadcn_ui_rs::components::Slider;
 
 Slider::new().aria_label("Volume").value(state.num).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
 ```
@@ -25,7 +25,7 @@ Slider::new().aria_label("Volume").value(state.num).class("w-[60%]").on_change(|
 ### Range and step
 
 ```rust
-use shadcn_rune::components::Slider;
+use shadcn_ui_rs::components::Slider;
 
 Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)
 ```
@@ -33,7 +33,7 @@ Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)
 ### Disabled
 
 ```rust
-use shadcn_rune::components::Slider;
+use shadcn_ui_rs::components::Slider;
 
 Slider::new().value(state.num).disabled(true).build(theme)
 ```

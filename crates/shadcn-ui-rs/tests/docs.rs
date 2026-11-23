@@ -2,15 +2,15 @@
 #![allow(unused, clippy::all)]
 #![cfg_attr(rustfmt, rustfmt::skip)]
 
-use shadcn_rune::{Theme, icons};
+use shadcn_ui_rs::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
-use shadcn_rune::components::{Date, DateRange};
+use shadcn_ui_rs::components::{Date, DateRange};
 
 pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32 }
 
 mod accordion_0 {
     use super::*;
-    use shadcn_rune::components::{Accordion, AccordionItem};
+    use shadcn_ui_rs::components::{Accordion, AccordionItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -32,7 +32,7 @@ mod accordion_0 {
 
 mod accordion_1 {
     use super::*;
-    use shadcn_rune::components::{Accordion, AccordionItem};
+    use shadcn_ui_rs::components::{Accordion, AccordionItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -52,7 +52,7 @@ mod accordion_1 {
 
 mod accordion_2 {
     use super::*;
-    use shadcn_rune::components::{Accordion, AccordionItem};
+    use shadcn_ui_rs::components::{Accordion, AccordionItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -67,7 +67,7 @@ mod accordion_2 {
 
 mod alert_0 {
     use super::*;
-    use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle}, icons};
+    use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -83,7 +83,7 @@ mod alert_0 {
 
 mod alert_1 {
     use super::*;
-    use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
+    use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -100,7 +100,7 @@ mod alert_1 {
 
 mod alert_2 {
     use super::*;
-    use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
+    use shadcn_ui_rs::components::{Alert, AlertDescription, AlertTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -115,7 +115,7 @@ mod alert_2 {
 
 mod alert_dialog_0 {
     use super::*;
-    use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -145,7 +145,7 @@ mod alert_dialog_0 {
 
 mod alert_dialog_1 {
     use super::*;
-    use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -165,7 +165,7 @@ mod alert_dialog_1 {
 
 mod aspect_ratio_0 {
     use super::*;
-    use shadcn_rune::components::AspectRatio;
+    use shadcn_ui_rs::components::AspectRatio;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -181,7 +181,7 @@ mod aspect_ratio_0 {
 
 mod aspect_ratio_1 {
     use super::*;
-    use shadcn_rune::components::AspectRatio;
+    use shadcn_ui_rs::components::AspectRatio;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -193,7 +193,7 @@ mod aspect_ratio_1 {
 
 mod avatar_0 {
     use super::*;
-    use shadcn_rune::components::{Avatar, AvatarFallback};
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -205,7 +205,7 @@ mod avatar_0 {
 
 mod avatar_1 {
     use super::*;
-    use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, AvatarSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -221,7 +221,7 @@ mod avatar_1 {
 
 mod badge_0 {
     use super::*;
-    use shadcn_rune::components::Badge;
+    use shadcn_ui_rs::components::Badge;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -233,7 +233,7 @@ mod badge_0 {
 
 mod badge_1 {
     use super::*;
-    use shadcn_rune::components::{Badge, BadgeVariant};
+    use shadcn_ui_rs::components::{Badge, BadgeVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -252,7 +252,7 @@ mod badge_1 {
 
 mod badge_2 {
     use super::*;
-    use shadcn_rune::{components::{Badge, BadgeVariant}, icons};
+    use shadcn_ui_rs::{components::{Badge, BadgeVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -264,7 +264,7 @@ mod badge_2 {
 
 mod badge_3 {
     use super::*;
-    use shadcn_rune::components::Badge;
+    use shadcn_ui_rs::components::Badge;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -276,7 +276,7 @@ mod badge_3 {
 
 mod breadcrumb_0 {
     use super::*;
-    use shadcn_rune::components::{
+    use shadcn_ui_rs::components::{
         Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, breadcrumb_separator,
     };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -303,7 +303,7 @@ mod breadcrumb_0 {
 
 mod breadcrumb_1 {
     use super::*;
-    use shadcn_rune::components::{
+    use shadcn_ui_rs::components::{
         Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, breadcrumb_ellipsis, breadcrumb_separator,
     };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -325,7 +325,7 @@ mod breadcrumb_1 {
 
 mod button_0 {
     use super::*;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -337,7 +337,7 @@ mod button_0 {
 
 mod button_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Variant};
+    use shadcn_ui_rs::components::{Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -358,7 +358,7 @@ mod button_1 {
 
 mod button_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Size, Variant};
+    use shadcn_ui_rs::components::{Button, Size, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -374,7 +374,7 @@ mod button_2 {
 
 mod button_3 {
     use super::*;
-    use shadcn_rune::{components::{Button, Variant}, icons};
+    use shadcn_ui_rs::{components::{Button, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -386,7 +386,7 @@ mod button_3 {
 
 mod button_4 {
     use super::*;
-    use shadcn_rune::{components::{Button, Size, Variant}, icons};
+    use shadcn_ui_rs::{components::{Button, Size, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -398,7 +398,7 @@ mod button_4 {
 
 mod button_5 {
     use super::*;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -411,7 +411,7 @@ mod button_5 {
 mod button_6 {
     use super::*;
     use std::time::Duration;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -423,7 +423,7 @@ mod button_6 {
 
 mod button_group_0 {
     use super::*;
-    use shadcn_rune::components::{Button, ButtonGroup, Variant};
+    use shadcn_ui_rs::components::{Button, ButtonGroup, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -439,7 +439,7 @@ mod button_group_0 {
 
 mod button_group_1 {
     use super::*;
-    use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
+    use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -455,7 +455,7 @@ mod button_group_1 {
 
 mod button_group_2 {
     use super::*;
-    use shadcn_rune::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
+    use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -471,7 +471,7 @@ mod button_group_2 {
 
 mod calendar_0 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -489,7 +489,7 @@ mod calendar_0 {
 
 mod calendar_1 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date, DateRange};
+    use shadcn_ui_rs::components::{Calendar, Date, DateRange};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -506,7 +506,7 @@ mod calendar_1 {
 
 mod calendar_2 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -524,7 +524,7 @@ mod calendar_2 {
 
 mod calendar_3 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -542,7 +542,7 @@ mod calendar_3 {
 
 mod calendar_4 {
     use super::*;
-    use shadcn_rune::components::{Calendar, Date};
+    use shadcn_ui_rs::components::{Calendar, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -560,7 +560,7 @@ mod calendar_4 {
 
 mod calendar_5 {
     use super::*;
-    use shadcn_rune::components::{Calendar, CaptionMenu, Date};
+    use shadcn_ui_rs::components::{Calendar, CaptionMenu, Date};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -583,7 +583,7 @@ mod calendar_5 {
 
 mod card_0 {
     use super::*;
-    use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+    use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -605,7 +605,7 @@ mod card_0 {
 
 mod card_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -626,7 +626,7 @@ mod card_1 {
 mod carousel_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Card, CardContent, Carousel};
+    use shadcn_ui_rs::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -657,7 +657,7 @@ mod carousel_0 {
 mod carousel_1 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Card, CardContent, Carousel};
+    use shadcn_ui_rs::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -690,7 +690,7 @@ mod carousel_1 {
 mod carousel_2 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Card, CardContent, Carousel};
+    use shadcn_ui_rs::components::{Card, CardContent, Carousel};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -720,7 +720,7 @@ mod carousel_2 {
 mod chart_0 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -746,7 +746,7 @@ mod chart_0 {
 mod chart_1 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -761,7 +761,7 @@ mod chart_1 {
 mod chart_2 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -776,7 +776,7 @@ mod chart_2 {
 mod chart_3 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -797,7 +797,7 @@ mod chart_3 {
 mod chart_4 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -816,7 +816,7 @@ mod chart_4 {
 
 mod checkbox_0 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -828,7 +828,7 @@ mod checkbox_0 {
 
 mod checkbox_1 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -840,7 +840,7 @@ mod checkbox_1 {
 
 mod checkbox_2 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -852,7 +852,7 @@ mod checkbox_2 {
 
 mod checkbox_3 {
     use super::*;
-    use shadcn_rune::components::Checkbox;
+    use shadcn_ui_rs::components::Checkbox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -864,7 +864,7 @@ mod checkbox_3 {
 
 mod checkbox_4 {
     use super::*;
-    use shadcn_rune::components::{Checkbox, Label};
+    use shadcn_ui_rs::components::{Checkbox, Label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -880,8 +880,8 @@ mod checkbox_4 {
 
 mod collapsible_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Collapsible, Size, Variant};
-    use shadcn_rune::icons;
+    use shadcn_ui_rs::components::{Button, Collapsible, Size, Variant};
+    use shadcn_ui_rs::icons;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -917,7 +917,7 @@ mod collapsible_0 {
 
 mod combobox_0 {
     use super::*;
-    use shadcn_rune::components::Combobox;
+    use shadcn_ui_rs::components::Combobox;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -945,7 +945,7 @@ mod combobox_0 {
 
 mod command_0 {
     use super::*;
-    use shadcn_rune::{components::{Command, CommandGroup, CommandItem}, icons};
+    use shadcn_ui_rs::{components::{Command, CommandGroup, CommandItem}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -979,7 +979,7 @@ mod command_0 {
 
 mod command_1 {
     use super::*;
-    use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+    use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1021,7 +1021,7 @@ mod command_1 {
 
 mod command_2 {
     use super::*;
-    use shadcn_rune::components::{Command, CommandGroup, CommandItem};
+    use shadcn_ui_rs::components::{Command, CommandGroup, CommandItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1037,7 +1037,7 @@ mod command_2 {
 
 mod context_menu_0 {
     use super::*;
-    use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
+    use shadcn_ui_rs::components::{ContextMenu, Menu, MenuItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1071,7 +1071,7 @@ mod context_menu_0 {
 
 mod dialog_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1101,7 +1101,7 @@ mod dialog_0 {
 
 mod dialog_1 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1120,7 +1120,7 @@ mod dialog_1 {
 
 mod dialog_2 {
     use super::*;
-    use shadcn_rune::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1139,7 +1139,7 @@ mod dialog_2 {
 
 mod drawer_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1170,7 +1170,7 @@ mod drawer_0 {
 
 mod drawer_1 {
     use super::*;
-    use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1189,7 +1189,7 @@ mod drawer_1 {
 
 mod dropdown_menu_0 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1213,7 +1213,7 @@ mod dropdown_menu_0 {
 
 mod dropdown_menu_1 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1251,7 +1251,7 @@ mod dropdown_menu_1 {
 
 mod dropdown_menu_2 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1275,7 +1275,7 @@ mod dropdown_menu_2 {
 
 mod dropdown_menu_3 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1300,7 +1300,7 @@ mod dropdown_menu_3 {
 
 mod dropdown_menu_4 {
     use super::*;
-    use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
+    use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1324,7 +1324,7 @@ mod dropdown_menu_4 {
 
 mod empty_0 {
     use super::*;
-    use shadcn_rune::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
+    use shadcn_ui_rs::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1340,7 +1340,7 @@ mod empty_0 {
 
 mod empty_1 {
     use super::*;
-    use shadcn_rune::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
+    use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1356,7 +1356,7 @@ mod empty_1 {
 
 mod field_0 {
     use super::*;
-    use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
+    use shadcn_ui_rs::components::{Field, FieldDescription, Input, field_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1372,7 +1372,7 @@ mod field_0 {
 
 mod field_1 {
     use super::*;
-    use shadcn_rune::components::{Checkbox, Field, FieldOrientation, field_label};
+    use shadcn_ui_rs::components::{Checkbox, Field, FieldOrientation, field_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1388,7 +1388,7 @@ mod field_1 {
 
 mod field_2 {
     use super::*;
-    use shadcn_rune::components::{Field, FieldError, Input, field_label};
+    use shadcn_ui_rs::components::{Field, FieldError, Input, field_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1404,7 +1404,7 @@ mod field_2 {
 
 mod field_3 {
     use super::*;
-    use shadcn_rune::components::{FieldGroup, FieldSet, field_legend_label};
+    use shadcn_ui_rs::components::{FieldGroup, FieldSet, field_legend_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1417,7 +1417,7 @@ mod field_3 {
 mod hover_card_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, HoverCard, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1449,7 +1449,7 @@ mod hover_card_0 {
 
 mod input_0 {
     use super::*;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1466,7 +1466,7 @@ mod input_0 {
 mod input_1 {
     use super::*;
     use rune::TextEdit;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1478,7 +1478,7 @@ mod input_1 {
 
 mod input_2 {
     use super::*;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1490,7 +1490,7 @@ mod input_2 {
 
 mod input_3 {
     use super::*;
-    use shadcn_rune::components::Input;
+    use shadcn_ui_rs::components::Input;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1507,7 +1507,7 @@ mod input_3 {
 
 mod input_group_0 {
     use super::*;
-    use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
+    use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1522,7 +1522,7 @@ mod input_group_0 {
 
 mod input_group_1 {
     use super::*;
-    use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
+    use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1537,7 +1537,7 @@ mod input_group_1 {
 
 mod input_group_2 {
     use super::*;
-    use shadcn_rune::components::{InputGroup, input_group_input};
+    use shadcn_ui_rs::components::{InputGroup, input_group_input};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1549,7 +1549,7 @@ mod input_group_2 {
 
 mod input_otp_0 {
     use super::*;
-    use shadcn_rune::components::InputOTP;
+    use shadcn_ui_rs::components::InputOTP;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1561,7 +1561,7 @@ mod input_otp_0 {
 
 mod input_otp_1 {
     use super::*;
-    use shadcn_rune::components::InputOTP;
+    use shadcn_ui_rs::components::InputOTP;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1573,7 +1573,7 @@ mod input_otp_1 {
 
 mod input_otp_2 {
     use super::*;
-    use shadcn_rune::components::InputOTP;
+    use shadcn_ui_rs::components::InputOTP;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1585,7 +1585,7 @@ mod input_otp_2 {
 
 mod item_0 {
     use super::*;
-    use shadcn_rune::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+    use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1607,7 +1607,7 @@ mod item_0 {
 
 mod item_1 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemTitle, ItemVariant};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemTitle, ItemVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1623,7 +1623,7 @@ mod item_1 {
 
 mod item_2 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1639,7 +1639,7 @@ mod item_2 {
 
 mod item_3 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemSize, ItemTitle};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1651,7 +1651,7 @@ mod item_3 {
 
 mod item_4 {
     use super::*;
-    use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
+    use shadcn_ui_rs::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1667,7 +1667,7 @@ mod item_4 {
 
 mod kbd_0 {
     use super::*;
-    use shadcn_rune::components::Kbd;
+    use shadcn_ui_rs::components::Kbd;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1679,7 +1679,7 @@ mod kbd_0 {
 
 mod kbd_1 {
     use super::*;
-    use shadcn_rune::components::{Kbd, KbdGroup};
+    use shadcn_ui_rs::components::{Kbd, KbdGroup};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1691,7 +1691,7 @@ mod kbd_1 {
 
 mod kbd_2 {
     use super::*;
-    use shadcn_rune::{components::Kbd, icons};
+    use shadcn_ui_rs::{components::Kbd, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1703,7 +1703,7 @@ mod kbd_2 {
 
 mod label_0 {
     use super::*;
-    use shadcn_rune::components::Label;
+    use shadcn_ui_rs::components::Label;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1715,7 +1715,7 @@ mod label_0 {
 
 mod label_1 {
     use super::*;
-    use shadcn_rune::components::{Checkbox, Label};
+    use shadcn_ui_rs::components::{Checkbox, Label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1731,7 +1731,7 @@ mod label_1 {
 
 mod label_2 {
     use super::*;
-    use shadcn_rune::components::Label;
+    use shadcn_ui_rs::components::Label;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1743,7 +1743,7 @@ mod label_2 {
 
 mod menu_0 {
     use super::*;
-    use shadcn_rune::{components::{Menu, MenuItem}, icons};
+    use shadcn_ui_rs::{components::{Menu, MenuItem}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1761,7 +1761,7 @@ mod menu_0 {
 
 mod menu_1 {
     use super::*;
-    use shadcn_rune::components::{Menu, MenuItem};
+    use shadcn_ui_rs::components::{Menu, MenuItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1773,7 +1773,7 @@ mod menu_1 {
 
 mod menubar_0 {
     use super::*;
-    use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
+    use shadcn_ui_rs::components::{Menu, MenuItem, Menubar, MenubarMenu};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1791,7 +1791,7 @@ mod menubar_0 {
 mod navigation_menu_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
+    use shadcn_ui_rs::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1833,7 +1833,7 @@ mod navigation_menu_0 {
 
 mod navigation_menu_1 {
     use super::*;
-    use shadcn_rune::components::NavigationMenuLink;
+    use shadcn_ui_rs::components::NavigationMenuLink;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1845,7 +1845,7 @@ mod navigation_menu_1 {
 
 mod pagination_0 {
     use super::*;
-    use shadcn_rune::components::{
+    use shadcn_ui_rs::components::{
         Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
     };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
@@ -1870,7 +1870,7 @@ mod pagination_0 {
 
 mod popover_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1906,7 +1906,7 @@ mod popover_0 {
 
 mod popover_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Popover};
+    use shadcn_ui_rs::components::{Button, Popover};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1925,7 +1925,7 @@ mod popover_1 {
 
 mod progress_0 {
     use super::*;
-    use shadcn_rune::components::Progress;
+    use shadcn_ui_rs::components::Progress;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1937,7 +1937,7 @@ mod progress_0 {
 
 mod radio_group_0 {
     use super::*;
-    use shadcn_rune::components::{Label, RadioGroup, RadioGroupItem};
+    use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1956,7 +1956,7 @@ mod radio_group_0 {
 
 mod radio_group_1 {
     use super::*;
-    use shadcn_rune::components::RadioGroupItem;
+    use shadcn_ui_rs::components::RadioGroupItem;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1969,7 +1969,7 @@ mod radio_group_1 {
 mod resizable_0 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2010,7 +2010,7 @@ mod resizable_0 {
 mod resizable_1 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2041,7 +2041,7 @@ mod resizable_1 {
 mod resizable_2 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2070,7 +2070,7 @@ mod resizable_2 {
 mod resizable_3 {
     use super::*;
     use rune::TextStyle;
-    use shadcn_rune::components::ResizablePanelGroup;
+    use shadcn_ui_rs::components::ResizablePanelGroup;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2094,7 +2094,7 @@ mod resizable_3 {
 
 mod scroll_area_0 {
     use super::*;
-    use shadcn_rune::components::ScrollArea;
+    use shadcn_ui_rs::components::ScrollArea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2109,7 +2109,7 @@ mod scroll_area_0 {
 
 mod scroll_area_1 {
     use super::*;
-    use shadcn_rune::components::ScrollArea;
+    use shadcn_ui_rs::components::ScrollArea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2121,7 +2121,7 @@ mod scroll_area_1 {
 
 mod select_0 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2148,7 +2148,7 @@ mod select_0 {
 
 mod select_1 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2186,7 +2186,7 @@ mod select_1 {
 
 mod select_2 {
     use super::*;
-    use shadcn_rune::components::{Select, SelectSize};
+    use shadcn_ui_rs::components::{Select, SelectSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2207,7 +2207,7 @@ mod select_2 {
 
 mod select_3 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2222,7 +2222,7 @@ mod select_3 {
 
 mod select_4 {
     use super::*;
-    use shadcn_rune::components::Select;
+    use shadcn_ui_rs::components::Select;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2243,7 +2243,7 @@ mod select_4 {
 
 mod separator_0 {
     use super::*;
-    use shadcn_rune::components::Separator;
+    use shadcn_ui_rs::components::Separator;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2255,7 +2255,7 @@ mod separator_0 {
 
 mod separator_1 {
     use super::*;
-    use shadcn_rune::components::{Separator, SeparatorOrientation};
+    use shadcn_ui_rs::components::{Separator, SeparatorOrientation};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2273,7 +2273,7 @@ mod separator_1 {
 
 mod sheet_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2299,7 +2299,7 @@ mod sheet_0 {
 
 mod sheet_1 {
     use super::*;
-    use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2318,7 +2318,7 @@ mod sheet_1 {
 
 mod sheet_2 {
     use super::*;
-    use shadcn_rune::components::{Sheet, Button, Variant};
+    use shadcn_ui_rs::components::{Sheet, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2332,7 +2332,7 @@ mod sheet_2 {
 
 mod sidebar_0 {
     use super::*;
-    use shadcn_rune::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
+    use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2359,7 +2359,7 @@ mod sidebar_0 {
 
 mod sidebar_1 {
     use super::*;
-    use shadcn_rune::components::{Sidebar, SidebarVariant};
+    use shadcn_ui_rs::components::{Sidebar, SidebarVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2371,7 +2371,7 @@ mod sidebar_1 {
 
 mod sidebar_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Sidebar, Variant};
+    use shadcn_ui_rs::components::{Button, Sidebar, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2385,7 +2385,7 @@ mod sidebar_2 {
 
 mod skeleton_0 {
     use super::*;
-    use shadcn_rune::components::Skeleton;
+    use shadcn_ui_rs::components::Skeleton;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2406,7 +2406,7 @@ mod skeleton_0 {
 
 mod slider_0 {
     use super::*;
-    use shadcn_rune::components::Slider;
+    use shadcn_ui_rs::components::Slider;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2418,7 +2418,7 @@ mod slider_0 {
 
 mod slider_1 {
     use super::*;
-    use shadcn_rune::components::Slider;
+    use shadcn_ui_rs::components::Slider;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2430,7 +2430,7 @@ mod slider_1 {
 
 mod slider_2 {
     use super::*;
-    use shadcn_rune::components::Slider;
+    use shadcn_ui_rs::components::Slider;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2442,7 +2442,7 @@ mod slider_2 {
 
 mod sonner_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+    use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2469,7 +2469,7 @@ mod sonner_0 {
 
 mod sonner_1 {
     use super::*;
-    use shadcn_rune::components::{Button, Toast, Toaster, Variant};
+    use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2495,7 +2495,7 @@ mod sonner_1 {
 
 mod sonner_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Toast, ToastKind, Toaster, Variant};
+    use shadcn_ui_rs::components::{Button, Toast, ToastKind, Toaster, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2520,7 +2520,7 @@ mod sonner_2 {
 
 mod spinner_0 {
     use super::*;
-    use shadcn_rune::components::Spinner;
+    use shadcn_ui_rs::components::Spinner;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2532,7 +2532,7 @@ mod spinner_0 {
 
 mod spinner_1 {
     use super::*;
-    use shadcn_rune::components::Spinner;
+    use shadcn_ui_rs::components::Spinner;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2544,7 +2544,7 @@ mod spinner_1 {
 
 mod switch_0 {
     use super::*;
-    use shadcn_rune::components::Switch;
+    use shadcn_ui_rs::components::Switch;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2556,7 +2556,7 @@ mod switch_0 {
 
 mod switch_1 {
     use super::*;
-    use shadcn_rune::components::{Switch, SwitchSize};
+    use shadcn_ui_rs::components::{Switch, SwitchSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2568,7 +2568,7 @@ mod switch_1 {
 
 mod switch_2 {
     use super::*;
-    use shadcn_rune::components::Switch;
+    use shadcn_ui_rs::components::Switch;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2580,7 +2580,7 @@ mod switch_2 {
 
 mod switch_3 {
     use super::*;
-    use shadcn_rune::components::{Label, Switch};
+    use shadcn_ui_rs::components::{Label, Switch};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2592,7 +2592,7 @@ mod switch_3 {
 
 mod table_0 {
     use super::*;
-    use shadcn_rune::components::{Table, TableCell, TableColumn, TableHead, TableRow};
+    use shadcn_ui_rs::components::{Table, TableCell, TableColumn, TableHead, TableRow};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2611,7 +2611,7 @@ mod table_0 {
 
 mod tabs_0 {
     use super::*;
-    use shadcn_rune::components::Tabs;
+    use shadcn_ui_rs::components::Tabs;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2630,7 +2630,7 @@ mod tabs_0 {
 
 mod tabs_1 {
     use super::*;
-    use shadcn_rune::components::{Tabs, TabsVariant};
+    use shadcn_ui_rs::components::{Tabs, TabsVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2649,7 +2649,7 @@ mod tabs_1 {
 
 mod tabs_2 {
     use super::*;
-    use shadcn_rune::components::{Tabs, TabsOrientation};
+    use shadcn_ui_rs::components::{Tabs, TabsOrientation};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2668,7 +2668,7 @@ mod tabs_2 {
 
 mod tabs_3 {
     use super::*;
-    use shadcn_rune::components::Tabs;
+    use shadcn_ui_rs::components::Tabs;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2680,7 +2680,7 @@ mod tabs_3 {
 
 mod textarea_0 {
     use super::*;
-    use shadcn_rune::components::Textarea;
+    use shadcn_ui_rs::components::Textarea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2697,7 +2697,7 @@ mod textarea_0 {
 mod textarea_1 {
     use super::*;
     use rune::TextEdit;
-    use shadcn_rune::components::Textarea;
+    use shadcn_ui_rs::components::Textarea;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2712,7 +2712,7 @@ mod textarea_1 {
 
 mod toggle_0 {
     use super::*;
-    use shadcn_rune::{components::Toggle, icons};
+    use shadcn_ui_rs::{components::Toggle, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2724,7 +2724,7 @@ mod toggle_0 {
 
 mod toggle_1 {
     use super::*;
-    use shadcn_rune::components::{Toggle, ToggleVariant};
+    use shadcn_ui_rs::components::{Toggle, ToggleVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2736,7 +2736,7 @@ mod toggle_1 {
 
 mod toggle_2 {
     use super::*;
-    use shadcn_rune::components::{Toggle, ToggleSize};
+    use shadcn_ui_rs::components::{Toggle, ToggleSize};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2748,7 +2748,7 @@ mod toggle_2 {
 
 mod toggle_3 {
     use super::*;
-    use shadcn_rune::{components::Toggle, icons};
+    use shadcn_ui_rs::{components::Toggle, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2760,7 +2760,7 @@ mod toggle_3 {
 
 mod toggle_4 {
     use super::*;
-    use shadcn_rune::components::Toggle;
+    use shadcn_ui_rs::components::Toggle;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2772,7 +2772,7 @@ mod toggle_4 {
 
 mod toggle_group_0 {
     use super::*;
-    use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
+    use shadcn_ui_rs::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2788,7 +2788,7 @@ mod toggle_group_0 {
 
 mod toggle_group_1 {
     use super::*;
-    use shadcn_rune::components::{Toggle, ToggleGroup, ToggleVariant};
+    use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2800,7 +2800,7 @@ mod toggle_group_1 {
 
 mod tooltip_0 {
     use super::*;
-    use shadcn_rune::components::{Button, Tooltip, Variant};
+    use shadcn_ui_rs::components::{Button, Tooltip, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2818,7 +2818,7 @@ mod tooltip_0 {
 mod getting_started_0 {
     use super::*;
     use rune::{AppSpec, Cx, El, col};
-    use shadcn_rune::{Theme, components::Button};
+    use shadcn_ui_rs::{Theme, components::Button};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2835,8 +2835,8 @@ mod getting_started_0 {
             
             fn main() {
                 rune::run(AppSpec {
-                    fonts: shadcn_rune::fonts::GEIST,
-                    families: shadcn_rune::fonts::FAMILIES,
+                    fonts: shadcn_ui_rs::fonts::GEIST,
+                    families: shadcn_ui_rs::fonts::FAMILIES,
                     ..AppSpec::new("My app", (480.0, 320.0), || State { count: 0 }, view)
                 });
             }
@@ -2847,7 +2847,7 @@ mod getting_started_0 {
 
 mod getting_started_1 {
     use super::*;
-    use shadcn_rune::components::Switch;
+    use shadcn_ui_rs::components::Switch;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2859,7 +2859,7 @@ mod getting_started_1 {
 
 mod getting_started_2 {
     use super::*;
-    use shadcn_rune::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
+    use shadcn_ui_rs::components::{Button, Dialog, DialogHeader, DialogTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2879,7 +2879,7 @@ mod getting_started_2 {
 mod getting_started_3 {
     use super::*;
     use rune::oklch;
-    use shadcn_rune::Theme;
+    use shadcn_ui_rs::Theme;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2891,7 +2891,7 @@ mod getting_started_3 {
 
 mod getting_started_4 {
     use super::*;
-    use shadcn_rune::components::Button;
+    use shadcn_ui_rs::components::Button;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             

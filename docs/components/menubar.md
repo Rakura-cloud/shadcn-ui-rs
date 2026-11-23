@@ -4,7 +4,7 @@
 
 A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
 
-Rust port of the shadcn/ui Menubar. Source: [`menubar.rs`](../../crates/shadcn-rune/src/components/menubar.rs).
+Rust port of the shadcn/ui Menubar. Source: [`menubar.rs`](../../crates/shadcn-ui-rs/src/components/menubar.rs).
 
 ![Menubar](../screenshots/scenes/menubar.png)
 
@@ -15,7 +15,7 @@ _The `menubar` gallery scene, light theme._
 The open menu's value (`None` when all are closed) is your state. Each `MenubarMenu` takes a value, its label and a [`Menu`](menu.md).
 
 ```rust
-use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
+use shadcn_ui_rs::components::{Menu, MenuItem, Menubar, MenubarMenu};
 
 Menubar::new("menubar")
     .value(state.pick.as_deref())

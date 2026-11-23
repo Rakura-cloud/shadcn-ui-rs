@@ -6,7 +6,7 @@ Each item is either a `trigger` (a label that opens a panel of content) or a pla
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
+use shadcn_ui_rs::components::{NavigationMenu, NavigationMenuItem, NavigationMenuLink};
 
 let entry = |title: &str, description: &str| {
     NavigationMenuLink::new()
@@ -46,7 +46,7 @@ NavigationMenu::new("nav")
 ### Link with a handler
 
 ```rust
-use shadcn_rune::components::NavigationMenuLink;
+use shadcn_ui_rs::components::NavigationMenuLink;
 
 NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s.count += 1).build(theme)
 ```

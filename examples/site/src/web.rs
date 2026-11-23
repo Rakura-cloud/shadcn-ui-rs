@@ -75,7 +75,7 @@ mod imp {
             };
             const title = document.createElement('a');
             title.href = '#/';
-            title.textContent = 'shadcn-rune';
+            title.textContent = 'shadcn-ui-rs';
             title.style.cssText = 'color:inherit;text-decoration:none;padding:0 8px;-webkit-tap-highlight-color:transparent';
             const spacer = document.createElement('div');
             spacer.style.flex = '1';
@@ -218,7 +218,7 @@ pub fn random() -> u32 {
 pub fn mount_bar(_wake: Waker, _nav: &str) {
     #[cfg(target_arch = "wasm32")]
     {
-        use shadcn_rune::icons;
+        use shadcn_ui_rs::icons;
         let cb = wasm_bindgen::closure::Closure::wrap(Box::new(move || _wake()) as Box<dyn FnMut()>);
         imp::mount_bar(icons::MENU.body, icons::SEARCH.body, icons::SUN.body, icons::MOON.body, _nav, &cb);
         cb.forget();

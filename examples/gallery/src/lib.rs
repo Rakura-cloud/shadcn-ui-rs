@@ -1,4 +1,4 @@
-//! The shadcn-rune gallery: every component in both appearances. Native by default; on wasm it
+//! The shadcn-ui-rs gallery: every component in both appearances. Native by default; on wasm it
 //! is the `gallery` cdylib's start function, ready for `scripts/web-build.sh`.
 //!
 //! One file per section (`buttons.rs`, `forms.rs`, `display.rs`, `popups.rs`, …), each with its own `State`
@@ -12,7 +12,7 @@
 //! ```
 
 use rune::{AppSpec, Cx, El, ScrollSpec, TextStyle, col, el, text};
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::theme::Theme;
 
 mod blocks;
 mod buttons;
@@ -122,9 +122,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
             &theme,
             &state.extras,
             match state.only {
-                Some("chart-line") => shadcn_rune::components::ChartKind::Line,
-                Some("chart-area") => shadcn_rune::components::ChartKind::Area,
-                _ => shadcn_rune::components::ChartKind::Bar,
+                Some("chart-line") => shadcn_ui_rs::components::ChartKind::Line,
+                Some("chart-area") => shadcn_ui_rs::components::ChartKind::Area,
+                _ => shadcn_ui_rs::components::ChartKind::Bar,
             },
         ));
     }
@@ -191,19 +191,19 @@ fn scene_alert_sm(s: &mut State) {
 }
 fn scene_sheet_right(s: &mut State) {
     s.only = Some("sheet-right");
-    s.sheets.sheet = Some(shadcn_rune::components::SheetSide::Right);
+    s.sheets.sheet = Some(shadcn_ui_rs::components::SheetSide::Right);
 }
 fn scene_sheet_left(s: &mut State) {
     s.only = Some("sheet-left");
-    s.sheets.sheet = Some(shadcn_rune::components::SheetSide::Left);
+    s.sheets.sheet = Some(shadcn_ui_rs::components::SheetSide::Left);
 }
 fn scene_sheet_top(s: &mut State) {
     s.only = Some("sheet-top");
-    s.sheets.sheet = Some(shadcn_rune::components::SheetSide::Top);
+    s.sheets.sheet = Some(shadcn_ui_rs::components::SheetSide::Top);
 }
 fn scene_sheet_bottom(s: &mut State) {
     s.only = Some("sheet-bottom");
-    s.sheets.sheet = Some(shadcn_rune::components::SheetSide::Bottom);
+    s.sheets.sheet = Some(shadcn_ui_rs::components::SheetSide::Bottom);
 }
 fn scene_hovercard(s: &mut State) {
     s.only = Some("hovercard");
@@ -211,19 +211,19 @@ fn scene_hovercard(s: &mut State) {
 }
 fn scene_drawer_bottom(s: &mut State) {
     s.only = Some("drawer-bottom");
-    s.menus.drawer = Some(shadcn_rune::components::DrawerSide::Bottom);
+    s.menus.drawer = Some(shadcn_ui_rs::components::DrawerSide::Bottom);
 }
 fn scene_drawer_right(s: &mut State) {
     s.only = Some("drawer-right");
-    s.menus.drawer = Some(shadcn_rune::components::DrawerSide::Right);
+    s.menus.drawer = Some(shadcn_ui_rs::components::DrawerSide::Right);
 }
 fn scene_drawer_left(s: &mut State) {
     s.only = Some("drawer-left");
-    s.menus.drawer = Some(shadcn_rune::components::DrawerSide::Left);
+    s.menus.drawer = Some(shadcn_ui_rs::components::DrawerSide::Left);
 }
 fn scene_drawer_top(s: &mut State) {
     s.only = Some("drawer-top");
-    s.menus.drawer = Some(shadcn_rune::components::DrawerSide::Top);
+    s.menus.drawer = Some(shadcn_ui_rs::components::DrawerSide::Top);
 }
 fn scene_dropdown(s: &mut State) {
     s.only = Some("dropdown");
@@ -270,7 +270,7 @@ fn scene_calendar_range(s: &mut State) {
 }
 fn scene_sonner(s: &mut State) {
     use extras::ToastData;
-    use shadcn_rune::components::ToastKind;
+    use shadcn_ui_rs::components::ToastKind;
     s.only = Some("sonner");
     s.extras.toasts = vec![ToastData {
         id: 0,
@@ -283,7 +283,7 @@ fn scene_sonner(s: &mut State) {
 }
 fn scene_sonner_types(s: &mut State) {
     use extras::ToastData;
-    use shadcn_rune::components::ToastKind;
+    use shadcn_ui_rs::components::ToastKind;
     s.only = Some("sonner-types");
     let toast = |id, kind, title| ToastData { id, kind, title, description: None, undo: false, due: f64::INFINITY };
     s.extras.toasts = vec![
@@ -350,8 +350,8 @@ fn poll(s: &mut State, clock: f64, tx: &mut rune::Tx) -> bool {
 pub fn spec() -> AppSpec<State> {
     AppSpec {
         poll: Some(poll),
-        fonts: shadcn_rune::fonts::GEIST,
-        families: shadcn_rune::fonts::FAMILIES,
+        fonts: shadcn_ui_rs::fonts::GEIST,
+        families: shadcn_ui_rs::fonts::FAMILIES,
         scenes: &[
             ("buttons", scene_buttons),
             ("forms", scene_forms),
@@ -398,7 +398,7 @@ pub fn spec() -> AppSpec<State> {
             ("resizable", scene_resizable),
             ("carousel", scene_carousel),
         ],
-        ..AppSpec::new("shadcn-rune gallery", (980.0, 900.0), State::default, view)
+        ..AppSpec::new("shadcn-ui-rs gallery", (980.0, 900.0), State::default, view)
     }
 }
 

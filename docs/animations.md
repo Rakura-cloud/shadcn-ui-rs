@@ -8,7 +8,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 - Rune's entrance and exit transitions are springs. A critically damped spring of duration D passes 10 / 50 / 90 % at 0.09 / 0.27 / 0.62 D; CSS `ease` passes them at 0.10 / 0.29 / 0.62 D. So the CSS duration is the spring's duration (`motion::css`). A spring can't start slowly, so `ease-in-out` and `linear` (Sheet, Sidebar) use the duration whose 90 % time matches.
 - Hover fills, and the other colour changes Rune takes a timed curve for, use the CSS curve itself: `motion::TRANSITION_CURVE` is 150 ms `cubic-bezier(.4, 0, .2, 1)`, Tailwind's `transition-*` default.
 - Rune fades every element it mounts or unmounts after the first frame. Where the React version has no animation class, the component sets `Transition::none()` (or `motion(Spring::NONE)` for layout).
-- `crates/shadcn-rune/src/motion.rs` holds these helpers. `scripts/motion-probe.py` and `scripts/colour-probe.py` measure what the native site really does (see below).
+- `crates/shadcn-ui-rs/src/motion.rs` holds these helpers. `scripts/motion-probe.py` and `scripts/colour-probe.py` measure what the native site really does (see below).
 
 ## Per component
 

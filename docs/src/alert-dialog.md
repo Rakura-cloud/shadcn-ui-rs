@@ -5,7 +5,7 @@ A modal dialog that interrupts the user with important content and expects a res
 An alert dialog is pushed into the app's overlay `layer`, which is drawn above the page. Whether it is open is your state.
 
 ```rust
-use shadcn_rune::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+use shadcn_ui_rs::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("delete-account")
     .aria_label("Are you absolutely sure?")
@@ -35,7 +35,7 @@ Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 The `sm` size is narrower and stacks the footer buttons in a grid.
 
 ```rust
-use shadcn_rune::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
+use shadcn_ui_rs::components::{AlertDialog, AlertDialogSize, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
 
 AlertDialog::new("small")
     .aria_label("Allow accessory to connect?")

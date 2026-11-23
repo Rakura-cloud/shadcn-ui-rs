@@ -4,7 +4,7 @@
 
 A control that allows the user to toggle between checked and not checked.
 
-Rust port of the shadcn/ui Switch. Source: [`switch.rs`](../../crates/shadcn-rune/src/components/switch.rs).
+Rust port of the shadcn/ui Switch. Source: [`switch.rs`](../../crates/shadcn-ui-rs/src/components/switch.rs).
 
 ![Switch](../screenshots/scenes/forms.png)
 
@@ -15,7 +15,7 @@ _Shown in the `forms` gallery scene (full page, click to open)._
 The checked state is yours. `on_toggle` reports the state a press flipped to.
 
 ```rust
-use shadcn_rune::components::Switch;
+use shadcn_ui_rs::components::Switch;
 
 Switch::new().aria_label("Airplane Mode").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
@@ -25,7 +25,7 @@ Switch::new().aria_label("Airplane Mode").checked(state.on).on_toggle(|s: &mut S
 ### Small
 
 ```rust
-use shadcn_rune::components::{Switch, SwitchSize};
+use shadcn_ui_rs::components::{Switch, SwitchSize};
 
 Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
 ```
@@ -33,7 +33,7 @@ Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
 ### Disabled
 
 ```rust
-use shadcn_rune::components::Switch;
+use shadcn_ui_rs::components::Switch;
 
 Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(theme)
 ```
@@ -41,7 +41,7 @@ Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(the
 ### With a label
 
 ```rust
-use shadcn_rune::components::{Label, Switch};
+use shadcn_ui_rs::components::{Label, Switch};
 
 row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
 ```

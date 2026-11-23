@@ -1,5 +1,5 @@
 //! Geist, the typeface shadcn/ui sets (`--font-sans` / `--font-mono` in the v4 app), for
-//! [`rune::AppSpec`]: `fonts: shadcn_rune::fonts::GEIST, families: shadcn_rune::fonts::FAMILIES`.
+//! [`rune::AppSpec`]: `fonts: shadcn_ui_rs::fonts::GEIST, families: shadcn_ui_rs::fonts::FAMILIES`.
 //! SIL Open Font License 1.1, see `assets/fonts/Geist-LICENSE.txt`.
 
 pub const GEIST: &[&[u8]] = &[

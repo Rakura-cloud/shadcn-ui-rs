@@ -4,7 +4,7 @@
 
 A set of layered sections of content, known as tab panels, that are displayed one at a time.
 
-Rust port of the shadcn/ui Tabs. Source: [`tabs.rs`](../../crates/shadcn-rune/src/components/tabs.rs).
+Rust port of the shadcn/ui Tabs. Source: [`tabs.rs`](../../crates/shadcn-ui-rs/src/components/tabs.rs).
 
 ![Tabs](../screenshots/scenes/layout.png)
 
@@ -15,7 +15,7 @@ _Shown in the `layout` gallery scene (full page, click to open)._
 `Tabs::new(value)` takes the active tab. Report changes in `on_change`.
 
 ```rust
-use shadcn_rune::components::Tabs;
+use shadcn_ui_rs::components::Tabs;
 
 Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
     .class("w-full max-w-sm")
@@ -32,7 +32,7 @@ Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
 ### Line variant
 
 ```rust
-use shadcn_rune::components::{Tabs, TabsVariant};
+use shadcn_ui_rs::components::{Tabs, TabsVariant};
 
 Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
     .variant(TabsVariant::Line)
@@ -47,7 +47,7 @@ Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
 ### Vertical
 
 ```rust
-use shadcn_rune::components::{Tabs, TabsOrientation};
+use shadcn_ui_rs::components::{Tabs, TabsOrientation};
 
 Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
     .orientation(TabsOrientation::Vertical)
@@ -62,7 +62,7 @@ Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
 ### Disabled tab
 
 ```rust
-use shadcn_rune::components::Tabs;
+use shadcn_ui_rs::components::Tabs;
 
 Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)
 ```

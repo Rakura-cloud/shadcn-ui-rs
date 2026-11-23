@@ -4,7 +4,7 @@
 
 A carousel with motion and swipe built on a scrolling track.
 
-Rust port of the shadcn/ui Carousel. Source: [`carousel.rs`](../../crates/shadcn-rune/src/components/carousel.rs).
+Rust port of the shadcn/ui Carousel. Source: [`carousel.rs`](../../crates/shadcn-ui-rs/src/components/carousel.rs).
 
 ![Carousel](../screenshots/scenes/carousel.png)
 
@@ -16,7 +16,7 @@ The current slide index is your state. Give the carousel its `length` in points 
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(
@@ -47,7 +47,7 @@ Carousel::new()
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(
@@ -76,7 +76,7 @@ Carousel::new()
 
 ```rust
 use rune::TextStyle;
-use shadcn_rune::components::{Card, CardContent, Carousel};
+use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 
 let slide = |n: u32| {
     Card::new().class("w-full").child(

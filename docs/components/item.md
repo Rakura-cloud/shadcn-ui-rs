@@ -4,7 +4,7 @@
 
 A versatile component for displaying content with media, title, description, and actions.
 
-Rust port of the shadcn/ui Item. Source: [`item.rs`](../../crates/shadcn-rune/src/components/item.rs).
+Rust port of the shadcn/ui Item. Source: [`item.rs`](../../crates/shadcn-ui-rs/src/components/item.rs).
 
 ![Item](../screenshots/scenes/blocks.png)
 
@@ -13,7 +13,7 @@ _Shown in the `blocks` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
 
 Item::new()
     .variant(ItemVariant::Outline)
@@ -33,7 +33,7 @@ Item::new()
 ### Variants
 
 ```rust
-use shadcn_rune::components::{Item, ItemContent, ItemTitle, ItemVariant};
+use shadcn_ui_rs::components::{Item, ItemContent, ItemTitle, ItemVariant};
 
 col()
     .gap(8.0)
@@ -47,7 +47,7 @@ col()
 An item with `on_press` is the link item: it takes focus, shows a pointer and fills with `bg-accent/50` on hover over 100 ms.
 
 ```rust
-use shadcn_rune::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
+use shadcn_ui_rs::components::{Item, ItemContent, ItemDescription, ItemTitle, ItemVariant};
 
 Item::new()
     .variant(ItemVariant::Outline)
@@ -59,7 +59,7 @@ Item::new()
 ### Small
 
 ```rust
-use shadcn_rune::components::{Item, ItemContent, ItemSize, ItemTitle};
+use shadcn_ui_rs::components::{Item, ItemContent, ItemSize, ItemTitle};
 
 Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Compact item").build(theme)).build(theme)).build(theme)
 ```
@@ -67,7 +67,7 @@ Item::new().size(ItemSize::Sm).child(ItemContent::new().child(ItemTitle::new("Co
 ### Group with separators
 
 ```rust
-use shadcn_rune::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
+use shadcn_ui_rs::components::{Item, ItemContent, ItemGroup, ItemTitle, item_separator};
 
 ItemGroup::new()
     .child(Item::new().child(ItemContent::new().child(ItemTitle::new("One").build(theme)).build(theme)).build(theme))

@@ -3,7 +3,7 @@
 //! lifetimes) is coloured plainly. Upgrade to `rune-highlights` if it matters.
 
 use rune::{Color, El, Span, TextStyle, col, color::hex, rich};
-use shadcn_rune::Theme;
+use shadcn_ui_rs::Theme;
 
 const KEYWORDS: &[&str] = &[
     "as", "async", "await", "break", "const", "continue", "crate", "else", "enum", "false", "fn", "for", "if", "impl", "in", "let", "loop",

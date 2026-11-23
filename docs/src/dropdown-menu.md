@@ -5,7 +5,7 @@ Displays a menu to the user, such as a set of actions or functions, triggered by
 Whether it is open is your state. The menu itself is a [`Menu`](menu.md). It is pushed into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
 DropdownMenu::new("account")
     .open(state.open)
@@ -29,7 +29,7 @@ DropdownMenu::new("account")
 A menu taller than 384 pt scrolls.
 
 ```rust
-use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
+use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
 DropdownMenu::new("long")
     .open(state.open)
@@ -63,7 +63,7 @@ DropdownMenu::new("long")
 ### Checkboxes
 
 ```rust
-use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
+use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
 
 DropdownMenu::new("checks")
     .open(state.open)
@@ -83,7 +83,7 @@ DropdownMenu::new("checks")
 ### Radio group
 
 ```rust
-use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
+use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
 
 DropdownMenu::new("radio")
     .open(state.open)
@@ -104,7 +104,7 @@ DropdownMenu::new("radio")
 ### Submenu
 
 ```rust
-use shadcn_rune::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
+use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
 
 DropdownMenu::new("sub")
     .open(state.open)

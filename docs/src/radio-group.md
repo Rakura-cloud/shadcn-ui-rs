@@ -5,7 +5,7 @@ A set of checkable buttons where no more than one can be checked at a time.
 Which item is checked is your state. Give each item `checked` and an `on_select` that stores its value.
 
 ```rust
-use shadcn_rune::components::{Label, RadioGroup, RadioGroupItem};
+use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
 
 let item = |value: usize, label: &str| {
     row()
@@ -22,7 +22,7 @@ RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(
 ### Disabled and invalid
 
 ```rust
-use shadcn_rune::components::RadioGroupItem;
+use shadcn_ui_rs::components::RadioGroupItem;
 
 row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
 ```

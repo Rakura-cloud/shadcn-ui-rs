@@ -5,7 +5,7 @@ A visually persistent menu common in desktop applications that provides quick ac
 The open menu's value (`None` when all are closed) is your state. Each `MenubarMenu` takes a value, its label and a [`Menu`](menu.md).
 
 ```rust
-use shadcn_rune::components::{Menu, MenuItem, Menubar, MenubarMenu};
+use shadcn_ui_rs::components::{Menu, MenuItem, Menubar, MenubarMenu};
 
 Menubar::new("menubar")
     .value(state.pick.as_deref())

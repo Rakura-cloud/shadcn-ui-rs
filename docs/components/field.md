@@ -4,7 +4,7 @@
 
 Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
 
-Rust port of the shadcn/ui Field. Source: [`field.rs`](../../crates/shadcn-rune/src/components/field.rs).
+Rust port of the shadcn/ui Field. Source: [`field.rs`](../../crates/shadcn-ui-rs/src/components/field.rs).
 
 ![Field](../screenshots/scenes/controls.png)
 
@@ -13,7 +13,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::components::{Field, FieldDescription, Input, field_label};
+use shadcn_ui_rs::components::{Field, FieldDescription, Input, field_label};
 
 Field::new()
     .child(field_label("Full name").build(theme))
@@ -27,7 +27,7 @@ Field::new()
 ### Horizontal
 
 ```rust
-use shadcn_rune::components::{Checkbox, Field, FieldOrientation, field_label};
+use shadcn_ui_rs::components::{Checkbox, Field, FieldOrientation, field_label};
 
 Field::new()
     .orientation(FieldOrientation::Horizontal)
@@ -39,7 +39,7 @@ Field::new()
 ### Error
 
 ```rust
-use shadcn_rune::components::{Field, FieldError, Input, field_label};
+use shadcn_ui_rs::components::{Field, FieldError, Input, field_label};
 
 Field::new()
     .child(field_label("Email").build(theme))
@@ -51,7 +51,7 @@ Field::new()
 ### Field set
 
 ```rust
-use shadcn_rune::components::{FieldGroup, FieldSet, field_legend_label};
+use shadcn_ui_rs::components::{FieldGroup, FieldSet, field_legend_label};
 
 FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGroup::new().build(theme)).build(theme)
 ```

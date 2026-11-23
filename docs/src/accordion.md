@@ -5,7 +5,7 @@ A vertically stacked set of interactive headings that each reveal a section of c
 The list of open items is your state. Pass it to `open`, and update it in `on_toggle`.
 
 ```rust
-use shadcn_rune::components::{Accordion, AccordionItem};
+use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
@@ -27,7 +27,7 @@ Accordion::new()
 `open` takes any list of item values, so more than one section can be open.
 
 ```rust
-use shadcn_rune::components::{Accordion, AccordionItem};
+use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
@@ -43,7 +43,7 @@ Accordion::new()
 ### Disabled item
 
 ```rust
-use shadcn_rune::components::{Accordion, AccordionItem};
+use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")

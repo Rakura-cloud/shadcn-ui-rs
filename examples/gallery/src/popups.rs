@@ -1,8 +1,8 @@
 //! Popups: tooltip, popover, select; and the dialog scene.
 
 use rune::{El, TextEdit, TextStyle, col, row, text};
-use shadcn_rune::components::*;
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, caption, section_title};
 

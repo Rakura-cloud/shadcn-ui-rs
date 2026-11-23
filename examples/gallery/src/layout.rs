@@ -1,10 +1,10 @@
 //! Layout: tabs, accordion, collapsible.
 
 use rune::{El, TextStyle, col, row, text};
-use shadcn_rune::components::*;
-use shadcn_rune::icons::CHEVRONS_UP_DOWN;
-use shadcn_rune::theme::Theme;
-use shadcn_rune::tw::Style;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::icons::CHEVRONS_UP_DOWN;
+use shadcn_ui_rs::theme::Theme;
+use shadcn_ui_rs::tw::Style;
 
 use crate::{State as App, caption, section_title};
 

@@ -10,7 +10,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 rune.workspace = true
-shadcn-rune = { path = "../../crates/shadcn-rune" }
+shadcn-ui-rs = { path = "../../crates/shadcn-ui-rs" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"

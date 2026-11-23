@@ -4,7 +4,7 @@
 
 Pagination with page navigation, next and previous links.
 
-Rust port of the shadcn/ui Pagination. Source: [`pagination.rs`](../../crates/shadcn-rune/src/components/pagination.rs).
+Rust port of the shadcn/ui Pagination. Source: [`pagination.rs`](../../crates/shadcn-ui-rs/src/components/pagination.rs).
 
 ![Pagination](../screenshots/scenes/blocks.png)
 
@@ -13,7 +13,7 @@ _Shown in the `blocks` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::components::{
+use shadcn_ui_rs::components::{
     Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
 };
 

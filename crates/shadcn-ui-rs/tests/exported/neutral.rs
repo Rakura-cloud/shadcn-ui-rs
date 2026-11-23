@@ -1,4 +1,4 @@
-//! A shadcn-rune theme from the create page: base color neutral, theme neutral, chart color neutral, radius default, menu accent subtle.
+//! A shadcn-ui-rs theme from the create page: base color neutral, theme neutral, chart color neutral, radius default, menu accent subtle.
 //!
 //! ```ignore
 //! let theme = if dark { theme::dark() } else { theme::light() };
@@ -7,7 +7,7 @@
 #![cfg_attr(rustfmt, rustfmt::skip)]
 
 use rune::{oklch, oklcha};
-use shadcn_rune::{Colors, Theme};
+use shadcn_ui_rs::{Colors, Theme};
 
 /// The light appearance.
 pub fn light() -> Theme {

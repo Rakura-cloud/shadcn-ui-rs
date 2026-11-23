@@ -5,7 +5,7 @@ Displays a form textarea or a component that looks like a textarea.
 Like [`Input`](input.md), the text lives in a `TextEdit` in your state.
 
 ```rust
-use shadcn_rune::components::Textarea;
+use shadcn_ui_rs::components::Textarea;
 
 Textarea::new().aria_label("Message")
     .value(&state.message)
@@ -20,7 +20,7 @@ Textarea::new().aria_label("Message")
 
 ```rust
 use rune::TextEdit;
-use shadcn_rune::components::Textarea;
+use shadcn_ui_rs::components::Textarea;
 
 col()
     .gap(8.0)

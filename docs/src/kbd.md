@@ -3,7 +3,7 @@ Used to display textual user input from keyboard.
 ## Usage
 
 ```rust
-use shadcn_rune::components::Kbd;
+use shadcn_ui_rs::components::Kbd;
 
 Kbd::new("⌘K").build(theme)
 ```
@@ -13,7 +13,7 @@ Kbd::new("⌘K").build(theme)
 ### Group
 
 ```rust
-use shadcn_rune::components::{Kbd, KbdGroup};
+use shadcn_ui_rs::components::{Kbd, KbdGroup};
 
 KbdGroup::new().child(Kbd::new("Ctrl").build(theme)).child(Kbd::new("B").build(theme)).build(theme)
 ```
@@ -23,7 +23,7 @@ KbdGroup::new().child(Kbd::new("Ctrl").build(theme)).child(Kbd::new("B").build(t
 Pass an empty label and put the icon in as a child.
 
 ```rust
-use shadcn_rune::{components::Kbd, icons};
+use shadcn_ui_rs::{components::Kbd, icons};
 
 Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)
 ```

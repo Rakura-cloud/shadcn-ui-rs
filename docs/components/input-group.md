@@ -4,7 +4,7 @@
 
 Display additional information or actions to an input or textarea.
 
-Rust port of the shadcn/ui Input Group. Source: [`input_group.rs`](../../crates/shadcn-rune/src/components/input_group.rs).
+Rust port of the shadcn/ui Input Group. Source: [`input_group.rs`](../../crates/shadcn-ui-rs/src/components/input_group.rs).
 
 ![Input Group](../screenshots/scenes/controls.png)
 
@@ -15,7 +15,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 An `InputGroup` wraps one control and any number of addons. Build the control with `input_group_input().aria_label("Search")` so it drops its own border.
 
 ```rust
-use shadcn_rune::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
+use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
 
 InputGroup::new()
     .control(input_group_input().value(&state.query).placeholder("Search...").on_edit(|s: &mut State| &mut s.query).build(theme))
@@ -28,7 +28,7 @@ InputGroup::new()
 ### Addon at the end
 
 ```rust
-use shadcn_rune::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
+use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
 
 InputGroup::new()
     .control(input_group_input().value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
@@ -39,7 +39,7 @@ InputGroup::new()
 ### Invalid
 
 ```rust
-use shadcn_rune::components::{InputGroup, input_group_input};
+use shadcn_ui_rs::components::{InputGroup, input_group_input};
 
 InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)
 ```

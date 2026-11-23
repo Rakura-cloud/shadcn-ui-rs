@@ -4,7 +4,7 @@
 
 Displays rich content in a portal, triggered by a button.
 
-Rust port of the shadcn/ui Popover. Source: [`popover.rs`](../../crates/shadcn-rune/src/components/popover.rs).
+Rust port of the shadcn/ui Popover. Source: [`popover.rs`](../../crates/shadcn-ui-rs/src/components/popover.rs).
 
 ![Popover](../screenshots/scenes/popups.png)
 
@@ -15,7 +15,7 @@ _Shown in the `popups` gallery scene (full page, click to open)._
 Whether it is open is your state. It is pushed into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+use shadcn_ui_rs::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
 
 Popover::new("dimensions")
     .aria_label("Dimensions")
@@ -49,7 +49,7 @@ Popover::new("dimensions")
 ### Offset
 
 ```rust
-use shadcn_rune::components::{Button, Popover};
+use shadcn_ui_rs::components::{Button, Popover};
 
 Popover::new("offset")
     .aria_label("Offset")

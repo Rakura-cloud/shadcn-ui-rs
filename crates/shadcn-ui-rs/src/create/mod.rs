@@ -8,7 +8,7 @@
 //! last. The data is `presets.rs`, generated from the registry by `scripts/gen-presets.py`.
 //!
 //! ```
-//! use shadcn_rune::create::Config;
+//! use shadcn_ui_rs::create::Config;
 //! let config = Config { theme: "blue", ..Config::default() };
 //! let dark = config.theme(true);          // a Theme, ready to build components with
 //! let source = config.rust_source();      // a `theme.rs` for your project

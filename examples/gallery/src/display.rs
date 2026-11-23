@@ -1,13 +1,13 @@
 //! Display: badge, card, separator, progress, skeleton, alert, avatar.
 
 use rune::{El, TextStyle, col, el, row, text};
-use shadcn_rune::components::{
+use shadcn_ui_rs::components::{
     Alert, AlertDescription, AlertTitle, AlertVariant, Avatar, AvatarFallback, AvatarSize, Badge, BadgeVariant, Button, Card, CardAction,
     CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Progress, Separator, SeparatorOrientation, Skeleton,
     Variant as ButtonVariant,
 };
-use shadcn_rune::icons::{INFO, TRIANGLE_ALERT};
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::icons::{INFO, TRIANGLE_ALERT};
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, caption, section_title};
 

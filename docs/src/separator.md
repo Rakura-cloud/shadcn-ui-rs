@@ -3,7 +3,7 @@ Visually or semantically separates content.
 ## Usage
 
 ```rust
-use shadcn_rune::components::Separator;
+use shadcn_ui_rs::components::Separator;
 
 Separator::new().build(theme)
 ```
@@ -15,7 +15,7 @@ Separator::new().build(theme)
 Vertical separators need a height from their parent.
 
 ```rust
-use shadcn_rune::components::{Separator, SeparatorOrientation};
+use shadcn_ui_rs::components::{Separator, SeparatorOrientation};
 
 row()
     .h(20.0)

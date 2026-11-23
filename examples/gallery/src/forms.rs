@@ -1,8 +1,8 @@
 //! Forms: checkbox, switch, label.
 
 use rune::{El, TextStyle, col, row, text};
-use shadcn_rune::components::{Checkbox, Label, Switch};
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::{Checkbox, Label, Switch};
+use shadcn_ui_rs::theme::Theme;
 
 use crate::{State as App, caption, section_title};
 

@@ -4,7 +4,7 @@
 
 A responsive table component.
 
-Rust port of the shadcn/ui Table. Source: [`table.rs`](../../crates/shadcn-rune/src/components/table.rs).
+Rust port of the shadcn/ui Table. Source: [`table.rs`](../../crates/shadcn-ui-rs/src/components/table.rs).
 
 ![Table](../screenshots/scenes/blocks.png)
 
@@ -15,7 +15,7 @@ _Shown in the `blocks` gallery scene (full page, click to open)._
 Rune has no table layout, so tell the table its columns: a fixed width in points (`Px`) or a share of the leftover space (`Flex`).
 
 ```rust
-use shadcn_rune::components::{Table, TableCell, TableColumn, TableHead, TableRow};
+use shadcn_ui_rs::components::{Table, TableCell, TableColumn, TableHead, TableRow};
 
 Table::new()
     .columns([TableColumn::Px(100.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0)])

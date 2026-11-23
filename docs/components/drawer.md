@@ -4,7 +4,7 @@
 
 A panel that slides in from the edge of the screen.
 
-Rust port of the shadcn/ui Drawer. Source: [`drawer.rs`](../../crates/shadcn-rune/src/components/drawer.rs).
+Rust port of the shadcn/ui Drawer. Source: [`drawer.rs`](../../crates/shadcn-ui-rs/src/components/drawer.rs).
 
 ![Drawer](../screenshots/scenes/drawer-right.png)
 
@@ -15,7 +15,7 @@ _The `drawer-right` gallery scene, light theme._
 Whether it is open is your state. It is pushed into the overlay `layer`. `side` picks the edge; the title and description take the same `side`.
 
 ```rust
-use shadcn_rune::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
+use shadcn_ui_rs::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
 
 Drawer::new("goal")
     .aria_label("Move Goal")
@@ -44,7 +44,7 @@ Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.
 ### Right side
 
 ```rust
-use shadcn_rune::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
+use shadcn_ui_rs::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
 
 Drawer::new("right")
     .aria_label("Settings")

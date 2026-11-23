@@ -1,9 +1,9 @@
 //! Command, Combobox and Calendar: each scene shows one over the page, like the reference.
 
 use rune::{El, TextEdit, row};
-use shadcn_rune::components::*;
-use shadcn_rune::icons;
-use shadcn_rune::theme::Theme;
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::icons;
+use shadcn_ui_rs::theme::Theme;
 
 use crate::State as App;
 use crate::menus::page;

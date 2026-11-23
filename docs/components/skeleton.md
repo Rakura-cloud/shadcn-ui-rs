@@ -4,7 +4,7 @@
 
 Use to show a placeholder while content is loading.
 
-Rust port of the shadcn/ui Skeleton. Source: [`skeleton.rs`](../../crates/shadcn-rune/src/components/skeleton.rs).
+Rust port of the shadcn/ui Skeleton. Source: [`skeleton.rs`](../../crates/shadcn-ui-rs/src/components/skeleton.rs).
 
 ![Skeleton](../screenshots/scenes/display.png)
 
@@ -13,7 +13,7 @@ _Shown in the `display` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::components::Skeleton;
+use shadcn_ui_rs::components::Skeleton;
 
 row()
     .gap(16.0)

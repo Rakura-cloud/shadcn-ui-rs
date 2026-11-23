@@ -4,7 +4,7 @@
 
 Displays a menu to the user, such as a set of actions or functions, triggered by a right click.
 
-Rust port of the shadcn/ui Context Menu. Source: [`context_menu.rs`](../../crates/shadcn-rune/src/components/context_menu.rs).
+Rust port of the shadcn/ui Context Menu. Source: [`context_menu.rs`](../../crates/shadcn-ui-rs/src/components/context_menu.rs).
 
 ![Context Menu](../screenshots/scenes/context.png)
 
@@ -15,7 +15,7 @@ _The `context` gallery scene, light theme._
 The menu position (`Some((x, y))` while open, `None` when closed) is your state. The menu itself is a [`Menu`](menu.md).
 
 ```rust
-use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
+use shadcn_ui_rs::components::{ContextMenu, Menu, MenuItem};
 
 ContextMenu::new("context")
     .at(state.at)

@@ -4,7 +4,7 @@
 
 Use the Empty component to display an empty state.
 
-Rust port of the shadcn/ui Empty. Source: [`empty.rs`](../../crates/shadcn-rune/src/components/empty.rs).
+Rust port of the shadcn/ui Empty. Source: [`empty.rs`](../../crates/shadcn-ui-rs/src/components/empty.rs).
 
 ![Empty](../screenshots/scenes/blocks.png)
 
@@ -13,7 +13,7 @@ _Shown in the `blocks` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
+use shadcn_ui_rs::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
 
 EmptyHeader::new()
     .child(EmptyMedia::new().variant(EmptyMediaVariant::Icon).icon(&icons::SEARCH).build(theme))
@@ -29,7 +29,7 @@ EmptyHeader::new()
 `EmptyContent` holds buttons under the header.
 
 ```rust
-use shadcn_rune::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
+use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
 
 col()
     .items_center()

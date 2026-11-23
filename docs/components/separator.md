@@ -4,7 +4,7 @@
 
 Visually or semantically separates content.
 
-Rust port of the shadcn/ui Separator. Source: [`separator.rs`](../../crates/shadcn-rune/src/components/separator.rs).
+Rust port of the shadcn/ui Separator. Source: [`separator.rs`](../../crates/shadcn-ui-rs/src/components/separator.rs).
 
 ![Separator](../screenshots/scenes/display.png)
 
@@ -13,7 +13,7 @@ _Shown in the `display` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_rune::components::Separator;
+use shadcn_ui_rs::components::Separator;
 
 Separator::new().build(theme)
 ```
@@ -25,7 +25,7 @@ Separator::new().build(theme)
 Vertical separators need a height from their parent.
 
 ```rust
-use shadcn_rune::components::{Separator, SeparatorOrientation};
+use shadcn_ui_rs::components::{Separator, SeparatorOrientation};
 
 row()
     .h(20.0)

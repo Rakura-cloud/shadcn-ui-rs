@@ -1,5 +1,5 @@
 
-// shadcn-rune: appended to Rune's built bridge.js by scripts/web-build.sh, called at the end of `mount`.
+// shadcn-ui-rs: appended to Rune's built bridge.js by scripts/web-build.sh, called at the end of `mount`.
 // iOS raises the keyboard only for a focus() made inside the user's touch, and touchend and the tap's click
 // are the events it is known to honour. Rune focuses its hidden field from the tap's pointerup, skips focus()
 // when the field is already focused (the call WebKit uses to re-raise a keyboard that isn't showing), and a

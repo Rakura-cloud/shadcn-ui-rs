@@ -5,7 +5,7 @@ Displays rich content in a portal, triggered by a button.
 Whether it is open is your state. It is pushed into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
+use shadcn_ui_rs::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
 
 Popover::new("dimensions")
     .aria_label("Dimensions")
@@ -39,7 +39,7 @@ Popover::new("dimensions")
 ### Offset
 
 ```rust
-use shadcn_rune::components::{Button, Popover};
+use shadcn_ui_rs::components::{Button, Popover};
 
 Popover::new("offset")
     .aria_label("Offset")

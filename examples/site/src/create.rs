@@ -1,16 +1,16 @@
 //! The create page (`#/create`), after ui.shadcn.com/create: a dark customizer card on the left, a stage of
 //! cards on the right that shows the design on real components, and the Rust theme file as the result.
 //!
-//! The model is `shadcn_rune::create` (the merging of the registry's variables and the
+//! The model is `shadcn_ui_rs::create` (the merging of the registry's variables and the
 //! source of the file); this is only the page. Which fields exist follows what a Rune `Theme` can hold: base
 //! colour, theme, chart colour, radius and menu accent. The reference's style, fonts and icon library are
 //! not part of a Rust theme. A picker opens in place rather than as a side popup: it works the same under a
 //! finger, and an open picker cannot end up off screen in a scrolling document.
 
 use rune::{Align, Color, Cursor, El, ScrollSpec, Side, TextEdit, TextStyle, Tx, col, el, icon, oklch, row, text};
-use shadcn_rune::components::*;
-use shadcn_rune::create::{self, BASE_COLORS, Config, MenuAccent, RADII};
-use shadcn_rune::{Theme, icons};
+use shadcn_ui_rs::components::*;
+use shadcn_ui_rs::create::{self, BASE_COLORS, Config, MenuAccent, RADII};
+use shadcn_ui_rs::{Theme, icons};
 
 use super::State;
 

@@ -4,7 +4,7 @@
 
 Displays a form textarea or a component that looks like a textarea.
 
-Rust port of the shadcn/ui Textarea. Source: [`textarea.rs`](../../crates/shadcn-rune/src/components/textarea.rs).
+Rust port of the shadcn/ui Textarea. Source: [`textarea.rs`](../../crates/shadcn-ui-rs/src/components/textarea.rs).
 
 ![Textarea](../screenshots/scenes/controls.png)
 
@@ -15,7 +15,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 Like [`Input`](input.md), the text lives in a `TextEdit` in your state.
 
 ```rust
-use shadcn_rune::components::Textarea;
+use shadcn_ui_rs::components::Textarea;
 
 Textarea::new().aria_label("Message")
     .value(&state.message)
@@ -30,7 +30,7 @@ Textarea::new().aria_label("Message")
 
 ```rust
 use rune::TextEdit;
-use shadcn_rune::components::Textarea;
+use shadcn_ui_rs::components::Textarea;
 
 col()
     .gap(8.0)

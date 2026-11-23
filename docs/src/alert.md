@@ -3,7 +3,7 @@ Displays a callout for user attention.
 ## Usage
 
 ```rust
-use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle}, icons};
+use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle}, icons};
 
 Alert::new()
     .icon(&icons::INFO)
@@ -17,7 +17,7 @@ Alert::new()
 ### Destructive
 
 ```rust
-use shadcn_rune::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
+use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle, AlertVariant}, icons};
 
 Alert::new()
     .variant(AlertVariant::Destructive)
@@ -30,7 +30,7 @@ Alert::new()
 ### Without an icon
 
 ```rust
-use shadcn_rune::components::{Alert, AlertDescription, AlertTitle};
+use shadcn_ui_rs::components::{Alert, AlertDescription, AlertTitle};
 
 Alert::new()
     .child(AlertTitle::new("Your trial ends in three days").build(theme))

@@ -3,7 +3,7 @@ Renders an accessible label associated with controls.
 ## Usage
 
 ```rust
-use shadcn_rune::components::Label;
+use shadcn_ui_rs::components::Label;
 
 Label::new("Your email address").build(theme)
 ```
@@ -15,7 +15,7 @@ Label::new("Your email address").build(theme)
 `on_press` lets a label forward a press to its control, as clicking a `<label>` does.
 
 ```rust
-use shadcn_rune::components::{Checkbox, Label};
+use shadcn_ui_rs::components::{Checkbox, Label};
 
 row()
     .gap(8.0)
@@ -27,7 +27,7 @@ row()
 ### Disabled
 
 ```rust
-use shadcn_rune::components::Label;
+use shadcn_ui_rs::components::Label;
 
 Label::new("Disabled").disabled(true).build(theme)
 ```

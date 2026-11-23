@@ -1,5 +1,5 @@
 [package]
-name = "shadcn-rune"
+name = "shadcn-ui-rs"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true

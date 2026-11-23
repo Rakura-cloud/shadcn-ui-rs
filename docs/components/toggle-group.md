@@ -4,7 +4,7 @@
 
 A set of two-state buttons that can be toggled on or off.
 
-Rust port of the shadcn/ui Toggle Group. Source: [`toggle_group.rs`](../../crates/shadcn-rune/src/components/toggle_group.rs).
+Rust port of the shadcn/ui Toggle Group. Source: [`toggle_group.rs`](../../crates/shadcn-ui-rs/src/components/toggle_group.rs).
 
 ![Toggle Group](../screenshots/scenes/controls.png)
 
@@ -15,7 +15,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 Each item is a [`Toggle`](toggle.md); pass them unbuilt.
 
 ```rust
-use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
+use shadcn_ui_rs::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
 
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
@@ -31,7 +31,7 @@ ToggleGroup::new()
 `spacing` separates the items instead of joining them.
 
 ```rust
-use shadcn_rune::components::{Toggle, ToggleGroup, ToggleVariant};
+use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
 
 ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)
 ```

@@ -4,7 +4,7 @@
 
 A two-state button that can be either on or off.
 
-Rust port of the shadcn/ui Toggle. Source: [`toggle.rs`](../../crates/shadcn-rune/src/components/toggle.rs).
+Rust port of the shadcn/ui Toggle. Source: [`toggle.rs`](../../crates/shadcn-ui-rs/src/components/toggle.rs).
 
 ![Toggle](../screenshots/scenes/controls.png)
 
@@ -15,7 +15,7 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 Whether it is pressed is your state.
 
 ```rust
-use shadcn_rune::{components::Toggle, icons};
+use shadcn_ui_rs::{components::Toggle, icons};
 
 Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
 ```
@@ -25,7 +25,7 @@ Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on).on_toggle(|s: &mut St
 ### Outline
 
 ```rust
-use shadcn_rune::components::{Toggle, ToggleVariant};
+use shadcn_ui_rs::components::{Toggle, ToggleVariant};
 
 Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
 ```
@@ -33,7 +33,7 @@ Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
 ### Sizes
 
 ```rust
-use shadcn_rune::components::{Toggle, ToggleSize};
+use shadcn_ui_rs::components::{Toggle, ToggleSize};
 
 row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).child(Toggle::new("Large").size(ToggleSize::Lg).build(theme))
 ```
@@ -41,7 +41,7 @@ row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).chi
 ### Icon only
 
 ```rust
-use shadcn_rune::{components::Toggle, icons};
+use shadcn_ui_rs::{components::Toggle, icons};
 
 Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
 ```
@@ -49,7 +49,7 @@ Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
 ### Disabled
 
 ```rust
-use shadcn_rune::components::Toggle;
+use shadcn_ui_rs::components::Toggle;
 
 Toggle::new("Disabled").disabled(true).build(theme)
 ```

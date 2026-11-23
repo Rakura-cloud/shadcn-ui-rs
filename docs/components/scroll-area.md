@@ -4,7 +4,7 @@
 
 Augments native scroll functionality for custom, cross-browser styling.
 
-Rust port of the shadcn/ui Scroll Area. Source: [`scroll_area.rs`](../../crates/shadcn-rune/src/components/scroll_area.rs).
+Rust port of the shadcn/ui Scroll Area. Source: [`scroll_area.rs`](../../crates/shadcn-ui-rs/src/components/scroll_area.rs).
 
 ![Scroll Area](../screenshots/scenes/scrollarea.png)
 
@@ -15,7 +15,7 @@ _The `scrollarea` gallery scene, light theme._
 Give the area a fixed size with `class`, put taller content inside, and it scrolls with a thin overlay scrollbar.
 
 ```rust
-use shadcn_rune::components::ScrollArea;
+use shadcn_ui_rs::components::ScrollArea;
 
 ScrollArea::new()
     .class("h-72 w-48 rounded-md border")
@@ -28,7 +28,7 @@ ScrollArea::new()
 ### Horizontal
 
 ```rust
-use shadcn_rune::components::ScrollArea;
+use shadcn_ui_rs::components::ScrollArea;
 
 ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().gap(16.0).padding(16.0).child(text("One")).child(text("Two"))).build(theme)
 ```

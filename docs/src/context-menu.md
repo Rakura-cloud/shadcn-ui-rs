@@ -5,7 +5,7 @@ Displays a menu to the user, such as a set of actions or functions, triggered by
 The menu position (`Some((x, y))` while open, `None` when closed) is your state. The menu itself is a [`Menu`](menu.md).
 
 ```rust
-use shadcn_rune::components::{ContextMenu, Menu, MenuItem};
+use shadcn_ui_rs::components::{ContextMenu, Menu, MenuItem};
 
 ContextMenu::new("context")
     .at(state.at)

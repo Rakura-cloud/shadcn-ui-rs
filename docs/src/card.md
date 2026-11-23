@@ -3,7 +3,7 @@ Displays a card with header, content, and footer.
 ## Usage
 
 ```rust
-use shadcn_rune::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
 
 Card::new()
     .class("w-full max-w-sm")
@@ -25,7 +25,7 @@ Card::new()
 `CardAction` sits at the top right of the header.
 
 ```rust
-use shadcn_rune::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
+use shadcn_ui_rs::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
 
 Card::new()
     .class("w-full max-w-sm")

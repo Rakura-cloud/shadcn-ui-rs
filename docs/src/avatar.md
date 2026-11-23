@@ -3,7 +3,7 @@ An image element with a fallback for representing the user.
 ## Usage
 
 ```rust
-use shadcn_rune::components::{Avatar, AvatarFallback};
+use shadcn_ui_rs::components::{Avatar, AvatarFallback};
 
 Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
 ```
@@ -13,7 +13,7 @@ Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme)
 ### Sizes
 
 ```rust
-use shadcn_rune::components::{Avatar, AvatarFallback, AvatarSize};
+use shadcn_ui_rs::components::{Avatar, AvatarFallback, AvatarSize};
 
 row()
     .gap(12.0)

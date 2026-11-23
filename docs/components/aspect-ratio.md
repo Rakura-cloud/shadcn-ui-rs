@@ -4,7 +4,7 @@
 
 Displays content within a desired ratio.
 
-Rust port of the shadcn/ui Aspect Ratio. Source: [`aspect_ratio.rs`](../../crates/shadcn-rune/src/components/aspect_ratio.rs).
+Rust port of the shadcn/ui Aspect Ratio. Source: [`aspect_ratio.rs`](../../crates/shadcn-ui-rs/src/components/aspect_ratio.rs).
 
 ![Aspect Ratio](../screenshots/scenes/blocks.png)
 
@@ -15,7 +15,7 @@ _Shown in the `blocks` gallery scene (full page, click to open)._
 `AspectRatio::new(ratio)` takes width divided by height. It fills the width it is given and sets its own height.
 
 ```rust
-use shadcn_rune::components::AspectRatio;
+use shadcn_ui_rs::components::AspectRatio;
 
 AspectRatio::new(16.0 / 9.0)
     .child(text("16:9"))
@@ -29,7 +29,7 @@ AspectRatio::new(16.0 / 9.0)
 ### Square
 
 ```rust
-use shadcn_rune::components::AspectRatio;
+use shadcn_ui_rs::components::AspectRatio;
 
 AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)
 ```

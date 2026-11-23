@@ -5,7 +5,7 @@ A set of two-state buttons that can be toggled on or off.
 Each item is a [`Toggle`](toggle.md); pass them unbuilt.
 
 ```rust
-use shadcn_rune::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
+use shadcn_ui_rs::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
 
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
@@ -21,7 +21,7 @@ ToggleGroup::new()
 `spacing` separates the items instead of joining them.
 
 ```rust
-use shadcn_rune::components::{Toggle, ToggleGroup, ToggleVariant};
+use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
 
 ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)
 ```

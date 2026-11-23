@@ -5,7 +5,7 @@ Extends the Dialog component to display content that complements the main conten
 Whether it is open is your state. It is pushed into the overlay `layer`.
 
 ```rust
-use shadcn_rune::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
+use shadcn_ui_rs::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
 
 Sheet::new("profile")
     .aria_label("Edit profile")
@@ -31,7 +31,7 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
 `SheetSide::Top`, `Right`, `Bottom` and `Left`.
 
 ```rust
-use shadcn_rune::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
+use shadcn_ui_rs::components::{Sheet, SheetHeader, SheetSide, SheetTitle, Button, Variant};
 
 Sheet::new("left")
     .aria_label("Navigation")
@@ -46,7 +46,7 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
 ### Without a close button
 
 ```rust
-use shadcn_rune::components::{Sheet, Button, Variant};
+use shadcn_ui_rs::components::{Sheet, Button, Variant};
 
 Sheet::new("plain").aria_label("Plain sheet").open(state.open).on_close(|s: &mut State| s.open = false).show_close_button(false).build(theme, layer);
 

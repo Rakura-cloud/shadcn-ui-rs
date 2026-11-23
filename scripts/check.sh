@@ -7,7 +7,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # 1. Docs: regenerate, and fail if that changed anything (someone edited docs/src or a component's
 #    doc comments without running the generator). The files are left regenerated, ready to commit.
-GENERATED="docs/components docs/README.md docs/getting-started.md examples/site/src/pages.rs crates/shadcn-rune/tests/docs.rs"
+GENERATED="docs/components docs/README.md docs/getting-started.md examples/site/src/pages.rs crates/shadcn-ui-rs/tests/docs.rs"
 before=$(cat $(find $GENERATED -type f | sort) | cksum)
 python3 scripts/gen-docs.py >/dev/null
 after=$(cat $(find $GENERATED -type f | sort) | cksum)
@@ -28,8 +28,8 @@ if cargo clippy --workspace --all-targets 2>&1 | grep -E '^\s+--> (crates|exampl
 fi
 
 # 4. Formatting (rustfmt.toml; the generated files are skipped there).
-cargo fmt -p shadcn-rune -p gallery -p site --check >/dev/null || {
-  echo "fmt: run cargo fmt -p shadcn-rune -p gallery -p site" >&2
+cargo fmt -p shadcn-ui-rs -p gallery -p site --check >/dev/null || {
+  echo "fmt: run cargo fmt -p shadcn-ui-rs -p gallery -p site" >&2
   exit 1
 }
 

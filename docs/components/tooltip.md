@@ -4,7 +4,7 @@
 
 A popup that displays information related to an element when it receives keyboard focus or the mouse hovers over it.
 
-Rust port of the shadcn/ui Tooltip. Source: [`tooltip.rs`](../../crates/shadcn-rune/src/components/tooltip.rs).
+Rust port of the shadcn/ui Tooltip. Source: [`tooltip.rs`](../../crates/shadcn-ui-rs/src/components/tooltip.rs).
 
 ![Tooltip](../screenshots/scenes/popups.png)
 
@@ -15,7 +15,7 @@ _Shown in the `popups` gallery scene (full page, click to open)._
 Hover state is yours: set `open` in `on_open_change`.
 
 ```rust
-use shadcn_rune::components::{Button, Tooltip, Variant};
+use shadcn_ui_rs::components::{Button, Tooltip, Variant};
 
 Tooltip::new("add")
     .open(state.open)
