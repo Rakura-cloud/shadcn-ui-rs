@@ -1,11 +1,12 @@
-# scripts/check.sh on every pull request and every push to dev and main: the generated docs are up to date, the tests
-# pass (every docs snippet builds), and clippy and rustfmt are clean. Dokploy's preview covers the web build.
+# scripts/check.sh on every pull request and every push to main: the generated docs are up to date, the tests pass
+# (every docs snippet builds), and clippy and rustfmt are clean. Dokploy's preview covers the web build.
+# A push to dev runs it through its pull request; a push to main also fills the cache pull requests start from.
 name: ci
 
 on:
   pull_request:
   push:
-    branches: [dev, main]
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
