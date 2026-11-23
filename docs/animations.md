@@ -8,7 +8,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 - Rune's entrance and exit transitions are springs. A critically damped spring of duration D passes 10 / 50 / 90 % at 0.09 / 0.27 / 0.62 D; CSS `ease` passes them at 0.10 / 0.29 / 0.62 D. So the CSS duration is the spring's duration (`motion::css`). A spring can't start slowly, so `ease-in-out` and `linear` (Sheet, Sidebar) use the duration whose 90 % time matches.
 - Hover fills, and the other colour changes Rune takes a timed curve for, use the CSS curve itself: `motion::TRANSITION_CURVE` is 150 ms `cubic-bezier(.4, 0, .2, 1)`, Tailwind's `transition-*` default.
 - Rune fades every element it mounts or unmounts after the first frame. Where the React version has no animation class, the component sets `Transition::none()` (or `motion(Spring::NONE)` for layout).
-- `crates/shadcn-ui-rs/src/motion.rs` holds these helpers. `scripts/motion-probe.py` and `scripts/colour-probe.py` measure what the native site really does (see below).
+- `crates/shadcn-ui-rs/src/motion.rs` holds these helpers. `cargo xtask motion-probe` and `cargo xtask colour-probe` measure what the native site really does (see below).
 
 ## Per component
 
@@ -53,9 +53,9 @@ Native renders (light theme, 30 fps) in `docs/animations/`, each as `.gif` and `
 ## Measuring
 
 ```
-scripts/motion-probe.py dialog "open=label:Open Dialog"            # opacity / position progress of what appears
-scripts/motion-probe.py switch open=768,520 movers=1                # everything that moved because of the tap
-scripts/colour-probe.py button button Button move:768,546 nth=1 px=736,534   # a drawn colour over time
+cargo xtask motion-probe dialog "open=label:Open Dialog"           # opacity / position progress of what appears
+cargo xtask motion-probe switch open=768,520 movers=1               # everything that moved because of the tap
+cargo xtask colour-probe button button Button move:768,546 nth=1 px=736,534  # a drawn colour over time
 ```
 
 Times are from the first frame the element shows, in ms, at 60 fps (one frame is 17 ms). A tap lands about 83 ms after its script time.

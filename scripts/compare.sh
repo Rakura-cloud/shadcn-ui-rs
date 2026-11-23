@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Screenshot the real shadcn components (reference/, React) and the Rune gallery with the same
 # layout, both at 2x, and write side-by-side PNGs plus preview/compare/index.html.
-# Needs the localhost preview server: python3 -m http.server 8001 --bind 127.0.0.1 in preview/ (PORT=n to
-# change), firefox, ImageMagick (magick) and `npm ci` once in reference/. It starts scripts/slow-server.py on 8002.
+# Needs the localhost preview server, `cargo xtask serve preview 8001` (PORT=n to change), firefox, ImageMagick
+# (magick) and `npm ci` once in reference/. It starts `cargo xtask slow-server` on 8002.
 #   scripts/compare.sh [scene ...]     # default: all scenes
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=$PWD/preview/compare
 mkdir -p "$out"
 profile=$(mktemp -d)
-python3 scripts/slow-server.py &
+cargo build -q -p xtask
+target/debug/xtask slow-server &
 slow=$!
 trap 'rm -rf "$profile"; kill $slow 2>/dev/null' EXIT
 

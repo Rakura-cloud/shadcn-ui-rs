@@ -29,12 +29,12 @@ For a page of your own, mark the structure: `.role("main")`, `.role("navigation"
 
 ## Check it
 
-`scripts/a11y-audit.py` renders scenes headlessly and reads the tree. It fails when a control or dialog has no name, or a checked or selected state sits on something that isn't a control.
+`cargo xtask a11y-audit` renders scenes headlessly and reads the tree. It fails when a control or dialog has no name, or a checked or selected state sits on something that isn't a control.
 
 ```sh
 cargo build -p gallery -p site
-scripts/a11y-audit.py target/debug/gallery $(target/debug/gallery --list-scenes)
-scripts/a11y-audit.py target/debug/site $(target/debug/site --list-scenes)
+cargo xtask a11y-audit target/debug/gallery $(target/debug/gallery --list-scenes)
+cargo xtask a11y-audit target/debug/site $(target/debug/site --list-scenes)
 ```
 
 All gallery and site scenes pass. `--tree out.json` on any Rune app writes the whole tree to read by hand.

@@ -14,8 +14,7 @@ pkg=${PACKAGE:-gallery}
 dir=${OUT:-$([ "$pkg" = gallery ] && echo web || echo "$pkg")}
 out="target/$dir"
 # Rune's own script, from the checkout Cargo fetched at the pinned revision (Cargo.toml).
-rune_manifest=$(cargo metadata --format-version 1 | python3 -c 'import json, sys; print(next(p["manifest_path"] for p in json.load(sys.stdin)["packages"] if p["name"] == "rune"))')
-"$(dirname "$rune_manifest")/../../scripts/web-build.sh" "$pkg" "$@" --out "$out"
+"$(cargo xtask rune-dir)/scripts/web-build.sh" "$pkg" "$@" --out "$out"
 # Rune's page stops at `!navigator.gpu`, which a browser hides on plain http from another machine
 # (a phone on http://<lan-ip>:8000). The app falls back to drawing on the CPU by itself, so drop the guard.
 # Each patch below fails loudly if Rune's output changed under it, instead of silently doing nothing.
@@ -40,6 +39,6 @@ if [[ -f $out/index.html ]]; then
     patch_check 'html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}'
     sed -i 's|,maximum-scale=1,user-scalable=no||; s|html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}|html,body{margin:0}|' "$out/index.html"
 fi
-# The servers (scripts/serve.sh, python http.server) serve preview/: put the build there, next to the files
+# The servers (scripts/serve.sh, cargo xtask serve) serve preview/: put the build there, next to the files
 # that stay (preview/site/nogpu.html).
 mkdir -p "preview/$dir" && cp -r "$out"/. "preview/$dir"/

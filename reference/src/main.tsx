@@ -12,6 +12,6 @@ if (/^(alert|sheet|drawer|hovercard|dropdown|context|menubar|navmenu|command|com
   document.head.append(style)
 }
 // Radix's navigation menu mounts its content after a measuring pass: hold the load event (and with
-// it the headless screenshot) with a slow image from scripts/slow-server.py.
+// it the headless screenshot) with a slow image from `cargo xtask slow-server`.
 if (params.get("scene") === "navmenu") new Image().src = "http://127.0.0.1:8002/slow.png?" + Date.now()
 createRoot(document.getElementById("root")!).render(<App scene={params.get("scene")} />)

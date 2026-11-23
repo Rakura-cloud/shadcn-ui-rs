@@ -5,7 +5,7 @@
 //! The merging follows `buildRegistryTheme` in `ref/ui/apps/v4/registry/config.ts` exactly: the base
 //! colour's variables first, the accent theme's over them, the chart colour theme's `chart-1` to
 //! `chart-5` over those, `accent` made the `primary` pair when the menu accent is bold, and the radius
-//! last. The data is `presets.rs`, generated from the registry by `scripts/gen-presets.py`.
+//! last. The data is `presets.rs`, generated from the registry by `cargo xtask gen-presets`.
 //!
 //! ```
 //! use shadcn_ui_rs::create::Config;

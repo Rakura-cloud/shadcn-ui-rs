@@ -4,7 +4,7 @@
 //! changes the time, an `ease-*` class the curve). Rune's transitions are springs, and a critically
 //! damped one of duration D passes 10, 50 and 90 % of its way at 0.09, 0.27 and 0.62 D, where CSS
 //! `ease` passes them at 0.10, 0.29 and 0.62 D: so the CSS duration is the spring's duration.
-//! `scripts/motion-probe.py` measures what a component really does.
+//! `cargo xtask motion-probe` measures what a component really does.
 
 use rune::{Anim, Curve, Easing, Effect, El, Side, Spring, SpringPair, Transition, Vec2, col};
 
