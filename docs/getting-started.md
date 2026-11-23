@@ -11,7 +11,7 @@ Neither crate is on crates.io yet, so both come from git. Pin Rune to the revisi
 ```toml
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
-shadcn-ui-rs = { git = "https://github.com/Rakura-cloud/shadcn-rs", tag = "v0.1.0" }
+shadcn-ui-rs = { git = "https://github.com/Rakura-cloud/shadcn-ui-rs", tag = "v0.1.0" }
 
 [patch.crates-io]
 wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }

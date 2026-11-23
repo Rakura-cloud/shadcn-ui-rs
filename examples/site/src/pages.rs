@@ -2755,7 +2755,7 @@ pub static PAGES: &[Page] = &[
         Block::P(r####"Neither crate is on crates.io yet, so both come from git. Pin Rune to the revision shadcn-ui-rs is built against, and repeat Rune's patched dependencies (Cargo applies a dependency's [patch] only in its own workspace):"####, &[(183, 190, 0)]),
         Block::Code(r####"[dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
-shadcn-ui-rs = { git = "https://github.com/Rakura-cloud/shadcn-rs", tag = "v0.1.0" }
+shadcn-ui-rs = { git = "https://github.com/Rakura-cloud/shadcn-ui-rs", tag = "v0.1.0" }
 
 [patch.crates-io]
 wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "09ab92a" }
