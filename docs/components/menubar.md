@@ -43,7 +43,7 @@ while a menu is open, so its triggers stay live. The entries are a `Menu`.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `menu(menu: MenubarMenu) -> Self` | Sets `menu`. |
 | `on_change<S: 'static>(f: impl Fn(&mut S, Option<&str>) + 'static) -> Self` | Called when the value changes. Receives the app state and the new value. |
-| `build(theme: &Theme, _layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+| `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
 
 ### `MenubarMenu`
 
