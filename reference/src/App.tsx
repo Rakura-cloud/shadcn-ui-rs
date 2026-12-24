@@ -45,6 +45,7 @@ import { FileText, GitCommitHorizontal, Heart, X } from "lucide-react"
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from "./ui/attachment"
 import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
 import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
+import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./ui/message"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "./ui/dropdown-menu"
@@ -1596,6 +1597,37 @@ function Chat() {
             <BubbleContent>Ghost takes the whole width, without a bubble around it.</BubbleContent>
           </Bubble>
         </div>
+      </Group>
+      <Group title="message">
+        <MessageGroup>
+          <Message>
+            <MessageAvatar>
+              <Avatar>
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+            </MessageAvatar>
+            <MessageContent>
+              <MessageHeader>shadcn</MessageHeader>
+              <Bubble variant="muted">
+                <BubbleContent>Did you see the new components? There are eight of them.</BubbleContent>
+              </Bubble>
+              <MessageFooter>Read 10:42</MessageFooter>
+            </MessageContent>
+          </Message>
+          <Message align="end">
+            <MessageAvatar>
+              <Avatar>
+                <AvatarFallback>ME</AvatarFallback>
+              </Avatar>
+            </MessageAvatar>
+            <MessageContent>
+              <Bubble align="end">
+                <BubbleContent>Porting them now.</BubbleContent>
+              </Bubble>
+              <MessageFooter>Delivered</MessageFooter>
+            </MessageContent>
+          </Message>
+        </MessageGroup>
       </Group>
       <Group title="attachment">
         <div className="flex w-full flex-col gap-3">

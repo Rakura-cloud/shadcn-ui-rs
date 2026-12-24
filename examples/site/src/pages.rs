@@ -2302,6 +2302,76 @@ col().items_center().gap(12.0).child(bar).child(text(last.to_string()).color(the
     }
 }
 
+mod ex_message_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, Bubble, BubbleContent, BubbleVariant, Button, Message, MessageAlign, MessageGroup, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let avatar = |name: &str| Avatar::new().child(AvatarFallback::new(name).build(theme)).build(theme);
+let bubble = |variant, label: &str| Bubble::new().variant(variant).content(BubbleContent::new(label));
+let mut group = MessageGroup::new().class("w-full max-w-sm").child(
+    Message::new()
+        .avatar(avatar("OD"))
+        .header("Olivia")
+        .bubble(bubble(BubbleVariant::Muted, "Can you review my change today?"))
+        .build(theme),
+);
+if state.on[112] {
+    group = group.child(
+        Message::new()
+            .align(MessageAlign::End)
+            .avatar(avatar("ME"))
+            .bubble(bubble(BubbleVariant::Default, "Yes, after lunch."))
+            .footer("Delivered")
+            .build(theme),
+    );
+}
+let send = Button::new(if state.on[112] { "Take it back" } else { "Reply" }).variant(Variant::Outline).size(Size::Sm);
+group.child(send.on_press(|s: &mut State| s.on[112] = !s.on[112]).build(theme).self_start()).build(theme)
+        })
+    }
+}
+
+mod ex_message_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Bubble, BubbleContent, BubbleVariant, Button, Message, Size, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let answers = ["Forty-two.", "It depends.", "Ask me again tomorrow."];
+let action = |icon, label: &str| Button::icon_only(icon).aria_label(label).variant(Variant::Ghost).size(Size::IconXs);
+Message::new()
+    .class("max-w-sm")
+    .bubble(Bubble::new().variant(BubbleVariant::Ghost).content(BubbleContent::new(answers[state.index[113] % answers.len()])))
+    .footer(if state.on[113] { "You liked this" } else { "Was this helpful?" })
+    .footer_child(action(if state.on[113] { &icons::CHECK } else { &icons::THUMBS_UP }, "Good answer").on_press(|s: &mut State| s.on[113] = !s.on[113]).build(theme))
+    .footer_child(action(&icons::REFRESH_CW, "Try again").on_press(|s: &mut State| s.index[113] += 1).build(theme))
+    .build(theme)
+        })
+    }
+}
+
+mod ex_message_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Attachment, AttachmentMedia, Bubble, BubbleContent, Message, MessageAlign}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let file = Attachment::new("quarterly-report.pdf")
+    .description(if state.on[114] { "Opened" } else { "PDF · 2.4 MB" })
+    .media(AttachmentMedia::icon(&icons::FILE_TEXT))
+    .on_press("Open quarterly-report.pdf", |s: &mut State| s.on[114] = !s.on[114]);
+Message::new()
+    .class("max-w-sm")
+    .align(MessageAlign::End)
+    .child(file.build(theme))
+    .bubble(Bubble::new().content(BubbleContent::new("Here are the numbers.")))
+    .build(theme)
+        })
+    }
+}
+
 mod ex_navigation_menu_0 {
     use super::*;
     use rune::TextStyle;
@@ -2314,8 +2384,8 @@ let entry = |title: &'static str, description: &str| {
         .child(text(title.to_string()).font(TextStyle::new(14.0, 500.0).lh(14.0)).color(theme.colors.foreground).single_line())
         .child(text(description.to_string()).wrap().w_full().font(TextStyle::new(14.0, 400.0).lh(18.9)).color(theme.colors.muted_foreground))
         .on_press(move |s: &mut State| {
-            s.value[112] = title.to_string();
-            s.pick[112] = None;
+            s.value[115] = title.to_string();
+            s.pick[115] = None;
         })
         .build(theme)
 };
@@ -2327,13 +2397,13 @@ let components = col()
     .child(entry("Progress", "Shows how far a task is."));
 let home = col().w(300.0).child(entry("Introduction", "What this is, and how to add it to your app."));
 let menu = NavigationMenu::new("nav")
-    .value(state.pick[112].as_deref())
+    .value(state.pick[115].as_deref())
     .item(NavigationMenuItem::trigger("home", "Home", home))
     .item(NavigationMenuItem::trigger("components", "Components", components))
-    .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).on_press(|s: &mut State| s.value[112] = "Docs".to_string()).build(theme)))
-    .on_change(|s: &mut State, value: Option<&str>| s.pick[112] = value.map(str::to_string))
+    .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).on_press(|s: &mut State| s.value[115] = "Docs".to_string()).build(theme)))
+    .on_change(|s: &mut State, value: Option<&str>| s.pick[115] = value.map(str::to_string))
     .build(theme, layer);
-let here = if state.value[112].is_empty() { "Nothing opened yet".to_string() } else { format!("{} opened", state.value[112]) };
+let here = if state.value[115].is_empty() { "Nothing opened yet".to_string() } else { format!("{} opened", state.value[115]) };
 col().items_center().gap(12.0).child(menu).child(text(here).color(theme.colors.muted_foreground))
         })
     }
@@ -2345,7 +2415,7 @@ mod ex_navigation_menu_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-NavigationMenuLink::new().active(state.on[113]).child(text(if state.on[113] { "Introduction, open" } else { "Introduction" })).on_press(|s: &mut State| s.on[113] = !s.on[113]).build(theme)
+NavigationMenuLink::new().active(state.on[116]).child(text(if state.on[116] { "Introduction, open" } else { "Introduction" })).on_press(|s: &mut State| s.on[116] = !s.on[116]).build(theme)
         })
     }
 }
@@ -2359,19 +2429,19 @@ mod ex_pagination_0 {
         Preview::preview({
 
 const LAST: usize = 10;
-let here = state.index[114];
+let here = state.index[117];
 let item = |content| PaginationItem::new().child(content).build(theme);
-let page = |i: usize| item(pagination_link((i + 1).to_string(), i == here).on_press(move |s: &mut State| s.index[114] = i).build(theme));
+let page = |i: usize| item(pagination_link((i + 1).to_string(), i == here).on_press(move |s: &mut State| s.index[117] = i).build(theme));
 // Three pages around this one, and the last.
 let from = here.saturating_sub(1).min(LAST - 3);
 let mut pages = PaginationContent::new()
     .class("w-full flex-wrap justify-center")
-    .child(item(pagination_previous().disabled(here == 0).on_press(|s: &mut State| s.index[114] -= 1).build(theme)))
+    .child(item(pagination_previous().disabled(here == 0).on_press(|s: &mut State| s.index[117] -= 1).build(theme)))
     .children((from..from + 3).map(page));
 if from + 3 < LAST {
     pages = pages.child(item(pagination_ellipsis(theme))).child(page(LAST - 1));
 }
-let pages = pages.child(item(pagination_next(theme).disabled(here == LAST - 1).on_press(|s: &mut State| s.index[114] += 1).build(theme)));
+let pages = pages.child(item(pagination_next(theme).disabled(here == LAST - 1).on_press(|s: &mut State| s.index[117] += 1).build(theme)));
 col()
     .w_full()
     .items_center()
@@ -2390,7 +2460,7 @@ mod ex_popover_0 {
 
 Popover::new("dimensions")
     .aria_label("Dimensions")
-    .open(state.open[115])
+    .open(state.open[118])
     .trigger(Button::new("Open popover").variant(Variant::Outline).build(theme))
     .child(
         col()
@@ -2408,10 +2478,10 @@ Popover::new("dimensions")
                     .items_center()
                     .gap(16.0)
                     .child(Label::new("Width").build(theme))
-                    .child(Input::new().aria_label("Width").value(&state.name[115]).class("h-8 min-w-0 flex-1").on_edit(|s: &mut State| &mut s.name[115]).build(theme)),
+                    .child(Input::new().aria_label("Width").value(&state.name[118]).class("h-8 min-w-0 flex-1").on_edit(|s: &mut State| &mut s.name[118]).build(theme)),
             ),
     )
-    .on_open_change(|s: &mut State, open: bool| s.open[115] = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[118] = open)
     .build(theme, layer)
         })
     }
@@ -2425,11 +2495,11 @@ mod ex_popover_1 {
 
 Popover::new("offset")
     .aria_label("Offset")
-    .open(state.open[116])
+    .open(state.open[119])
     .side_offset(12.0)
     .trigger(Button::new("Open").build(theme))
     .child(text("Further away"))
-    .on_open_change(|s: &mut State, open: bool| s.open[116] = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[119] = open)
     .build(theme, layer)
         })
     }
@@ -2454,16 +2524,16 @@ mod ex_progress_1 {
 
 // `num` starts at 50.
 let step = |icon: &'static rune::Icon, label: &str, by: f32| {
-    Button::icon_only(icon).variant(Variant::Outline).size(Size::Icon).aria_label(label).on_press(move |s: &mut State| s.num[118] = (s.num[118] + by).clamp(0.0, 100.0)).build(theme)
+    Button::icon_only(icon).variant(Variant::Outline).size(Size::Icon).aria_label(label).on_press(move |s: &mut State| s.num[121] = (s.num[121] + by).clamp(0.0, 100.0)).build(theme)
 };
 row()
     .w_full()
     .items_center()
     .gap(12.0)
     .child(step(&icons::MINUS, "Less", -10.0))
-    .child(row().w(0.0).grow(1.0).child(Progress::new().value(state.num[118]).class("w-full").build(theme)))
+    .child(row().w(0.0).grow(1.0).child(Progress::new().value(state.num[121]).class("w-full").build(theme)))
     .child(step(&icons::PLUS, "More", 10.0))
-    .child(text(format!("{}%", state.num[118])))
+    .child(text(format!("{}%", state.num[121])))
         })
     }
 }
@@ -2478,8 +2548,8 @@ let item = |value: usize, label: &str| {
     row()
         .gap(12.0)
         .items_center()
-        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(state.index[119] == value).on_select(move |s: &mut State| s.index[119] = value).build(theme))
-        .child(Label::new(label.to_string()).on_press(move |s: &mut State| s.index[119] = value).build(theme))
+        .child(RadioGroupItem::new().aria_label(label.to_string()).checked(state.index[122] == value).on_select(move |s: &mut State| s.index[122] = value).build(theme))
+        .child(Label::new(label.to_string()).on_press(move |s: &mut State| s.index[122] = value).build(theme))
 };
 RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(item(2, "Compact")).build(theme)
         })
@@ -2496,8 +2566,8 @@ let line = |item: RadioGroupItem, label: Label| row().gap(12.0).items_center().c
 RadioGroup::new()
     .child(line(RadioGroupItem::new().aria_label("Disabled").disabled(true), Label::new("Disabled").disabled(true)))
     .child(line(
-        RadioGroupItem::new().aria_label("Required").invalid(!state.on[120]).checked(state.on[120]).on_select(|s: &mut State| s.on[120] = true),
-        Label::new("Required").on_press(|s: &mut State| s.on[120] = true),
+        RadioGroupItem::new().aria_label("Required").invalid(!state.on[123]).checked(state.on[123]).on_select(|s: &mut State| s.on[123] = true),
+        Label::new("Required").on_press(|s: &mut State| s.on[123] = true),
     ))
     .build(theme)
         })
@@ -2521,7 +2591,7 @@ let pane = |label: &str, height: f32| {
         .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
 };
 ResizablePanelGroup::new()
-    .sizes(&state.sizes[121])
+    .sizes(&state.sizes[124])
     .length(446.0)
     .class("max-w-md rounded-lg border")
     .panel(50.0, pane("One", 200.0))
@@ -2530,15 +2600,15 @@ ResizablePanelGroup::new()
         50.0,
         ResizablePanelGroup::new()
             .vertical(true)
-            .sizes(&state.sizes2[121])
+            .sizes(&state.sizes2[124])
             .length(200.0)
             .panel(25.0, pane("Two", 50.0))
             .handle(false)
             .panel(75.0, pane("Three", 150.0))
-            .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes2[121] = sizes)
+            .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes2[124] = sizes)
             .build(theme),
     )
-    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[121] = sizes)
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[124] = sizes)
     .build(theme)
         })
     }
@@ -2562,13 +2632,13 @@ let pane = |label: &str| {
 };
 ResizablePanelGroup::new()
     .vertical(true)
-    .sizes(&state.sizes[122])
+    .sizes(&state.sizes[125])
     .length(200.0)
     .class("h-[200px] max-w-md rounded-lg border")
     .panel(25.0, pane("Header"))
     .handle(false)
     .panel(75.0, pane("Content"))
-    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[122] = sizes)
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[125] = sizes)
     .build(theme)
         })
     }
@@ -2590,13 +2660,13 @@ let pane = |label: &str| {
         .child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
 };
 ResizablePanelGroup::new()
-    .sizes(&state.sizes[123])
+    .sizes(&state.sizes[126])
     .length(446.0)
     .class("max-w-md rounded-lg border")
     .panel(25.0, pane("Sidebar"))
     .handle(true)
     .panel(75.0, pane("Content"))
-    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[123] = sizes)
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[126] = sizes)
     .build(theme)
         })
     }
@@ -2613,14 +2683,14 @@ let pane = |label: &str| {
     row().w_full().h(120.0).items_center().justify_center().child(text(label.to_string()).font(TextStyle::new(14.0, 600.0).lh(20.0)).color(theme.colors.foreground))
 };
 ResizablePanelGroup::new()
-    .sizes(&state.sizes[124])
+    .sizes(&state.sizes[127])
     .length(446.0)
     .class("max-w-md rounded-lg border")
     .panel(50.0, pane("30 to 70"))
     .limits(30.0, 70.0)
     .handle(true)
     .panel(50.0, pane("The rest"))
-    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[124] = sizes)
+    .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes[127] = sizes)
     .build(theme)
         })
     }
@@ -2663,9 +2733,9 @@ mod ex_select_0 {
 
 Select::new("fruit")
     .class("w-[180px]")
-    .value(state.pick[127].as_deref())
+    .value(state.pick[130].as_deref())
     .placeholder("Select a fruit")
-    .open(state.open[127])
+    .open(state.open[130])
     .label("Fruits")
     .item("apple", "Apple")
     .item("banana", "Banana")
@@ -2675,7 +2745,7 @@ Select::new("fruit")
     .label("Vegetables")
     .item("carrot", "Carrot")
     .item("potato", "Potato")
-    .on_change(|s: &mut State, v: &str| s.pick[127] = Some(v.to_string()), |s: &mut State, open: bool| s.open[127] = open)
+    .on_change(|s: &mut State, v: &str| s.pick[130] = Some(v.to_string()), |s: &mut State, open: bool| s.open[130] = open)
     .build(theme, layer)
         })
     }
@@ -2689,9 +2759,9 @@ mod ex_select_1 {
 
 Select::new("zones")
     .class("w-[240px]")
-    .value(state.pick[128].as_deref())
+    .value(state.pick[131].as_deref())
     .placeholder("Select a time zone")
-    .open(state.open[128])
+    .open(state.open[131])
     .item("Pacific/Honolulu", "Pacific/Honolulu")
     .item("America/Anchorage", "America/Anchorage")
     .item("America/Los_Angeles", "America/Los_Angeles")
@@ -2712,7 +2782,7 @@ Select::new("zones")
     .item("Asia/Tokyo", "Asia/Tokyo")
     .item("Australia/Sydney", "Australia/Sydney")
     .item("Pacific/Auckland", "Pacific/Auckland")
-    .on_change(|s: &mut State, v: &str| s.pick[128] = Some(v.to_string()), |s: &mut State, open: bool| s.open[128] = open)
+    .on_change(|s: &mut State, v: &str| s.pick[131] = Some(v.to_string()), |s: &mut State, open: bool| s.open[131] = open)
     .build(theme, layer)
         })
     }
@@ -2728,11 +2798,11 @@ Select::new("small")
     .size(SelectSize::Sm)
     .class("w-[140px]")
     .placeholder("Small")
-    .value(state.pick[129].as_deref())
-    .open(state.open[129])
+    .value(state.pick[132].as_deref())
+    .open(state.open[132])
     .item("a", "Apple")
     .item("b", "Banana")
-    .on_change(|s: &mut State, v: &str| s.pick[129] = Some(v.to_string()), |s: &mut State, open: bool| s.open[129] = open)
+    .on_change(|s: &mut State, v: &str| s.pick[132] = Some(v.to_string()), |s: &mut State, open: bool| s.open[132] = open)
     .build(theme, layer)
         })
     }
@@ -2751,13 +2821,13 @@ col()
     .child(
         Select::new("bad")
             .class("w-[180px]")
-            .invalid(state.pick[130].is_none())
-            .value(state.pick[130].as_deref())
+            .invalid(state.pick[133].is_none())
+            .value(state.pick[133].as_deref())
             .placeholder("Required")
-            .open(state.open[130])
+            .open(state.open[133])
             .item("light", "Light")
             .item("dark", "Dark")
-            .on_change(|s: &mut State, v: &str| s.pick[130] = Some(v.to_string()), |s: &mut State, open: bool| s.open[130] = open)
+            .on_change(|s: &mut State, v: &str| s.pick[133] = Some(v.to_string()), |s: &mut State, open: bool| s.open[133] = open)
             .build(theme, layer),
     )
         })
@@ -2773,13 +2843,13 @@ mod ex_select_4 {
 Select::new("status")
     .native(true)
     .class("w-[220px]")
-    .value(Some(state.pick[131].as_deref().unwrap_or("")))
-    .open(state.open[131])
+    .value(Some(state.pick[134].as_deref().unwrap_or("")))
+    .open(state.open[134])
     .item("", "Select status")
     .item("todo", "Todo")
     .item("in-progress", "In Progress")
     .item("done", "Done")
-    .on_change(|s: &mut State, v: &str| s.pick[131] = Some(v.to_string()), |s: &mut State, open: bool| s.open[131] = open)
+    .on_change(|s: &mut State, v: &str| s.pick[134] = Some(v.to_string()), |s: &mut State, open: bool| s.open[134] = open)
     .build(theme, layer)
         })
     }
@@ -2803,15 +2873,15 @@ mod ex_separator_1 {
         Preview::preview({
 
 let link = |i: usize, label: &str| {
-    let class = if state.index[133] == i { "" } else { "font-normal text-muted-foreground" };
-    Button::new(label).variant(Variant::Ghost).size(Size::Sm).class(class).on_press(move |s: &mut State| s.index[133] = i).build(theme)
+    let class = if state.index[136] == i { "" } else { "font-normal text-muted-foreground" };
+    Button::new(label).variant(Variant::Ghost).size(Size::Sm).class(class).on_press(move |s: &mut State| s.index[136] = i).build(theme)
 };
 let line = || Separator::new().orientation(SeparatorOrientation::Vertical).build(theme);
 col()
     .gap(12.0)
     .child(row().h(32.0).gap(8.0).items_center().child(link(0, "Blog")).child(line()).child(link(1, "Docs")).child(line()).child(link(2, "Source")))
     .child(Separator::new().build(theme))
-    .child(text(["Twelve posts", "Fifty-four components", "On GitHub"][state.index[133]]).color(theme.colors.muted_foreground))
+    .child(text(["Twelve posts", "Fifty-four components", "On GitHub"][state.index[136]]).color(theme.colors.muted_foreground))
         })
     }
 }
@@ -2826,9 +2896,9 @@ mod ex_sheet_0 {
 
 Sheet::new("profile")
     .aria_label("Edit profile")
-    .open(state.open[134])
+    .open(state.open[137])
     .side(SheetSide::Right)
-    .on_close(|s: &mut State| s.open[134] = false)
+    .on_close(|s: &mut State| s.open[137] = false)
     .child(
         SheetHeader::new()
             .child(SheetTitle::new("Edit profile").build(theme))
@@ -2839,7 +2909,7 @@ Sheet::new("profile")
         col().w_full().px(16.0).child(
             Field::new()
                 .child(field_label("Name").build(theme))
-                .child(Input::new().aria_label("Name").placeholder("Pedro Duarte").value(&state.name[134]).on_edit(|s: &mut State| &mut s.name[134]).build(theme))
+                .child(Input::new().aria_label("Name").placeholder("Pedro Duarte").value(&state.name[137]).on_edit(|s: &mut State| &mut s.name[137]).build(theme))
                 .build(theme),
         ),
     )
@@ -2848,8 +2918,8 @@ Sheet::new("profile")
             .child(
                 Button::new("Save changes")
                     .on_press(|s: &mut State| {
-                        s.value[134] = s.name[134].text.to_string();
-                        s.open[134] = false;
+                        s.value[137] = s.name[137].text.to_string();
+                        s.open[137] = false;
                     })
                     .build(theme),
             )
@@ -2857,11 +2927,11 @@ Sheet::new("profile")
     )
     .build(theme, layer);
 
-let name = if state.value[134].is_empty() { "No name yet".to_string() } else { format!("Saved as {}", state.value[134]) };
+let name = if state.value[137].is_empty() { "No name yet".to_string() } else { format!("Saved as {}", state.value[137]) };
 col()
     .items_center()
     .gap(12.0)
-    .child(Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[134] = true).build(theme))
+    .child(Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[137] = true).build(theme))
     .child(text(name).color(theme.colors.muted_foreground))
         })
     }
@@ -2874,11 +2944,11 @@ mod ex_sheet_1 {
         Preview::preview({
 
 let sides = [("Top", SheetSide::Top), ("Right", SheetSide::Right), ("Bottom", SheetSide::Bottom), ("Left", SheetSide::Left)];
-let (name, side) = sides[state.index[135]];
+let (name, side) = sides[state.index[138]];
 Sheet::new(format!("sheet-{name}"))
     .aria_label(name)
-    .open(state.open[135])
-    .on_close(|s: &mut State| s.open[135] = false)
+    .open(state.open[138])
+    .on_close(|s: &mut State| s.open[138] = false)
     .side(side)
     .child(SheetHeader::new().child(SheetTitle::new(format!("From the {}", name.to_lowercase())).build(theme)).build(theme))
     .build(theme, layer);
@@ -2887,8 +2957,8 @@ row().gap(8.0).flex_wrap().justify_center().children(sides.into_iter().enumerate
     Button::new(name)
         .variant(Variant::Outline)
         .on_press(move |s: &mut State| {
-            s.index[135] = i;
-            s.open[135] = true;
+            s.index[138] = i;
+            s.open[138] = true;
         })
         .build(theme)
 }))
@@ -2904,14 +2974,14 @@ mod ex_sheet_2 {
 
 Sheet::new("plain")
     .aria_label("Plain sheet")
-    .open(state.open[136])
-    .on_close(|s: &mut State| s.open[136] = false)
+    .open(state.open[139])
+    .on_close(|s: &mut State| s.open[139] = false)
     .show_close_button(false)
     .child(SheetHeader::new().child(SheetTitle::new("Press outside, or Escape").build(theme)).build(theme))
-    .child(SheetFooter::new().child(Button::new("Or here").variant(Variant::Outline).on_press(|s: &mut State| s.open[136] = false).build(theme)).build(theme))
+    .child(SheetFooter::new().child(Button::new("Or here").variant(Variant::Outline).on_press(|s: &mut State| s.open[139] = false).build(theme)).build(theme))
     .build(theme, layer);
 
-Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[136] = true).build(theme)
+Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open[139] = true).build(theme)
         })
     }
 }
@@ -2923,11 +2993,11 @@ mod ex_sidebar_0 {
         Preview::preview({
 rune::col().h(320.0).child({
 
-let collapsed = state.on[137];
+let collapsed = state.on[140];
 let pages = [("Home", &icons::HOUSE), ("Inbox", &icons::INBOX), ("Calendar", &icons::CALENDAR), ("Settings", &icons::SETTINGS)];
 let items = pages.into_iter().enumerate().map(|(i, (label, icon))| {
-    let button = SidebarMenuButton::new().icon(icon).label(label).aria_label(label).active(state.index[137] == i).collapsed(collapsed);
-    sidebar_menu_item(theme, button.on_press(move |s: &mut State| s.index[137] = i).build(theme), None, None)
+    let button = SidebarMenuButton::new().icon(icon).label(label).aria_label(label).active(state.index[140] == i).collapsed(collapsed);
+    sidebar_menu_item(theme, button.on_press(move |s: &mut State| s.index[140] = i).build(theme), None, None)
 });
 let sidebar = Sidebar::new()
     .collapsed(collapsed)
@@ -2940,7 +3010,7 @@ col()
     .w(256.0)
     .h_full()
     .gap(8.0)
-    .child(row().items_center().gap(8.0).child(sidebar_trigger(theme, |s: &mut State| s.on[137] = !s.on[137])).child(text(pages[state.index[137]].0)))
+    .child(row().items_center().gap(8.0).child(sidebar_trigger(theme, |s: &mut State| s.on[140] = !s.on[140])).child(text(pages[state.index[140]].0)))
     .child(row().h(0.0).grow(1.0).child(sidebar))
 })
         })
@@ -2954,14 +3024,14 @@ mod ex_sidebar_1 {
         Preview::preview({
 
 let items = [("Drafts", &icons::INBOX), ("Archive", &icons::FOLDER_KANBAN)].into_iter().enumerate().map(|(i, (label, icon))| {
-    let button = SidebarMenuButton::new().icon(icon).label(label).active(state.index[138] == i);
-    sidebar_menu_item(theme, button.on_press(move |s: &mut State| s.index[138] = i).build(theme), None, None)
+    let button = SidebarMenuButton::new().icon(icon).label(label).active(state.index[141] == i);
+    sidebar_menu_item(theme, button.on_press(move |s: &mut State| s.index[141] = i).build(theme), None, None)
 });
 let sidebar = Sidebar::new()
     .variant(SidebarVariant::Floating)
     .child(sidebar_content(false, [SidebarGroup::new().label("Mail").child(sidebar_menu(items)).build(theme)]))
     .build(theme);
-col().items_center().gap(12.0).child(row().h(180.0).child(sidebar)).child(text(["3 drafts", "The archive is empty"][state.index[138]]))
+col().items_center().gap(12.0).child(row().h(180.0).child(sidebar)).child(text(["3 drafts", "The archive is empty"][state.index[141]]))
         })
     }
 }
@@ -2974,17 +3044,17 @@ mod ex_sidebar_2 {
 
 let pages = [("Home", &icons::HOUSE), ("Inbox", &icons::INBOX), ("Settings", &icons::SETTINGS)];
 let items = pages.into_iter().enumerate().map(|(i, (label, icon))| {
-    let button = SidebarMenuButton::new().icon(icon).label(label).active(state.index[139] == i).on_press(move |s: &mut State| {
-        s.index[139] = i;
-        s.open[139] = false;
+    let button = SidebarMenuButton::new().icon(icon).label(label).active(state.index[142] == i).on_press(move |s: &mut State| {
+        s.index[142] = i;
+        s.open[142] = false;
     });
     sidebar_menu_item(theme, button.build(theme), None, None)
 });
 Sidebar::new()
     .child(sidebar_content(false, [SidebarGroup::new().label("Application").child(sidebar_menu(items)).build(theme)]))
-    .build_sheet(theme, "sidebar", state.open[139], |s: &mut State| s.open[139] = false, layer);
+    .build_sheet(theme, "sidebar", state.open[142], |s: &mut State| s.open[142] = false, layer);
 
-Button::new(format!("Menu: {}", pages[state.index[139]].0)).variant(Variant::Outline).on_press(|s: &mut State| s.open[139] = true).build(theme)
+Button::new(format!("Menu: {}", pages[state.index[142]].0)).variant(Variant::Outline).on_press(|s: &mut State| s.open[142] = true).build(theme)
         })
     }
 }
@@ -3015,8 +3085,8 @@ mod ex_skeleton_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-let line = |loaded: &str, class: &str| if state.on[141] { text(loaded.to_string()) } else { Skeleton::new().class(class).build(theme) };
-let face = if state.on[141] {
+let line = |loaded: &str, class: &str| if state.on[144] { text(loaded.to_string()) } else { Skeleton::new().class(class).build(theme) };
+let face = if state.on[144] {
     Avatar::new().class("size-12").child(AvatarFallback::new("CN").class("size-12").build(theme)).build(theme)
 } else {
     Skeleton::new().class("size-12 rounded-full").build(theme)
@@ -3031,7 +3101,7 @@ col()
             .child(face)
             .child(col().w(250.0).h(44.0).justify_center().gap(8.0).child(line("Chris Nolan", "h-4 w-[250px]")).child(line("chris@example.com", "h-4 w-[200px]"))),
     )
-    .child(Button::new(if state.on[141] { "Load again" } else { "Finish loading" }).variant(Variant::Outline).on_press(|s: &mut State| s.on[141] = !s.on[141]).build(theme))
+    .child(Button::new(if state.on[144] { "Load again" } else { "Finish loading" }).variant(Variant::Outline).on_press(|s: &mut State| s.on[144] = !s.on[144]).build(theme))
         })
     }
 }
@@ -3047,8 +3117,8 @@ row()
     .items_center()
     .justify_center()
     .gap(16.0)
-    .child(Slider::new().aria_label("Volume").value(state.num[142]).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[142] = v).build(theme))
-    .child(text(format!("{}", state.num[142])).w(32.0))
+    .child(Slider::new().aria_label("Volume").value(state.num[145]).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[145] = v).build(theme))
+    .child(text(format!("{}", state.num[145])).w(32.0))
         })
     }
 }
@@ -3064,8 +3134,8 @@ col()
     .w_full()
     .items_center()
     .gap(12.0)
-    .child(Slider::new().aria_label("Size").min(10.0).max(90.0).step(20.0).value(state.num[143]).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[143] = v).build(theme))
-    .child(text(format!("{} of 10, 30, 50, 70 or 90", state.num[143])).color(theme.colors.muted_foreground))
+    .child(Slider::new().aria_label("Size").min(10.0).max(90.0).step(20.0).value(state.num[146]).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num[146] = v).build(theme))
+    .child(text(format!("{} of 10, 30, 50, 70 or 90", state.num[146])).color(theme.colors.muted_foreground))
         })
     }
 }
@@ -3076,7 +3146,7 @@ mod ex_slider_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Slider::new().value(state.num[144]).disabled(true).build(theme)
+Slider::new().value(state.num[147]).disabled(true).build(theme)
         })
     }
 }
@@ -3088,18 +3158,18 @@ mod ex_sonner_0 {
         Preview::preview({
 
 Toaster::new()
-    .toasts(state.open[145].then(|| {
+    .toasts(state.open[148].then(|| {
         Toast::new("saved", "Event has been created")
             .description("Sunday, December 03, 2023 at 9:00 AM")
-            .on_action("Undo", |s: &mut State| s.open[145] = false)
+            .on_action("Undo", |s: &mut State| s.open[148] = false)
     }))
     .build(theme, layer);
 
 Button::new("Show Toast")
     .variant(Variant::Outline)
     .on_press_tx(|s: &mut State, tx| {
-        s.open[145] = true;
-        s.due[145] = (tx.clock() + 4.0) as f32;
+        s.open[148] = true;
+        s.due[148] = (tx.clock() + 4.0) as f32;
         tx.wake_at(tx.clock() + 4.0);
     })
     .build(theme)
@@ -3115,18 +3185,18 @@ mod ex_sonner_1 {
 
 Toaster::new()
     .stack(true)
-    .hovered(state.on[146])
-    .on_hover(|s: &mut State, hovered: bool| s.on[146] = hovered)
+    .hovered(state.on[149])
+    .on_hover(|s: &mut State, hovered: bool| s.on[149] = hovered)
     .toasts(
-        state.open[146].then(|| Toast::new("one", "Event has been created").on_dismiss(|s: &mut State| s.open[146] = false)).into_iter()
-            .chain(state.open[146].then(|| Toast::new("two", "Meeting moved to 10:00").on_dismiss(|s: &mut State| s.open[146] = false)))
-            .chain(state.open[146].then(|| Toast::new("three", "Upload finished").on_dismiss(|s: &mut State| s.open[146] = false))),
+        state.open[149].then(|| Toast::new("one", "Event has been created").on_dismiss(|s: &mut State| s.open[149] = false)).into_iter()
+            .chain(state.open[149].then(|| Toast::new("two", "Meeting moved to 10:00").on_dismiss(|s: &mut State| s.open[149] = false)))
+            .chain(state.open[149].then(|| Toast::new("three", "Upload finished").on_dismiss(|s: &mut State| s.open[149] = false))),
     )
     .build(theme, layer);
 
 Button::new("Show Stack")
     .variant(Variant::Outline)
-    .on_press(|s: &mut State| s.open[146] = true)
+    .on_press(|s: &mut State| s.open[149] = true)
     .build(theme)
         })
     }
@@ -3139,16 +3209,16 @@ mod ex_sonner_2 {
         Preview::preview({
 
 Toaster::new()
-    .toasts(state.open[147].then(|| Toast::new("success", "Event has been created").kind(ToastKind::Success)).into_iter().chain(
-        state.open[147].then(|| Toast::new("info", "Be at the area 10 minutes before the event time").kind(ToastKind::Info)),
-    ).chain(state.open[147].then(|| Toast::new("loading", "Uploading...").kind(ToastKind::Loading))))
+    .toasts(state.open[150].then(|| Toast::new("success", "Event has been created").kind(ToastKind::Success)).into_iter().chain(
+        state.open[150].then(|| Toast::new("info", "Be at the area 10 minutes before the event time").kind(ToastKind::Info)),
+    ).chain(state.open[150].then(|| Toast::new("loading", "Uploading...").kind(ToastKind::Loading))))
     .build(theme, layer);
 
 Button::new("Show Toasts")
     .variant(Variant::Outline)
     .on_press_tx(|s: &mut State, tx| {
-        s.open[147] = true;
-        s.due[147] = (tx.clock() + 4.0) as f32;
+        s.open[150] = true;
+        s.due[150] = (tx.clock() + 4.0) as f32;
         tx.wake_at(tx.clock() + 4.0);
     })
     .build(theme)
@@ -3184,12 +3254,12 @@ mod ex_spinner_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-let button = Button::new(if state.open[150] { "Loading" } else { "Load more" }).variant(Variant::Outline).disabled(state.open[150]).on_press_tx(|s: &mut State, tx| {
-    s.open[150] = true;
-    s.due[150] = (tx.clock() + 2.0) as f32;
+let button = Button::new(if state.open[153] { "Loading" } else { "Load more" }).variant(Variant::Outline).disabled(state.open[153]).on_press_tx(|s: &mut State, tx| {
+    s.open[153] = true;
+    s.due[153] = (tx.clock() + 2.0) as f32;
     tx.wake_at(tx.clock() + 2.0);
 });
-if state.open[150] { button.child(Spinner::new().build(theme)) } else { button }.build(theme)
+if state.open[153] { button.child(Spinner::new().build(theme)) } else { button }.build(theme)
         })
     }
 }
@@ -3200,7 +3270,7 @@ mod ex_switch_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Switch::new().aria_label("Airplane Mode").checked(state.on[151]).on_toggle(|s: &mut State, on: bool| s.on[151] = on).build(theme)
+Switch::new().aria_label("Airplane Mode").checked(state.on[154]).on_toggle(|s: &mut State, on: bool| s.on[154] = on).build(theme)
         })
     }
 }
@@ -3211,7 +3281,7 @@ mod ex_switch_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).checked(state.on[152]).on_toggle(|s: &mut State, on: bool| s.on[152] = on).build(theme)
+Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).checked(state.on[155]).on_toggle(|s: &mut State, on: bool| s.on[155] = on).build(theme)
         })
     }
 }
@@ -3236,8 +3306,8 @@ mod ex_switch_3 {
 row()
     .gap(8.0)
     .items_center()
-    .child(Switch::new().aria_label("Airplane Mode").checked(state.on[154]).on_toggle(|s: &mut State, on: bool| s.on[154] = on).build(theme))
-    .child(Label::new("Airplane Mode").on_press(|s: &mut State| s.on[154] = !s.on[154]).build(theme))
+    .child(Switch::new().aria_label("Airplane Mode").checked(state.on[157]).on_toggle(|s: &mut State, on: bool| s.on[157] = on).build(theme))
+    .child(Label::new("Airplane Mode").on_press(|s: &mut State| s.on[157] = !s.on[157]).build(theme))
         })
     }
 }
@@ -3267,13 +3337,13 @@ mod ex_table_1 {
         Preview::preview({
 
 let invoices = [("INV001", "Paid", 250), ("INV002", "Pending", 150), ("INV003", "Unpaid", 350)];
-let picked = |id: &str| state.list[156].iter().any(|v| v == id);
+let picked = |id: &str| state.list[159].iter().any(|v| v == id);
 let mut table = Table::new()
     .columns([TableColumn::Px(40.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0)])
     .header(TableRow::new().cell(TableHead::new("")).cell(TableHead::new("Invoice")).cell(TableHead::new("Status")).cell(TableHead::new("Amount").class("justify-end text-right")));
 for (id, status, amount) in invoices {
     let checkbox = Checkbox::new().aria_label(id).checked(picked(id)).on_toggle(move |s: &mut State, on: bool| {
-        if on { s.list[156].push(id.to_string()) } else { s.list[156].retain(|v| v != id) }
+        if on { s.list[159].push(id.to_string()) } else { s.list[159].retain(|v| v != id) }
     });
     table = table.row(
         TableRow::new()
@@ -3285,7 +3355,7 @@ for (id, status, amount) in invoices {
     );
 }
 let total: i32 = invoices.iter().filter(|(id, ..)| picked(id)).map(|(.., amount)| amount).sum();
-table.caption(format!("{} of {} selected, ${total}.00", state.list[156].len(), invoices.len())).build(theme)
+table.caption(format!("{} of {} selected, ${total}.00", state.list[159].len(), invoices.len())).build(theme)
         })
     }
 }
@@ -3297,15 +3367,15 @@ mod ex_tabs_0 {
         Preview::preview({
 
 let pane = |label: &str, field: Input, action: &'static str| {
-    col().w_full().gap(12.0).pt(8.0).child(field.aria_label(label).placeholder(label).build(theme)).child(Button::new(action).on_press(move |s: &mut State| s.value[157] = action.to_string()).build(theme))
+    col().w_full().gap(12.0).pt(8.0).child(field.aria_label(label).placeholder(label).build(theme)).child(Button::new(action).on_press(move |s: &mut State| s.value[160] = action.to_string()).build(theme))
 };
-Tabs::new(if state.tab[157].is_empty() { "account" } else { state.tab[157].as_str() })
+Tabs::new(if state.tab[160].is_empty() { "account" } else { state.tab[160].as_str() })
     .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
-    .content("account", pane("Name", Input::new().value(&state.name[157]).on_edit(|s: &mut State| &mut s.name[157]), if state.value[157] == "Save name" { "Name saved" } else { "Save name" }))
-    .content("password", pane("New password", Input::new().value(&state.text[157]).on_edit(|s: &mut State| &mut s.text[157]), if state.value[157] == "Save password" { "Password saved" } else { "Save password" }))
-    .on_change(|s: &mut State, value: &str, _tx| s.tab[157] = value.to_string())
+    .content("account", pane("Name", Input::new().value(&state.name[160]).on_edit(|s: &mut State| &mut s.name[160]), if state.value[160] == "Save name" { "Name saved" } else { "Save name" }))
+    .content("password", pane("New password", Input::new().value(&state.text[160]).on_edit(|s: &mut State| &mut s.text[160]), if state.value[160] == "Save password" { "Password saved" } else { "Save password" }))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab[160] = value.to_string())
     .build(theme)
         })
     }
@@ -3317,13 +3387,13 @@ mod ex_tabs_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Tabs::new(if state.tab[158].is_empty() { "a" } else { state.tab[158].as_str() })
+Tabs::new(if state.tab[161].is_empty() { "a" } else { state.tab[161].as_str() })
     .variant(TabsVariant::Line)
     .trigger("a", "Overview")
     .trigger("b", "Analytics")
     .content("a", text("Overview"))
     .content("b", text("Analytics"))
-    .on_change(|s: &mut State, value: &str, _tx| s.tab[158] = value.to_string())
+    .on_change(|s: &mut State, value: &str, _tx| s.tab[161] = value.to_string())
     .build(theme)
         })
     }
@@ -3335,13 +3405,13 @@ mod ex_tabs_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Tabs::new(if state.tab[159].is_empty() { "a" } else { state.tab[159].as_str() })
+Tabs::new(if state.tab[162].is_empty() { "a" } else { state.tab[162].as_str() })
     .orientation(TabsOrientation::Vertical)
     .trigger("a", "One")
     .trigger("b", "Two")
     .content("a", text("First"))
     .content("b", text("Second"))
-    .on_change(|s: &mut State, value: &str, _tx| s.tab[159] = value.to_string())
+    .on_change(|s: &mut State, value: &str, _tx| s.tab[162] = value.to_string())
     .build(theme)
         })
     }
@@ -3353,13 +3423,13 @@ mod ex_tabs_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Tabs::new(if state.tab[160].is_empty() { "a" } else { state.tab[160].as_str() })
+Tabs::new(if state.tab[163].is_empty() { "a" } else { state.tab[163].as_str() })
     .trigger("a", "Plan")
     .disabled_trigger("b", "Billing")
     .trigger("c", "Team")
     .content("a", text("You are on the free plan, so there is no billing."))
     .content("c", text("Just you so far."))
-    .on_change(|s: &mut State, value: &str, _tx| s.tab[160] = value.to_string())
+    .on_change(|s: &mut State, value: &str, _tx| s.tab[163] = value.to_string())
     .build(theme)
         })
     }
@@ -3372,9 +3442,9 @@ mod ex_textarea_0 {
         Preview::preview({
 
 Textarea::new().aria_label("Message")
-    .value(&state.message[161])
+    .value(&state.message[164])
     .placeholder("Type your message here.")
-    .on_edit(|s: &mut State| &mut s.message[161])
+    .on_edit(|s: &mut State| &mut s.message[164])
     .build(theme)
         })
     }
@@ -3387,7 +3457,7 @@ mod ex_textarea_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-let length = state.message[162].text.chars().count();
+let length = state.message[165].text.chars().count();
 col()
     .w_full()
     .gap(8.0)
@@ -3395,9 +3465,9 @@ col()
     .child(
         Textarea::new().aria_label("Bio")
             .placeholder("Tell us about yourself")
-            .value(&state.message[162])
+            .value(&state.message[165])
             .invalid(length < 10)
-            .on_edit(|s: &mut State| &mut s.message[162])
+            .on_edit(|s: &mut State| &mut s.message[165])
             .build(theme)
             .key("bio"),
     )
@@ -3412,7 +3482,7 @@ mod ex_toggle_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Toggle::new("Italic").icon(&icons::ITALIC).pressed(state.on[163]).on_toggle(|s: &mut State, on: bool| s.on[163] = on).build(theme)
+Toggle::new("Italic").icon(&icons::ITALIC).pressed(state.on[166]).on_toggle(|s: &mut State, on: bool| s.on[166] = on).build(theme)
         })
     }
 }
@@ -3423,7 +3493,7 @@ mod ex_toggle_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Toggle::new("Outline").variant(ToggleVariant::Outline).pressed(state.on[164]).on_toggle(|s: &mut State, on: bool| s.on[164] = on).build(theme)
+Toggle::new("Outline").variant(ToggleVariant::Outline).pressed(state.on[167]).on_toggle(|s: &mut State, on: bool| s.on[167] = on).build(theme)
         })
     }
 }
@@ -3437,8 +3507,8 @@ mod ex_toggle_2 {
 row()
     .gap(8.0)
     .items_center()
-    .child(Toggle::new("Small").size(ToggleSize::Sm).pressed(state.on[165]).on_toggle(|s: &mut State, on: bool| s.on[165] = on).build(theme))
-    .child(Toggle::new("Large").size(ToggleSize::Lg).pressed(state.open[165]).on_toggle(|s: &mut State, on: bool| s.open[165] = on).build(theme))
+    .child(Toggle::new("Small").size(ToggleSize::Sm).pressed(state.on[168]).on_toggle(|s: &mut State, on: bool| s.on[168] = on).build(theme))
+    .child(Toggle::new("Large").size(ToggleSize::Lg).pressed(state.open[168]).on_toggle(|s: &mut State, on: bool| s.open[168] = on).build(theme))
         })
     }
 }
@@ -3449,7 +3519,7 @@ mod ex_toggle_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on[166]).on_toggle(|s: &mut State, on: bool| s.on[166] = on).build(theme)
+Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on[169]).on_toggle(|s: &mut State, on: bool| s.on[169] = on).build(theme)
         })
     }
 }
@@ -3473,8 +3543,8 @@ mod ex_toggle_group_0 {
 
 ToggleGroup::new()
     .variant(ToggleVariant::Outline)
-    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on[168]).on_toggle(|s: &mut State, v: bool| s.on[168] = v))
-    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline").pressed(state.open[168]).on_toggle(|s: &mut State, v: bool| s.open[168] = v))
+    .item(Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on[171]).on_toggle(|s: &mut State, v: bool| s.on[171] = v))
+    .item(Toggle::icon_only(&icons::UNDERLINE).aria_label("Toggle underline").pressed(state.open[171]).on_toggle(|s: &mut State, v: bool| s.open[171] = v))
     .build(theme)
         })
     }
@@ -3488,7 +3558,7 @@ mod ex_toggle_group_1 {
 
 let mut group = ToggleGroup::new().variant(ToggleVariant::Outline).spacing(2.0);
 for (i, label) in ["Day", "Week", "Month"].into_iter().enumerate() {
-    group = group.item(Toggle::new(label).pressed(state.index[169] == i).on_toggle(move |s: &mut State, _| s.index[169] = i));
+    group = group.item(Toggle::new(label).pressed(state.index[172] == i).on_toggle(move |s: &mut State, _| s.index[172] = i));
 }
 group.build(theme)
         })
@@ -3502,10 +3572,10 @@ mod ex_tooltip_0 {
         Preview::preview({
 
 Tooltip::new("add")
-    .open(state.open[170])
-    .trigger(Button::new(if theme.touch { "Tap" } else { "Hover" }).variant(Variant::Outline).on_press(|s: &mut State| s.open[170] = !s.open[170]).build(theme))
+    .open(state.open[173])
+    .trigger(Button::new(if theme.touch { "Tap" } else { "Hover" }).variant(Variant::Outline).on_press(|s: &mut State| s.open[173] = !s.open[173]).build(theme))
     .text("Add to library")
-    .on_open_change(|s: &mut State, open: bool| s.open[170] = open)
+    .on_open_change(|s: &mut State, open: bool| s.open[173] = open)
     .build(theme, layer)
         })
     }
@@ -3548,7 +3618,7 @@ mod ex_getting_started_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Switch::new().aria_label("Airplane mode").checked(state.on[172]).on_toggle(|s: &mut State, on: bool| s.on[172] = on).build(theme)
+Switch::new().aria_label("Airplane mode").checked(state.on[175]).on_toggle(|s: &mut State, on: bool| s.on[175] = on).build(theme)
         })
     }
 }
@@ -3561,12 +3631,12 @@ mod ex_getting_started_2 {
 
 Dialog::new("hello")
     .aria_label("Hello")
-    .open(state.open[173])
-    .on_close(|s: &mut State| s.open[173] = false)
+    .open(state.open[176])
+    .on_close(|s: &mut State| s.open[176] = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
     .build(theme, layer);
 
-Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open[173] = true).build(theme)
+Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open[176] = true).build(theme)
         })
     }
 }
@@ -3589,12 +3659,12 @@ mod ex_getting_started_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Button::new(format!("Full width, pressed {} times", state.count[175])).class("w-full rounded-full").on_press(|s: &mut State| s.count[175] += 1).build(theme)
+Button::new(format!("Full width, pressed {} times", state.count[178])).class("w-full rounded-full").on_press(|s: &mut State| s.count[178] += 1).build(theme)
         })
     }
 }
 
-pub const EXAMPLES: usize = 176;
+pub const EXAMPLES: usize = 179;
 pub static PAGES: &[Page] = &[
     Page { slug: r####"getting-started"####, title: r####"Getting started"####, group: r####"Guide"####, blocks: &[
         Block::P(r####"shadcn-ui-rs is shadcn/ui for Rune, a Rust UI framework (not the scripting language of the same name) that draws native windows and browser canvases with wgpu."####, &[]),
@@ -5840,6 +5910,69 @@ col().items_center().gap(12.0).child(bar).child(text(last.to_string()).color(the
         Block::H2(r####"Differences from React"####),
         Block::P(r####"The caller's state is which menu is open (Some(value)). Menubar::on_change reports a press on a trigger (it opens; pressing the open one keeps it open, as in Radix), hovering another trigger while a menu is open (switch), and Escape, a press outside or a chosen entry (None). The bar is the modal while a menu is open, so its triggers stay live. The entries are a Menu."####, &[(42, 53, 0), (56, 74, 0), (269, 273, 0), (364, 368, 0)]),
     ] },
+    Page { slug: r####"message"####, title: r####"Message"####, group: r####"Components"####, blocks: &[
+        Block::Lead(r####"Displays a message in a conversation, with optional avatar, header, footer, and alignment."####, &[]),
+        Block::H2(r####"Usage"####),
+        Block::P(r####"align(MessageAlign::End) puts the reader's own messages on the other side, with everything in them."####, &[(0, 24, 0)]),
+        Block::Example(r####"use shadcn_ui_rs::components::{Avatar, AvatarFallback, Bubble, BubbleContent, BubbleVariant, Button, Message, MessageAlign, MessageGroup, Size, Variant};
+
+let avatar = |name: &str| Avatar::new().child(AvatarFallback::new(name).build(theme)).build(theme);
+let bubble = |variant, label: &str| Bubble::new().variant(variant).content(BubbleContent::new(label));
+let mut group = MessageGroup::new().class("w-full max-w-sm").child(
+    Message::new()
+        .avatar(avatar("OD"))
+        .header("Olivia")
+        .bubble(bubble(BubbleVariant::Muted, "Can you review my change today?"))
+        .build(theme),
+);
+if state.on {
+    group = group.child(
+        Message::new()
+            .align(MessageAlign::End)
+            .avatar(avatar("ME"))
+            .bubble(bubble(BubbleVariant::Default, "Yes, after lunch."))
+            .footer("Delivered")
+            .build(theme),
+    );
+}
+let send = Button::new(if state.on { "Take it back" } else { "Reply" }).variant(Variant::Outline).size(Size::Sm);
+group.child(send.on_press(|s: &mut State| s.on = !s.on).build(theme).self_start()).build(theme)"####, ex_message_0::f),
+        Block::H2(r####"Examples"####),
+        Block::H3(r####"Actions under a message"####),
+        Block::P(r####"footer_child puts buttons in the footer."####, &[(0, 12, 0)]),
+        Block::Example(r####"use shadcn_ui_rs::{components::{Bubble, BubbleContent, BubbleVariant, Button, Message, Size, Variant}, icons};
+
+let answers = ["Forty-two.", "It depends.", "Ask me again tomorrow."];
+let action = |icon, label: &str| Button::icon_only(icon).aria_label(label).variant(Variant::Ghost).size(Size::IconXs);
+Message::new()
+    .class("max-w-sm")
+    .bubble(Bubble::new().variant(BubbleVariant::Ghost).content(BubbleContent::new(answers[state.index % answers.len()])))
+    .footer(if state.on { "You liked this" } else { "Was this helpful?" })
+    .footer_child(action(if state.on { &icons::CHECK } else { &icons::THUMBS_UP }, "Good answer").on_press(|s: &mut State| s.on = !s.on).build(theme))
+    .footer_child(action(&icons::REFRESH_CW, "Try again").on_press(|s: &mut State| s.index += 1).build(theme))
+    .build(theme)"####, ex_message_1::f),
+        Block::H3(r####"With an attachment"####),
+        Block::Example(r####"use shadcn_ui_rs::{components::{Attachment, AttachmentMedia, Bubble, BubbleContent, Message, MessageAlign}, icons};
+
+let file = Attachment::new("quarterly-report.pdf")
+    .description(if state.on { "Opened" } else { "PDF · 2.4 MB" })
+    .media(AttachmentMedia::icon(&icons::FILE_TEXT))
+    .on_press("Open quarterly-report.pdf", |s: &mut State| s.on = !s.on);
+Message::new()
+    .class("max-w-sm")
+    .align(MessageAlign::End)
+    .child(file.build(theme))
+    .bubble(Bubble::new().content(BubbleContent::new("Here are the numbers.")))
+    .build(theme)"####, ex_message_2::f),
+        Block::H2(r####"API reference"####),
+        Block::H3(r####"Message"####),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Message"####,r####"Creates it with shadcn's defaults."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"content_class(class: impl AsRef<str>) -> Self"####,r####"Extra classes for the content."####],&[r####"avatar(avatar: El) -> Self"####,r####"Sets avatar."####],&[r####"header(label: impl Into<String>) -> Self"####,r####"Sets header."####],&[r####"footer(label: impl Into<String>) -> Self"####,r####"Sets footer."####],&[r####"footer_child(child: El) -> Self"####,r####"Sets footer_child."####],&[r####"bubble(bubble: Bubble) -> Self"####,r####"Sets bubble."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H3(r####"MessageGroup"####),
+        Block::P(r####"Messages of one sender, close together. Base classes: flex min-w-0 flex-col gap-2."####, &[(54, 81, 0)]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The parts take their side and spacing from the message and from each other (group-data-[align=end]/message:, group-has-data-[slot=message-footer]/message:), so Message takes them as values: MessageAvatar is Message::avatar, MessageContent is everything added with Message::bubble and Message::child, and MessageHeader and MessageFooter are Message::header and Message::footer."####, &[(76, 107, 0), (109, 154, 0), (160, 167, 0), (190, 203, 0), (207, 222, 0), (224, 238, 0), (264, 279, 0), (284, 298, 0), (304, 317, 0), (322, 335, 0), (340, 355, 0), (360, 375, 0)]),
+    ] },
     Page { slug: r####"navigation-menu"####, title: r####"Navigation Menu"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A collection of links for navigating websites."####, &[]),
         Block::H2(r####"Usage"####),
@@ -7009,28 +7142,29 @@ fn scene_label(s: &mut State) { s.route = Route::Doc(32); }
 fn scene_marker(s: &mut State) { s.route = Route::Doc(33); }
 fn scene_menu(s: &mut State) { s.route = Route::Doc(34); }
 fn scene_menubar(s: &mut State) { s.route = Route::Doc(35); }
-fn scene_navigation_menu(s: &mut State) { s.route = Route::Doc(36); }
-fn scene_pagination(s: &mut State) { s.route = Route::Doc(37); }
-fn scene_popover(s: &mut State) { s.route = Route::Doc(38); }
-fn scene_progress(s: &mut State) { s.route = Route::Doc(39); }
-fn scene_radio_group(s: &mut State) { s.route = Route::Doc(40); }
-fn scene_resizable(s: &mut State) { s.route = Route::Doc(41); }
-fn scene_scroll_area(s: &mut State) { s.route = Route::Doc(42); }
-fn scene_select(s: &mut State) { s.route = Route::Doc(43); }
-fn scene_separator(s: &mut State) { s.route = Route::Doc(44); }
-fn scene_sheet(s: &mut State) { s.route = Route::Doc(45); }
-fn scene_sidebar(s: &mut State) { s.route = Route::Doc(46); }
-fn scene_skeleton(s: &mut State) { s.route = Route::Doc(47); }
-fn scene_slider(s: &mut State) { s.route = Route::Doc(48); }
-fn scene_sonner(s: &mut State) { s.route = Route::Doc(49); }
-fn scene_spinner(s: &mut State) { s.route = Route::Doc(50); }
-fn scene_switch(s: &mut State) { s.route = Route::Doc(51); }
-fn scene_table(s: &mut State) { s.route = Route::Doc(52); }
-fn scene_tabs(s: &mut State) { s.route = Route::Doc(53); }
-fn scene_textarea(s: &mut State) { s.route = Route::Doc(54); }
-fn scene_toggle(s: &mut State) { s.route = Route::Doc(55); }
-fn scene_toggle_group(s: &mut State) { s.route = Route::Doc(56); }
-fn scene_tooltip(s: &mut State) { s.route = Route::Doc(57); }
+fn scene_message(s: &mut State) { s.route = Route::Doc(36); }
+fn scene_navigation_menu(s: &mut State) { s.route = Route::Doc(37); }
+fn scene_pagination(s: &mut State) { s.route = Route::Doc(38); }
+fn scene_popover(s: &mut State) { s.route = Route::Doc(39); }
+fn scene_progress(s: &mut State) { s.route = Route::Doc(40); }
+fn scene_radio_group(s: &mut State) { s.route = Route::Doc(41); }
+fn scene_resizable(s: &mut State) { s.route = Route::Doc(42); }
+fn scene_scroll_area(s: &mut State) { s.route = Route::Doc(43); }
+fn scene_select(s: &mut State) { s.route = Route::Doc(44); }
+fn scene_separator(s: &mut State) { s.route = Route::Doc(45); }
+fn scene_sheet(s: &mut State) { s.route = Route::Doc(46); }
+fn scene_sidebar(s: &mut State) { s.route = Route::Doc(47); }
+fn scene_skeleton(s: &mut State) { s.route = Route::Doc(48); }
+fn scene_slider(s: &mut State) { s.route = Route::Doc(49); }
+fn scene_sonner(s: &mut State) { s.route = Route::Doc(50); }
+fn scene_spinner(s: &mut State) { s.route = Route::Doc(51); }
+fn scene_switch(s: &mut State) { s.route = Route::Doc(52); }
+fn scene_table(s: &mut State) { s.route = Route::Doc(53); }
+fn scene_tabs(s: &mut State) { s.route = Route::Doc(54); }
+fn scene_textarea(s: &mut State) { s.route = Route::Doc(55); }
+fn scene_toggle(s: &mut State) { s.route = Route::Doc(56); }
+fn scene_toggle_group(s: &mut State) { s.route = Route::Doc(57); }
+fn scene_tooltip(s: &mut State) { s.route = Route::Doc(58); }
 /// Every page as a headless scene: `--scene button`.
 pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"home"####, scene_home),
@@ -7072,6 +7206,7 @@ pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"marker"####, scene_marker),
     (r####"menu"####, scene_menu),
     (r####"menubar"####, scene_menubar),
+    (r####"message"####, scene_message),
     (r####"navigation-menu"####, scene_navigation_menu),
     (r####"pagination"####, scene_pagination),
     (r####"popover"####, scene_popover),

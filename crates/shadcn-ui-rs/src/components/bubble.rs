@@ -129,6 +129,10 @@ impl Bubble {
         self
     }
 
+    pub(super) fn is(&self, variant: Variant) -> bool {
+        self.variant == variant
+    }
+
     /// Consumer classes for the box around the content (`max-w-xs`).
     pub fn class(mut self, class: impl AsRef<str>) -> Self {
         self.class = merge_classes([self.class.as_str(), class.as_ref()]);

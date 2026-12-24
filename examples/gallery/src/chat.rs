@@ -1,4 +1,4 @@
-//! What a chat is made of: marker, bubble, attachment.
+//! What a chat is made of: marker, bubble, attachment, message.
 
 use rune::{El, TextStyle, col, row, text};
 use shadcn_ui_rs::components::*;
@@ -46,6 +46,15 @@ fn bubbles(theme: &Theme) -> El {
     bubbles.child(liked).child(ghost.build(theme))
 }
 
+fn messages(theme: &Theme) -> El {
+    let avatar = |name: &str| Avatar::new().child(AvatarFallback::new(name).build(theme)).build(theme);
+    let bubble = |variant, label: &str| Bubble::new().variant(variant).content(BubbleContent::new(label));
+    let them = Message::new().avatar(avatar("CN")).header("shadcn");
+    let them = them.bubble(bubble(BubbleVariant::Muted, "Did you see the new components? There are eight of them.")).footer("Read 10:42");
+    let me = Message::new().align(MessageAlign::End).avatar(avatar("ME")).bubble(bubble(BubbleVariant::Default, "Porting them now."));
+    MessageGroup::new().child(them.build(theme)).child(me.footer("Delivered").build(theme)).build(theme)
+}
+
 fn attachments(theme: &Theme) -> El {
     let file = |title: &str, description: &str| Attachment::new(title).description(description).media(AttachmentMedia::icon(&FILE_TEXT));
     let remove = || attachment_action(&X, "Remove").on_press(|_: &mut App| {});
@@ -69,5 +78,6 @@ pub fn chat_section(theme: &Theme) -> El {
         .child(heading(theme, "Chat"))
         .child(group(theme, "marker", markers(theme)))
         .child(group(theme, "bubble", bubbles(theme)))
+        .child(group(theme, "message", messages(theme)))
         .child(group(theme, "attachment", attachments(theme)))
 }
