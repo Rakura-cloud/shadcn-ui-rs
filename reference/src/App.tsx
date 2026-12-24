@@ -1543,6 +1543,67 @@ function Charts({ kind }: { kind: "bar" | "line" | "area" }) {
   )
 }
 
+// The typography-*.tsx examples, with the gap of the gallery's column in place of their margins.
+function Typography() {
+  const cell = "border px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right"
+  const rows = [
+    ["Empty", "Overflowing"],
+    ["Modest", "Satisfied"],
+    ["Full", "Ecstatic"],
+  ]
+  const code = "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold"
+  return (
+    <section className="flex flex-col gap-6">
+      <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight">Taxing Laughter: The Joke Tax Chronicles</h1>
+      <p className="text-xl text-muted-foreground">
+        Once upon a time, in a far-off land, there was a very lazy king who spent all day lounging on his throne.
+      </p>
+      <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">The King's Plan</h2>
+      <p className="leading-7">
+        The king thought long and hard, and finally came up with{" "}
+        <a href="#" className="font-medium text-primary underline underline-offset-4">
+          a brilliant plan
+        </a>
+        : he would tax the jokes in the kingdom.
+      </p>
+      <blockquote className="border-l-2 pl-6 italic">
+        "After all," he said, "everyone enjoys a good joke, so it's only fair that they should pay for the privilege."
+      </blockquote>
+      <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight">The Joke Tax</h3>
+      <p className="leading-7">The king's subjects were not amused. They grumbled and complained, but the king was firm:</p>
+      <ul className="ml-6 list-disc [&>li:not(:first-child)]:mt-2">
+        <li>1st level of puns: 5 gold coins</li>
+        <li>2nd level of jokes: 10 gold coins</li>
+        <li>3rd level of one-liners : 20 gold coins</li>
+      </ul>
+      <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">The treasury</h4>
+      <table className="w-full table-fixed">
+        <thead>
+          <tr className="m-0 border-t p-0 even:bg-muted">
+            <th className={cell + " font-bold"}>King's Treasury</th>
+            <th className={cell + " font-bold"}>People's happiness</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]} className="m-0 border-t p-0 even:bg-muted">
+              <td className={cell}>{row[0]}</td>
+              <td className={cell}>{row[1]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="leading-7">
+        Install it with <code className={code}>cargo add shadcn-ui-rs</code> today.
+      </p>
+      <code className={code + " self-start"}>@radix-ui/react-alert-dialog</code>
+      <div className="text-lg font-semibold">Are you absolutely sure?</div>
+      <small className="text-sm leading-none font-medium">Email address</small>
+      <p className="text-sm text-muted-foreground">Enter your email address.</p>
+    </section>
+  )
+}
+
 function Chat() {
   const file = (title: string, description: string | null, props: object, actions = false) => (
     <Attachment {...props}>
@@ -1784,6 +1845,7 @@ export function App({ scene }: { scene: string | null }) {
       {show("inputs") && <Inputs />}
       {show("display") && <Display />}
       {show("blocks") && <Blocks />}
+      {show("typography") && <Typography />}
       {show("chat") && <Chat />}
       {show("agent") && <Agent />}
       {show("message-scroller") && <Scrollers />}
