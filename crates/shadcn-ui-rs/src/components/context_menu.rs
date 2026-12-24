@@ -8,7 +8,7 @@
 
 use std::rc::Rc;
 
-use rune::{El, Side, Vec2, row};
+use rune::{El, Side, row};
 
 use super::menu::{self, Menu, MenuKind, Wire};
 use crate::theme::Theme;
@@ -90,15 +90,10 @@ impl ContextMenu {
         if let Some(modal) = self.modal {
             content = modal(content);
         }
-        // `zoom-in-95` from the top-left corner, where the pointer is.
-        // The `-at` wrapper is what is removed on close, so it carries the transition (its top left is the content's).
-        layer.push(
-            rune::el()
-                .key(format!("{}-at", self.key))
-                .absolute(x + 2.0, y)
-                .transition(crate::motion::popup(Side::Right, Vec2::new(0.0, 0.0)))
-                .child(content),
-        );
+        // Beside a point where the pointer is, so it turns to the other side and stays inside the window as any popup does.
+        let at = format!("{}-at", self.key);
+        layer.push(rune::el().key(at.clone()).absolute(x + 2.0, y).w(0.0).h(0.0).a11y_hidden());
+        layer.push(super::overlay::anchored(content, &at, Side::Bottom, rune::Align::Start, 0.0));
         layer.extend(subs);
         wrapper
     }
@@ -128,6 +123,7 @@ mod tests {
             .menu(Menu::new().item(MenuItem::new("A")))
             .on_open_change(|_: &mut (), _| {})
             .build(&theme, &mut layer);
-        assert_eq!(layer.len(), 1);
+        // The point, and the menu beside it.
+        assert_eq!(layer.len(), 2);
     }
 }
