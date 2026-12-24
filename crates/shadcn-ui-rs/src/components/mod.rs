@@ -62,6 +62,7 @@ pub mod textarea;
 pub mod toggle;
 pub mod toggle_group;
 pub mod tooltip;
+pub mod trace;
 
 pub use accordion::Accordion;
 pub use accordion::AccordionItem;
@@ -278,3 +279,7 @@ pub use toggle::Toggle;
 pub use toggle::Variant as ToggleVariant;
 pub use toggle_group::ToggleGroup;
 pub use tooltip::Tooltip;
+pub use trace::Status as TraceStatus;
+pub use trace::Trace;
+pub use trace::TraceCollapsible;
+pub use trace::TraceLine;

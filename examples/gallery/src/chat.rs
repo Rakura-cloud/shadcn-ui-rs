@@ -1,18 +1,24 @@
 //! What a chat is made of: marker, bubble, attachment, message, message scroller; and what an agent shows:
-//! code block.
+//! trace, code block.
 
 use rune::{El, TextStyle, col, row, text};
 use shadcn_ui_rs::components::*;
-use shadcn_ui_rs::icons::{FILE_CODE, FILE_TEXT, GIT_COMMIT_HORIZONTAL, HEART, X};
+use shadcn_ui_rs::icons::{ARROW_RIGHT, CIRCLE_ALERT, CIRCLE_CHECK, FILE_CODE, FILE_TEXT, GIT_COMMIT_HORIZONTAL, GLOBE, HEART, X};
 use shadcn_ui_rs::theme::Theme;
 
 use crate::menus::page;
 use crate::{State as App, section_title};
 
-#[derive(Default)]
 pub struct State {
+    pub open: bool,
     pub copied: bool,
     pub at_end: bool,
+}
+
+impl Default for State {
+    fn default() -> Self {
+        State { open: true, copied: false, at_end: false }
+    }
 }
 
 fn heading(theme: &Theme, title: &str) -> El {
@@ -90,6 +96,20 @@ pub fn chat_section(theme: &Theme) -> El {
         .child(group(theme, "attachment", attachments(theme)))
 }
 
+fn trace(theme: &Theme, state: &State) -> El {
+    let error = "ERR_OUTDATED_LOCKFILE  Cannot install because the lockfile is not up to date with package.json";
+    let output = CodeBlock::new(CodeBlockContent::new(error).wrap(true)).size(CodeBlockSize::Sm).variant(CodeBlockVariant::Destructive);
+    let failed = TraceLine::new("Failed to run pnpm install").icon(&CIRCLE_ALERT).status(TraceStatus::Error);
+    let failed = TraceCollapsible::new(failed).open(state.open).on_open_change(|s: &mut App, open| s.chat.open = open);
+    Trace::new()
+        .child(TraceLine::new("Thought for 5s").icon(&CIRCLE_CHECK).build(theme))
+        .child(TraceLine::new("Ran git diff --stat").icon(&CIRCLE_CHECK).description("0.9s").build(theme))
+        .child(failed.child(output.build(theme)).build(theme))
+        .child(TraceLine::new("Continuous integration").icon(&GLOBE).end_icon(&ARROW_RIGHT).build(theme))
+        .child(TraceLine::new("Write the answer").icon(&FILE_TEXT).status(TraceStatus::Pending).build(theme))
+        .build(theme)
+}
+
 fn code_blocks(theme: &Theme, state: &State) -> El {
     let lines = [
         ("fn main() {", CodeBlockLineVariant::Default),
@@ -108,7 +128,11 @@ fn code_blocks(theme: &Theme, state: &State) -> El {
 }
 
 pub fn agent_section(theme: &Theme, state: &State) -> El {
-    col().w_full().gap(18.0).child(heading(theme, "Agent")).child(group(theme, "code block", code_blocks(theme, state)))
+    col().w_full().gap(18.0).child(heading(theme, "Agent")).child(group(theme, "trace", trace(theme, state))).child(group(
+        theme,
+        "code block",
+        code_blocks(theme, state),
+    ))
 }
 
 pub fn scroller_section(theme: &Theme, state: &State) -> El {

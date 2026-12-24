@@ -41,13 +41,14 @@ import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./ui/resizable"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel"
 import { Calculator, Calendar as CalendarIcon, Check, CreditCard, Settings, Smile, User } from "lucide-react"
-import { FileCode, FileText, GitCommitHorizontal, Heart, X } from "lucide-react"
+import { CircleAlert, CircleCheck, FileCode, FileText, GitCommitHorizontal, Globe, Heart, X } from "lucide-react"
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from "./ui/attachment"
 import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
 import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "./ui/code-block"
 import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./ui/message"
 import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from "./ui/message-scroller"
+import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "./ui/trace"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "./ui/dropdown-menu"
@@ -1650,9 +1651,33 @@ function Chat() {
 }
 
 function Agent() {
+  const line = (icon: ReactNode, title: string, props: object = {}, description?: string, end?: ReactNode) => (
+    <TraceLine {...props}>
+      <TraceIcon>{icon}</TraceIcon>
+      <TraceTitle>{title}</TraceTitle>
+      {description && <TraceDescription>{description}</TraceDescription>}
+      {end && <TraceIcon>{end}</TraceIcon>}
+    </TraceLine>
+  )
   return (
     <div className="flex w-full flex-col gap-[18px]">
       <H1>Agent</H1>
+      <Group title="trace">
+        <Trace>
+          {line(<CircleCheck />, "Thought for 5s")}
+          {line(<CircleCheck />, "Ran git diff --stat", {}, "0.9s")}
+          <TraceCollapsible defaultOpen>
+            <TraceCollapsibleTrigger>{line(<CircleAlert />, "Failed to run pnpm install", { status: "error" })}</TraceCollapsibleTrigger>
+            <TraceCollapsibleContent>
+              <CodeBlock size="sm" variant="destructive">
+                <CodeBlockContent wrap>ERR_OUTDATED_LOCKFILE&nbsp; Cannot install because the lockfile is not up to date with package.json</CodeBlockContent>
+              </CodeBlock>
+            </TraceCollapsibleContent>
+          </TraceCollapsible>
+          {line(<Globe />, "Continuous integration", {}, undefined, <ArrowRight />)}
+          {line(<FileText />, "Write the answer", { status: "pending" })}
+        </Trace>
+      </Group>
       <Group title="code block">
         <div className="flex w-full flex-col gap-3">
           <CodeBlock>
