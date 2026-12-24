@@ -2115,6 +2115,63 @@ mod label_2 {
     }
 }
 
+mod marker_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Button, Marker, Size, Spinner, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let marker = if state.on {
+                Marker::new("Read 4 files").icon(&icons::CHECK)
+            } else {
+                Marker::new("Reading 4 files").icon_child(Spinner::new().build(theme)).shimmer(true)
+            };
+            col()
+                .w_full()
+                .max_w(320.0)
+                .gap(16.0)
+                .child(marker.status(true).build(theme))
+                .child(Button::new(if state.on { "Again" } else { "Finish" }).variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.on = !s.on).build(theme).self_start())
+            
+        };
+    }
+}
+
+mod marker_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Marker, MarkerVariant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let day = if state.on { "Yesterday" } else { "Today" };
+            col()
+                .w_full()
+                .max_w(320.0)
+                .gap(16.0)
+                .child(Marker::new("Switched to a new branch").icon(&icons::GIT_COMMIT_HORIZONTAL).build(theme))
+                .child(Marker::new(day).variant(MarkerVariant::Separator).build(theme))
+                .child(Marker::new("Press for the other day").variant(MarkerVariant::Border).icon(&icons::CLOCK).on_press(|s: &mut State| s.on = !s.on).build(theme))
+            
+        };
+    }
+}
+
+mod marker_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::Marker, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Marker::new(format!("Reverted {} times", state.count))
+                .icon(&icons::REFRESH_CW)
+                .on_press(|s: &mut State| s.count += 1)
+                .build(theme)
+                .max_w(320.0)
+            
+        };
+    }
+}
+
 mod menu_0 {
     use super::*;
     use shadcn_ui_rs::{components::{Button, DropdownMenu, Menu, MenuItem, Variant}, icons};
@@ -3645,6 +3702,9 @@ fn docs_snippets_build() {
     label_0::f(&theme, &mut layer, &state);
     label_1::f(&theme, &mut layer, &state);
     label_2::f(&theme, &mut layer, &state);
+    marker_0::f(&theme, &mut layer, &state);
+    marker_1::f(&theme, &mut layer, &state);
+    marker_2::f(&theme, &mut layer, &state);
     menu_0::f(&theme, &mut layer, &state);
     menu_1::f(&theme, &mut layer, &state);
     menubar_0::f(&theme, &mut layer, &state);

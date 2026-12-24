@@ -16,6 +16,7 @@ use shadcn_ui_rs::theme::Theme;
 
 mod blocks;
 mod buttons;
+mod chat;
 mod controls;
 mod display;
 mod extras;
@@ -146,6 +147,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if show("popups") {
         content = content.child(popups::section(&theme, &state.popups, &mut layer));
     }
+    if show("chat") {
+        content = content.child(chat::chat_section(&theme));
+    }
     if show("blocks") {
         content = content.child(blocks::section(&theme));
     }
@@ -156,6 +160,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn scene_blocks(s: &mut State) {
     s.only = Some("blocks");
+}
+fn scene_chat(s: &mut State) {
+    s.only = Some("chat");
 }
 fn scene_controls(s: &mut State) {
     s.only = Some("controls");
@@ -358,6 +365,7 @@ pub fn spec() -> AppSpec<State> {
             ("inputs", scene_inputs),
             ("display", scene_display),
             ("blocks", scene_blocks),
+            ("chat", scene_chat),
             ("controls", scene_controls),
             ("layout", scene_layout),
             ("popups", scene_popups),
