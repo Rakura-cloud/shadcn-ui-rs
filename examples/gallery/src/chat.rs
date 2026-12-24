@@ -1,5 +1,5 @@
-//! What a chat is made of: marker, bubble, attachment, message, message scroller; and what an agent shows:
-//! trace, code block.
+//! What a chat is made of: marker, bubble, message, attachment, message scroller; and what an agent shows:
+//! trace, code block, questionnaire.
 
 use rune::{El, TextStyle, col, row, text};
 use shadcn_ui_rs::components::*;
@@ -10,6 +10,7 @@ use crate::menus::page;
 use crate::{State as App, section_title};
 
 pub struct State {
+    pub answers: QuestionnaireAnswers,
     pub open: bool,
     pub copied: bool,
     pub at_end: bool,
@@ -17,7 +18,9 @@ pub struct State {
 
 impl Default for State {
     fn default() -> Self {
-        State { open: true, copied: false, at_end: false }
+        let mut answers = QuestionnaireAnswers::new();
+        answers.go_to(1);
+        State { answers, open: true, copied: false, at_end: false }
     }
 }
 
@@ -127,12 +130,31 @@ fn code_blocks(theme: &Theme, state: &State) -> El {
     col().w_full().gap(12.0).child(full.build(theme)).child(command.build(theme)).child(plain.build(theme))
 }
 
+fn questionnaire(theme: &Theme, state: &State) -> El {
+    let size = QuestionnaireItem::new("size", "How large is the team?").choice(QuestionnaireChoice::new("one", "Just me"));
+    let stack = QuestionnaireItem::new("stack", "Which parts should be ported first?")
+        .description("Pick as many as you like.")
+        .multiple(true)
+        .choice(QuestionnaireChoice::new("forms", "Forms"))
+        .choice(QuestionnaireChoice::new("chat", "Chat").description("Bubbles, markers and attachments"))
+        .input("Something else");
+    let theming = QuestionnaireItem::new("theme", "Which theme?").choice(QuestionnaireChoice::new("dark", "Dark"));
+    Questionnaire::new("questions", &state.answers, |s: &mut App| &mut s.chat.answers)
+        .shortcuts(QuestionnaireShortcuts::Letters)
+        .item(size)
+        .item(stack)
+        .item(theming)
+        .build(theme)
+}
+
 pub fn agent_section(theme: &Theme, state: &State) -> El {
-    col().w_full().gap(18.0).child(heading(theme, "Agent")).child(group(theme, "trace", trace(theme, state))).child(group(
-        theme,
-        "code block",
-        code_blocks(theme, state),
-    ))
+    col()
+        .w_full()
+        .gap(18.0)
+        .child(heading(theme, "Agent"))
+        .child(group(theme, "trace", trace(theme, state)))
+        .child(group(theme, "code block", code_blocks(theme, state)))
+        .child(group(theme, "questionnaire", questionnaire(theme, state)))
 }
 
 pub fn scroller_section(theme: &Theme, state: &State) -> El {

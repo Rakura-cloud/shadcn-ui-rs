@@ -4,9 +4,9 @@
 
 use shadcn_ui_rs::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
-use shadcn_ui_rs::components::{Date, DateRange};
+use shadcn_ui_rs::components::{Date, DateRange, QuestionnaireAnswers};
 
-pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32 }
+pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32, pub answers: QuestionnaireAnswers }
 
 mod accordion_0 {
     use super::*;
@@ -2835,6 +2835,82 @@ mod progress_1 {
     }
 }
 
+mod questionnaire_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Questionnaire, QuestionnaireChoice, QuestionnaireItem};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let form = Questionnaire::new("start", &state.answers, |s: &mut State| &mut s.answers)
+                .item(
+                    QuestionnaireItem::new("role", "What do you do?")
+                        .description("It changes which examples you see first.")
+                        .required(true)
+                        .choice(QuestionnaireChoice::new("design", "Design"))
+                        .choice(QuestionnaireChoice::new("engineering", "Engineering"))
+                        .input("Something else"),
+                )
+                .item(
+                    QuestionnaireItem::new("parts", "Which parts do you need?")
+                        .description("Pick as many as you like.")
+                        .multiple(true)
+                        .choice(QuestionnaireChoice::new("forms", "Forms").description("Inputs, selects and validation"))
+                        .choice(QuestionnaireChoice::new("chat", "Chat").description("Bubbles, markers and attachments")),
+                )
+                .on_submit(|s: &mut State, answers, _| {
+                    s.value = answers.iter().map(|(name, given)| format!("{name}: {}", given.join(", "))).collect::<Vec<_>>().join(". ");
+                });
+            col()
+                .w_full()
+                .max_w(400.0)
+                .gap(16.0)
+                .child(form.build(theme))
+                .child(text(state.value.clone()).color(theme.colors.muted_foreground).wrap())
+            
+        };
+    }
+}
+
+mod questionnaire_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{Questionnaire, QuestionnaireChoice, QuestionnaireItem, QuestionnaireShortcuts};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Questionnaire::new("shortcuts", &state.answers, |s: &mut State| &mut s.answers)
+                .class("max-w-sm")
+                .shortcuts(QuestionnaireShortcuts::Letters)
+                .item(
+                    QuestionnaireItem::new("deploy", "Deploy to production?")
+                        .required(true)
+                        .choice(QuestionnaireChoice::new("yes", "Yes, now"))
+                        .choice(QuestionnaireChoice::new("later", "Later today"))
+                        .choice(QuestionnaireChoice::new("no", "No")),
+                )
+                .on_submit(|s: &mut State, _, _| s.answers = Default::default())
+                .build(theme)
+            
+        };
+    }
+}
+
+mod questionnaire_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Questionnaire, QuestionnaireItem};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Questionnaire::new("words", &state.answers, |s: &mut State| &mut s.answers)
+                .class("max-w-sm")
+                .item(QuestionnaireItem::new("name", "What is the project called?").required(true).input("Name"))
+                .item(QuestionnaireItem::new("notes", "Anything else we should know?").input("Notes"))
+                .on_submit(|s: &mut State, _, _| s.answers = Default::default())
+                .build(theme)
+            
+        };
+    }
+}
+
 mod radio_group_0 {
     use super::*;
     use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
@@ -4102,7 +4178,7 @@ mod getting_started_4 {
 fn docs_snippets_build() {
     let theme = Theme::light();
     let mut layer = Vec::new();
-    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0 };
+    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0, answers: QuestionnaireAnswers::new() };
     accordion_0::f(&theme, &mut layer, &state);
     accordion_1::f(&theme, &mut layer, &state);
     accordion_2::f(&theme, &mut layer, &state);
@@ -4233,6 +4309,9 @@ fn docs_snippets_build() {
     popover_1::f(&theme, &mut layer, &state);
     progress_0::f(&theme, &mut layer, &state);
     progress_1::f(&theme, &mut layer, &state);
+    questionnaire_0::f(&theme, &mut layer, &state);
+    questionnaire_1::f(&theme, &mut layer, &state);
+    questionnaire_2::f(&theme, &mut layer, &state);
     radio_group_0::f(&theme, &mut layer, &state);
     radio_group_1::f(&theme, &mut layer, &state);
     resizable_0::f(&theme, &mut layer, &state);
