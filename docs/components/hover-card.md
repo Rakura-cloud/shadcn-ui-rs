@@ -47,7 +47,8 @@ HoverCard::new("nextjs")
 leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once
 rather than after 300 ms, since the trigger and the card are two hover areas and a delayed close
 from one would race the other's enter. The card's area includes the gap to the trigger, so
-crossing it does not close the card.
+crossing it does not close the card. A touch screen (`Theme::touch`) has no hover, and as with Radix nothing opens
+the card there but your own trigger.
 
 ## API reference
 

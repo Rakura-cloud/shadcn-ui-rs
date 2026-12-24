@@ -4,7 +4,8 @@
 //! leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once
 //! rather than after 300 ms, since the trigger and the card are two hover areas and a delayed close
 //! from one would race the other's enter. The card's area includes the gap to the trigger, so
-//! crossing it does not close the card.
+//! crossing it does not close the card. A touch screen (`Theme::touch`) has no hover, and as with Radix nothing opens
+//! the card there but your own trigger.
 
 use std::rc::Rc;
 use std::time::Duration;
@@ -94,7 +95,8 @@ impl HoverCard {
     pub fn build(self, theme: &Theme, layer: &mut Vec<El>) -> El {
         let anchor = format!("{}-trigger", self.key);
         let mut wrapper = row().key(anchor.clone()).children(self.trigger);
-        if let Some(hover) = &self.hover {
+        let hover = self.hover.as_ref().filter(|_| !theme.touch);
+        if let Some(hover) = hover {
             wrapper = hover(wrapper).hover_delays(Duration::from_millis(700), Duration::ZERO);
         }
         if !self.open {
@@ -112,7 +114,7 @@ impl HoverCard {
             Side::Left => col().pr(gap),
         }
         .child(card);
-        let area = match &self.hover {
+        let area = match hover {
             Some(hover) => hover(area),
             None => area,
         };
