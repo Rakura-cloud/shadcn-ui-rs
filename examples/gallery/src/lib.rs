@@ -120,6 +120,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if starts("calendar") {
         content = content.child(pickers::calendar_section(&theme, &state.pickers, state.only == Some("calendar-range")));
     }
+    if starts("date-picker") {
+        content = content.child(pickers::date_picker_section(&theme, &state.pickers, state.only, &mut layer));
+    }
     if starts("chart") {
         content = content.child(extras::chart_section(
             &theme,
@@ -171,6 +174,18 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn scene_blocks(s: &mut State) {
     s.only = Some("blocks");
+}
+fn scene_date_picker(s: &mut State) {
+    s.only = Some("date-picker");
+    s.pickers.picker = Some("day");
+}
+fn scene_date_picker_range(s: &mut State) {
+    s.only = Some("date-picker-range");
+    s.pickers.picker = Some("range");
+}
+fn scene_date_picker_presets(s: &mut State) {
+    s.only = Some("date-picker-presets");
+    s.pickers.picker = Some("presets");
 }
 fn scene_typography(s: &mut State) {
     s.only = Some("typography");
@@ -424,6 +439,9 @@ pub fn spec() -> AppSpec<State> {
             ("sidebar-floating", scene_sidebar_floating),
             ("sidebar-inset", scene_sidebar_inset),
             ("sidebar-mobile", scene_sidebar_mobile),
+            ("date-picker", scene_date_picker),
+            ("date-picker-range", scene_date_picker_range),
+            ("date-picker-presets", scene_date_picker_presets),
             ("nativeselect", scene_nativeselect),
             ("scrollarea", scene_scrollarea),
             ("resizable", scene_resizable),

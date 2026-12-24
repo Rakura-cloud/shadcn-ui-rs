@@ -1282,6 +1282,45 @@ function Calendars({ range }: { range: boolean }) {
 }
 
 
+function DatePickers({ scene }: { scene: string }) {
+  const today = new Date(2026, 10, 14)
+  const day = new Date(2026, 10, 20)
+  const range: DateRange = { from: new Date(2026, 10, 10), to: new Date(2026, 10, 17) }
+  const many = scene === "date-picker-range"
+  const presets = scene === "date-picker-presets"
+  const single = <Calendar mode="single" defaultMonth={today} today={today} selected={day} />
+  return (
+    <Page title="Date picker" note="A button that opens a calendar.">
+      <div>
+        <Popover open>
+          <PopoverTrigger asChild>
+            <Button variant="outline" className={(many ? "w-[300px]" : "w-[240px]") + " justify-start text-left font-normal"}>
+              <CalendarIcon />
+              {many ? "Nov 10, 2026 - Nov 17, 2026" : "November 20th, 2026"}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className={presets ? "flex w-auto flex-col space-y-2 p-2" : "w-auto p-0"}>
+            {presets && (
+              <Select>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select" />
+                </SelectTrigger>
+              </Select>
+            )}
+            {many ? (
+              <Calendar mode="range" defaultMonth={today} today={today} selected={range} numberOfMonths={2} />
+            ) : presets ? (
+              <div className="rounded-md border">{single}</div>
+            ) : (
+              single
+            )}
+          </PopoverContent>
+        </Popover>
+      </div>
+    </Page>
+  )
+}
+
 function NativeSelects() {
   return (
     <Page title="Native select" note="A styled system select (closed).">
@@ -1884,6 +1923,7 @@ export function App({ scene }: { scene: string | null }) {
       {show("sidebar-floating") && <Sidebars collapsed={false} variant="floating" />}
       {show("sidebar-inset") && <Sidebars collapsed={false} variant="inset" />}
       {show("sidebar-mobile") && <Sidebars collapsed={false} mobile />}
+      {["date-picker", "date-picker-range", "date-picker-presets"].filter((s) => scene === s).map((s) => <DatePickers key={s} scene={s} />)}
       {show("nativeselect") && <NativeSelects />}
       {show("scrollarea") && <ScrollAreas />}
       {show("resizable") && <Resizables />}

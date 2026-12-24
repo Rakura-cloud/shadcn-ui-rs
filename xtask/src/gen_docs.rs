@@ -40,6 +40,7 @@ const SCENE: &[(&str, Option<&str>)] = &[
     ("combobox", Some("combobox")),
     ("command", Some("command")),
     ("context-menu", Some("context")),
+    ("date-picker", Some("date-picker")),
     ("dialog", Some("dialogs")),
     ("drawer", Some("drawer-right")),
     ("dropdown-menu", Some("dropdown")),

@@ -141,6 +141,9 @@ A calendar day (proleptic Gregorian).
 | `weekday() -> u32` | Sets `weekday`. |
 | `first_of_month() -> Date` | Sets `first_of_month`. |
 | `add_months(delta: i32) -> Date` | Sets `add_months`. |
+| `add_days(days: i64) -> Date` | Sets `add_days`. |
+| `long() -> String` | Sets `long`. |
+| `short() -> String` | Sets `short`. |
 
 ### `Range`
 
@@ -149,6 +152,7 @@ A `mode="range"` selection.
 | Method | Description |
 |---|---|
 | `pick(day: Date) -> Range` | Sets `pick`. |
+| `label() -> Option<String>` | The text label. |
 
 ### `CaptionMenu`
 

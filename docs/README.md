@@ -29,6 +29,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Combobox](components/combobox.md) |
 | [Command](components/command.md) |
 | [Context Menu](components/context-menu.md) |
+| [Date Picker](components/date-picker.md) |
 | [Dialog](components/dialog.md) |
 | [Drawer](components/drawer.md) |
 | [Dropdown Menu](components/dropdown-menu.md) |
