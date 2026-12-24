@@ -14,6 +14,17 @@ mod imp {
         export function set_title(t) { document.title = t; }
         export function is_phone() { return location.search.includes('doc') || matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768; }
         export function scroll_top() { scrollTo(0, 0); }
+        let tap = 0;
+        addEventListener('pointerdown', e => { tap = e.pageY; }, true);
+        export function reveal(top, height) {
+            // A dialog or a sheet, which fills the screen.
+            if (height > viewport_h() - 60) return;
+            // Rune reports a popup above its trigger when it ends below the canvas, but draws it below while the page
+            // has room there: then it starts under the finger.
+            const bottom = (top >= tap ? top : tap + 30) + height + 8;
+            const over = bottom - scrollY - viewport_h();
+            if (over > 0 && bottom < document.documentElement.scrollHeight) scrollBy({ top: over, behavior: still() ? 'auto' : 'smooth' });
+        }
         export function random_u32() { return (Math.random() * 4294967296) >>> 0; }
         export function still() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
         export function today() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
@@ -148,6 +159,7 @@ mod imp {
         pub fn get_hash() -> String;
         pub fn is_phone() -> bool;
         pub fn scroll_top();
+        pub fn reveal(top: f32, height: f32);
         pub fn random_u32() -> u32;
         pub fn still() -> bool;
         pub fn today() -> u32;
@@ -292,6 +304,14 @@ pub fn lock_scroll(_on: bool) {
 pub fn pin_page(_on: bool) {
     #[cfg(target_arch = "wasm32")]
     imp::pin_page(_on);
+}
+
+/// Scrolls a document until the popup that starts at `top` is all in sight.
+pub fn reveal(top: f32, height: f32) {
+    #[cfg(target_arch = "wasm32")]
+    imp::reveal(top, height);
+    #[cfg(not(target_arch = "wasm32"))]
+    let _ = (top, height);
 }
 
 /// How far the page is scrolled and how tall the visible part is: where a window-level popup belongs in a

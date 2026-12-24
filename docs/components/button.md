@@ -17,7 +17,7 @@ _Shown in the `buttons` gallery scene (full page, click to open)._
 ```rust
 use shadcn_ui_rs::components::Button;
 
-Button::new("Button").on_press(|s: &mut State| s.count += 1).build(theme)
+Button::new(format!("Clicked {} times", state.count)).on_press(|s: &mut State| s.count += 1).build(theme)
 ```
 
 ## Examples
@@ -27,16 +27,27 @@ Button::new("Button").on_press(|s: &mut State| s.count += 1).build(theme)
 ```rust
 use shadcn_ui_rs::components::{Button, Variant};
 
-row()
-    .gap(8.0)
-    .flex_wrap()
-    .justify_center()
-    .child(Button::new("Default").build(theme))
-    .child(Button::new("Destructive").variant(Variant::Destructive).build(theme))
-    .child(Button::new("Outline").variant(Variant::Outline).build(theme))
-    .child(Button::new("Secondary").variant(Variant::Secondary).build(theme))
-    .child(Button::new("Ghost").variant(Variant::Ghost).build(theme))
-    .child(Button::new("Link").variant(Variant::Link).build(theme))
+let button = |label: &'static str, variant: Variant| {
+    Button::new(label).variant(variant).on_press(move |s: &mut State| s.value = label.to_string()).build(theme)
+};
+col()
+    .w_full()
+    .items_center()
+    .gap(16.0)
+    .child(
+        row()
+            .w_full()
+            .gap(8.0)
+            .flex_wrap()
+            .justify_center()
+            .child(button("Default", Variant::Default))
+            .child(button("Destructive", Variant::Destructive))
+            .child(button("Outline", Variant::Outline))
+            .child(button("Secondary", Variant::Secondary))
+            .child(button("Ghost", Variant::Ghost))
+            .child(button("Link", Variant::Link)),
+    )
+    .child(text(if state.value.is_empty() { "Press one".to_string() } else { format!("{} pressed", state.value) }).color(theme.colors.muted_foreground))
 ```
 
 ### Sizes
@@ -46,11 +57,26 @@ row()
 ```rust
 use shadcn_ui_rs::components::{Button, Size, Variant};
 
-row()
-    .gap(8.0)
-    .child(Button::new("Small").variant(Variant::Outline).size(Size::Sm).build(theme))
-    .child(Button::new("Default").variant(Variant::Outline).build(theme))
-    .child(Button::new("Large").variant(Variant::Outline).size(Size::Lg).build(theme))
+let button = |label: &'static str, size: Size| {
+    Button::new(label).variant(Variant::Outline).size(size).on_press(move |s: &mut State| s.value = label.to_string()).build(theme)
+};
+col()
+    .w_full()
+    .items_center()
+    .gap(16.0)
+    .child(
+        row()
+            .w_full()
+            .gap(8.0)
+            .flex_wrap()
+            .justify_center()
+            .items_center()
+            .child(button("Extra small", Size::Xs))
+            .child(button("Small", Size::Sm))
+            .child(button("Default", Size::Default))
+            .child(button("Large", Size::Lg)),
+    )
+    .child(text(if state.value.is_empty() { "Press one".to_string() } else { format!("{} pressed", state.value) }).color(theme.colors.muted_foreground))
 ```
 
 ### With an icon
@@ -58,7 +84,11 @@ row()
 ```rust
 use shadcn_ui_rs::{components::{Button, Variant}, icons};
 
-Button::new("New").variant(Variant::Outline).icon(&icons::PLUS).build(theme)
+row()
+    .items_center()
+    .gap(12.0)
+    .child(Button::new("New file").variant(Variant::Outline).icon(&icons::PLUS).on_press(|s: &mut State| s.count += 1).build(theme))
+    .child(text(format!("{} files", state.count)).color(theme.colors.muted_foreground))
 ```
 
 ### Icon only
@@ -68,7 +98,8 @@ Button::new("New").variant(Variant::Outline).icon(&icons::PLUS).build(theme)
 ```rust
 use shadcn_ui_rs::{components::{Button, Size, Variant}, icons};
 
-Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(Size::Icon).aria_label("Add").build(theme)
+let (glyph, label) = if state.on { (&icons::SUN, "Use light mode") } else { (&icons::MOON, "Use dark mode") };
+Button::icon_only(glyph).variant(Variant::Outline).size(Size::Icon).aria_label(label).on_press(|s: &mut State| s.on = !s.on).build(theme)
 ```
 
 ### Disabled
@@ -81,13 +112,17 @@ Button::new("Disabled").disabled(true).build(theme)
 
 ### Async work
 
-`on_press_tx` also gives you the `Tx`, to schedule follow-up work such as a timer.
+`on_press_tx` also gives you the `Tx`, to schedule follow-up work such as a timer. Here it wakes `AppSpec::poll` after two seconds, and the poll sets `open` back to false.
 
 ```rust
-use std::time::Duration;
-use shadcn_ui_rs::components::Button;
+use shadcn_ui_rs::components::{Button, Spinner};
 
-Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after(Duration::from_secs(2)); }).build(theme)
+let button = Button::new(if state.open { "Saving" } else { "Save" }).disabled(state.open).on_press_tx(|s: &mut State, tx| {
+    s.open = true;
+    s.due = (tx.clock() + 2.0) as f32;
+    tx.wake_at(tx.clock() + 2.0);
+});
+if state.open { button.child(Spinner::new().build(theme)) } else { button }.build(theme)
 ```
 
 ## API reference

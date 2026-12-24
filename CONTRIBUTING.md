@@ -31,6 +31,7 @@ checkout; if it fails, the message says what to do.
 | `crates/shadcn-ui-rs/tests/exported_theme.rs` | Compiles real exports (`tests/exported/*.rs`) and compares them with the in-memory design; `BLESS=1` rewrites them |
 | `examples/site/src/home.rs` | The landing page (`#/`) and the small app on it |
 | `examples/site/src/swarm.rs`, `swarm.txt` | The moving picture at its top, and the frames it is drawn from |
+| `examples/site/src/examples_test.rs` | Presses every control of every docs example, and what its popups hold: each has to answer, fit a phone, and every page needs something to try |
 | `examples/site/src/peek.rs` | The small Ferris that looks out from behind things |
 | `examples/site/src/crawl.rs` | The Ferrises that the landing page's last button lets out, crawling over the page |
 | `examples/site/src/create.rs` | The create page (`#/create`) |

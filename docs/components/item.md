@@ -13,18 +13,24 @@ _Shown in the `blocks` gallery scene (full page, click to open)._
 ## Usage
 
 ```rust
-use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant, Size, Variant}, icons};
 
+let (icon, about, action) = if state.on {
+    (&icons::CIRCLE_CHECK, "You confirmed that it was you.", "Undo")
+} else {
+    (&icons::INFO, "New login detected from unknown device.", "It was me")
+};
 Item::new()
+    .class("w-full max-w-md")
     .variant(ItemVariant::Outline)
-    .child(ItemMedia::new().variant(ItemMediaVariant::Icon).icon(&icons::INFO).build(theme))
+    .child(ItemMedia::new().variant(ItemMediaVariant::Icon).icon(icon).build(theme))
     .child(
         ItemContent::new()
             .child(ItemTitle::new("Security Alert").build(theme))
-            .child(ItemDescription::new("New login detected from unknown device.").build(theme))
+            .child(ItemDescription::new(about).build(theme))
             .build(theme),
     )
-    .child(ItemActions::new().child(Button::new("Review").build(theme)).build(theme))
+    .child(ItemActions::new().child(Button::new(action).variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.on = !s.on).build(theme)).build(theme))
     .build(theme)
 ```
 
@@ -36,6 +42,7 @@ Item::new()
 use shadcn_ui_rs::components::{Item, ItemContent, ItemTitle, ItemVariant};
 
 col()
+    .w_full()
     .gap(8.0)
     .child(Item::new().child(ItemContent::new().child(ItemTitle::new("Default").build(theme)).build(theme)).build(theme))
     .child(Item::new().variant(ItemVariant::Outline).child(ItemContent::new().child(ItemTitle::new("Outline").build(theme)).build(theme)).build(theme))
@@ -52,7 +59,12 @@ use shadcn_ui_rs::components::{Item, ItemContent, ItemDescription, ItemTitle, It
 Item::new()
     .variant(ItemVariant::Outline)
     .on_press(|s: &mut State| s.count += 1)
-    .child(ItemContent::new().child(ItemTitle::new("Open the settings").build(theme)).child(ItemDescription::new("Pressed: a link item.").build(theme)).build(theme))
+    .child(
+        ItemContent::new()
+            .child(ItemTitle::new("Open the settings").build(theme))
+            .child(ItemDescription::new(format!("Opened {} times", state.count)).build(theme))
+            .build(theme),
+    )
     .build(theme)
 ```
 

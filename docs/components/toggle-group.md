@@ -28,12 +28,16 @@ ToggleGroup::new()
 
 ### Spacing
 
-`spacing` separates the items instead of joining them.
+`spacing` separates the items instead of joining them. Whether one or several can be on is up to your handler: here it is one.
 
 ```rust
 use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
 
-ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)
+let mut group = ToggleGroup::new().variant(ToggleVariant::Outline).spacing(2.0);
+for (i, label) in ["Day", "Week", "Month"].into_iter().enumerate() {
+    group = group.item(Toggle::new(label).pressed(state.index == i).on_toggle(move |s: &mut State, _| s.index = i));
+}
+group.build(theme)
 ```
 
 ## API reference

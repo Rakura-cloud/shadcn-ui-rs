@@ -10,7 +10,7 @@ use shadcn_ui_rs::icons;
 
 let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
 Collapsible::new(state.open)
-    .class("flex w-[350px] flex-col gap-2")
+    .class("flex w-full max-w-[350px] flex-col gap-2")
     .child(
         row()
             .w_full()

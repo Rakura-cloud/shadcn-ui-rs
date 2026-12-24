@@ -14,10 +14,22 @@ InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.valu
 
 ### Invalid
 
+Here any code but 1234 is wrong.
+
 ```rust
 use shadcn_ui_rs::components::InputOTP;
 
-InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)
+let wrong = state.value.len() == 4 && state.value != "1234";
+let said = match state.value.len() {
+    4 if wrong => "Wrong code",
+    4 => "Welcome back",
+    _ => "Enter your code",
+};
+col()
+    .items_center()
+    .gap(12.0)
+    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(state.value.clone()).invalid(wrong).on_change(|s: &mut State, v: String| s.value = v).build(theme))
+    .child(text(said).color(if wrong { theme.colors.destructive } else { theme.colors.muted_foreground }))
 ```
 
 ### Disabled

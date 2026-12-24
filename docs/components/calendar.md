@@ -2,7 +2,7 @@
 
 # Calendar
 
-A date field component that allows users to enter and edit a date.
+A month grid to pick a day or a range from.
 
 Rust port of the shadcn/ui Calendar. Source: [`calendar.rs`](../../crates/shadcn-ui-rs/src/components/calendar.rs).
 
@@ -75,7 +75,7 @@ Calendar::new(state.month).key("disabled")
 
 ### Multiple months
 
-`numberOfMonths`: months side by side; the arrows move all of them.
+`numberOfMonths`: months side by side, or one under another where there is no room; the arrows move all of them.
 
 ```rust
 use shadcn_ui_rs::components::{Calendar, Date};

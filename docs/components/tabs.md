@@ -15,14 +15,17 @@ _Shown in the `layout` gallery scene (full page, click to open)._
 `Tabs::new(value)` takes the active tab. Report changes in `on_change`.
 
 ```rust
-use shadcn_ui_rs::components::Tabs;
+use shadcn_ui_rs::components::{Button, Input, Tabs};
 
+let pane = |label: &str, field: Input, action: &'static str| {
+    col().w_full().gap(12.0).pt(8.0).child(field.aria_label(label).placeholder(label).build(theme)).child(Button::new(action).on_press(move |s: &mut State| s.value = action.to_string()).build(theme))
+};
 Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
     .class("w-full max-w-sm")
     .trigger("account", "Account")
     .trigger("password", "Password")
-    .content("account", text("Make changes to your account here."))
-    .content("password", text("Change your password here."))
+    .content("account", pane("Name", Input::new().value(&state.name).on_edit(|s: &mut State| &mut s.name), if state.value == "Save name" { "Name saved" } else { "Save name" }))
+    .content("password", pane("New password", Input::new().value(&state.text).on_edit(|s: &mut State| &mut s.text), if state.value == "Save password" { "Password saved" } else { "Save password" }))
     .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
     .build(theme)
 ```
@@ -64,7 +67,14 @@ Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
 ```rust
 use shadcn_ui_rs::components::Tabs;
 
-Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)
+Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
+    .trigger("a", "Plan")
+    .disabled_trigger("b", "Billing")
+    .trigger("c", "Team")
+    .content("a", text("You are on the free plan, so there is no billing."))
+    .content("c", text("Just you so far."))
+    .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
+    .build(theme)
 ```
 
 ## API reference
