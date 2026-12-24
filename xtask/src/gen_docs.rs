@@ -40,6 +40,7 @@ const SCENE: &[(&str, Option<&str>)] = &[
     ("combobox", Some("combobox")),
     ("command", Some("command")),
     ("context-menu", Some("context")),
+    ("data-table", Some("data-table")),
     ("date-picker", Some("date-picker")),
     ("dialog", Some("dialogs")),
     ("drawer", Some("drawer-right")),
@@ -571,7 +572,7 @@ fn write_snippet_test(blocks: &[(String, usize, String)], fields: &[(String, Str
         "",
         "use shadcn_ui_rs::{Theme, icons};",
         "use rune::{El, col, row, text, TextEdit};",
-        "use shadcn_ui_rs::components::{Date, DateRange, QuestionnaireAnswers};",
+        "use shadcn_ui_rs::components::{DataTableState, Date, DateRange, QuestionnaireAnswers};",
         "",
     ]
     .map(String::from)
@@ -778,7 +779,7 @@ fn write_site_pages(index: &[(String, String)], fields: &[(String, String)]) -> 
         "",
         "use rune::{El, col, row, text, TextEdit};",
         "use shadcn_ui_rs::{Theme, icons};",
-        "use shadcn_ui_rs::components::{Date, DateRange, QuestionnaireAnswers};",
+        "use shadcn_ui_rs::components::{DataTableState, Date, DateRange, QuestionnaireAnswers};",
         "",
         "use crate::page::{Block, Page, Preview};",
         "use crate::State;",

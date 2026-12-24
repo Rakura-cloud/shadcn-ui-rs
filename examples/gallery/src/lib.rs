@@ -18,6 +18,7 @@ mod blocks;
 mod buttons;
 mod chat;
 mod controls;
+mod data;
 mod display;
 mod extras;
 mod forms;
@@ -35,6 +36,7 @@ pub struct State {
     pub buttons: buttons::State,
     pub chat: chat::State,
     pub controls: controls::State,
+    pub data: data::State,
     pub display: display::State,
     pub extras: extras::State,
     pub forms: forms::State,
@@ -120,6 +122,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if starts("calendar") {
         content = content.child(pickers::calendar_section(&theme, &state.pickers, state.only == Some("calendar-range")));
     }
+    if starts("data-table") {
+        content = content.child(data::section(&theme, &state.data, state.only == Some("data-table-pages"), &mut layer));
+    }
     if starts("date-picker") {
         content = content.child(pickers::date_picker_section(&theme, &state.pickers, state.only, &mut layer));
     }
@@ -174,6 +179,12 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn scene_blocks(s: &mut State) {
     s.only = Some("blocks");
+}
+fn scene_data_table(s: &mut State) {
+    s.only = Some("data-table");
+}
+fn scene_data_table_pages(s: &mut State) {
+    s.only = Some("data-table-pages");
 }
 fn scene_date_picker(s: &mut State) {
     s.only = Some("date-picker");
@@ -439,6 +450,8 @@ pub fn spec() -> AppSpec<State> {
             ("sidebar-floating", scene_sidebar_floating),
             ("sidebar-inset", scene_sidebar_inset),
             ("sidebar-mobile", scene_sidebar_mobile),
+            ("data-table", scene_data_table),
+            ("data-table-pages", scene_data_table_pages),
             ("date-picker", scene_date_picker),
             ("date-picker-range", scene_date_picker_range),
             ("date-picker-presets", scene_date_picker_presets),

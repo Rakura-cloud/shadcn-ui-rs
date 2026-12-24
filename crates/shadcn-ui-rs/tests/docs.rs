@@ -4,9 +4,9 @@
 
 use shadcn_ui_rs::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
-use shadcn_ui_rs::components::{Date, DateRange, QuestionnaireAnswers};
+use shadcn_ui_rs::components::{DataTableState, Date, DateRange, QuestionnaireAnswers};
 
-pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32, pub answers: QuestionnaireAnswers }
+pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32, pub answers: QuestionnaireAnswers, pub table: DataTableState }
 
 mod accordion_0 {
     use super::*;
@@ -1571,6 +1571,83 @@ mod context_menu_0 {
                 )
                 .menu(Menu::new().item(entry("Back").shortcut("⌘[")).item(entry("Reload").shortcut("⌘R")).separator().item(entry("Delete").destructive()))
                 .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at = at)
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod data_table_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{DataColumn, DataTable, Menu, MenuItem, TableColumn};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            const PAYMENTS: [(&str, u32, &str, &str); 5] = [
+                ("m5gr84i9", 316, "Success", "ken99@example.com"),
+                ("3u1reuv4", 242, "Success", "abe45@example.com"),
+                ("derv1ws0", 837, "Processing", "monserrat44@example.com"),
+                ("5kma53ae", 874, "Success", "silas22@example.com"),
+                ("bhqecj4p", 721, "Failed", "carmella@example.com"),
+            ];
+            DataTable::new("payments", &state.table, |s: &mut State| &mut s.table, &PAYMENTS, |p| p.0.to_string())
+                .column(DataColumn::new("status", "Status", |p: &(&str, u32, &str, &str)| p.2.to_string()))
+                .column(DataColumn::new("email", "Email", |p: &(&str, u32, &str, &str)| p.3.to_string()).sortable().width(TableColumn::Flex(2.0)))
+                .column(
+                    DataColumn::new("amount", "Amount", |p: &(&str, u32, &str, &str)| format!("${}.00", p.1))
+                        .sort_by(|a, b| a.1.cmp(&b.1))
+                        .end()
+                        .class("font-medium"),
+                )
+                .filter("email", "Filter emails...")
+                .column_menu(true)
+                .selectable(true)
+                .page_size(3)
+                .actions(|p| {
+                    let id = p.0;
+                    Menu::new().label("Actions").item(MenuItem::new("Select only this").on_press(move |s: &mut State| {
+                        s.table.clear_selection();
+                        s.table.select(id, true);
+                    }))
+                })
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod data_table_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{DataColumn, DataTable};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            const LANGUAGES: [(&str, u32); 4] = [("Rust", 2015), ("C", 1972), ("Python", 1991), ("Go", 2009)];
+            DataTable::new("languages", &state.table, |s: &mut State| &mut s.table, &LANGUAGES, |l| l.0.to_string())
+                .column(DataColumn::new("name", "Language", |l: &(&str, u32)| l.0.to_string()).sortable())
+                .column(DataColumn::new("year", "Since", |l: &(&str, u32)| l.1.to_string()).sort_by(|a, b| a.1.cmp(&b.1)))
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod data_table_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Badge, BadgeVariant, DataColumn, DataTable};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            const BUILDS: [(&str, bool); 3] = [("main", true), ("feat/table", false), ("fix/menu", true)];
+            DataTable::new("builds", &state.table, |s: &mut State| &mut s.table, &BUILDS, |b| b.0.to_string())
+                .column(DataColumn::new("branch", "Branch", |b: &(&str, bool)| b.0.to_string()).sortable())
+                .column(
+                    DataColumn::new("result", "Result", |b: &(&str, bool)| if b.1 { "Passed" } else { "Failed" }.to_string()).cell(|b, theme| {
+                        let (name, variant) = if b.1 { ("Passed", BadgeVariant::Secondary) } else { ("Failed", BadgeVariant::Destructive) };
+                        Badge::new(name).variant(variant).build(theme)
+                    }),
+                )
+                .filter("branch", "Filter branches...")
                 .build(theme, layer)
             
         };
@@ -4481,7 +4558,7 @@ mod getting_started_4 {
 fn docs_snippets_build() {
     let theme = Theme::light();
     let mut layer = Vec::new();
-    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0, answers: QuestionnaireAnswers::new() };
+    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0, answers: QuestionnaireAnswers::new(), table: DataTableState::new() };
     accordion_0::f(&theme, &mut layer, &state);
     accordion_1::f(&theme, &mut layer, &state);
     accordion_2::f(&theme, &mut layer, &state);
@@ -4553,6 +4630,9 @@ fn docs_snippets_build() {
     command_1::f(&theme, &mut layer, &state);
     command_2::f(&theme, &mut layer, &state);
     context_menu_0::f(&theme, &mut layer, &state);
+    data_table_0::f(&theme, &mut layer, &state);
+    data_table_1::f(&theme, &mut layer, &state);
+    data_table_2::f(&theme, &mut layer, &state);
     date_picker_0::f(&theme, &mut layer, &state);
     date_picker_1::f(&theme, &mut layer, &state);
     date_picker_2::f(&theme, &mut layer, &state);

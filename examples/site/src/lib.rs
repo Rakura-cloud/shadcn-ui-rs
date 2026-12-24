@@ -110,6 +110,7 @@ pub struct State {
     pub sizes2: Per<Vec<f32>>,
     pub due: Per<f32>,
     pub answers: Per<QuestionnaireAnswers>,
+    pub table: Per<DataTableState>,
 }
 
 /// A value for each docs example, read as `state.field[id]`.
@@ -180,6 +181,7 @@ impl State {
             sizes2: Per::new(Vec::new),
             due: Per::new(|| 0.0),
             answers: Per::new(QuestionnaireAnswers::new),
+            table: Per::new(DataTableState::new),
         }
     }
 }
