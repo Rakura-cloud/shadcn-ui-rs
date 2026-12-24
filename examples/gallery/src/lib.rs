@@ -16,6 +16,7 @@ use shadcn_ui_rs::theme::Theme;
 
 mod blocks;
 mod buttons;
+mod chat;
 mod controls;
 mod display;
 mod extras;
@@ -31,6 +32,7 @@ mod sheets;
 #[derive(Default)]
 pub struct State {
     pub buttons: buttons::State,
+    pub chat: chat::State,
     pub controls: controls::State,
     pub display: display::State,
     pub extras: extras::State,
@@ -146,6 +148,15 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if show("popups") {
         content = content.child(popups::section(&theme, &state.popups, &mut layer));
     }
+    if show("chat") {
+        content = content.child(chat::chat_section(&theme));
+    }
+    if show("agent") {
+        content = content.child(chat::agent_section(&theme, &state.chat));
+    }
+    if show("message-scroller") {
+        content = content.child(chat::scroller_section(&theme, &state.chat));
+    }
     if show("blocks") {
         content = content.child(blocks::section(&theme));
     }
@@ -156,6 +167,15 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn scene_blocks(s: &mut State) {
     s.only = Some("blocks");
+}
+fn scene_chat(s: &mut State) {
+    s.only = Some("chat");
+}
+fn scene_agent(s: &mut State) {
+    s.only = Some("agent");
+}
+fn scene_message_scroller(s: &mut State) {
+    s.only = Some("message-scroller");
 }
 fn scene_controls(s: &mut State) {
     s.only = Some("controls");
@@ -358,6 +378,9 @@ pub fn spec() -> AppSpec<State> {
             ("inputs", scene_inputs),
             ("display", scene_display),
             ("blocks", scene_blocks),
+            ("chat", scene_chat),
+            ("agent", scene_agent),
+            ("message-scroller", scene_message_scroller),
             ("controls", scene_controls),
             ("layout", scene_layout),
             ("popups", scene_popups),

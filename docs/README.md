@@ -12,9 +12,11 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Alert](components/alert.md) |
 | [Alert Dialog](components/alert-dialog.md) |
 | [Aspect Ratio](components/aspect-ratio.md) |
+| [Attachment](components/attachment.md) |
 | [Avatar](components/avatar.md) |
 | [Badge](components/badge.md) |
 | [Breadcrumb](components/breadcrumb.md) |
+| [Bubble](components/bubble.md) |
 | [Button](components/button.md) |
 | [Button Group](components/button-group.md) |
 | [Calendar](components/calendar.md) |
@@ -22,6 +24,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Carousel](components/carousel.md) |
 | [Chart](components/chart.md) |
 | [Checkbox](components/checkbox.md) |
+| [Code Block](components/code-block.md) |
 | [Collapsible](components/collapsible.md) |
 | [Combobox](components/combobox.md) |
 | [Command](components/command.md) |
@@ -38,12 +41,16 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Item](components/item.md) |
 | [Kbd](components/kbd.md) |
 | [Label](components/label.md) |
+| [Marker](components/marker.md) |
 | [Menu](components/menu.md) |
 | [Menubar](components/menubar.md) |
+| [Message](components/message.md) |
+| [Message Scroller](components/message-scroller.md) |
 | [Navigation Menu](components/navigation-menu.md) |
 | [Pagination](components/pagination.md) |
 | [Popover](components/popover.md) |
 | [Progress](components/progress.md) |
+| [Questionnaire](components/questionnaire.md) |
 | [Radio Group](components/radio-group.md) |
 | [Resizable](components/resizable.md) |
 | [Scroll Area](components/scroll-area.md) |
@@ -62,3 +69,4 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Toggle](components/toggle.md) |
 | [Toggle Group](components/toggle-group.md) |
 | [Tooltip](components/tooltip.md) |
+| [Trace](components/trace.md) |

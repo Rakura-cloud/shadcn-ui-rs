@@ -4,9 +4,9 @@
 
 use shadcn_ui_rs::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
-use shadcn_ui_rs::components::{Date, DateRange};
+use shadcn_ui_rs::components::{Date, DateRange, QuestionnaireAnswers};
 
-pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32 }
+pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32, pub answers: QuestionnaireAnswers }
 
 mod accordion_0 {
     use super::*;
@@ -261,6 +261,74 @@ mod aspect_ratio_2 {
     }
 }
 
+mod attachment_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Attachment, AttachmentMedia, AttachmentState, Spinner, attachment_action}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let (upload, about) = match state.index % 4 {
+                0 => (AttachmentState::Idle, "Ready to upload"),
+                1 => (AttachmentState::Uploading, "Uploading"),
+                2 => (AttachmentState::Error, "Upload failed"),
+                _ => (AttachmentState::Done, "PDF · 2.4 MB"),
+            };
+            let media = if upload == AttachmentState::Uploading {
+                AttachmentMedia::child(Spinner::new().build(theme))
+            } else {
+                AttachmentMedia::icon(&icons::FILE_TEXT)
+            };
+            let next = attachment_action(&icons::REFRESH_CW, "Next state").on_press(|s: &mut State| s.index += 1);
+            Attachment::new("quarterly-report.pdf")
+                .description(about)
+                .state(upload)
+                .media(media)
+                .action(next)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod attachment_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Attachment, AttachmentMedia, AttachmentSize, attachment_action}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut list = col().gap(12.0).items_start();
+            for (i, size) in AttachmentSize::ALL.into_iter().enumerate() {
+                let about = if state.pick == Some(i.to_string()) { "Removed, or it would be" } else { "Text · 2 KB" };
+                let remove = attachment_action(&icons::X, format!("Remove {}", size.name()));
+                let file = Attachment::new(format!("{}.txt", size.name())).size(size).description(about);
+                let file = file.media(AttachmentMedia::icon(&icons::FILE_TEXT));
+                list = list.child(file.action(remove.on_press(move |s: &mut State| s.pick = Some(i.to_string()))).build(theme));
+            }
+            list
+            
+        };
+    }
+}
+
+mod attachment_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Attachment, AttachmentGroup, AttachmentMedia, AttachmentOrientation}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut group = AttachmentGroup::new().class("w-full max-w-xs");
+            for name in ["notes.md", "plan.md", "main.rs", "todo.md"] {
+                let about = if state.value == name { "Open" } else { "Press to open" };
+                let file = Attachment::new(name).description(about).orientation(AttachmentOrientation::Vertical);
+                let file = file.media(AttachmentMedia::icon(&icons::FILE_TEXT));
+                group = group.child(file.on_press(format!("Open {name}"), move |s: &mut State| s.value = name.to_string()).build(theme));
+            }
+            group.build(theme)
+            
+        };
+    }
+}
+
 mod avatar_0 {
     use super::*;
     use shadcn_ui_rs::components::{Avatar, AvatarFallback};
@@ -442,6 +510,108 @@ mod breadcrumb_1 {
                         .build(theme),
                 )
                 .build(theme)
+            
+        };
+    }
+}
+
+mod bubble_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleGroup, BubbleVariant, MessageAlign};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let question = Bubble::new().variant(BubbleVariant::Muted).content(BubbleContent::new("Tea or coffee?"));
+            let answer = |label: &'static str| {
+                Bubble::new()
+                    .align(MessageAlign::End)
+                    .variant(if state.value == label { BubbleVariant::Default } else { BubbleVariant::Outline })
+                    .content(BubbleContent::new(label).on_press(move |s: &mut State| s.value = label.to_string()))
+                    .build(theme)
+            };
+            let mut group = BubbleGroup::new()
+                .class("w-full max-w-sm")
+                .child(question.build(theme))
+                .child(answer("Tea, please"))
+                .child(answer("Coffee, black"));
+            if !state.value.is_empty() {
+                let reply = BubbleContent::new(format!("“{}” it is.", state.value));
+                group = group.child(Bubble::new().variant(BubbleVariant::Muted).content(reply).build(theme));
+            }
+            group.build(theme)
+            
+        };
+    }
+}
+
+mod bubble_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleGroup, BubbleVariant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let variants = [
+                (BubbleVariant::Default, "Default"),
+                (BubbleVariant::Secondary, "Secondary"),
+                (BubbleVariant::Muted, "Muted"),
+                (BubbleVariant::Tinted, "Tinted"),
+                (BubbleVariant::Outline, "Outline"),
+                (BubbleVariant::Ghost, "Ghost: as wide as the row, for a long answer"),
+                (BubbleVariant::Destructive, "Destructive"),
+            ];
+            let mut group = BubbleGroup::new().class("w-full max-w-sm");
+            for (i, (variant, label)) in variants.into_iter().enumerate() {
+                let label = if state.pick.as_deref() == Some(label) { format!("{label}, pressed") } else { label.to_string() };
+                let content = BubbleContent::new(label).on_press(move |s: &mut State| s.pick = Some(variants[i].1.to_string()));
+                group = group.child(Bubble::new().variant(variant).content(content).build(theme));
+            }
+            group.build(theme)
+            
+        };
+    }
+}
+
+mod bubble_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Bubble, BubbleContent, BubbleReactions, BubbleVariant, Button, Size, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let like = Button::new(state.count.to_string())
+                .icon(&icons::THUMBS_UP)
+                .aria_label(format!("Like, {} so far", state.count))
+                .variant(Variant::Ghost)
+                .size(Size::Xs)
+                .class("rounded-full")
+                .on_press(|s: &mut State| s.count += 1);
+            Bubble::new()
+                .variant(BubbleVariant::Muted)
+                .content(BubbleContent::new("The build is green again. Press the thumb."))
+                .reactions(BubbleReactions::new("Reactions").button(like.build(theme)))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod bubble_3 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleVariant, Button, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let long = "Every component is drawn by Rune on the graphics card, from the same class strings the web version uses, so a theme made for one fits the other.";
+            let shown = if state.open { long.to_string() } else { format!("{}…", &long[..61]) };
+            let toggle = Button::new(if state.open { "Show less" } else { "Show more" })
+                .variant(Variant::Link)
+                .size(Size::Sm)
+                .class("h-auto p-0")
+                .on_press(|s: &mut State| s.open = !s.open);
+            Bubble::new()
+                .variant(BubbleVariant::Muted)
+                .content(BubbleContent::new(shown).child(row().child(toggle.build(theme))))
+                .build(theme)
+                .max_w(320.0)
             
         };
     }
@@ -1111,6 +1281,111 @@ mod checkbox_4 {
                 .items_center()
                 .child(Checkbox::new().aria_label("Accept terms and conditions").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
                 .child(Label::new("Accept terms and conditions").on_press(|s: &mut State| s.on = !s.on).build(theme))
+            
+        };
+    }
+}
+
+mod code_block_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{CodeBlock, CodeBlockContent, CodeBlockCopyButton}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let code = "fn main() {\n    println!(\"Hello, Rune!\");\n}";
+            let copy = CodeBlockCopyButton::new(code, state.open, |s: &mut State, tx| {
+                s.open = true;
+                s.due = (tx.clock() + 2.0) as f32;
+                tx.wake_at(tx.clock() + 2.0);
+            });
+            CodeBlock::new(CodeBlockContent::new(code).line_numbers(true))
+                .class("max-w-md")
+                .title("src/main.rs")
+                .icon(&icons::FILE_CODE)
+                .copy_button(copy)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod code_block_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{CodeBlock, CodeBlockContent, CodeBlockCopyButton, CodeBlockSize};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let copy = CodeBlockCopyButton::new("cargo test --workspace", state.on, |s: &mut State, _| s.on = true);
+            CodeBlock::new(CodeBlockContent::new("cargo test --workspace"))
+                .class("max-w-md")
+                .size(CodeBlockSize::Sm)
+                .copy_button(copy)
+                .build(theme)
+            
+        };
+    }
+}
+
+mod code_block_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Button, CodeBlock, CodeBlockContent, CodeBlockLine, CodeBlockLineVariant, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let lines = if state.on {
+                vec![CodeBlockLine::new("let theme = Theme::light();"), CodeBlockLine::new("card.build(&theme)")]
+            } else {
+                vec![
+                    CodeBlockLine::new("let theme = Theme::dark();").variant(CodeBlockLineVariant::Removed),
+                    CodeBlockLine::new("let theme = Theme::light();").variant(CodeBlockLineVariant::Added),
+                    CodeBlockLine::new("card.build(&theme)"),
+                ]
+            };
+            let accept = Button::new(if state.on { "Undo" } else { "Accept" }).variant(Variant::Outline).size(Size::Xs);
+            CodeBlock::new(CodeBlockContent::lines(lines).line_numbers(true).start_line(12))
+                .class("max-w-md")
+                .title("src/view.rs")
+                .action(accept.on_press(|s: &mut State| s.on = !s.on).build(theme))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod code_block_3 {
+    use super::*;
+    use shadcn_ui_rs::components::{Button, CodeBlock, CodeBlockContent, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let code = "error[E0308]: mismatched types, expected a reference to the theme but found the theme itself\n  --> src/main.rs:4:12";
+            let wrap = Button::new(if state.on { "Don't wrap" } else { "Wrap" }).variant(Variant::Ghost).size(Size::Xs);
+            CodeBlock::new(CodeBlockContent::new(code).wrap(state.on))
+                .class("max-w-md")
+                .title("cargo build")
+                .action(wrap.on_press(|s: &mut State| s.on = !s.on).build(theme))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod code_block_4 {
+    use super::*;
+    use rune::{Span, oklch};
+    use shadcn_ui_rs::components::{Button, CodeBlock, CodeBlockContent, CodeBlockLine, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let keyword = oklch(0.6, 0.2, 300.0);
+            let string = oklch(0.6, 0.15, 150.0);
+            let spans = if state.on { Vec::new() } else { vec![Span::new(0, 3).color(keyword), Span::new(11, 19).color(string)] };
+            let toggle = Button::new(if state.on { "Colour" } else { "Plain" }).variant(Variant::Ghost).size(Size::Xs);
+            CodeBlock::new(CodeBlockContent::lines([CodeBlockLine::new("let name = \"shadcn\";").spans(spans)]))
+                .class("max-w-md")
+                .title("Rust")
+                .action(toggle.on_press(|s: &mut State| s.on = !s.on).build(theme))
+                .build(theme)
             
         };
     }
@@ -2115,6 +2390,63 @@ mod label_2 {
     }
 }
 
+mod marker_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Button, Marker, Size, Spinner, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let marker = if state.on {
+                Marker::new("Read 4 files").icon(&icons::CHECK)
+            } else {
+                Marker::new("Reading 4 files").icon_child(Spinner::new().build(theme)).shimmer(true)
+            };
+            col()
+                .w_full()
+                .max_w(320.0)
+                .gap(16.0)
+                .child(marker.status(true).build(theme))
+                .child(Button::new(if state.on { "Again" } else { "Finish" }).variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.on = !s.on).build(theme).self_start())
+            
+        };
+    }
+}
+
+mod marker_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Marker, MarkerVariant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let day = if state.on { "Yesterday" } else { "Today" };
+            col()
+                .w_full()
+                .max_w(320.0)
+                .gap(16.0)
+                .child(Marker::new("Switched to a new branch").icon(&icons::GIT_COMMIT_HORIZONTAL).build(theme))
+                .child(Marker::new(day).variant(MarkerVariant::Separator).build(theme))
+                .child(Marker::new("Press for the other day").variant(MarkerVariant::Border).icon(&icons::CLOCK).on_press(|s: &mut State| s.on = !s.on).build(theme))
+            
+        };
+    }
+}
+
+mod marker_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::Marker, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Marker::new(format!("Reverted {} times", state.count))
+                .icon(&icons::REFRESH_CW)
+                .on_press(|s: &mut State| s.count += 1)
+                .build(theme)
+                .max_w(320.0)
+            
+        };
+    }
+}
+
 mod menu_0 {
     use super::*;
     use shadcn_ui_rs::{components::{Button, DropdownMenu, Menu, MenuItem, Variant}, icons};
@@ -2182,6 +2514,149 @@ mod menubar_0 {
                 .build(theme, layer);
             let last = if state.value.is_empty() { "Pick a command" } else { state.value.as_str() };
             col().items_center().gap(12.0).child(bar).child(text(last.to_string()).color(theme.colors.muted_foreground))
+            
+        };
+    }
+}
+
+mod message_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, Bubble, BubbleContent, BubbleVariant, Button, Message, MessageAlign, MessageGroup, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let avatar = |name: &str| Avatar::new().child(AvatarFallback::new(name).build(theme)).build(theme);
+            let bubble = |variant, label: &str| Bubble::new().variant(variant).content(BubbleContent::new(label));
+            let mut group = MessageGroup::new().class("w-full max-w-sm").child(
+                Message::new()
+                    .avatar(avatar("OD"))
+                    .header("Olivia")
+                    .bubble(bubble(BubbleVariant::Muted, "Can you review my change today?"))
+                    .build(theme),
+            );
+            if state.on {
+                group = group.child(
+                    Message::new()
+                        .align(MessageAlign::End)
+                        .avatar(avatar("ME"))
+                        .bubble(bubble(BubbleVariant::Default, "Yes, after lunch."))
+                        .footer("Delivered")
+                        .build(theme),
+                );
+            }
+            let send = Button::new(if state.on { "Take it back" } else { "Reply" }).variant(Variant::Outline).size(Size::Sm);
+            group.child(send.on_press(|s: &mut State| s.on = !s.on).build(theme).self_start()).build(theme)
+            
+        };
+    }
+}
+
+mod message_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Bubble, BubbleContent, BubbleVariant, Button, Message, Size, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let answers = ["Forty-two.", "It depends.", "Ask me again tomorrow."];
+            let action = |icon, label: &str| Button::icon_only(icon).aria_label(label).variant(Variant::Ghost).size(Size::IconXs);
+            Message::new()
+                .class("max-w-sm")
+                .bubble(Bubble::new().variant(BubbleVariant::Ghost).content(BubbleContent::new(answers[state.index % answers.len()])))
+                .footer(if state.on { "You liked this" } else { "Was this helpful?" })
+                .footer_child(action(if state.on { &icons::CHECK } else { &icons::THUMBS_UP }, "Good answer").on_press(|s: &mut State| s.on = !s.on).build(theme))
+                .footer_child(action(&icons::REFRESH_CW, "Try again").on_press(|s: &mut State| s.index += 1).build(theme))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod message_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Attachment, AttachmentMedia, Bubble, BubbleContent, Message, MessageAlign}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let file = Attachment::new("quarterly-report.pdf")
+                .description(if state.on { "Opened" } else { "PDF · 2.4 MB" })
+                .media(AttachmentMedia::icon(&icons::FILE_TEXT))
+                .on_press("Open quarterly-report.pdf", |s: &mut State| s.on = !s.on);
+            Message::new()
+                .class("max-w-sm")
+                .align(MessageAlign::End)
+                .child(file.build(theme))
+                .bubble(Bubble::new().content(BubbleContent::new("Here are the numbers.")))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod message_scroller_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleVariant, Button, Message, MessageAlign, MessageScroller, Size};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut scroller = MessageScroller::new("chat")
+                .class("h-64 rounded-md border")
+                .content_class("p-4 gap-4")
+                .auto_scroll(true)
+                .at_end(!state.on)
+                .on_at_end(|s: &mut State, at_end| s.on = !at_end);
+            for i in 0..8 + state.count {
+                let (align, variant) = if i % 2 == 0 { (MessageAlign::Start, BubbleVariant::Muted) } else { (MessageAlign::End, BubbleVariant::Default) };
+                let bubble = Bubble::new().variant(variant).content(BubbleContent::new(format!("Message number {}", i + 1)));
+                scroller = scroller.item(i.to_string(), Message::new().align(align).bubble(bubble).build(theme));
+            }
+            col()
+                .w_full()
+                .max_w(360.0)
+                .gap(12.0)
+                .child(scroller.build(theme))
+                .child(Button::new("Send a message").size(Size::Sm).on_press(|s: &mut State| s.count += 1).build(theme).self_start())
+            
+        };
+    }
+}
+
+mod message_scroller_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleVariant, Button, Message, MessageScroller, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut scroller = MessageScroller::new("jump").class("h-64 rounded-md border").content_class("p-4 gap-4");
+            for i in 1..=20 {
+                let bubble = Bubble::new().variant(BubbleVariant::Muted).content(BubbleContent::new(format!("Message number {i}")));
+                scroller = scroller.item(i.to_string(), Message::new().bubble(bubble).build(theme));
+            }
+            let button = |label: &str| Button::new(label).variant(Variant::Outline).size(Size::Sm);
+            let buttons = row()
+                .gap(8.0)
+                .child(button("Start").on_press_tx(|_: &mut State, tx| MessageScroller::scroll_to_start("jump", tx)).build(theme))
+                .child(button("Number 10").on_press_tx(|_: &mut State, tx| MessageScroller::scroll_to_message("jump", "10", 16.0, tx)).build(theme))
+                .child(button("End").on_press_tx(|_: &mut State, tx| MessageScroller::scroll_to_end("jump", tx)).build(theme));
+            col().w_full().max_w(360.0).gap(12.0).child(scroller.build(theme)).child(buttons)
+            
+        };
+    }
+}
+
+mod message_scroller_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleVariant, Button, Message, MessageScroller, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let older = Button::new("Load older messages").variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.count += 5);
+            let mut scroller = MessageScroller::new("history").class("h-64 rounded-md border").content_class("p-4 gap-4").auto_scroll(true);
+            for i in 0..8 + state.count {
+                let number = 100 - state.count + i;
+                let bubble = Bubble::new().variant(BubbleVariant::Muted).content(BubbleContent::new(format!("Message number {number}")));
+                scroller = scroller.item(number.to_string(), Message::new().bubble(bubble).build(theme));
+            }
+            col().w_full().max_w(360.0).gap(12.0).child(older.build(theme).self_start()).child(scroller.build(theme))
             
         };
     }
@@ -2355,6 +2830,82 @@ mod progress_1 {
                 .child(row().w(0.0).grow(1.0).child(Progress::new().value(state.num).class("w-full").build(theme)))
                 .child(step(&icons::PLUS, "More", 10.0))
                 .child(text(format!("{}%", state.num)))
+            
+        };
+    }
+}
+
+mod questionnaire_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Questionnaire, QuestionnaireChoice, QuestionnaireItem};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let form = Questionnaire::new("start", &state.answers, |s: &mut State| &mut s.answers)
+                .item(
+                    QuestionnaireItem::new("role", "What do you do?")
+                        .description("It changes which examples you see first.")
+                        .required(true)
+                        .choice(QuestionnaireChoice::new("design", "Design"))
+                        .choice(QuestionnaireChoice::new("engineering", "Engineering"))
+                        .input("Something else"),
+                )
+                .item(
+                    QuestionnaireItem::new("parts", "Which parts do you need?")
+                        .description("Pick as many as you like.")
+                        .multiple(true)
+                        .choice(QuestionnaireChoice::new("forms", "Forms").description("Inputs, selects and validation"))
+                        .choice(QuestionnaireChoice::new("chat", "Chat").description("Bubbles, markers and attachments")),
+                )
+                .on_submit(|s: &mut State, answers, _| {
+                    s.value = answers.iter().map(|(name, given)| format!("{name}: {}", given.join(", "))).collect::<Vec<_>>().join(". ");
+                });
+            col()
+                .w_full()
+                .max_w(400.0)
+                .gap(16.0)
+                .child(form.build(theme))
+                .child(text(state.value.clone()).color(theme.colors.muted_foreground).wrap())
+            
+        };
+    }
+}
+
+mod questionnaire_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{Questionnaire, QuestionnaireChoice, QuestionnaireItem, QuestionnaireShortcuts};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Questionnaire::new("shortcuts", &state.answers, |s: &mut State| &mut s.answers)
+                .class("max-w-sm")
+                .shortcuts(QuestionnaireShortcuts::Letters)
+                .item(
+                    QuestionnaireItem::new("deploy", "Deploy to production?")
+                        .required(true)
+                        .choice(QuestionnaireChoice::new("yes", "Yes, now"))
+                        .choice(QuestionnaireChoice::new("later", "Later today"))
+                        .choice(QuestionnaireChoice::new("no", "No")),
+                )
+                .on_submit(|s: &mut State, _, _| s.answers = Default::default())
+                .build(theme)
+            
+        };
+    }
+}
+
+mod questionnaire_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Questionnaire, QuestionnaireItem};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Questionnaire::new("words", &state.answers, |s: &mut State| &mut s.answers)
+                .class("max-w-sm")
+                .item(QuestionnaireItem::new("name", "What is the project called?").required(true).input("Name"))
+                .item(QuestionnaireItem::new("notes", "Anything else we should know?").input("Notes"))
+                .on_submit(|s: &mut State, _, _| s.answers = Default::default())
+                .build(theme)
             
         };
     }
@@ -3453,6 +4004,88 @@ mod tooltip_0 {
     }
 }
 
+mod trace_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let thought = TraceCollapsible::new(TraceLine::new("Thought for 5s").icon(&icons::BRAIN))
+                .open(state.open)
+                .on_open_change(|s: &mut State, open| s.open = open)
+                .text("The lockfile and package.json disagree, so the install stops. I should look at the last commit.", theme);
+            Trace::new()
+                .class("max-w-sm")
+                .child(thought.build(theme))
+                .child(TraceLine::new("Ran git diff --stat").icon(&icons::TERMINAL).description("0.9s").build(theme))
+                .child(TraceLine::new("Failed to install").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error).build(theme))
+                .child(TraceLine::new("Write the answer").icon(&icons::PENCIL).status(TraceStatus::Pending).build(theme))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod trace_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Button, Size, Spinner, Trace, TraceLine, TraceStatus, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let line = if state.on {
+                TraceLine::new("Searched the web").icon(&icons::GLOBE).description("3 results")
+            } else {
+                TraceLine::new("Searching the web").icon_child(Spinner::new().build(theme)).status(TraceStatus::Running)
+            };
+            let toggle = Button::new(if state.on { "Again" } else { "Finish" }).variant(Variant::Outline).size(Size::Sm);
+            Trace::new()
+                .class("max-w-sm")
+                .child(line.build(theme))
+                .child(toggle.on_press(|s: &mut State| s.on = !s.on).build(theme).self_start())
+                .build(theme)
+            
+        };
+    }
+}
+
+mod trace_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::{CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockVariant, Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let output = CodeBlock::new(CodeBlockContent::new("error: the lockfile needs to be updated but --locked was passed").wrap(true))
+                .size(CodeBlockSize::Sm)
+                .variant(CodeBlockVariant::Destructive);
+            let line = TraceLine::new("Failed to run cargo build").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error);
+            let failed = TraceCollapsible::new(line)
+                .open(!state.on)
+                .on_open_change(|s: &mut State, open| s.on = !open)
+                .child(output.build(theme));
+            Trace::new().class("max-w-sm").child(failed.build(theme)).build(theme)
+            
+        };
+    }
+}
+
+mod trace_3 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Trace, TraceLine}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut trace = Trace::new().class("max-w-sm");
+            for title in ["Getting started", "Theming", "Components"] {
+                let line = TraceLine::new(title).icon(&icons::GLOBE).end_icon(&icons::ARROW_RIGHT);
+                let line = if state.value == title { line.description("opened") } else { line };
+                trace = trace.child(line.on_press(move |s: &mut State| s.value = title.to_string()).build(theme));
+            }
+            trace.build(theme)
+            
+        };
+    }
+}
+
 mod getting_started_0 {
     use super::*;
     use rune::{AppSpec, Cx, El, col};
@@ -3545,7 +4178,7 @@ mod getting_started_4 {
 fn docs_snippets_build() {
     let theme = Theme::light();
     let mut layer = Vec::new();
-    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0 };
+    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0, answers: QuestionnaireAnswers::new() };
     accordion_0::f(&theme, &mut layer, &state);
     accordion_1::f(&theme, &mut layer, &state);
     accordion_2::f(&theme, &mut layer, &state);
@@ -3558,6 +4191,9 @@ fn docs_snippets_build() {
     aspect_ratio_0::f(&theme, &mut layer, &state);
     aspect_ratio_1::f(&theme, &mut layer, &state);
     aspect_ratio_2::f(&theme, &mut layer, &state);
+    attachment_0::f(&theme, &mut layer, &state);
+    attachment_1::f(&theme, &mut layer, &state);
+    attachment_2::f(&theme, &mut layer, &state);
     avatar_0::f(&theme, &mut layer, &state);
     avatar_1::f(&theme, &mut layer, &state);
     avatar_2::f(&theme, &mut layer, &state);
@@ -3568,6 +4204,10 @@ fn docs_snippets_build() {
     badge_4::f(&theme, &mut layer, &state);
     breadcrumb_0::f(&theme, &mut layer, &state);
     breadcrumb_1::f(&theme, &mut layer, &state);
+    bubble_0::f(&theme, &mut layer, &state);
+    bubble_1::f(&theme, &mut layer, &state);
+    bubble_2::f(&theme, &mut layer, &state);
+    bubble_3::f(&theme, &mut layer, &state);
     button_0::f(&theme, &mut layer, &state);
     button_1::f(&theme, &mut layer, &state);
     button_2::f(&theme, &mut layer, &state);
@@ -3599,6 +4239,11 @@ fn docs_snippets_build() {
     checkbox_2::f(&theme, &mut layer, &state);
     checkbox_3::f(&theme, &mut layer, &state);
     checkbox_4::f(&theme, &mut layer, &state);
+    code_block_0::f(&theme, &mut layer, &state);
+    code_block_1::f(&theme, &mut layer, &state);
+    code_block_2::f(&theme, &mut layer, &state);
+    code_block_3::f(&theme, &mut layer, &state);
+    code_block_4::f(&theme, &mut layer, &state);
     collapsible_0::f(&theme, &mut layer, &state);
     combobox_0::f(&theme, &mut layer, &state);
     command_0::f(&theme, &mut layer, &state);
@@ -3645,9 +4290,18 @@ fn docs_snippets_build() {
     label_0::f(&theme, &mut layer, &state);
     label_1::f(&theme, &mut layer, &state);
     label_2::f(&theme, &mut layer, &state);
+    marker_0::f(&theme, &mut layer, &state);
+    marker_1::f(&theme, &mut layer, &state);
+    marker_2::f(&theme, &mut layer, &state);
     menu_0::f(&theme, &mut layer, &state);
     menu_1::f(&theme, &mut layer, &state);
     menubar_0::f(&theme, &mut layer, &state);
+    message_0::f(&theme, &mut layer, &state);
+    message_1::f(&theme, &mut layer, &state);
+    message_2::f(&theme, &mut layer, &state);
+    message_scroller_0::f(&theme, &mut layer, &state);
+    message_scroller_1::f(&theme, &mut layer, &state);
+    message_scroller_2::f(&theme, &mut layer, &state);
     navigation_menu_0::f(&theme, &mut layer, &state);
     navigation_menu_1::f(&theme, &mut layer, &state);
     pagination_0::f(&theme, &mut layer, &state);
@@ -3655,6 +4309,9 @@ fn docs_snippets_build() {
     popover_1::f(&theme, &mut layer, &state);
     progress_0::f(&theme, &mut layer, &state);
     progress_1::f(&theme, &mut layer, &state);
+    questionnaire_0::f(&theme, &mut layer, &state);
+    questionnaire_1::f(&theme, &mut layer, &state);
+    questionnaire_2::f(&theme, &mut layer, &state);
     radio_group_0::f(&theme, &mut layer, &state);
     radio_group_1::f(&theme, &mut layer, &state);
     resizable_0::f(&theme, &mut layer, &state);
@@ -3707,6 +4364,10 @@ fn docs_snippets_build() {
     toggle_group_0::f(&theme, &mut layer, &state);
     toggle_group_1::f(&theme, &mut layer, &state);
     tooltip_0::f(&theme, &mut layer, &state);
+    trace_0::f(&theme, &mut layer, &state);
+    trace_1::f(&theme, &mut layer, &state);
+    trace_2::f(&theme, &mut layer, &state);
+    trace_3::f(&theme, &mut layer, &state);
     getting_started_0::f(&theme, &mut layer, &state);
     getting_started_1::f(&theme, &mut layer, &state);
     getting_started_2::f(&theme, &mut layer, &state);

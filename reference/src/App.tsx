@@ -41,6 +41,15 @@ import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./ui/resizable"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel"
 import { Calculator, Calendar as CalendarIcon, Check, CreditCard, Settings, Smile, User } from "lucide-react"
+import { CircleAlert, CircleCheck, FileCode, FileText, GitCommitHorizontal, Globe, Heart, X } from "lucide-react"
+import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from "./ui/attachment"
+import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
+import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "./ui/code-block"
+import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
+import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./ui/message"
+import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from "./ui/message-scroller"
+import { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle } from "./ui/questionnaire"
+import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "./ui/trace"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "./ui/dropdown-menu"
@@ -1534,6 +1543,238 @@ function Charts({ kind }: { kind: "bar" | "line" | "area" }) {
   )
 }
 
+function Chat() {
+  const file = (title: string, description: string | null, props: object, actions = false) => (
+    <Attachment {...props}>
+      <AttachmentMedia>
+        <FileText />
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle>{title}</AttachmentTitle>
+        {description && <AttachmentDescription>{description}</AttachmentDescription>}
+      </AttachmentContent>
+      {actions && (
+        <AttachmentActions>
+          <AttachmentAction aria-label="Remove">
+            <X />
+          </AttachmentAction>
+        </AttachmentActions>
+      )}
+    </Attachment>
+  )
+  return (
+    <div className="flex w-full flex-col gap-[18px]">
+      <H1>Chat</H1>
+      <Group title="marker">
+        <div className="flex w-full flex-col gap-4">
+          <Marker>
+            <MarkerIcon>
+              <GitCommitHorizontal />
+            </MarkerIcon>
+            <MarkerContent>Switched to main</MarkerContent>
+          </Marker>
+          <Marker variant="separator">
+            <MarkerContent>Today</MarkerContent>
+          </Marker>
+          <Marker variant="border">
+            <MarkerIcon>
+              <FileText />
+            </MarkerIcon>
+            <MarkerContent>Context compacted</MarkerContent>
+          </Marker>
+        </div>
+      </Group>
+      <Group title="bubble">
+        <div className="flex w-full flex-col gap-3">
+          {(["default", "secondary", "muted", "tinted", "outline", "destructive"] as const).map((variant) => (
+            <Bubble key={variant} variant={variant}>
+              <BubbleContent>{variant === "default" ? "Default: the reader's own words" : variant[0].toUpperCase() + variant.slice(1)}</BubbleContent>
+            </Bubble>
+          ))}
+          <Bubble variant="muted">
+            <BubbleContent>A bubble with a reaction under its end</BubbleContent>
+            <BubbleReactions>
+              <Heart className="size-3.5" />
+            </BubbleReactions>
+          </Bubble>
+          <Bubble variant="ghost">
+            <BubbleContent>Ghost takes the whole width, without a bubble around it.</BubbleContent>
+          </Bubble>
+        </div>
+      </Group>
+      <Group title="message">
+        <MessageGroup>
+          <Message>
+            <MessageAvatar>
+              <Avatar>
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+            </MessageAvatar>
+            <MessageContent>
+              <MessageHeader>shadcn</MessageHeader>
+              <Bubble variant="muted">
+                <BubbleContent>Did you see the new components? There are eight of them.</BubbleContent>
+              </Bubble>
+              <MessageFooter>Read 10:42</MessageFooter>
+            </MessageContent>
+          </Message>
+          <Message align="end">
+            <MessageAvatar>
+              <Avatar>
+                <AvatarFallback>ME</AvatarFallback>
+              </Avatar>
+            </MessageAvatar>
+            <MessageContent>
+              <Bubble align="end">
+                <BubbleContent>Porting them now.</BubbleContent>
+              </Bubble>
+              <MessageFooter>Delivered</MessageFooter>
+            </MessageContent>
+          </Message>
+        </MessageGroup>
+      </Group>
+      <Group title="attachment">
+        <div className="flex w-full flex-col gap-3">
+          {file("report-2026.pdf", "PDF · 2.4 MB", {}, true)}
+          {file("scan.pdf", "Upload failed", { state: "error" }, true)}
+          <div className="flex gap-2">
+            {file("small.txt", "2 KB", { size: "sm" })}
+            {file("tiny.txt", null, { size: "xs" })}
+          </div>
+          <AttachmentGroup>
+            {file("one.pdf", "PDF · 1 MB", { orientation: "vertical" })}
+            {file("two.pdf", "PDF · 1 MB", { orientation: "vertical" })}
+          </AttachmentGroup>
+        </div>
+      </Group>
+    </div>
+  )
+}
+
+function Agent() {
+  const line = (icon: ReactNode, title: string, props: object = {}, description?: string, end?: ReactNode) => (
+    <TraceLine {...props}>
+      <TraceIcon>{icon}</TraceIcon>
+      <TraceTitle>{title}</TraceTitle>
+      {description && <TraceDescription>{description}</TraceDescription>}
+      {end && <TraceIcon>{end}</TraceIcon>}
+    </TraceLine>
+  )
+  return (
+    <div className="flex w-full flex-col gap-[18px]">
+      <H1>Agent</H1>
+      <Group title="trace">
+        <Trace>
+          {line(<CircleCheck />, "Thought for 5s")}
+          {line(<CircleCheck />, "Ran git diff --stat", {}, "0.9s")}
+          <TraceCollapsible defaultOpen>
+            <TraceCollapsibleTrigger>{line(<CircleAlert />, "Failed to run pnpm install", { status: "error" })}</TraceCollapsibleTrigger>
+            <TraceCollapsibleContent>
+              <CodeBlock size="sm" variant="destructive">
+                <CodeBlockContent wrap>ERR_OUTDATED_LOCKFILE&nbsp; Cannot install because the lockfile is not up to date with package.json</CodeBlockContent>
+              </CodeBlock>
+            </TraceCollapsibleContent>
+          </TraceCollapsible>
+          {line(<Globe />, "Continuous integration", {}, undefined, <ArrowRight />)}
+          {line(<FileText />, "Write the answer", { status: "pending" })}
+        </Trace>
+      </Group>
+      <Group title="code block">
+        <div className="flex w-full flex-col gap-3">
+          <CodeBlock>
+            <CodeBlockHeader>
+              <CodeBlockTitle>
+                <FileCode />
+                src/main.rs
+              </CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopyButton value="cargo run" />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+            <CodeBlockContent lineNumbers>
+              <CodeBlockLine>{"fn main() {"}</CodeBlockLine>
+              <CodeBlockLine variant="removed">{'    let name = "shadcn";'}</CodeBlockLine>
+              <CodeBlockLine variant="added">{'    let name = "Rune";'}</CodeBlockLine>
+              <CodeBlockLine />
+              <CodeBlockLine variant="highlighted">{'    println!("Hello, {name}");'}</CodeBlockLine>
+              <CodeBlockLine>{"}"}</CodeBlockLine>
+            </CodeBlockContent>
+          </CodeBlock>
+          <CodeBlock size="sm">
+            <CodeBlockContent>cargo add shadcn-ui-rs</CodeBlockContent>
+            {/* Shown at rest here, as in the gallery: on the web it needs the mouse over the block. */}
+            <CodeBlockActions className="opacity-100!">
+              <CodeBlockCopyButton value="cargo run" />
+            </CodeBlockActions>
+          </CodeBlock>
+          <CodeBlock>
+            <CodeBlockContent>{"cargo run -p gallery\ncargo test"}</CodeBlockContent>
+          </CodeBlock>
+        </div>
+      </Group>
+      <Group title="questionnaire">
+        <Questionnaire defaultItem="stack" shortcuts="letters">
+          <QuestionnaireProgress />
+          <QuestionnaireItem name="size">
+            <QuestionnaireTitle>How large is the team?</QuestionnaireTitle>
+          </QuestionnaireItem>
+          <QuestionnaireItem name="stack" multiple>
+            <QuestionnaireTitle>Which parts should be ported first?</QuestionnaireTitle>
+            <QuestionnaireDescription>Pick as many as you like.</QuestionnaireDescription>
+            <QuestionnaireChoices>
+              <QuestionnaireChoice value="forms">Forms</QuestionnaireChoice>
+              <QuestionnaireChoice value="chat">
+                Chat
+                <QuestionnaireChoiceDescription>Bubbles, markers and attachments</QuestionnaireChoiceDescription>
+              </QuestionnaireChoice>
+              <QuestionnaireInput name="stack" placeholder="Something else" />
+            </QuestionnaireChoices>
+            <QuestionnaireError />
+          </QuestionnaireItem>
+          <QuestionnaireItem name="theme">
+            <QuestionnaireTitle>Which theme?</QuestionnaireTitle>
+          </QuestionnaireItem>
+          <QuestionnaireActions>
+            <QuestionnairePrevious />
+            <QuestionnaireSkip />
+            <QuestionnaireNext />
+            <QuestionnaireSubmit />
+          </QuestionnaireActions>
+        </Questionnaire>
+      </Group>
+    </div>
+  )
+}
+
+function Scrollers() {
+  return (
+    <Page title="Message scroller" note="Open at its start, with the button that goes to the end.">
+      <div className="h-[300px] w-[360px] overflow-hidden rounded-md border">
+        <MessageScrollerProvider defaultScrollPosition="start">
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent className="gap-4 p-4">
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((i) => (
+                  <MessageScrollerItem key={i} messageId={String(i)}>
+                    <Message align={i % 2 ? "start" : "end"}>
+                      <MessageContent>
+                        <Bubble align={i % 2 ? "start" : "end"} variant={i % 2 ? "muted" : "default"}>
+                          <BubbleContent>Message number {i}</BubbleContent>
+                        </Bubble>
+                      </MessageContent>
+                    </Message>
+                  </MessageScrollerItem>
+                ))}
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton />
+          </MessageScroller>
+        </MessageScrollerProvider>
+      </div>
+    </Page>
+  )
+}
+
 export function App({ scene }: { scene: string | null }) {
   const show = (name: string) => !scene || scene === name
   return (
@@ -1543,6 +1784,9 @@ export function App({ scene }: { scene: string | null }) {
       {show("inputs") && <Inputs />}
       {show("display") && <Display />}
       {show("blocks") && <Blocks />}
+      {show("chat") && <Chat />}
+      {show("agent") && <Agent />}
+      {show("message-scroller") && <Scrollers />}
       {show("controls") && <Controls />}
       {show("layout") && <Layout />}
       {show("popups") && <Popups />}
