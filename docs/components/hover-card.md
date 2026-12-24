@@ -12,7 +12,7 @@ _The `hovercard` gallery scene, light theme._
 
 ## Usage
 
-Hover state is yours: set `open` in `on_open_change`. Put the card's content in `child`.
+Hover state is yours: set `open` in `on_open_change`. Put the card's content in `child`. A touch screen has no hover: there it opens only if your trigger opens it, as this one does.
 
 ```rust
 use rune::TextStyle;
@@ -20,7 +20,7 @@ use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, HoverCard, Varian
 
 HoverCard::new("nextjs")
     .open(state.open)
-    .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
+    .trigger(Button::new("@nextjs").variant(Variant::Link).on_press(|s: &mut State| s.open = !s.open).build(theme))
     .child(
         row()
             .w_full()

@@ -19,11 +19,17 @@ EmptyHeader::new()
 `EmptyContent` holds buttons under the header.
 
 ```rust
-use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
+use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle, Variant};
 
+let (title, about, action) = if state.on {
+    ("12 results", "Every project, without a filter.", "Filter by archived")
+} else {
+    ("No results", "None of your projects is archived.", "Clear filters")
+};
+let button = Button::new(action).variant(if state.on { Variant::Outline } else { Variant::Default });
 col()
     .items_center()
     .gap(24.0)
-    .child(EmptyHeader::new().child(EmptyTitle::new("No results").build(theme)).child(EmptyDescription::new("Try a different search.").build(theme)).build(theme))
-    .child(EmptyContent::new().child(Button::new("Clear filters").build(theme)).build(theme))
+    .child(EmptyHeader::new().child(EmptyTitle::new(title).build(theme)).child(EmptyDescription::new(about).build(theme)).build(theme))
+    .child(EmptyContent::new().child(button.on_press(|s: &mut State| s.on = !s.on).build(theme)).build(theme))
 ```

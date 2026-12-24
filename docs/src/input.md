@@ -27,10 +27,17 @@ Input::new().aria_label("Email").value(&TextEdit::new("Disabled")).disabled(true
 
 ### Invalid
 
+This one is invalid until it holds an `@`.
+
 ```rust
 use shadcn_ui_rs::components::Input;
 
-Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &mut State| &mut s.name).build(theme)
+Input::new().aria_label("Email")
+    .placeholder("name@example.com")
+    .value(&state.name)
+    .invalid(!state.name.text.contains('@'))
+    .on_edit(|s: &mut State| &mut s.name)
+    .build(theme)
 ```
 
 ### Reacting to changes and Enter
@@ -38,10 +45,21 @@ Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &m
 ```rust
 use shadcn_ui_rs::components::Input;
 
-Input::new().aria_label("Email")
-    .value(&state.message)
-    .on_edit(|s: &mut State| &mut s.message)
-    .on_change(|s: &mut State, _tx| s.count += 1)
-    .on_submit(|s: &mut State, _tx| s.on = true)
-    .build(theme)
+let said = if state.value.is_empty() { format!("{} changes, press Enter to send", state.count) } else { format!("Sent: {}", state.value) };
+col()
+    .w_full()
+    .gap(8.0)
+    .child(
+        Input::new().aria_label("Message")
+            .placeholder("Say something")
+            .value(&state.message)
+            .on_edit(|s: &mut State| &mut s.message)
+            .on_change(|s: &mut State, _tx| {
+                s.count += 1;
+                s.value.clear();
+            })
+            .on_submit(|s: &mut State, _tx| s.value = s.message.text.to_string())
+            .build(theme),
+    )
+    .child(text(said).color(theme.colors.muted_foreground))
 ```

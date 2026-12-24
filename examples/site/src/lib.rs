@@ -18,6 +18,8 @@ use shadcn_ui_rs::{Theme, icons};
 
 mod crawl;
 mod create;
+#[cfg(test)]
+mod examples_test;
 mod highlight;
 mod home;
 mod page;
@@ -90,6 +92,7 @@ pub struct State {
     pub value: Per<String>,
     pub tab: Per<String>,
     pub index: Per<usize>,
+    pub hover: Per<Option<usize>>,
     pub text: Per<TextEdit>,
     pub query: Per<TextEdit>,
     pub name: Per<TextEdit>,
@@ -158,6 +161,7 @@ impl State {
             value: Per::new(String::new),
             tab: Per::new(String::new),
             index: Per::new(|| 0),
+            hover: Per::new(|| None),
             text: Per::new(|| TextEdit::new("")),
             query: Per::new(|| TextEdit::new("")),
             name: Per::new(|| TextEdit::new("")),
@@ -680,6 +684,17 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     // The create page's stage scrolls inside, so Rune takes the touches there.
     web::lock_scroll(document && (designer || !toast && !layer.is_empty()));
     web::pin_page(document && designer);
+    // Rune fits a popup into the window, which here is the whole page: a long list can end below the screen, where the
+    // reader cannot scroll while it is open.
+    if document {
+        let seen = |el: El| {
+            el.on_layout_tx(|_: &mut State, [_, y, _, h], tx: &mut Tx| {
+                web::reveal(y, h);
+                tx.live_only();
+            })
+        };
+        layer = layer.into_iter().map(seen).collect();
+    }
     let layer = if document && !at_pointer && !layer.is_empty() {
         let (scrolled, tall) = web::visible();
         vec![el().key("overlays").pin(Some(0.0), Some(scrolled + 56.0), Some(0.0), None).h((tall - 56.0).max(0.0)).children(layer)]

@@ -85,10 +85,22 @@ Select::new("small")
 ```rust
 use shadcn_ui_rs::components::Select;
 
+// The second is invalid until something is picked.
 col()
     .gap(8.0)
-    .child(Select::new("off").disabled(true).placeholder("Disabled").build(theme, layer))
-    .child(Select::new("bad").invalid(true).placeholder("Invalid").build(theme, layer))
+    .child(Select::new("off").disabled(true).class("w-[180px]").placeholder("Disabled").build(theme, layer))
+    .child(
+        Select::new("bad")
+            .class("w-[180px]")
+            .invalid(state.pick.is_none())
+            .value(state.pick.as_deref())
+            .placeholder("Required")
+            .open(state.open)
+            .item("light", "Light")
+            .item("dark", "Dark")
+            .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+            .build(theme, layer),
+    )
 ```
 
 ### Native
@@ -101,7 +113,8 @@ use shadcn_ui_rs::components::Select;
 Select::new("status")
     .native(true)
     .class("w-[220px]")
-    .value(state.pick.as_deref())
+    .value(Some(state.pick.as_deref().unwrap_or("")))
+    .open(state.open)
     .item("", "Select status")
     .item("todo", "Todo")
     .item("in-progress", "In Progress")
