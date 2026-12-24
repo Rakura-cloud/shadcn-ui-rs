@@ -160,7 +160,10 @@ impl Tabs {
 
         for (value, content) in self.contents {
             if value == self.value {
-                let style = Style::parse(CONTENT_CLASSES, theme);
+                // `flex-1`, for tabs with a height to fill. Rune's `grow` takes no account of the content (`flex-basis: 0`), so
+                // tabs as tall as their content would lay out as the list alone, with the panel hanging out below.
+                let fills = vertical || root_style.height.is_some();
+                let style = Style::parse(if fills { CONTENT_CLASSES } else { "outline-none" }, theme);
                 let wrap = style.apply(if vertical { row() } else { col() }, theme);
                 // TabsContent has no animation classes: the panel swaps in the frame the tab does.
                 root = root.child(wrap.key(format!("panel-{value}")).transition(Transition::none()).instant_changes().child(content));
@@ -234,6 +237,23 @@ fn build_trigger(trigger: &Trigger, active: bool, line: bool, vertical: bool, he
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Centred in a row, as the docs site shows its examples.
+    fn centred(_: &(), _: &mut rune::Cx<()>) -> El {
+        let panel = col().child(rune::el().h(92.0)).child(text("last"));
+        col().child(row().items_center().child(Tabs::new("a").trigger("a", "A").content("a", panel).build(&Theme::light())))
+    }
+
+    #[test]
+    fn tabs_are_as_tall_as_their_panel() {
+        let mut rt = rune::Runtime::new((), centred, (400.0, 800.0), rune::Env::new(false, 1.0));
+        rt.frame(0.0);
+        let tree = rt.accessibility_json();
+        let panel = tree["children"].as_array().unwrap().iter().find(|c| c["key"] == "panel-a").unwrap();
+        let last = &panel["children"][0];
+        // The list, the gap and the panel's 92 pt: more if the tabs counted as shorter and were centred on that.
+        assert_eq!(last["bounds"][1], 36.0 + 8.0 + 92.0, "{last}");
+    }
 
     #[test]
     fn builds_every_variant_and_orientation() {
