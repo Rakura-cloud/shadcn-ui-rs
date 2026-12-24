@@ -38,7 +38,7 @@ checkout; if it fails, the message says what to do.
 | `examples/gallery` | Every component in named scenes, for screenshots and manual checks |
 | `examples/site` | The docs website; `pages.rs` is generated |
 | `docs/src/*.md` | The docs you edit. `docs/components/`, `docs/README.md`, `docs/getting-started.md` are generated |
-| `scripts/` | `check.sh`, `compare.sh` (React vs Rune screenshots), `web-build.sh`, `serve.sh` |
+| `scripts/` | `check.sh`, `compare.sh` (React vs Rune screenshots), `web-build.sh`, `serve.sh`; `web/index.html` is the page with the loading bar |
 | `xtask/` | The tooling, in Rust: `cargo xtask gen-docs`, `gen-presets`, `a11y-audit`, `motion-probe`, `colour-probe`, `serve`, `slow-server` (`cargo xtask` lists them) |
 | `ref/` | Upstream shadcn/ui and Rune, cloned at pinned revisions (README) to port from and compare with. Builds don't use it: Cargo fetches Rune from git. **Read-only: never edit it.** |
 
