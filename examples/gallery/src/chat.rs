@@ -1,11 +1,11 @@
-//! What a chat is made of: marker, bubble.
+//! What a chat is made of: marker, bubble, attachment.
 
-use rune::{El, TextStyle, col, text};
+use rune::{El, TextStyle, col, row, text};
 use shadcn_ui_rs::components::*;
-use shadcn_ui_rs::icons::{FILE_TEXT, GIT_COMMIT_HORIZONTAL, HEART};
+use shadcn_ui_rs::icons::{FILE_TEXT, GIT_COMMIT_HORIZONTAL, HEART, X};
 use shadcn_ui_rs::theme::Theme;
 
-use crate::section_title;
+use crate::{State as App, section_title};
 
 fn heading(theme: &Theme, title: &str) -> El {
     text(title).font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground)
@@ -46,10 +46,28 @@ fn bubbles(theme: &Theme) -> El {
     bubbles.child(liked).child(ghost.build(theme))
 }
 
+fn attachments(theme: &Theme) -> El {
+    let file = |title: &str, description: &str| Attachment::new(title).description(description).media(AttachmentMedia::icon(&FILE_TEXT));
+    let remove = || attachment_action(&X, "Remove").on_press(|_: &mut App| {});
+    let failed = file("scan.pdf", "Upload failed").state(AttachmentState::Error).action(remove());
+    let sizes = row().w_full().gap(8.0).child(file("small.txt", "2 KB").size(AttachmentSize::Sm).build(theme));
+    let sizes = sizes.child(Attachment::new("tiny.txt").media(AttachmentMedia::icon(&FILE_TEXT)).size(AttachmentSize::Xs).build(theme));
+    let tall = |title: &str| file(title, "PDF · 1 MB").orientation(AttachmentOrientation::Vertical).build(theme);
+    col()
+        .w_full()
+        .gap(12.0)
+        .child(file("report-2026.pdf", "PDF · 2.4 MB").action(remove()).build(theme))
+        .child(failed.build(theme))
+        .child(sizes)
+        .child(AttachmentGroup::new().child(tall("one.pdf")).child(tall("two.pdf")).build(theme))
+}
+
 pub fn chat_section(theme: &Theme) -> El {
-    col().w_full().gap(18.0).child(heading(theme, "Chat")).child(group(theme, "marker", markers(theme))).child(group(
-        theme,
-        "bubble",
-        bubbles(theme),
-    ))
+    col()
+        .w_full()
+        .gap(18.0)
+        .child(heading(theme, "Chat"))
+        .child(group(theme, "marker", markers(theme)))
+        .child(group(theme, "bubble", bubbles(theme)))
+        .child(group(theme, "attachment", attachments(theme)))
 }

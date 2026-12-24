@@ -23,6 +23,7 @@ const SCENE: &[(&str, Option<&str>)] = &[
     ("alert", Some("display")),
     ("alert-dialog", Some("alert")),
     ("aspect-ratio", Some("blocks")),
+    ("attachment", Some("chat")),
     ("avatar", Some("display")),
     ("badge", Some("display")),
     ("breadcrumb", Some("blocks")),

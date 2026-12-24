@@ -12,6 +12,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Alert](components/alert.md) |
 | [Alert Dialog](components/alert-dialog.md) |
 | [Aspect Ratio](components/aspect-ratio.md) |
+| [Attachment](components/attachment.md) |
 | [Avatar](components/avatar.md) |
 | [Badge](components/badge.md) |
 | [Breadcrumb](components/breadcrumb.md) |
