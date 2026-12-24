@@ -46,6 +46,7 @@ import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, Att
 import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
 import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./ui/message"
+import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from "./ui/message-scroller"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "./ui/dropdown-menu"
@@ -1647,6 +1648,35 @@ function Chat() {
   )
 }
 
+function Scrollers() {
+  return (
+    <Page title="Message scroller" note="Open at its start, with the button that goes to the end.">
+      <div className="h-[300px] w-[360px] overflow-hidden rounded-md border">
+        <MessageScrollerProvider defaultScrollPosition="start">
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent className="gap-4 p-4">
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((i) => (
+                  <MessageScrollerItem key={i} messageId={String(i)}>
+                    <Message align={i % 2 ? "start" : "end"}>
+                      <MessageContent>
+                        <Bubble align={i % 2 ? "start" : "end"} variant={i % 2 ? "muted" : "default"}>
+                          <BubbleContent>Message number {i}</BubbleContent>
+                        </Bubble>
+                      </MessageContent>
+                    </Message>
+                  </MessageScrollerItem>
+                ))}
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton />
+          </MessageScroller>
+        </MessageScrollerProvider>
+      </div>
+    </Page>
+  )
+}
+
 export function App({ scene }: { scene: string | null }) {
   const show = (name: string) => !scene || scene === name
   return (
@@ -1657,6 +1687,7 @@ export function App({ scene }: { scene: string | null }) {
       {show("display") && <Display />}
       {show("blocks") && <Blocks />}
       {show("chat") && <Chat />}
+      {show("message-scroller") && <Scrollers />}
       {show("controls") && <Controls />}
       {show("layout") && <Layout />}
       {show("popups") && <Popups />}

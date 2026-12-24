@@ -1,11 +1,17 @@
-//! What a chat is made of: marker, bubble, attachment, message.
+//! What a chat is made of: marker, bubble, attachment, message, message scroller.
 
 use rune::{El, TextStyle, col, row, text};
 use shadcn_ui_rs::components::*;
 use shadcn_ui_rs::icons::{FILE_TEXT, GIT_COMMIT_HORIZONTAL, HEART, X};
 use shadcn_ui_rs::theme::Theme;
 
+use crate::menus::page;
 use crate::{State as App, section_title};
+
+#[derive(Default)]
+pub struct State {
+    pub at_end: bool,
+}
 
 fn heading(theme: &Theme, title: &str) -> El {
     text(title).font(TextStyle::new(28.0, 600.0).lh(34.0)).color(theme.colors.foreground)
@@ -80,4 +86,16 @@ pub fn chat_section(theme: &Theme) -> El {
         .child(group(theme, "bubble", bubbles(theme)))
         .child(group(theme, "message", messages(theme)))
         .child(group(theme, "attachment", attachments(theme)))
+}
+
+pub fn scroller_section(theme: &Theme, state: &State) -> El {
+    let mut scroller = MessageScroller::new("scroller").class("h-[300px] w-[360px] rounded-md border").content_class("p-4 gap-4");
+    scroller = scroller.at_end(state.at_end).on_at_end(|s: &mut App, at_end| s.chat.at_end = at_end);
+    for i in 1..=12 {
+        let mine = i % 2 == 0;
+        let (align, variant) = if mine { (MessageAlign::End, BubbleVariant::Default) } else { (MessageAlign::Start, BubbleVariant::Muted) };
+        let bubble = Bubble::new().variant(variant).content(BubbleContent::new(format!("Message number {i}")));
+        scroller = scroller.item(i.to_string(), Message::new().align(align).bubble(bubble).build(theme));
+    }
+    page(theme, "Message scroller", "Open at its start, with the button that goes to the end.").child(scroller.build(theme))
 }

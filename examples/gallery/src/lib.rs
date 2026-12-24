@@ -32,6 +32,7 @@ mod sheets;
 #[derive(Default)]
 pub struct State {
     pub buttons: buttons::State,
+    pub chat: chat::State,
     pub controls: controls::State,
     pub display: display::State,
     pub extras: extras::State,
@@ -150,6 +151,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if show("chat") {
         content = content.child(chat::chat_section(&theme));
     }
+    if show("message-scroller") {
+        content = content.child(chat::scroller_section(&theme, &state.chat));
+    }
     if show("blocks") {
         content = content.child(blocks::section(&theme));
     }
@@ -163,6 +167,9 @@ fn scene_blocks(s: &mut State) {
 }
 fn scene_chat(s: &mut State) {
     s.only = Some("chat");
+}
+fn scene_message_scroller(s: &mut State) {
+    s.only = Some("message-scroller");
 }
 fn scene_controls(s: &mut State) {
     s.only = Some("controls");
@@ -366,6 +373,7 @@ pub fn spec() -> AppSpec<State> {
             ("display", scene_display),
             ("blocks", scene_blocks),
             ("chat", scene_chat),
+            ("message-scroller", scene_message_scroller),
             ("controls", scene_controls),
             ("layout", scene_layout),
             ("popups", scene_popups),
