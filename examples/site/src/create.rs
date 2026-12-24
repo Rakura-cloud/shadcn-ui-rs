@@ -4,8 +4,7 @@
 //! The model is `shadcn_ui_rs::create` (the merging of the registry's variables and the
 //! source of the file); this is only the page. Which fields exist follows what a Rune `Theme` can hold: base
 //! colour, theme, chart colour, radius and menu accent. The reference's style, fonts and icon library are
-//! not part of a Rust theme. A picker opens in place rather than as a side popup: it works the same under a
-//! finger, and an open picker cannot end up off screen in a scrolling document.
+//! not part of a Rust theme.
 
 use rune::{Align, Color, Cursor, El, ScrollSpec, Side, TextEdit, TextStyle, Tx, col, el, icon, oklch, row, text};
 use shadcn_ui_rs::components::*;
@@ -16,19 +15,20 @@ use super::State;
 
 const SCROLL: ScrollSpec = ScrollSpec { stick_bottom: false };
 /// The customizer's width (the reference's `--customizer-width`) and the gap between it and the stage.
-const CUSTOMIZER_W: f32 = 224.0;
+const CUSTOMIZER_W: f32 = 192.0;
 const GAP: f32 = 24.0;
 /// The phone layout's margin and gap, and the width of a field in its sideways row (the reference's).
 const PHONE_GAP: f32 = 16.0;
 const FIELD_W: f32 = 144.0;
-const FIELD_H: f32 = 56.0;
+/// A field's height and corner beside the stage, and in the phone's bar.
+const FIELD: (f32, f32) = (54.0, 10.0);
+const BAR_FIELD: (f32, f32) = (62.0, 14.0);
 /// The width of a column of the stage's board (the reference's cards).
 const COLUMN: f32 = 376.0;
 
 /// The fields of the customizer that open a list.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Picker {
-    Menu,
     Base,
     Theme,
     Chart,
@@ -42,7 +42,6 @@ pub struct CreateState {
     open: Option<Picker>,
     code: bool,
     copied: bool,
-    /// The "Open Preset" dialog, the code typed into it, and whether it was refused.
     /// For Shuffle.
     seed: u32,
     on: bool,
@@ -135,7 +134,9 @@ pub fn page(theme: &Theme, s: &State, wide: bool, width: f32, height: Option<f32
             .w_full()
             .h_full()
             .gap(GAP)
-            .padding(GAP)
+            .px(GAP)
+            .pt(6.0)
+            .pb(GAP)
             .child(customizer(s, &mut popups).w(CUSTOMIZER_W).h_full())
             .child(stage.grow(1.0).min_w(0.0).h_full())
             .children(popups);
@@ -146,20 +147,23 @@ pub fn page(theme: &Theme, s: &State, wide: bool, width: f32, height: Option<f32
         Some(h) => page.h(h),
         None => page.h_full(),
     };
-    let bar = bar(s, &mut popups);
-    page.gap(PHONE_GAP).px(PHONE_GAP).pt(8.0).pb(PHONE_GAP).child(stage.grow(1.0).min_h(0.0)).child(bar).children(popups)
+    let bar = bar(s, width - 16.0, &mut popups);
+    page.gap(PHONE_GAP).px(PHONE_GAP).pt(PHONE_GAP).pb(PHONE_GAP).child(stage.grow(1.0).min_h(0.0)).child(bar).children(popups)
 }
 
 // ---------------------------------------------------------------- the customizer
 
-/// The customizer is dark whatever the page is, as the reference's is.
+/// The customizer is dark whatever the page is, as the reference's is, and its lists a little lighter than it.
 fn dark() -> Theme {
-    Theme::dark()
+    let mut t = Theme::dark();
+    t.colors.popover = oklch(0.285, 0.0, 0.0);
+    t.colors.accent = oklch(0.36, 0.0, 0.0);
+    t
 }
 
-/// On a light page the customizer is a dark card; on a dark page it is the page's own colour, outlined.
-fn card_fill(dark_page: bool) -> Color {
-    if dark_page { Theme::dark().colors.background } else { oklch(0.269, 0.0, 0.0) }
+/// The customizer's own colour, and the one under its buttons: on a light page both stand out from it.
+fn fills(dark_page: bool) -> [Color; 2] {
+    if dark_page { [0.2, 0.232] } else { [0.3, 0.28] }.map(|l| oklch(l, 0.0, 0.0))
 }
 
 /// The customizer's frame: dark, rounded, outlined on a dark page.
@@ -169,32 +173,33 @@ fn panel(s: &State, t: &Theme) -> El {
         .role("group")
         .label("Customize")
         .w_full()
-        .fill(card_fill(s.dark_seen.get()))
+        .fill(fills(s.dark_seen.get())[0])
         .border(1.0, if s.dark_seen.get() { t.colors.border } else { Color::TRANSPARENT })
         .radius(t.radius_2xl())
         .clip_rounded(t.radius_2xl())
 }
 
-/// One field of the customizer: what it picks, its label, its current value with a swatch or an icon, and its list.
+/// One field of the customizer: what it picks, its label, its current value, a swatch, and its list.
 struct Entry {
     picker: Picker,
     label: &'static str,
-    value: Option<String>,
-    glyph: Option<&'static rune::Icon>,
+    value: String,
     dot: Option<Color>,
     options: Menu,
 }
 
-/// The fields, in the reference's order: Menu, then the colours, then radius and menu accent.
+/// The fields, in the reference's order: the colours, then radius and menu accent.
 fn entries(s: &State) -> Vec<Entry> {
     let cfg = &s.create.config;
     let title_of = |name: &str| create::preset(name).map_or(name.to_string(), |p| p.title.to_string());
     // A swatch: a base colour shows its muted tone, an accent theme its primary (as the reference's dots do).
     let dot = |name: &str| create::color_of(name, true, if BASE_COLORS.contains(&name) { "muted-foreground" } else { "primary" });
     let list = |names: Vec<&'static str>, current: &str, press: fn(&mut State, &'static str)| -> Menu {
-        names
-            .into_iter()
-            .fold(Menu::new(), |menu, name| menu.radio(option(current == name, &title_of(name), move |s: &mut State| press(s, name))))
+        names.into_iter().enumerate().fold(Menu::new(), |menu, (i, name)| {
+            // The base colour's own theme, then the accents.
+            let menu = if i == 1 && !BASE_COLORS.contains(&name) { menu.separator() } else { menu };
+            menu.radio(option(current == name, &title_of(name), move |s: &mut State| press(s, name)))
+        })
     };
     let themes: Vec<&'static str> = create::themes_for(cfg.base_color).map(|p| p.name).collect();
     let radius_options = RADII.iter().fold(Menu::new(), |menu, &(name, label, _)| {
@@ -204,48 +209,40 @@ fn entries(s: &State) -> Vec<Entry> {
         [(MenuAccent::Subtle, "Subtle"), (MenuAccent::Bold, "Bold")].into_iter().fold(Menu::new(), |menu, (accent, label)| {
             menu.radio(option(cfg.menu_accent == accent, label, move |s: &mut State| s.create.config.menu_accent = accent))
         });
-    let menu_options = Menu::new()
-        .label("Appearance")
-        .radio(option(!s.dark_seen.get(), "Light", |s: &mut State| s.dark = Some(false)))
-        .radio(option(s.dark_seen.get(), "Dark", |s: &mut State| s.dark = Some(true)))
-        .separator()
-        .item(MenuItem::new("Reset").on_press(|s: &mut State| {
-            let seed = s.create.seed;
-            s.create = CreateState::new(seed);
-        }));
-    let entry = |picker, label, value: Option<String>, glyph, dot, options| Entry { picker, label, value, glyph, dot, options };
+    let entry = |picker, label, value: String, dot, options| Entry { picker, label, value, dot, options };
     vec![
-        entry(Picker::Menu, "Menu", None, Some(&icons::MENU), None, menu_options),
         entry(
             Picker::Base,
             "Base Color",
-            Some(title_of(cfg.base_color)),
-            None,
+            title_of(cfg.base_color),
             dot(cfg.base_color),
             list(BASE_COLORS.to_vec(), cfg.base_color, |s, n| set_base(&mut s.create.config, n)),
         ),
         entry(
             Picker::Theme,
             "Theme",
-            Some(title_of(cfg.theme)),
-            None,
+            title_of(cfg.theme),
             dot(cfg.theme),
             list(themes.clone(), cfg.theme, |s, n| s.create.config.theme = n),
         ),
         entry(
             Picker::Chart,
             "Chart Color",
-            Some(title_of(cfg.chart_color)),
-            None,
+            title_of(cfg.chart_color),
             dot(cfg.chart_color),
             list(themes, cfg.chart_color, |s, n| s.create.config.chart_color = n),
         ),
-        entry(Picker::Radius, "Radius", RADII.iter().find(|r| r.0 == cfg.radius).map(|r| r.1.to_string()), None, None, radius_options),
+        entry(
+            Picker::Radius,
+            "Radius",
+            RADII.iter().find(|r| r.0 == cfg.radius).map_or(String::new(), |r| r.1.to_string()),
+            None,
+            radius_options,
+        ),
         entry(
             Picker::Accent,
             "Menu Accent",
-            Some((if cfg.menu_accent == MenuAccent::Bold { "Bold" } else { "Subtle" }).to_string()),
-            None,
+            (if cfg.menu_accent == MenuAccent::Bold { "Bold" } else { "Subtle" }).to_string(),
             None,
             accent_options,
         ),
@@ -258,6 +255,14 @@ fn shuffle(t: &Theme, phone: bool) -> El {
         .variant(Variant::Ghost)
         .class(if phone { "flex-1 border border-input" } else { "w-full border border-input" })
         .on_press(|s: &mut State| s.create.shuffle())
+        .build(t)
+}
+
+fn reset(t: &Theme, phone: bool) -> El {
+    Button::new("Reset")
+        .variant(Variant::Ghost)
+        .class(if phone { "flex-1 border border-input" } else { "w-full border border-input" })
+        .on_press(|s: &mut State| s.create.config = Config::default())
         .build(t)
 }
 
@@ -274,27 +279,27 @@ fn get_code(t: &Theme, phone: bool) -> El {
 /// The wide customizer: a card of fields in groups that scrolls, and the buttons fixed under them.
 fn customizer(s: &State, popups: &mut Vec<El>) -> El {
     let t = dark();
-    let mut fields: Vec<El> = entries(s).into_iter().map(|e| picker(&t, s, e, false, popups).w_full()).collect();
-    let colours: Vec<El> = fields.drain(1..4).collect();
-    let rest: Vec<El> = fields.drain(1..).collect();
-    let fields = col().w_full().child(group(&t, fields)).child(group(&t, colours)).child(group(&t, rest));
+    let mut colours: Vec<El> = entries(s).into_iter().map(|e| picker(&t, s, e, None, popups).w_full()).collect();
+    let rest = colours.split_off(3);
+    let fields = col().w_full().child(group(&t, colours)).child(group(&t, rest));
     let fields = col().w_full().grow(1.0).min_h(0.0).scroll(SCROLL).child(fields);
-    let footer = col().w_full().child(group(&t, vec![shuffle(&t, false)])).child(group(&t, vec![get_code(&t, false)]));
+    let buttons = group(&t, vec![shuffle(&t, false), reset(&t, false)]);
+    let footer = col().w_full().fill(fills(s.dark_seen.get())[1]).child(buttons).child(el().padding(12.0).child(get_code(&t, false)));
     panel(s, &t).child(fields).child(footer)
 }
 
 /// The phone customizer: the fields in a row that swipes sideways, and one row of buttons. Get Code is in it
 /// too: on the reference's phone layout the export is in the header, here it is the point.
-fn bar(s: &State, popups: &mut Vec<El>) -> El {
+fn bar(s: &State, width: f32, popups: &mut Vec<El>) -> El {
     let t = dark();
-    let strip = row().gap(8.0).children(entries(s).into_iter().map(|e| picker(&t, s, e, true, popups)));
-    let buttons = vec![shuffle(&t, true), get_code(&t, true)];
+    let strip = row().gap(10.0).children(entries(s).into_iter().map(|e| picker(&t, s, e, Some(width), popups)));
+    let buttons = vec![shuffle(&t, true), reset(&t, true), get_code(&t, true)];
     // Two-way, not `scroll_x`: a page hands a horizontal-only scroller to the browser, whose scroller then takes
     // the taps meant for the fields under it. Rune keeps this one, so a tap presses a field and a drag scrolls.
     panel(s, &t)
-        .child(el().key("create-strip").w_full().h(FIELD_H + 24.0).scroll_xy().child(strip.padding(12.0)))
+        .child(el().key("create-strip").w_full().h(BAR_FIELD.0 + 24.0).scroll_xy().child(strip.padding(12.0)))
         .child(el().w_full().h(1.0).fill(t.colors.border))
-        .child(row().w_full().gap(8.0).padding(12.0).children(buttons))
+        .child(row().w_full().gap(8.0).padding(12.0).fill(fills(s.dark_seen.get())[1]).children(buttons))
 }
 
 /// A block of the customizer: its children with 12 pt around them, and a 1 pt line under it.
@@ -303,66 +308,54 @@ fn group(t: &Theme, children: Vec<El>) -> El {
 }
 
 /// A field: its button, and its choices in a dark dropdown menu (the reference's popups) that opens beside the
-/// customizer, or above the bar on a phone. The menu is modal, so a press outside it (another field too) only
-/// closes it.
-fn picker(t: &Theme, s: &State, entry: Entry, phone: bool, popups: &mut Vec<El>) -> El {
+/// customizer, or above the phone's bar, `bar` points wide: the window but for a popup's margins. The menu is modal,
+/// so a press outside it (another field too) only closes it.
+fn picker(t: &Theme, s: &State, entry: Entry, bar: Option<f32>, popups: &mut Vec<El>) -> El {
     let which = entry.picker;
-    let head = head(t, &s.create, &entry);
+    let head = head(t, &s.create, &entry, if bar.is_some() { BAR_FIELD } else { FIELD });
     DropdownMenu::new(format!("create-menu-{}", entry.label))
         .open(s.create.open == Some(which))
-        .side(if phone { Side::Top } else { Side::Right })
+        .side(if bar.is_some() { Side::Top } else { Side::Right })
         .align(Align::Start)
-        .side_offset(8.0)
-        .class("min-w-48")
-        .trigger(if phone { head.w(FIELD_W) } else { head.w_full() })
+        // 8 pt from the customizer, which ends 12 pt after its fields.
+        .side_offset(20.0)
+        .class(bar.map_or("min-w-52 rounded-xl".to_string(), |w| format!("w-[{w}px] rounded-2xl")))
+        .trigger(if bar.is_some() { head.w(FIELD_W) } else { head.w_full() })
         .menu(entry.options)
         .on_open_change(move |s: &mut State, open| s.create.open = open.then_some(which))
         .build(t, popups)
 }
 
-/// A field's button: its label and current value (and swatch or icon); a press opens or closes its list.
-fn head(t: &Theme, state: &CreateState, entry: &Entry) -> El {
+/// A field's button: its label and current value, and a swatch; a press opens or closes its list.
+fn head(t: &Theme, state: &CreateState, entry: &Entry, (height, radius): (f32, f32)) -> El {
     let c = &t.colors;
-    let (picker, label) = (entry.picker, entry.label);
-    let open = state.open == Some(picker);
-    let mut text_col = col().grow(1.0).min_w(0.0);
-    match &entry.value {
-        // A row with one line, as "Menu" is in the reference.
-        None => {
-            text_col = text_col
-                .child(text(label.to_string()).font(TextStyle::new(14.0, 500.0).lh(20.0)).color(c.foreground).single_line().a11y_hidden())
-        }
-        Some(value) => {
-            text_col = text_col
-                .child(
-                    text(label.to_string())
-                        .font(TextStyle::new(12.0, 400.0).lh(16.0))
-                        .color(c.muted_foreground)
-                        .single_line()
-                        .a11y_hidden(),
-                )
-                .child(text(value.clone()).font(TextStyle::new(14.0, 500.0).lh(20.0)).color(c.foreground).single_line().a11y_hidden());
-        }
-    }
+    let line = |content: &str, size: f32, weight: f32, lh: f32, color: Color| {
+        text(content.to_string()).font(TextStyle::new(size, weight).lh(lh)).color(color).single_line().a11y_hidden()
+    };
+    let lit = oklch(1.0, 0.0, 0.0).alpha(0.08);
     row()
-        .key(format!("create-field-{label}"))
+        .key(format!("create-field-{}", entry.label))
         .role("button")
-        .label(format!("{label}{}", entry.value.as_ref().map(|v| format!(": {v}")).unwrap_or_default()))
+        .label(format!("{}: {}", entry.label, entry.value))
         .cursor(Cursor::Pointer)
         .focusable(true)
         .items_center()
         .gap(8.0)
         .px(12.0)
-        .py(8.0)
-        .min_h(FIELD_H)
-        .radius(t.radius_lg())
+        .h(height)
+        .radius(radius)
         .border(1.0, c.input)
         .border_layout()
-        .fill(if open { oklch(0.31, 0.0, 0.0) } else { Color::TRANSPARENT })
-        .hover(oklch(0.31, 0.0, 0.0))
-        .child(text_col)
+        .fill(if state.open == Some(entry.picker) { lit } else { Color::TRANSPARENT })
+        .hover(lit)
+        .child(col().grow(1.0).min_w(0.0).child(line(entry.label, 12.0, 400.0, 16.0, c.muted_foreground)).child(line(
+            &entry.value,
+            14.0,
+            500.0,
+            20.0,
+            c.foreground,
+        )))
         .children(entry.dot.map(|color| el().w(16.0).h(16.0).radius(8.0).fill(color)))
-        .children(entry.glyph.map(|g| icon(g, 16.0).color(c.foreground).a11y_hidden()))
 }
 
 /// One choice of a field's menu, checked when it is the current one.
@@ -431,7 +424,7 @@ fn stage(t: &Theme, s: &State, width: f32, wide: bool, popups: &mut Vec<El>) -> 
     // A card's content is 24 pt in from each side.
     let w = column - 48.0;
     let columns = [
-        vec![contribution_history(t, w), empty_distribute(t)],
+        vec![contribution_history(t, w, wide), empty_distribute(t)],
         vec![payout_threshold(t, s, popups), claimable_balance(t), preferences(t, s)],
         vec![savings_targets(t), recent_transactions(t)],
     ];
@@ -442,6 +435,8 @@ fn stage(t: &Theme, s: &State, width: f32, wide: bool, popups: &mut Vec<El>) -> 
         .children(columns.into_iter().map(|cards| col().w(column).gap(gap).children(cards.into_iter().map(|card| card.w(column)))));
     col()
         .key("create-preview")
+        // A phone lays selectable text over the canvas, uncut by the scroller: it would take the taps on the bar.
+        .unselectable()
         .w_full()
         .fill(if s.dark_seen.get() { c.background } else { c.muted })
         .border(1.0, if s.dark_seen.get() { c.border } else { Color::TRANSPARENT })
@@ -478,7 +473,7 @@ fn muted_item(t: &Theme, lines: Vec<El>) -> El {
     Item::new().variant(ItemVariant::Muted).class("w-full").child(ItemContent::new().children(lines).build(t)).build(t)
 }
 
-fn contribution_history(t: &Theme, w: f32) -> El {
+fn contribution_history(t: &Theme, w: f32, wide: bool) -> El {
     let data = [("Dec", 800.0), ("Jan", 1100.0), ("Feb", 900.0), ("Mar", 1300.0), ("Apr", 750.0), ("May", 1400.0)]
         .into_iter()
         .map(|(month, amount)| (month.to_string(), vec![amount]))
@@ -503,16 +498,14 @@ fn contribution_history(t: &Theme, w: f32) -> El {
         )
         .child(
             CardContent::new()
-                .child(
-                    col()
-                        .w_full()
-                        .gap(12.0)
-                        .child(muted_item(t, vec![eyebrow(t, "Upcoming"), figure(t, "May 25, 2024", 18.0), caption(t, "$1,000 scheduled")]))
-                        .child(muted_item(
-                            t,
-                            vec![eyebrow(t, "Auto-Save Plan"), figure(t, "Accelerated", 18.0), caption(t, "Recurring weekly")],
-                        )),
-                )
+                .child(if wide { row() } else { col() }.w_full().gap(12.0).children(
+                    [("Upcoming", "May 25, 2024", "$1,000 scheduled"), ("Auto-Save Plan", "Accelerated", "Recurring weekly")].map(
+                        |(name, value, more)| {
+                            let item = muted_item(t, vec![eyebrow(t, name), figure(t, value, 18.0), caption(t, more)]);
+                            if wide { item.w(0.0).grow(1.0) } else { item }
+                        },
+                    ),
+                ))
                 .build(t),
         )
         .child(CardFooter::new().child(Button::new("View Full Report").class("w-full").build(t)).build(t))

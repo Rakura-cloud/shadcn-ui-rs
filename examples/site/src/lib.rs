@@ -661,7 +661,12 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
         .live_region(LiveRegion::Polite)
         .child(text(title_of(s.route)).font(TextStyle::new(1.0, 400.0).lh(1.0)).color(rune::Color::TRANSPARENT));
     // A document's header is the fixed one on the page (`web::mount_bar`); leave its room.
-    let top = if document { el().w_full().h(56.0) } else { col().w_full().child(header(&theme, s, dark, wide)).child(rule(1.0, c.border)) };
+    let top = if document {
+        el().w_full().h(56.0)
+    } else {
+        // The create page's panels float under it, with no line between.
+        col().w_full().child(header(&theme, s, dark, wide)).children((!designer).then(|| rule(1.0, c.border)))
+    };
     // In a document the window is all of it, so a dialog centred in the window would be centred in the whole page,
     // wherever that is. Window-level popups go in a frame over the part that is visible now, below the fixed
     // header, and the page stays put while one is open. (A context menu opens at the pointer, which is already
