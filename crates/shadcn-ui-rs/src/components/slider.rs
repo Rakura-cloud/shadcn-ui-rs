@@ -121,7 +121,12 @@ impl Slider {
         let track = el().w_full().h_full().clip_rounded(radius).fill(track_color).child(range);
 
         // Radix moves the range and the thumb with the value, in the frame: nothing in the TSX transitions them.
-        let mut root = el().key("slider").motion(rune::Spring::NONE);
+        let mut root = el()
+            .key("slider")
+            .role("slider")
+            .range_value(self.value.into(), self.min.into(), self.max.into())
+            .range_step(self.step.into())
+            .motion(rune::Spring::NONE);
         if let Some(label) = &self.aria_label {
             root = root.label(label.clone());
         }

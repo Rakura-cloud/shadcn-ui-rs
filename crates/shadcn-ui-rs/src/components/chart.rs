@@ -41,8 +41,8 @@ impl ChartSeries {
     }
 }
 
-/// Wires the hover region of data point `usize`.
-type Hover = Rc<dyn Fn(El, usize) -> El>;
+/// Wires the hover region of data point `usize`; on a touch screen its press, given whether it is the active one.
+type Hover = Rc<dyn Fn(El, usize, Option<bool>) -> El>;
 
 /// `ChartTooltipContent`'s `min-w-[8rem]`.
 const TOOLTIP_MIN_W: f32 = 128.0;
@@ -143,9 +143,13 @@ impl Chart {
 
     pub fn on_active<S: 'static>(mut self, f: impl Fn(&mut S, Option<usize>) + 'static) -> Self {
         let f = Rc::new(f);
-        self.hover = Some(Rc::new(move |el, index| {
+        self.hover = Some(Rc::new(move |el, index, tap: Option<bool>| {
             let f = f.clone();
-            el.on_hover_change(move |s: &mut S, hovered, _| f(s, hovered.then_some(index)))
+            match tap {
+                // Without a hover a tap shows a category's tooltip, and one more on it hides it.
+                Some(active) => el.on_press(move |s: &mut S| f(s, (!active).then_some(index))),
+                None => el.on_hover_change(move |s: &mut S, hovered, _| f(s, hovered.then_some(index))),
+            }
         }));
         self
     }
@@ -292,7 +296,11 @@ impl Chart {
             if let Some(hover) = &self.hover {
                 // The edge regions are clipped, not shifted, so neighbours never overlap.
                 let (x0, x1) = ((center(i) - band / 2.0).max(0.0), (center(i) + band / 2.0).min(w));
-                chart = chart.child(hover(el().absolute(x0, self.margin_top).w(x1 - x0).h(plot_h), i));
+                chart = chart.child(hover(
+                    el().absolute(x0, self.margin_top).w(x1 - x0).h(plot_h),
+                    i,
+                    theme.touch.then_some(self.active == Some(i)),
+                ));
             }
         }
 

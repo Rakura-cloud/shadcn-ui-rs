@@ -337,7 +337,7 @@ impl Calendar {
 
     fn build_with(self, theme: &Theme, layer: &mut Vec<El>) -> El {
         let root_style = Style::parse(&merge_classes([ROOT_CLASSES, &self.class]), theme);
-        let root = root_style.apply(col(), theme).key(self.key.clone()).role("group");
+        let mut root = root_style.apply(col(), theme).key(self.key.clone()).role("group");
 
         let step = |delta: i32, glyph, name: &str| {
             let button =
@@ -355,13 +355,16 @@ impl Calendar {
             .child(step(-1, &icons::CHEVRON_LEFT, "Go to the Previous Month"))
             .child(step(1, &icons::CHEVRON_RIGHT, "Go to the Next Month"));
 
-        // `months`: `flex flex-col gap-4 md:flex-row`.
+        // `months`: `flex flex-col gap-4 md:flex-row`: side by side while there is room, else one under another.
         let many = self.months > 1;
-        let mut months = row().gap(16.0);
+        let mut months = row().flex_wrap().justify_center().gap(16.0);
         for i in 0..self.months as i32 {
             months = months.child(self.month_panel(theme, layer, self.month.add_months(i), many));
         }
         // The nav comes first in the tree so Tab reaches it before the days, as in react-day-picker.
+        if many {
+            root = root.shrink();
+        }
         root.child(col().w_full().gap(16.0).child(nav).child(months))
     }
 
