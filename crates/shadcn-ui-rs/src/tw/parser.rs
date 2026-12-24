@@ -62,6 +62,16 @@ impl Context {
             {
                 return false;
             }
+            // The chat components' selectors on a parent, a child or their own state: each works them
+            // out from the values it is built with.
+            "before" | "after" | "motion-reduce" => return false,
+            m if ["group-data-[", "group-has-data-[", "has-data-[", "has-[", "in-", "data-[status=", "data-[align=", "data-[variant="]
+                .iter()
+                .any(|p| m.starts_with(p))
+                || ["[a]", "[button", "[&>"].iter().any(|p| m.starts_with(p)) =>
+            {
+                return false;
+            }
             _ => {
                 warn(class);
                 return false;
@@ -771,6 +781,14 @@ fn is_ignored(utility: &str) -> bool {
         || utility == "outline-hidden"
         || utility.starts_with("overflow-")
         || utility.starts_with("z-")
+        // Text wrapping, scroll edges and the running title's sweep: the component's own calls.
+        || utility == "wrap-break-word"
+        || utility == "tabular-nums"
+        || utility == "shimmer"
+        || utility.starts_with("scroll-fade")
+        || utility.starts_with("scrollbar-")
+        || utility.starts_with("snap-")
+        || utility.starts_with("overscroll-")
 }
 
 /// Split `hover:dark:bg-x` on top-level `:`, leaving bracket interiors (`[&_svg:not(...)]`)

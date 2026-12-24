@@ -6,7 +6,9 @@
 //! `ease` passes them at 0.10, 0.29 and 0.62 D: so the CSS duration is the spring's duration.
 //! `cargo xtask motion-probe` measures what a component really does.
 
-use rune::{Anim, Curve, Easing, Effect, El, Side, Spring, SpringPair, Transition, Vec2, col};
+use rune::{Anim, Color, Curve, Cycle, Easing, Effect, El, LoopSpec, Side, Spring, SpringPair, Transition, Vec2, col, el};
+
+use crate::theme::Theme;
 
 /// A CSS duration, in seconds, as the spring that moves like `ease` over it.
 pub const fn css(seconds: f32) -> Spring {
@@ -97,4 +99,35 @@ pub fn dialog_layer(duration: f32) -> Transition {
         holder(duration, duration),
         Transition::scale_anchor(0.95, Vec2::new(0.5, 0.5)).springs(pair(duration, duration)),
     )
+}
+
+/// The `shimmer` utility: a highlight that sweeps over a text every 2 s.
+/// `leaf` builds the text in the colour it is given; `color` is its colour at rest.
+///
+/// CSS paints a gradient clipped to the glyphs. Here a lit copy of the text shows through a window
+/// that slides over it: `rise` fades in at the window's left edge, `fall` out at its right one, and
+/// the copy slides back by as much as they went, so it stays on the text.
+pub fn shimmer(theme: &Theme, color: Color, leaf: impl Fn(Color) -> El) -> El {
+    /// Twice `--_spread`, which is `calc(3ch + 40px)`.
+    const BAND: f32 = 128.0;
+    let lit = if theme.dark {
+        // `oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4))`
+        let [l, a, b, alpha] = color.to_oklab();
+        Color::from_oklab([(l + 0.4).max(0.8), a, b, alpha + 0.4])
+    } else {
+        // `oklch(from currentColor l c h / calc(alpha * 0.2))`: the text fades into the page.
+        crate::tw::apply::over(color.alpha(color.a * 0.2), theme.colors.background)
+    };
+    // Every layer is a whole band wider than the text, and slides by its own width: the band goes from just before
+    // the text to just after it.
+    let slide = |from: f32, to: f32| LoopSpec::slide(2.0, [from, 0.0], [to, 0.0]).easing(Easing::LINEAR);
+    let layer = |left: f32| el().absolute(left, 0.0).w_full().h_full();
+    let copy = layer(0.0).pr(BAND).looping(slide(1.0, 0.0)).child(leaf(lit));
+    let fall = layer(BAND).looping(slide(-1.0, -1.0)).clip_fade_linear(0.0, 0.0, BAND / 2.0, 0.0).child(copy);
+    let rise = el().pin(Some(-BAND), Some(0.0), Some(0.0), Some(0.0)).looping(slide(0.0, 1.0));
+    let rise = rise.clip_fade_linear(BAND / 2.0, 0.0, 0.0, 0.0).child(fall);
+    // Reduced motion stops a slide half way, with the band in the middle of the text: nothing of it shows then.
+    let shown = Cycle { period: 2.0, phase: 0.0, stops: &[(0.0, 1.0), (1.0, 1.0)], still: 0.0, fps: 60.0 };
+    let sweep = el().pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).cycle(shown).child(rise);
+    el().shrink().child(leaf(color)).child(sweep.inert().a11y_hidden())
 }
