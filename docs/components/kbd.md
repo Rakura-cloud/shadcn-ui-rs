@@ -38,11 +38,6 @@ use shadcn_ui_rs::{components::Kbd, icons};
 Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)
 ```
 
-## Differences from React
-
-The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; Tooltip
-does not restyle its children, so they are left out.
-
 ## API reference
 
 ### `Kbd`
@@ -72,3 +67,8 @@ Base classes: `inline-flex items-center gap-1`.
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
 | `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; Tooltip
+does not restyle its children, so they are left out.

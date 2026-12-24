@@ -58,13 +58,6 @@ AlertDialog::new("small")
 Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
-## Differences from React
-
-A `Dialog` without the close button whose scrim does not dismiss it: the caller closes it from
-its Cancel and Action buttons (`AlertDialog::on_close` runs for Escape). `sm:` classes are taken
-as met (desktop widths); `group-data-[size=…]` styles are applied by hand from `AlertDialogSize`,
-so pass the same size to the header, title, description and footer.
-
 ## API reference
 
 ### `AlertDialog`
@@ -143,3 +136,10 @@ Base classes: `mb-2 inline-flex size-16 items-center justify-center rounded-md b
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
 | `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+A `Dialog` without the close button whose scrim does not dismiss it: the caller closes it from
+its Cancel and Action buttons (`AlertDialog::on_close` runs for Escape). `sm:` classes are taken
+as met (desktop widths); `group-data-[size=…]` styles are applied by hand from `AlertDialogSize`,
+so pass the same size to the header, title, description and footer.

@@ -44,16 +44,6 @@ use shadcn_ui_rs::components::{InputGroup, input_group_input};
 InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)
 ```
 
-## Differences from React
-
-The TSX styles the field from the group with `has-[…]` selectors; Rune has no parent
-selectors, so the group is told what it holds: `InputGroup::control` takes the field (built
-with `input_group_input` or `input_group_textarea`), `InputGroup::addon` the addons, and
-the group lays them out by `align`, pulls the field's padding in beside inline addons, and
-draws the focus ring when focus is anywhere inside (`focus_within_ring`). The ring colour
-changes, the border colour does not. `ml-auto` on an addon's child has no equivalent: give the
-addon `justify-between`. `has-[>button]:ml-[-0.45rem]` is left out: pass the margin as a class.
-
 ## API reference
 
 ### `InputGroup`
@@ -116,3 +106,13 @@ Variants: `Xs`, `Sm`, `IconXs`, `IconSm`.
 | `input_group_input() -> Input` | The borderless field for a group: `flex-1 rounded-none border-0 bg-transparent shadow-none`. |
 | `input_group_textarea() -> Textarea` | The borderless multi-line field for a group. |
 | `input_group_button(label: impl Into<String>, size: ButtonSizeKind, theme: &Theme) -> Button` | `InputGroupButton`: a ghost [`Button`] with the group's sizes (`xs` by default). |
+
+## Differences from React
+
+The TSX styles the field from the group with `has-[…]` selectors; Rune has no parent
+selectors, so the group is told what it holds: `InputGroup::control` takes the field (built
+with `input_group_input` or `input_group_textarea`), `InputGroup::addon` the addons, and
+the group lays them out by `align`, pulls the field's padding in beside inline addons, and
+draws the focus ring when focus is anywhere inside (`focus_within_ring`). The ring colour
+changes, the border colour does not. `ml-auto` on an addon's child has no equivalent: give the
+addon `justify-between`. `has-[>button]:ml-[-0.45rem]` is left out: pass the margin as a class.

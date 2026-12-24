@@ -131,11 +131,6 @@ DropdownMenu::new("sub")
     .build(theme, layer)
 ```
 
-## Differences from React
-
-`open` is the caller's state and `DropdownMenu::on_open_change` reports the trigger's press,
-Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a `Menu`; see `super::menu`.
-
 ## API reference
 
 ### `DropdownMenu`
@@ -152,3 +147,8 @@ Escape, a press outside (the modal's, which also makes the page inert) and a cho
 | `menu(menu: Menu) -> Self` | Sets `menu`. |
 | `on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when it opens or closes (trigger press, Escape, outside press). |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+## Differences from React
+
+`open` is the caller's state and `DropdownMenu::on_open_change` reports the trigger's press,
+Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a `Menu`; see `super::menu`.

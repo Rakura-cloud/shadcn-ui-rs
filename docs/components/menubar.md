@@ -25,13 +25,6 @@ Menubar::new("menubar")
     .build(theme, layer)
 ```
 
-## Differences from React
-
-The caller's state is which menu is open (`Some(value)`). `Menubar::on_change` reports a press
-on a trigger (it opens; pressing the open one keeps it open, as in Radix), hovering another trigger while a menu is
-open (switch), and Escape, a press outside or a chosen entry (`None`). The bar is the modal
-while a menu is open, so its triggers stay live. The entries are a `Menu`.
-
 ## API reference
 
 ### `Menubar`
@@ -52,3 +45,10 @@ One `MenubarMenu`: its value, its trigger's label and the entries.
 | Method | Description |
 |---|---|
 | `new(value: impl Into<String>, label: impl Into<String>, menu: Menu) -> Self` | Creates it with the given arguments. |
+
+## Differences from React
+
+The caller's state is which menu is open (`Some(value)`). `Menubar::on_change` reports a press
+on a trigger (it opens; pressing the open one keeps it open, as in Radix), hovering another trigger while a menu is
+open (switch), and Escape, a press outside or a chosen entry (`None`). The bar is the modal
+while a menu is open, so its triggers stay live. The entries are a `Menu`.

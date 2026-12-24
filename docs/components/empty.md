@@ -38,13 +38,6 @@ col()
     .child(EmptyContent::new().child(Button::new("Clear filters").build(theme)).build(theme))
 ```
 
-## Differences from React
-
-Rune has no CSS inheritance, so the parent's `text-center` is written into the title and
-description. `flex-1` is left off `Empty`: Rune's flex basis is zero, which collapses it in
-an auto-height column; call `.grow(1.0)` on the built element where a bounded parent should
-stretch it. Add `border` for the usual dashed outline: `Empty::new().class("border")`.
-
 ## API reference
 
 ### `Empty`
@@ -133,3 +126,10 @@ The picture above an empty state's title.
 | `child(child: El) -> Self` | Adds one child element. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+Rune has no CSS inheritance, so the parent's `text-center` is written into the title and
+description. `flex-1` is left off `Empty`: Rune's flex basis is zero, which collapses it in
+an auto-height column; call `.grow(1.0)` on the built element where a bounded parent should
+stretch it. Add `border` for the usual dashed outline: `Empty::new().class("border")`.

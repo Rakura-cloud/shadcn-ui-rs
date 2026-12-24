@@ -61,13 +61,6 @@ Accordion::new()
     .build(theme)
 ```
 
-## Differences from React
-
-Which items are open is the caller's state (pass the open values; `on_toggle` reports the value
-pressed and whether it should now be open, so "single" or "multiple" is the caller's rule).
-Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its
-up twin where the web turns it (a turned layer blanks the CPU painter).
-
 ## API reference
 
 ### `Accordion`
@@ -91,3 +84,10 @@ up twin where the web turns it (a turned layer blanks the CPU painter).
 | `content_class(class: impl AsRef<str>) -> Self` | Extra classes for the content. |
 | `disabled(disabled: bool) -> Self` | Disables it: 50% opacity and no pointer events. |
 | `child(child: El) -> Self` | Adds one child element. |
+
+## Differences from React
+
+Which items are open is the caller's state (pass the open values; `on_toggle` reports the value
+pressed and whether it should now be open, so "single" or "multiple" is the caller's rule).
+Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its
+up twin where the web turns it (a turned layer blanks the CPU painter).

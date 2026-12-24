@@ -2,6 +2,7 @@
 //! Native builds have no address bar: every function here is a no-op there.
 
 use rune::Waker;
+use shadcn_ui_rs::components::Date;
 
 #[cfg(target_arch = "wasm32")]
 mod imp {
@@ -14,14 +15,18 @@ mod imp {
         export function is_phone() { return location.search.includes('doc') || matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768; }
         export function scroll_top() { scrollTo(0, 0); }
         export function random_u32() { return (Math.random() * 4294967296) >>> 0; }
+        export function still() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+        export function today() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+        // Storage throws where the browser blocks it (private windows, strict settings): the choice then lasts one visit.
+        export function save_theme(t) { try { localStorage.setItem('theme', t); } catch {} }
+        export function saved_theme() { try { return localStorage.getItem('theme') ?? ''; } catch { return ''; } }
         export function on_hash(cb) { addEventListener('popstate', cb); addEventListener('hashchange', cb); }
         let chrome = '';
         let bar = null, panel = null, shade = null, themeButton = null, icons = null, queue = [], dark = false;
         function paint() {
             if (!bar || !panel) return;
             const [fg, line] = dark ? ['#fafafa', '#262626'] : ['#0a0a0a', '#e5e5e5'];
-            // 20% black over a light blur of the page behind it, in both themes.
-            bar.style.background = 'rgba(0,0,0,0.2)';
+            bar.style.background = dark ? 'rgba(10,10,10,0.85)' : 'rgba(255,255,255,0.85)';
             bar.style.color = fg;
             bar.style.borderColor = line;
             themeButton.innerHTML = icons[dark ? 'sun' : 'moon'];
@@ -68,8 +73,10 @@ mod imp {
                 b.innerHTML = html;
                 b.style.cssText = 'all:unset;box-sizing:border-box;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;-webkit-tap-highlight-color:transparent';
                 b.addEventListener('click', () => {
-                    if (action === 'menu') setPanel(panel.style.display === 'none');
-                    else { queue.push(action); wake(); }
+                    // The panel covers the canvas: the search would open under it, and it over the search.
+                    if (action !== 'theme') setPanel(action === 'menu' && panel.style.display === 'none');
+                    queue.push(action);
+                    wake();
                 });
                 return b;
             };
@@ -105,7 +112,7 @@ mod imp {
             }
             addEventListener('hashchange', () => setPanel(false));
             themeButton = button('theme', 'Toggle theme', '');
-            bar.append(button('menu', 'Toggle menu', icons.menu), title, spacer, button('search', 'Search documentation', icons.search), themeButton);
+            bar.append(button('menu', 'Toggle menu', icons.menu), title, spacer, button('search', 'Search components', icons.search), themeButton);
             document.body.append(shade, panel, bar);
             paint();
         }
@@ -142,6 +149,10 @@ mod imp {
         pub fn is_phone() -> bool;
         pub fn scroll_top();
         pub fn random_u32() -> u32;
+        pub fn still() -> bool;
+        pub fn today() -> u32;
+        pub fn save_theme(theme: &str);
+        pub fn saved_theme() -> String;
         pub fn push_hash(hash: &str);
         pub fn set_title(title: &str);
         pub fn on_hash(cb: &Closure<dyn FnMut()>);
@@ -211,6 +222,44 @@ pub fn random() -> u32 {
     return imp::random_u32();
     #[cfg(not(target_arch = "wasm32"))]
     0
+}
+
+/// Whether the landing page may play its entrances: not for a reader who asked for less motion, nor in a snapshot,
+/// which shows the first frame.
+pub fn motion() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    return !imp::still();
+    #[cfg(not(target_arch = "wasm32"))]
+    !std::env::args().any(|a| a == "--snap")
+}
+
+/// Today's date where the reader is. Native builds always get the same day, for the same reason.
+pub fn today() -> Date {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let d = imp::today();
+        Date::new((d / 10000) as i32, d / 100 % 100, d % 100)
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    Date::new(2026, 12, 9)
+}
+
+/// Remembers the light or dark choice for the next visit.
+pub fn save_dark(_dark: bool) {
+    #[cfg(target_arch = "wasm32")]
+    imp::save_theme(if _dark { "dark" } else { "light" });
+}
+
+/// The choice made on an earlier visit; `None` follows the system.
+pub fn saved_dark() -> Option<bool> {
+    #[cfg(target_arch = "wasm32")]
+    return match imp::saved_theme().as_str() {
+        "dark" => Some(true),
+        "light" => Some(false),
+        _ => None,
+    };
+    #[cfg(not(target_arch = "wasm32"))]
+    None
 }
 
 /// Puts the phone's fixed header and menu on the page (see `mount_bar` above). `nav` is the menu's lines: `H<TAB>heading` or

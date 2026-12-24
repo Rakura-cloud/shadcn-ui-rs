@@ -57,11 +57,6 @@ Breadcrumb::new()
     .build(theme)
 ```
 
-## Differences from React
-
-The list's `text-sm text-muted-foreground` is inherited by its items in CSS; here the link
-and page parts carry it.
-
 ## API reference
 
 ### `Breadcrumb`
@@ -131,3 +126,8 @@ A link in the trail; `hover:text-foreground` is wired, navigation is the caller'
 |---|---|
 | `breadcrumb_separator(theme: &Theme) -> El` | `BreadcrumbSeparator`'s default chevron: `[&>svg]:size-3.5`, in the muted text colour. |
 | `breadcrumb_ellipsis(theme: &Theme) -> El` | `BreadcrumbEllipsis`: a `size-9` box with a 16 pt "more" glyph. |
+
+## Differences from React
+
+The list's `text-sm text-muted-foreground` is inherited by its items in CSS; here the link
+and page parts carry it.

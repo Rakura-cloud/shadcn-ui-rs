@@ -95,19 +95,6 @@ Chart::new(
 .build(theme)
 ```
 
-## Differences from React
-
-The container is `aspect-video` by default (`Chart::size` sets both sides). The active
-category (the tooltip's index) is the caller's state: hovering a category reports it through
-`Chart::on_active`. Layout follows recharts: no margins but `margin_top` and `margin_x`, a
-30 pt axis, a 28 pt legend; bars split a band 10% / 80% / 10% with a 4 pt gap, lines and areas
-put the first point on the left margin and the last on the right. `Chart::y_axis` adds the
-value labels, `Chart::stacked` stacks bar series (`stackId`), and `ChartKind::Pie` is a
-`PieChart`: `series[i]` is slice `i`'s label and colour, `data[i].1[0]` its value, and
-`Chart::donut` cuts the hole. Gaps: no radar, stacked areas or pie tooltip, and the shapes animate in over
-recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and
-negative bars draw nothing.
-
 ## API reference
 
 ### `Chart`
@@ -137,3 +124,16 @@ One `ChartConfig` entry: a series' key, label and colour.
 ### `ChartKind`
 
 Variants: `Bar`, `Line`, `Area`, `Pie`.
+
+## Differences from React
+
+The container is `aspect-video` by default (`Chart::size` sets both sides). The active
+category (the tooltip's index) is the caller's state: hovering a category reports it through
+`Chart::on_active`. Layout follows recharts: no margins but `margin_top` and `margin_x`, a
+30 pt axis, a 28 pt legend; bars split a band 10% / 80% / 10% with a 4 pt gap, lines and areas
+put the first point on the left margin and the last on the right. `Chart::y_axis` adds the
+value labels, `Chart::stacked` stacks bar series (`stackId`), and `ChartKind::Pie` is a
+`PieChart`: `series[i]` is slice `i`'s label and colour, `data[i].1[0]` its value, and
+`Chart::donut` cuts the hole. Gaps: no radar, stacked areas or pie tooltip, and the shapes animate in over
+recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and
+negative bars draw nothing.

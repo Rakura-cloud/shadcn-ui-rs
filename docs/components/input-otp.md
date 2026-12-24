@@ -38,14 +38,6 @@ use shadcn_ui_rs::components::InputOTP;
 InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)
 ```
 
-## Differences from React
-
-The web component is one hidden `<input>` drawn as slots. Here each slot is a focusable box and
-the group handles keys while focus is inside it: typed text is appended (up to the length),
-Backspace removes the last character, and focus follows to the next empty slot. The value is
-the caller's state. Differences: the active slot's
-border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
-
 ## API reference
 
 ### `InputOTP`
@@ -62,3 +54,11 @@ border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self` | Called when the value changes. Receives the app state and the new value. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The web component is one hidden `<input>` drawn as slots. Here each slot is a focusable box and
+the group handles keys while focus is inside it: typed text is appended (up to the length),
+Backspace removes the last character, and focus follows to the next empty slot. The value is
+the caller's state. Differences: the active slot's
+border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.

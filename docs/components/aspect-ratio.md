@@ -34,10 +34,6 @@ use shadcn_ui_rs::components::AspectRatio;
 AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)
 ```
 
-## Differences from React
-
-(Radix's `AspectRatio`: a box whose height follows its width).
-
 ## API reference
 
 ### `AspectRatio`
@@ -47,3 +43,7 @@ AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)
 | `new(ratio: f32) -> AspectRatio` | Creates it with the given arguments. |
 | `child(child: El) -> Self` | Adds one child element. |
 | `build() -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+(Radix's `AspectRatio`: a box whose height follows its width).

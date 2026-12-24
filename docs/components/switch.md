@@ -46,12 +46,6 @@ use shadcn_ui_rs::components::{Label, Switch};
 row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
 ```
 
-## Differences from React
-
-The class strings are the TSX file's, in the same order (base, checked, consumer). The track
-and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating `calc(100% - 2px)`)
-is Rune points 1:1 with CSS pixels, and the thumb springs on `Spring::SNAPPY`.
-
 ## API reference
 
 ### `Switch`
@@ -86,3 +80,9 @@ Variants: `Default`, `Sm`.
 | Method | Description |
 |---|---|
 | `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
+
+## Differences from React
+
+The class strings are the TSX file's, in the same order (base, checked, consumer). The track
+and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating `calc(100% - 2px)`)
+is Rune points 1:1 with CSS pixels, and the thumb springs on `Spring::SNAPPY`.

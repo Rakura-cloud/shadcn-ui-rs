@@ -70,12 +70,6 @@ Dialog::new("sticky")
 Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
-## Differences from React
-
-`open` is the caller's state and `Dialog::on_close` runs for Escape, a press on the scrim and
-the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted.
-The TSX's `sm:` breakpoints are taken as met (desktop widths).
-
 ## API reference
 
 ### `Dialog`
@@ -143,3 +137,9 @@ Base classes: `text-sm text-muted-foreground`.
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
 | `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`open` is the caller's state and `Dialog::on_close` runs for Escape, a press on the scrim and
+the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted.
+The TSX's `sm:` breakpoints are taken as met (desktop widths).

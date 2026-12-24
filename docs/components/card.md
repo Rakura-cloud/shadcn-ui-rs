@@ -48,12 +48,6 @@ Card::new()
     .build(theme)
 ```
 
-## Differences from React
-
-The class strings are the TSX file's. The web header is a CSS grid; Rune has no grid container,
-so `CardHeader` stacks its children in a column and parks `CardAction`s at the top right,
-which is where the grid's `1fr auto` columns put them.
-
 ## API reference
 
 ### `Card`
@@ -145,3 +139,9 @@ Base classes: `flex items-center px-6 [.border-t]:pt-6`.
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
 | `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The class strings are the TSX file's. The web header is a CSS grid; Rune has no grid container,
+so `CardHeader` stacks its children in a column and parks `CardAction`s at the top right,
+which is where the grid's `1fr auto` columns put them.

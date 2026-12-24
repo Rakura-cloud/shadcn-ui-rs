@@ -58,12 +58,6 @@ row()
     .child(Label::new("Accept terms and conditions").build(theme))
 ```
 
-## Differences from React
-
-The class strings are the TSX file's, in the same order (base, checked, consumer), so
-tailwind-merge-lite resolves overrides exactly as the web's `cn()` does. Layout uses Rune
-points 1:1 with CSS pixels.
-
 ## API reference
 
 ### `Checkbox`
@@ -89,3 +83,9 @@ Checkbox::new().checked(s.forms.agree).on_toggle(|s: &mut State, checked| s.form
 | `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The class strings are the TSX file's, in the same order (base, checked, consumer), so
+tailwind-merge-lite resolves overrides exactly as the web's `cn()` does. Layout uses Rune
+points 1:1 with CSS pixels.

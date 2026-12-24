@@ -67,12 +67,6 @@ use shadcn_ui_rs::components::Tabs;
 Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)
 ```
 
-## Differences from React
-
-The active value is the caller's state. The TSX styles through `group-data-[...]` and
-`data-[state=active]` variants that `crate::tw` doesn't read, so this file applies the same
-classes by hand for the active / variant / orientation it is building.
-
 ## API reference
 
 ### `Tabs`
@@ -101,3 +95,9 @@ Variants: `Default`, `Line`.
 ### `TabsOrientation`
 
 Variants: `Horizontal`, `Vertical`.
+
+## Differences from React
+
+The active value is the caller's state. The TSX styles through `group-data-[...]` and
+`data-[state=active]` variants that `crate::tw` doesn't read, so this file applies the same
+classes by hand for the active / variant / orientation it is building.

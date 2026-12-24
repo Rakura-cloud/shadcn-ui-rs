@@ -76,13 +76,6 @@ ItemGroup::new()
     .build(theme)
 ```
 
-## Differences from React
-
-The TSX's `group-has-[[data-slot=item-description]]/item:` classes top-align the media when the
-item has a description; Rune can't see a sibling, so call `ItemMedia::top` in that case.
-`[a]:hover:bg-accent/50` is `Item::on_press`: an item with a handler is the link item, with the hover fill on
-`duration-100`.
-
 ## API reference
 
 ### `Item`
@@ -234,3 +227,10 @@ Variants: `Default`, `Icon`, `Image`.
 | Function | Description |
 |---|---|
 | `item_separator(theme: &Theme) -> El` | `ItemSeparator`: a horizontal [`Separator`] with no margin. |
+
+## Differences from React
+
+The TSX's `group-has-[[data-slot=item-description]]/item:` classes top-align the media when the
+item has a description; Rune can't see a sibling, so call `ItemMedia::top` in that case.
+`[a]:hover:bg-accent/50` is `Item::on_press`: an item with a handler is the link item, with the hover fill on
+`duration-100`.

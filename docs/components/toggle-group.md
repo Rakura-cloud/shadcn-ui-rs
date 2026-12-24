@@ -36,14 +36,6 @@ use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
 ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)
 ```
 
-## Differences from React
-
-The group gives every item its `variant` and `size` (the TSX's context) and, at `spacing` 0,
-joins them: inner corners square, shadow off, and for `outline` the shared border drawn once
-(an item overlaps its neighbour by the 1 pt border, as `border-l-0` leaves it). Which items are
-on is the caller's state: pass each `Toggle` its `pressed`, and let `on_toggle` pick the
-single or multiple rule.
-
 ## API reference
 
 ### `ToggleGroup`
@@ -57,3 +49,11 @@ single or multiple rule.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `item(item: Toggle) -> Self` | Adds one item. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The group gives every item its `variant` and `size` (the TSX's context) and, at `spacing` 0,
+joins them: inner corners square, shadow off, and for `outline` the shared border drawn once
+(an item overlaps its neighbour by the 1 pt border, as `border-l-0` leaves it). Which items are
+on is the caller's state: pass each `Toggle` its `pressed`, and let `on_toggle` pick the
+single or multiple rule.

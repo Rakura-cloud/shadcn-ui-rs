@@ -50,13 +50,6 @@ ButtonGroup::new()
     .build(theme)
 ```
 
-## Differences from React
-
-Children are built elements (buttons, `ButtonGroupText`, separators). The group squares the
-corners the neighbours share, as `[&>*:not(:first-child)]:rounded-l-none` does, and, with
-`overlap_borders` (the default, for outline buttons), lets each button overlap the previous by
-its 1 pt border where the TSX drops it with `border-l-0`. Turn that off for borderless buttons.
-
 ## API reference
 
 ### `ButtonGroup`
@@ -92,3 +85,10 @@ Variants: `Horizontal`, `Vertical`.
 | Function | Description |
 |---|---|
 | `button_group_separator(theme: &Theme, orientation: Orientation) -> El` | `ButtonGroupSeparator`: a 1 pt rule in the input colour, stretching the group's cross axis. |
+
+## Differences from React
+
+Children are built elements (buttons, `ButtonGroupText`, separators). The group squares the
+corners the neighbours share, as `[&>*:not(:first-child)]:rounded-l-none` does, and, with
+`overlap_borders` (the default, for outline buttons), lets each button overlap the previous by
+its 1 pt border where the TSX drops it with `border-l-0`. Turn that off for borderless buttons.

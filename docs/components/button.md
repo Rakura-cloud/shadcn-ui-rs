@@ -90,12 +90,6 @@ use shadcn_ui_rs::components::Button;
 Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after(Duration::from_secs(2)); }).build(theme)
 ```
 
-## Differences from React
-
-The class strings are the ones in the TSX file, in the same order (base, variant, size,
-consumer class), so tailwind-merge-lite resolves overrides exactly as the web's `cn()` does.
-Layout uses Rune points 1:1 with CSS pixels.
-
 ## API reference
 
 ### `Button`
@@ -156,3 +150,9 @@ Variants: `Default`, `Xs`, `Sm`, `Lg`, `Icon`, `IconXs`, `IconSm`, `IconLg`.
 | Function | Description |
 |---|---|
 | `composite(top: Color, bottom: Color) -> Color` | Source-over in the window's blend space, re-exported for consumers that composite hover colours themselves. |
+
+## Differences from React
+
+The class strings are the ones in the TSX file, in the same order (base, variant, size,
+consumer class), so tailwind-merge-lite resolves overrides exactly as the web's `cn()` does.
+Layout uses Rune points 1:1 with CSS pixels.

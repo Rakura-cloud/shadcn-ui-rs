@@ -54,12 +54,6 @@ use shadcn_ui_rs::components::Toggle;
 Toggle::new("Disabled").disabled(true).build(theme)
 ```
 
-## Differences from React
-
-The pressed state lives in the caller's state and comes in with `Toggle::pressed`;
-`Toggle::on_toggle` reports the state a press flipped it to. `data-[state=on]:` classes are
-resolved by `with_state`.
-
 ## API reference
 
 ### `Toggle`
@@ -99,3 +93,9 @@ Variants: `Default`, `Sm`, `Lg`.
 |---|---|
 | `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
 | `classes() -> &'static str` | The merged class string the component applies: base, variant, size, then your `class`. |
+
+## Differences from React
+
+The pressed state lives in the caller's state and comes in with `Toggle::pressed`;
+`Toggle::on_toggle` reports the state a press flipped it to. `data-[state=on]:` classes are
+resolved by `with_state`.

@@ -59,18 +59,6 @@ Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open 
 Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
-## Differences from React
-
-A column laid out beside the page (`row().child(sidebar).child(SidebarInset…)`): the expanded
-width is 16rem and `collapsible="icon"`'s is 3rem (`Sidebar::collapsed`). Rune has no context,
-so the collapsed flag is passed to the parts that change with it (`SidebarGroup::collapsed`,
-`SidebarMenuButton::collapsed`, `SidebarMenuSub::collapsed`), and the open state is the
-caller's: `sidebar_trigger` only reports a press. The `--sidebar-*` colours are
-`SidebarColors`. The `floating` and `inset` variants are `Sidebar::variant` with
-`sidebar_inset_card` for the page, and the mobile sidebar is `Sidebar::build_sheet` (a left
-`Sheet` 18 rem wide; the caller decides when the window is mobile). Gaps: the `offcanvas`
-mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips.
-
 ## API reference
 
 ### `Sidebar`
@@ -161,3 +149,15 @@ Variants: `Default`, `Sm`, `Lg`.
 | `sidebar_trigger<S: 'static>(theme: &Theme, f: impl Fn(&mut S) + 'static) -> El` | `SidebarTrigger`: a ghost icon button, `size-7`. |
 | `sidebar_inset(theme: &Theme, children: impl IntoIterator<Item = El>) -> El` | `SidebarInset`: the page beside the sidebar, `relative flex w-full flex-1 flex-col bg-background`. |
 | `sidebar_inset_card(theme: &Theme, collapsed: bool, children: impl IntoIterator<Item = El>) -> El` | `SidebarInset` beside an `inset` sidebar: `m-2 ml-0 rounded-xl shadow-sm` (`ml-2` while collapsed). |
+
+## Differences from React
+
+A column laid out beside the page (`row().child(sidebar).child(SidebarInset…)`): the expanded
+width is 16rem and `collapsible="icon"`'s is 3rem (`Sidebar::collapsed`). Rune has no context,
+so the collapsed flag is passed to the parts that change with it (`SidebarGroup::collapsed`,
+`SidebarMenuButton::collapsed`, `SidebarMenuSub::collapsed`), and the open state is the
+caller's: `sidebar_trigger` only reports a press. The `--sidebar-*` colours are
+`SidebarColors`. The `floating` and `inset` variants are `Sidebar::variant` with
+`sidebar_inset_card` for the page, and the mobile sidebar is `Sidebar::build_sheet` (a left
+`Sheet` 18 rem wide; the caller decides when the window is mobile). Gaps: the `offcanvas`
+mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips.

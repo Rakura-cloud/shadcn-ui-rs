@@ -18,6 +18,11 @@ macro_rules! lucide {
 }
 
 lucide!(CHECK, "check", r#"<path d="M20 6 9 17l-5-5"/>"#);
+lucide!(
+    COPY,
+    "copy",
+    r#"<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>"#
+);
 lucide!(PLUS, "plus", r#"<path d="M5 12h14"/><path d="M12 5v14"/>"#);
 lucide!(INFO, "info", r#"<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>"#);
 lucide!(

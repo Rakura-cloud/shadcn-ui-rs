@@ -38,13 +38,6 @@ use shadcn_ui_rs::components::{Menu, MenuItem};
 Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("Inset").inset())
 ```
 
-## Differences from React
-
-Handlers are stored type-erased and wired when the owning menu gets its `on_open_change`:
-a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens
-while its trigger is hovered (caller state plus `MenuSub::on_open_change`) and closes when the
-pointer moves to a sibling. Arrow keys and typeahead move through the items (Rune's focus group). A menu taller than `MAX_H` scrolls (a sub menu does not). Gaps: none known.
-
 ## API reference
 
 ### `Menu`
@@ -120,3 +113,10 @@ Adds the press that runs an entry's handler and closes the menu.
 | Function | Description |
 |---|---|
 | `wire<S: 'static>(close: Rc<dyn Fn(&mut S)>) -> Wire` | A wire from a menu's `close` callback, for the owning component's `on_open_change`. |
+
+## Differences from React
+
+Handlers are stored type-erased and wired when the owning menu gets its `on_open_change`:
+a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens
+while its trigger is hovered (caller state plus `MenuSub::on_open_change`) and closes when the
+pointer moves to a sibling. Arrow keys and typeahead move through the items (Rune's focus group). A menu taller than `MAX_H` scrolls (a sub menu does not). Gaps: none known.

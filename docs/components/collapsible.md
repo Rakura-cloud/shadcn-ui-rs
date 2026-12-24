@@ -45,12 +45,6 @@ Collapsible::new(state.open)
     .build(theme)
 ```
 
-## Differences from React
-
-The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass `open`, put
-the always-visible children (the trigger among them, wired by the caller) in `Collapsible::child`
-and what `CollapsibleContent` holds in `Collapsible::content`, which exists only while open.
-
 ## API reference
 
 ### `Collapsible`
@@ -62,3 +56,9 @@ and what `CollapsibleContent` holds in `Collapsible::content`, which exists only
 | `child(child: El) -> Self` | Adds one child element. |
 | `content(child: El) -> Self` | The content element. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass `open`, put
+the always-visible children (the trigger among them, wired by the caller) in `Collapsible::child`
+and what `CollapsibleContent` holds in `Collapsible::content`, which exists only while open.

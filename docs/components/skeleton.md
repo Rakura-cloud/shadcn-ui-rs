@@ -27,12 +27,6 @@ row()
     )
 ```
 
-## Differences from React
-
-`animate-pulse` is Tailwind's 2 s opacity keyframes (1 → 0.5 → 1). The parser drops the class and
-the component runs the same cycle through Rune's loop engine, which only requests frames while
-the skeleton is visible.
-
 ## API reference
 
 ### `Skeleton`
@@ -45,3 +39,9 @@ A placeholder box in the theme's accent colour.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`animate-pulse` is Tailwind's 2 s opacity keyframes (1 → 0.5 → 1). The parser drops the class and
+the component runs the same cycle through Rune's loop engine, which only requests frames while
+the skeleton is visible.

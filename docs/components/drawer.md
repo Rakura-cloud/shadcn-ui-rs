@@ -56,13 +56,6 @@ Drawer::new("right")
 Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
-## Differences from React
-
-The same modal edge panel as `super::Sheet`, with rounded inner corners, a `border` on the side
-facing the page and, from the bottom, a grab handle. Dragging the panel toward its edge past a
-quarter of its size closes it, otherwise it springs back (vaul's gesture, minus the velocity
-flick). Gap: no `max-h-[80vh]` (Rune has no viewport units). `md:` classes are taken as met.
-
 ## API reference
 
 ### `Drawer`
@@ -133,3 +126,10 @@ Base classes: `text-sm text-muted-foreground`.
 ### `DrawerSide`
 
 Variants: `Top`, `Right`, `Bottom`, `Left`.
+
+## Differences from React
+
+The same modal edge panel as `super::Sheet`, with rounded inner corners, a `border` on the side
+facing the page and, from the bottom, a grab handle. Dragging the panel toward its edge past a
+quarter of its size closes it, otherwise it springs back (vaul's gesture, minus the velocity
+flick). Gap: no `max-h-[80vh]` (Rune has no viewport units). `md:` classes are taken as met.

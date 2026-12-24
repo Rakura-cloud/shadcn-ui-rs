@@ -53,12 +53,6 @@ use shadcn_ui_rs::components::Badge;
 Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)
 ```
 
-## Differences from React
-
-The class string is the TSX file's, in order (base, variant, consumer), so
-`merge_classes` resolves overrides exactly as the web's `cn()` does. Layout uses Rune points
-1:1 with CSS pixels.
-
 ## API reference
 
 ### `Badge`
@@ -88,3 +82,9 @@ Variants: `Default`, `Secondary`, `Destructive`, `Outline`, `Ghost`, `Link`.
 |---|---|
 | `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
 | `classes() -> &'static str` | The merged class string the component applies: base, variant, size, then your `class`. |
+
+## Differences from React
+
+The class string is the TSX file's, in order (base, variant, consumer), so
+`merge_classes` resolves overrides exactly as the web's `cn()` does. Layout uses Rune points
+1:1 with CSS pixels.

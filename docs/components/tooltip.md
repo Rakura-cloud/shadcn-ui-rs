@@ -25,14 +25,6 @@ Tooltip::new("add")
     .build(theme, layer)
 ```
 
-## Differences from React
-
-Whether it shows is the caller's state: pass `open` and report hover through
-`Tooltip::on_open_change`, which also reports Escape (`false`) while the trigger has focus.
-A touch screen (`Theme::touch`) has no hover, and as with Radix nothing opens it there but your own trigger.
-Gap: Rune has no focus-change event, so focusing the trigger does not open it. The surface goes in the app's overlay layer; `build` returns the
-trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TSX draws it.
-
 ## API reference
 
 ### `Tooltip`
@@ -50,3 +42,11 @@ trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TS
 | `child(child: El) -> Self` | Adds one child element. |
 | `on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when it opens or closes (trigger press, Escape, outside press). |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+## Differences from React
+
+Whether it shows is the caller's state: pass `open` and report hover through
+`Tooltip::on_open_change`, which also reports Escape (`false`) while the trigger has focus.
+A touch screen (`Theme::touch`) has no hover, and as with Radix nothing opens it there but your own trigger.
+Gap: Rune has no focus-change event, so focusing the trigger does not open it. The surface goes in the app's overlay layer; `build` returns the
+trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TSX draws it.
