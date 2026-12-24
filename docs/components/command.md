@@ -98,16 +98,6 @@ Command::new("keywords")
     .build(theme)
 ```
 
-## Differences from React
-
-The query (a `TextEdit`) and the active item are the caller's state, as with the other popups:
-`Command::on_edit` reaches the query, `Command::on_active` reports the item the pointer or the
-arrow keys moved to, and each `CommandItem::on_select` runs on a press or Enter. Focus stays in
-the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the
-ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and
-results are sorted by that rank. Gaps: cmdk's exact scoring, `CommandDialog` (put a `Command`
-in a `super::Dialog` with `overflow-hidden p-0`). The arrows scroll the active item into view.
-
 ## API reference
 
 ### `Command`
@@ -148,3 +138,13 @@ in a `super::Dialog` with `overflow-hidden p-0`). The arrows scroll the active i
 | `new() -> Self` | Creates it with shadcn's defaults. |
 | `heading(heading: impl Into<String>) -> Self` | Sets `heading`. |
 | `item(item: CommandItem) -> Self` | Adds one item. |
+
+## Differences from React
+
+The query (a `TextEdit`) and the active item are the caller's state, as with the other popups:
+`Command::on_edit` reaches the query, `Command::on_active` reports the item the pointer or the
+arrow keys moved to, and each `CommandItem::on_select` runs on a press or Enter. Focus stays in
+the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the
+ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and
+results are sorted by that rank. Gaps: cmdk's exact scoring, `CommandDialog` (put a `Command`
+in a `super::Dialog` with `overflow-hidden p-0`). The arrows scroll the active item into view.

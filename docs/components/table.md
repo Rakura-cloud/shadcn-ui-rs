@@ -27,14 +27,6 @@ Table::new()
     .build(theme)
 ```
 
-## Differences from React
-
-Rune has no table layout, so a `Table` is told its `Column`s: a fixed width, or a share of
-the space left over, and every row lays its cells out the same way, which keeps columns
-aligned. A browser sizes auto columns by content; here the shares are the caller's choice.
-There is no `colSpan`: fill the spanned columns with empty cells. `border-b` / `border-t` rules
-are drawn as 1 pt lines between rows, as the TSX's `tr` / `tfoot` borders appear.
-
 ## API reference
 
 ### `Table`
@@ -82,3 +74,11 @@ A row of cells. `selected` is `data-state=selected`.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `selected(selected: bool) -> Self` | Which entry is selected. |
 | `cell(cell: Part) -> Self` | Sets `cell`. |
+
+## Differences from React
+
+Rune has no table layout, so a `Table` is told its `Column`s: a fixed width, or a share of
+the space left over, and every row lays its cells out the same way, which keeps columns
+aligned. A browser sizes auto columns by content; here the shares are the caller's choice.
+There is no `colSpan`: fill the spanned columns with empty cells. `border-b` / `border-t` rules
+are drawn as 1 pt lines between rows, as the TSX's `tr` / `tfoot` borders appear.

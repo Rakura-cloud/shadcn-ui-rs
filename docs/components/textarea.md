@@ -38,10 +38,6 @@ col()
     .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
 ```
 
-## Differences from React
-
-`field-sizing-content` is what Rune's multi-line text input does: it grows with its text.
-
 ## API reference
 
 ### `Textarea`
@@ -61,3 +57,7 @@ col()
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`field-sizing-content` is what Rune's multi-line text input does: it grows with its text.

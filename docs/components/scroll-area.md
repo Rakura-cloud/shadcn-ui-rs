@@ -33,13 +33,6 @@ use shadcn_ui_rs::components::ScrollArea;
 ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().gap(16.0).padding(16.0).child(text("One")).child(text("Two"))).build(theme)
 ```
 
-## Differences from React
-
-The area is a clipped box (its classes) around a Rune scroll viewport whose scroll bar is drawn
-in the TSX's look: a `bg-border` pill in a 10 pt gutter. Radix's default `type="hover"` is what
-Rune's overlay bar does (it appears while scrolling or while the pointer is near the edge and
-fades at rest). Gaps: vertical or horizontal, not both at once, and no `type="always"`.
-
 ## API reference
 
 ### `ScrollArea`
@@ -51,3 +44,10 @@ fades at rest). Gaps: vertical or horizontal, not both at once, and no `type="al
 | `horizontal(horizontal: bool) -> Self` | Sets `horizontal`. |
 | `child(child: El) -> Self` | Adds one child element. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The area is a clipped box (its classes) around a Rune scroll viewport whose scroll bar is drawn
+in the TSX's look: a `bg-border` pill in a 10 pt gutter. Radix's default `type="hover"` is what
+Rune's overlay bar does (it appears while scrolling or while the pointer is near the edge and
+fades at rest). Gaps: vertical or horizontal, not both at once, and no `type="always"`.

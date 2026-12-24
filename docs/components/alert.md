@@ -48,13 +48,6 @@ Alert::new()
     .build(theme)
 ```
 
-## Differences from React
-
-The web alert is a two-column CSS grid: an icon column (0 wide without an icon, 16 pt with one)
-and the title/description column. This port uses a row for the icon case and a column without,
-with the same 12 pt icon gap. The destructive variant's description colour comes from a `*:`
-selector on the web; here `AlertDescription::color` sets it.
-
 ## API reference
 
 ### `Alert`
@@ -109,3 +102,10 @@ The alert's description: 14 pt muted text, wrapping.
 | `color(color: Color) -> Self` | Overrides the color. |
 | `child(child: El) -> Self` | Adds one child element. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The web alert is a two-column CSS grid: an icon column (0 wide without an icon, 16 pt with one)
+and the title/description column. This port uses a row for the icon case and a column without,
+with the same 12 pt icon gap. The destructive variant's description colour comes from a `*:`
+selector on the web; here `AlertDescription::color` sets it.

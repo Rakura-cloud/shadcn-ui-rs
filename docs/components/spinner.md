@@ -28,12 +28,6 @@ use shadcn_ui_rs::components::Spinner;
 Spinner::new().class("size-8 text-primary").build(theme)
 ```
 
-## Differences from React
-
-`animate-spin` is Tailwind's linear one-second turn; Rune's rotation loop does the same and
-only requests frames while the spinner is on screen. Under the OS's reduced-motion setting
-Rune holds it still, where the CSS keeps spinning.
-
 ## API reference
 
 ### `Spinner`
@@ -44,3 +38,9 @@ Rune holds it still, where the CSS keeps spinning.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`animate-spin` is Tailwind's linear one-second turn; Rune's rotation loop does the same and
+only requests frames while the spinner is on screen. Under the OS's reduced-motion setting
+Rune holds it still, where the CSS keeps spinning.

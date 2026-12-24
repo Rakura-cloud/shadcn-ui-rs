@@ -31,11 +31,6 @@ Pagination::new()
     .build(theme)
 ```
 
-## Differences from React
-
-`PaginationLink` is a `Button` (ghost, or outline when active), as in the TSX, so the links
-are functions returning the builder: give them `on_press` and `build`.
-
 ## API reference
 
 ### `Pagination`
@@ -83,3 +78,8 @@ Base classes: `flex flex-row items-center gap-1`.
 | `pagination_previous() -> Button` | "Previous": a left chevron before the label. |
 | `pagination_next(theme: &Theme) -> Button` | "Next": the label, then a right chevron (an icon child, which Button lays out last). |
 | `pagination_ellipsis(theme: &Theme) -> El` | `PaginationEllipsis`: a `size-9` box with a 16 pt "more" glyph. |
+
+## Differences from React
+
+`PaginationLink` is a `Button` (ghost, or outline when active), as in the TSX, so the links
+are functions returning the builder: give them `on_press` and `build`.

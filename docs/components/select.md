@@ -120,12 +120,6 @@ Select::new("status")
     .build(theme, layer)
 ```
 
-## Differences from React
-
-The value and `open` are the caller's state. The list is `item-aligned` like the TSX's default:
-it opens over the trigger with the selected item (or the first) on the trigger's text. Arrow keys, Home/End and typeahead come from Rune's focus group. Gaps:
-a list taller than `MAX_H` scrolls (from the top: it does not start at the selected item).
-
 ## API reference
 
 ### `Select`
@@ -156,3 +150,9 @@ Variants: `Default`, `Sm`.
 | Method | Description |
 |---|---|
 | `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
+
+## Differences from React
+
+The value and `open` are the caller's state. The list is `item-aligned` like the TSX's default:
+it opens over the trigger with the selected item (or the first) on the trigger's text. Arrow keys, Home/End and typeahead come from Rune's focus group. Gaps:
+a list taller than `MAX_H` scrolls (from the top: it does not start at the selected item).

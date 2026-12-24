@@ -128,16 +128,6 @@ ResizablePanelGroup::new()
     .build(theme)
 ```
 
-## Differences from React
-
-The panel sizes (percentages that add up to 100) are the caller's state: pass them with
-`ResizablePanelGroup::sizes` and take dragged ones from `ResizablePanelGroup::on_resize`.
-Rune has no container queries, so the group needs its length along its axis
-(`ResizablePanelGroup::length`, in points) to turn a drag distance into a percentage.
-A focused handle moves with the arrow keys (10 % a press, as react-resizable-panels does) and
-`ResizablePanelGroup::limits` sets a panel's `minSize` and `maxSize`. Gaps: no collapsible
-panels, no layout persistence.
-
 ## API reference
 
 ### `ResizablePanelGroup`
@@ -154,3 +144,13 @@ panels, no layout persistence.
 | `length(length: f32) -> Self` | How many slots or characters. |
 | `on_resize<S: 'static>(f: impl Fn(&mut S, Vec<f32>) + 'static) -> Self` | Handler for `resize`. Receives the app state. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The panel sizes (percentages that add up to 100) are the caller's state: pass them with
+`ResizablePanelGroup::sizes` and take dragged ones from `ResizablePanelGroup::on_resize`.
+Rune has no container queries, so the group needs its length along its axis
+(`ResizablePanelGroup::length`, in points) to turn a drag distance into a percentage.
+A focused handle moves with the arrow keys (10 % a press, as react-resizable-panels does) and
+`ResizablePanelGroup::limits` sets a panel's `minSize` and `maxSize`. Gaps: no collapsible
+panels, no layout persistence.

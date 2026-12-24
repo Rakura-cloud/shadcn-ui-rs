@@ -61,16 +61,6 @@ use shadcn_ui_rs::components::NavigationMenuLink;
 NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s.count += 1).build(theme)
 ```
 
-## Differences from React
-
-The caller's state is which item's content is open (`Some(value)`); `NavigationMenu::on_change`
-reports a press or hover on a trigger and the pointer leaving the menu (`None`). As in Radix,
-hovering a trigger opens it after 200 ms unless a menu is open already (then it switches at
-once). Leaving closes at once, not after Radix's 150 ms: the root and the content are two hover
-areas, and a delayed close from one would race the other's enter. The content does not slide
-between items. With the default viewport the content shows in one box under the list's left edge; with
-`.viewport(false)` it hangs under its own trigger.
-
 ## API reference
 
 ### `NavigationMenu`
@@ -107,3 +97,13 @@ One item of the list: a trigger that opens `content`, or a plain link.
 |---|---|
 | `trigger(value: impl Into<String>, label: impl Into<String>, content: El) -> Self` | The element that opens it. |
 | `link(link: El) -> Self` | Sets `link`. |
+
+## Differences from React
+
+The caller's state is which item's content is open (`Some(value)`); `NavigationMenu::on_change`
+reports a press or hover on a trigger and the pointer leaving the menu (`None`). As in Radix,
+hovering a trigger opens it after 200 ms unless a menu is open already (then it switches at
+once). Leaving closes at once, not after Radix's 150 ms: the root and the content are two hover
+areas, and a delayed close from one would race the other's enter. The content does not slide
+between items. With the default viewport the content shows in one box under the list's left edge; with
+`.viewport(false)` it hangs under its own trigger.

@@ -32,12 +32,6 @@ row()
     .child(Avatar::new().size(AvatarSize::Lg).child(AvatarFallback::new("LG").build(theme)).build(theme))
 ```
 
-## Differences from React
-
-`AvatarImage` is not ported: Rune's image pipeline loads and decodes asynchronously and needs a
-bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback
-circle with initials, or an app's own child.
-
 ## API reference
 
 ### `Avatar`
@@ -79,3 +73,9 @@ The initials circle shown when no image is ready.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`AvatarImage` is not ported: Rune's image pipeline loads and decodes asynchronously and needs a
+bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback
+circle with initials, or an app's own child.

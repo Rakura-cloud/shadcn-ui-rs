@@ -63,13 +63,6 @@ Sheet::new("plain").aria_label("Plain sheet").open(state.open).on_close(|s: &mut
 Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
 
-## Differences from React
-
-A `super::Dialog`-style modal panel docked to a window edge. `open` is the caller's state;
-`Sheet::on_close` runs for Escape, a press on the scrim and the close button. The edge border
-(`border-l` …) is a one-sided Rune border. `sm:max-w-sm` is taken as met (desktop widths), and
-the slide uses Rune's move-from-edge transition.
-
 ## API reference
 
 ### `Sheet`
@@ -139,3 +132,10 @@ Base classes: `text-sm text-muted-foreground`.
 ### `SheetSide`
 
 Variants: `Top`, `Right`, `Bottom`, `Left`.
+
+## Differences from React
+
+A `super::Dialog`-style modal panel docked to a window edge. `open` is the caller's state;
+`Sheet::on_close` runs for Escape, a press on the scrim and the close button. The edge border
+(`border-l` …) is a one-sided Rune border. `sm:max-w-sm` is taken as met (desktop widths), and
+the slide uses Rune's move-from-edge transition.

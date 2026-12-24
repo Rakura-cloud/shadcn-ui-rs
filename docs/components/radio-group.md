@@ -37,12 +37,6 @@ use shadcn_ui_rs::components::RadioGroupItem;
 row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
 ```
 
-## Differences from React
-
-The group is its `grid gap-3` box; the selected value lives in the caller's state, and each
-`RadioGroupItem` is told whether it is the selected one and what selecting it does, as
-`super::Checkbox` is told its state. The indicator is Lucide's `CircleIcon` at `size-2`.
-
 ## API reference
 
 ### `RadioGroup`
@@ -71,3 +65,9 @@ The group is its `grid gap-3` box; the selected value lives in the caller's stat
 | `on_select_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self` | Handler for `select tx`. Receives the app state. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The group is its `grid gap-3` box; the selected value lives in the caller's state, and each
+`RadioGroupItem` is told whether it is the selected one and what selecting it does, as
+`super::Checkbox` is told its state. The indicator is Lucide's `CircleIcon` at `size-2`.

@@ -36,11 +36,6 @@ row()
     .child(text("Docs"))
 ```
 
-## Differences from React
-
-The TSX picks its size with `data-[orientation=…]` variants; this port takes the orientation as
-a builder argument instead, which is the same choice Rune's own `Divider` makes.
-
 ## API reference
 
 ### `Separator`
@@ -64,3 +59,8 @@ Variants: `Horizontal`, `Vertical`.
 | Method | Description |
 |---|---|
 | `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
+
+## Differences from React
+
+The TSX picks its size with `data-[orientation=…]` variants; this port takes the orientation as
+a builder argument instead, which is the same choice Rune's own `Divider` makes.

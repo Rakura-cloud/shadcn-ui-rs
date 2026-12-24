@@ -56,13 +56,6 @@ use shadcn_ui_rs::components::{FieldGroup, FieldSet, field_legend_label};
 FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGroup::new().build(theme)).build(theme)
 ```
 
-## Differences from React
-
-`responsive` orientation switches at a 448 px container; Rune has no container queries, so it
-is laid out as `vertical` (use `horizontal` where the container is wide). `data-[invalid=true]:
-text-destructive` is inherited text colour in CSS; pass `text-destructive` to the label and
-description instead. The description's `nth-last-2:-mt-1` tightening is left out.
-
 ## API reference
 
 ### `Field`
@@ -185,3 +178,10 @@ Variants: `Vertical`, `Horizontal`, `Responsive`.
 | `field_legend_label(label: impl Into<String>) -> FieldLegend` | `<FieldLegend variant="label">`. |
 | `field_label(label: impl Into<String>) -> Label` | `FieldLabel`: a [`Label`] with `flex w-fit gap-2 leading-snug`. |
 | `field_separator(theme: &Theme, label: Option<&str>) -> El` | `FieldSeparator`: a rule, with `label` centred over it on the page background. |
+
+## Differences from React
+
+`responsive` orientation switches at a 448 px container; Rune has no container queries, so it
+is laid out as `vertical` (use `horizontal` where the container is wide). `data-[invalid=true]:
+text-destructive` is inherited text colour in CSS; pass `text-destructive` to the label and
+description instead. The description's `nth-last-2:-mt-1` tightening is left out.

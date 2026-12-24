@@ -2749,7 +2749,7 @@ Button::new("Full width").class("w-full rounded-full").build(theme)
 
 pub const EXAMPLES: usize = 156;
 pub static PAGES: &[Page] = &[
-    Page { slug: r####"getting-started"####, title: r####"Getting started"####, group: r####"Get started"####, blocks: &[
+    Page { slug: r####"getting-started"####, title: r####"Getting started"####, group: r####"Guide"####, blocks: &[
         Block::P(r####"shadcn-ui-rs is the shadcn/ui component set for Rune, a Rust UI framework that draws with wgpu on desktop and in a browser canvas. The components are plain Rust builders. You keep the state; they draw it."####, &[]),
         Block::H2(r####"Installation"####),
         Block::P(r####"Neither crate is on crates.io yet, so both come from git. Pin Rune to the revision shadcn-ui-rs is built against, and repeat Rune's patched dependencies (Cargo applies a dependency's [patch] only in its own workspace):"####, &[(183, 190, 0)]),
@@ -2821,7 +2821,6 @@ Button::new("Full width").class("w-full rounded-full").build(theme)"####, ex_get
     ] },
     Page { slug: r####"accordion"####, title: r####"Accordion"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A vertically stacked set of interactive headings that each reveal a section of content."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Accordion. Source: accordion.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The list of open items is your state. Pass it to open, and update it in on_toggle."####, &[(49, 53, 0), (72, 81, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Accordion, AccordionItem};
@@ -2858,17 +2857,16 @@ Accordion::new()
     .class("w-full")
     .item(AccordionItem::new("a", "Can't open this").disabled(true))
     .build(theme)"####, ex_accordion_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Which items are open is the caller's state (pass the open values; on_toggle reports the value pressed and whether it should now be open, so "single" or "multiple" is the caller's rule). Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its up twin where the web turns it (a turned layer blanks the CPU painter)."####, &[(66, 75, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Accordion"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Accordion"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"open<I, V>(values: I) -> Self where"####,r####"Whether it is open. The caller owns this state."####],&[r####"item(item: AccordionItem) -> Self"####,r####"Adds one item."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, &str, bool, &mut Tx) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"AccordionItem"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(value: impl Into<String>, title: impl Into<String>) -> AccordionItem"####,r####"Creates it with the given arguments."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger_class(class: impl AsRef<str>) -> Self"####,r####"Extra classes for the trigger."####],&[r####"content_class(class: impl AsRef<str>) -> Self"####,r####"Extra classes for the content."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Which items are open is the caller's state (pass the open values; on_toggle reports the value pressed and whether it should now be open, so "single" or "multiple" is the caller's rule). Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its up twin where the web turns it (a turned layer blanks the CPU painter)."####, &[(66, 75, 0)]),
     ] },
     Page { slug: r####"alert"####, title: r####"Alert"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a callout for user attention."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Alert. Source: alert.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle}, icons};
 
@@ -2894,8 +2892,6 @@ Alert::new()
     .child(AlertTitle::new("Your trial ends in three days").build(theme))
     .child(AlertDescription::new("Upgrade to keep your projects.").build(theme))
     .build(theme)"####, ex_alert_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The web alert is a two-column CSS grid: an icon column (0 wide without an icon, 16 pt with one) and the title/description column. This port uses a row for the icon case and a column without, with the same 12 pt icon gap. The destructive variant's description colour comes from a *: selector on the web; here AlertDescription::color sets it."####, &[(279, 281, 0), (308, 331, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Alert"####),
         Block::P(r####"A shadcn Alert. Add AlertTitle and AlertDescription children, optionally with a leading icon."####, &[(20, 30, 0), (35, 51, 0)]),
@@ -2910,10 +2906,11 @@ Alert::new()
         Block::H3(r####"AlertDescription"####),
         Block::P(r####"The alert's description: 14 pt muted text, wrapping."####, &[]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> AlertDescription"####,r####"Creates it with the given arguments."####],&[r####"empty() -> AlertDescription"####,r####"Sets empty."####],&[r####"label(label: impl Into<String>) -> Self"####,r####"The text label."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"color(color: Color) -> Self"####,r####"Overrides the color."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The web alert is a two-column CSS grid: an icon column (0 wide without an icon, 16 pt with one) and the title/description column. This port uses a row for the icon case and a column without, with the same 12 pt icon gap. The destructive variant's description colour comes from a *: selector on the web; here AlertDescription::color sets it."####, &[(279, 281, 0), (308, 331, 0)]),
     ] },
     Page { slug: r####"alert-dialog"####, title: r####"Alert Dialog"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A modal dialog that interrupts the user with important content and expects a response."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Alert Dialog. Source: alert_dialog.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"An alert dialog is pushed into the app's overlay layer, which is drawn above the page. Whether it is open is your state."####, &[(49, 54, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
@@ -2951,8 +2948,6 @@ AlertDialog::new("small")
     .build(theme, layer);
 
 Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_alert_dialog_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"A Dialog without the close button whose scrim does not dismiss it: the caller closes it from its Cancel and Action buttons (AlertDialog::on_close runs for Escape). sm: classes are taken as met (desktop widths); group-data-[size=…] styles are applied by hand from AlertDialogSize, so pass the same size to the header, title, description and footer."####, &[(2, 8, 0), (124, 145, 0), (164, 167, 0), (211, 232, 0), (265, 280, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"AlertDialog"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> AlertDialog"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"size(size: AlertDialogSize) -> Self"####,r####"The size prop."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
@@ -2971,10 +2966,11 @@ Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::H3(r####"AlertDialogMedia"####),
         Block::P(r####"Base classes: mb-2 inline-flex size-16 items-center justify-center rounded-md bg-muted."####, &[(14, 86, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"A Dialog without the close button whose scrim does not dismiss it: the caller closes it from its Cancel and Action buttons (AlertDialog::on_close runs for Escape). sm: classes are taken as met (desktop widths); group-data-[size=…] styles are applied by hand from AlertDialogSize, so pass the same size to the header, title, description and footer."####, &[(2, 8, 0), (124, 145, 0), (164, 167, 0), (211, 232, 0), (265, 280, 0)]),
     ] },
     Page { slug: r####"aspect-ratio"####, title: r####"Aspect Ratio"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays content within a desired ratio."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Aspect Ratio. Source: aspect_ratio.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"AspectRatio::new(ratio) takes width divided by height. It fills the width it is given and sets its own height."####, &[(0, 23, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::AspectRatio;
@@ -2989,15 +2985,14 @@ AspectRatio::new(16.0 / 9.0)
         Block::Example(r####"use shadcn_ui_rs::components::AspectRatio;
 
 AspectRatio::new(1.0).child(text("1:1")).build().fill(theme.colors.muted)"####, ex_aspect_ratio_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"(Radix's AspectRatio: a box whose height follows its width)."####, &[(9, 20, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"AspectRatio"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(ratio: f32) -> AspectRatio"####,r####"Creates it with the given arguments."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build() -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"(Radix's AspectRatio: a box whose height follows its width)."####, &[(9, 20, 0)]),
     ] },
     Page { slug: r####"avatar"####, title: r####"Avatar"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"An image element with a fallback for representing the user."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Avatar. Source: avatar.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::{Avatar, AvatarFallback};
 
@@ -3011,8 +3006,6 @@ row()
     .child(Avatar::new().size(AvatarSize::Sm).child(AvatarFallback::new("SM").size(AvatarSize::Sm).build(theme)).build(theme))
     .child(Avatar::new().size(AvatarSize::Default).child(AvatarFallback::new("MD").build(theme)).build(theme))
     .child(Avatar::new().size(AvatarSize::Lg).child(AvatarFallback::new("LG").build(theme)).build(theme))"####, ex_avatar_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"AvatarImage is not ported: Rune's image pipeline loads and decodes asynchronously and needs a bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback circle with initials, or an app's own child."####, &[(0, 11, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Avatar"####),
         Block::P(r####"A circular avatar box. Put an AvatarFallback or an app child inside."####, &[(30, 44, 0)]),
@@ -3024,10 +3017,11 @@ row()
         Block::H3(r####"AvatarFallback"####),
         Block::P(r####"The initials circle shown when no image is ready."####, &[]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(initials: impl Into<String>) -> AvatarFallback"####,r####"Creates it with the given arguments."####],&[r####"empty() -> AvatarFallback"####,r####"Sets empty."####],&[r####"size(size: Size) -> Self"####,r####"The size prop."####],&[r####"initials(initials: impl Into<String>) -> Self"####,r####"Sets initials."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"AvatarImage is not ported: Rune's image pipeline loads and decodes asynchronously and needs a bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback circle with initials, or an app's own child."####, &[(0, 11, 0)]),
     ] },
     Page { slug: r####"badge"####, title: r####"Badge"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a badge or a component that looks like a badge."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Badge. Source: badge.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::Badge;
 
@@ -3053,8 +3047,6 @@ Badge::new("Verified").variant(BadgeVariant::Secondary).icon(&icons::CIRCLE_CHEC
         Block::Example(r####"use shadcn_ui_rs::components::Badge;
 
 Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)"####, ex_badge_3::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The class string is the TSX file's, in order (base, variant, consumer), so merge_classes resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(75, 88, 0), (129, 133, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Badge"####),
         Block::P(r####"A shadcn Badge. Build it with Badge::build."####, &[(30, 42, 0)]),
@@ -3063,10 +3055,11 @@ Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabu
         Block::P(r####"variants.variant in the TSX file."####, &[(0, 16, 0)]),
         Block::P(r####"Variants: Default, Secondary, Destructive, Outline, Ghost, Link."####, &[(10, 17, 0), (19, 28, 0), (30, 41, 0), (43, 50, 0), (52, 57, 0), (59, 63, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"name() -> &'static str"####,r####"The name as written in shadcn (for example "outline")."####],&[r####"classes() -> &'static str"####,r####"The merged class string the component applies: base, variant, size, then your class."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The class string is the TSX file's, in order (base, variant, consumer), so merge_classes resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(75, 88, 0), (129, 133, 0)]),
     ] },
     Page { slug: r####"breadcrumb"####, title: r####"Breadcrumb"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays the path to the current resource using a hierarchy of links."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Breadcrumb. Source: breadcrumb.rs."####, &[(47, 60, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A breadcrumb is built from parts: Breadcrumb wraps a BreadcrumbList, which holds BreadcrumbItems with a breadcrumb_separator between them."####, &[(34, 44, 0), (53, 67, 0), (81, 95, 0), (104, 124, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{
@@ -3103,8 +3096,6 @@ Breadcrumb::new()
             .build(theme),
     )
     .build(theme)"####, ex_breadcrumb_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The list's text-sm text-muted-foreground is inherited by its items in CSS; here the link and page parts carry it."####, &[(11, 40, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Breadcrumb"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3122,10 +3113,11 @@ Breadcrumb::new()
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> BreadcrumbLink"####,r####"Creates it with the given arguments."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"breadcrumb_separator(theme: &Theme) -> El"####,r####"BreadcrumbSeparator's default chevron: [&>svg]:size-3.5, in the muted text colour."####],&[r####"breadcrumb_ellipsis(theme: &Theme) -> El"####,r####"BreadcrumbEllipsis: a size-9 box with a 16 pt "more" glyph."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The list's text-sm text-muted-foreground is inherited by its items in CSS; here the link and page parts carry it."####, &[(11, 40, 0)]),
     ] },
     Page { slug: r####"button"####, title: r####"Button"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a button or a component that looks like a button."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Button. Source: button.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Button::new(label) takes the text. Pass handlers with on_press; they receive your app state, the same one you pass to AppSpec."####, &[(0, 18, 0), (54, 62, 0), (118, 125, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Button;
@@ -3173,8 +3165,6 @@ Button::new("Disabled").disabled(true).build(theme)"####, ex_button_5::f),
 use shadcn_ui_rs::components::Button;
 
 Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after(Duration::from_secs(2)); }).build(theme)"####, ex_button_6::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The class strings are the ones in the TSX file, in the same order (base, variant, size, consumer class), so tailwind-merge-lite resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(168, 172, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Button"####),
         Block::P(r####"A shadcn Button. Build it with Button::build; handlers are type-erased and attached last, as in the rest of Rune's component builders."####, &[(31, 44, 0)]),
@@ -3190,10 +3180,11 @@ Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"name() -> &'static str"####,r####"The name as written in shadcn (for example "outline")."####],&[r####"classes() -> &'static str"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"is_icon() -> bool"####,r####"Sets is_icon."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"composite(top: Color, bottom: Color) -> Color"####,r####"Source-over in the window's blend space, re-exported for consumers that composite hover colours themselves."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The class strings are the ones in the TSX file, in the same order (base, variant, size, consumer class), so tailwind-merge-lite resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(168, 172, 0)]),
     ] },
     Page { slug: r####"button-group"####, title: r####"Button Group"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A container that groups related buttons together with consistent styling."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Button Group. Source: button_group.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, ButtonGroup, Variant};
 
@@ -3220,8 +3211,6 @@ ButtonGroup::new()
     .child(button_group_separator(theme, ButtonGroupOrientation::Horizontal))
     .child(Button::new("Paste").variant(Variant::Secondary).build(theme))
     .build(theme)"####, ex_button_group_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Children are built elements (buttons, ButtonGroupText, separators). The group squares the corners the neighbours share, as [&>*:not(:first-child)]:rounded-l-none does, and, with overlap_borders (the default, for outline buttons), lets each button overlap the previous by its 1 pt border where the TSX drops it with border-l-0. Turn that off for borderless buttons."####, &[(38, 53, 0), (123, 161, 0), (178, 193, 0), (315, 325, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ButtonGroup"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> ButtonGroup"####,r####"Creates it with shadcn's defaults."####],&[r####"orientation(orientation: Orientation) -> Self"####,r####"horizontal or vertical."####],&[r####"overlap_borders(overlap: bool) -> Self"####,r####"Sets overlap_borders."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3232,10 +3221,11 @@ ButtonGroup::new()
         Block::P(r####"Variants: Horizontal, Vertical."####, &[(10, 20, 0), (22, 30, 0)]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"button_group_separator(theme: &Theme, orientation: Orientation) -> El"####,r####"ButtonGroupSeparator: a 1 pt rule in the input colour, stretching the group's cross axis."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Children are built elements (buttons, ButtonGroupText, separators). The group squares the corners the neighbours share, as [&>*:not(:first-child)]:rounded-l-none does, and, with overlap_borders (the default, for outline buttons), lets each button overlap the previous by its 1 pt border where the TSX drops it with border-l-0. Turn that off for borderless buttons."####, &[(38, 53, 0), (123, 161, 0), (178, 193, 0), (315, 325, 0)]),
     ] },
     Page { slug: r####"calendar"####, title: r####"Calendar"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A date field component that allows users to enter and edit a date."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Calendar. Source: calendar.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Calendar::new(month) shows the month that holds this date. The shown month and the selected day are your state. Give each calendar on a page its own .key(...): the arrow keys move focus by key."####, &[(0, 20, 0), (149, 158, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Calendar, Date};
@@ -3306,8 +3296,6 @@ Calendar::new(state.month).key("dropdowns")
     .on_select(|s: &mut State, day: Date| s.day = Some(day))
     .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build_in(theme, layer)"####, ex_calendar_5::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Weeks start on Sunday and outside days show (one month by default, Calendar::months for several): mode="single" through Calendar::selected and mode="range" through Calendar::range (with Range::pick applying react-day-picker's rules to a pressed day). The shown month, the selection and today are the caller's state: Rune has no clock on every target, so today is passed in. Calendar::disabled is react-day-picker's disabled matcher: those days are dimmed and take no press. captionLayout="dropdown" is Calendar::caption_dropdowns: month and year super::Selects in place of the label, which push their lists into the layer, so build with Calendar::build_in. Gaps: week numbers, and keyboard movement beyond Rune's arrow-key focus group (it does not cross months)."####, &[(67, 83, 0), (98, 111, 0), (120, 138, 0), (143, 155, 0), (164, 179, 0), (186, 197, 0), (286, 291, 0), (354, 359, 0), (374, 392, 0), (415, 423, 0), (474, 498, 0), (502, 529, 0), (546, 559, 0), (637, 655, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Calendar"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(month: Date) -> Calendar"####,r####"Creates it with the given arguments."####],&[r####"caption_dropdowns<S: 'static>(years: RangeInclusive<i32>, open: Option<CaptionMenu>, on_open: impl Fn(&mut S, Option<CaptionMenu>) + 'static, on_month: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Sets caption_dropdowns."####],&[r####"key(key: impl Into<String>) -> Self"####,r####"Sets key."####],&[r####"months(months: u32) -> Self"####,r####"Sets months."####],&[r####"disabled(off: impl Fn(Date) -> bool + 'static) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"today(today: Date) -> Self"####,r####"Sets today."####],&[r####"selected(selected: Option<Date>) -> Self"####,r####"Which entry is selected."####],&[r####"range(range: Range) -> Self"####,r####"Sets range."####],&[r####"show_outside_days(show: bool) -> Self"####,r####"Sets show_outside_days."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Called when an entry is picked."####],&[r####"on_month_change<S: 'static>(f: impl Fn(&mut S, Date) + 'static) -> Self"####,r####"Handler for month change. Receives the app state."####],&[r####"build_in(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Sets build_in."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3322,10 +3310,11 @@ Calendar::new(state.month).key("dropdowns")
         Block::P(r####"Variants: Month, Year."####, &[(10, 15, 0), (17, 21, 0)]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"days_in_month(year: i32, month: u32) -> u32"####,r####"Sets days_in_month."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Weeks start on Sunday and outside days show (one month by default, Calendar::months for several): mode="single" through Calendar::selected and mode="range" through Calendar::range (with Range::pick applying react-day-picker's rules to a pressed day). The shown month, the selection and today are the caller's state: Rune has no clock on every target, so today is passed in. Calendar::disabled is react-day-picker's disabled matcher: those days are dimmed and take no press. captionLayout="dropdown" is Calendar::caption_dropdowns: month and year super::Selects in place of the label, which push their lists into the layer, so build with Calendar::build_in. Gaps: week numbers, and keyboard movement beyond Rune's arrow-key focus group (it does not cross months)."####, &[(67, 83, 0), (98, 111, 0), (120, 138, 0), (143, 155, 0), (164, 179, 0), (186, 197, 0), (286, 291, 0), (354, 359, 0), (374, 392, 0), (415, 423, 0), (474, 498, 0), (502, 529, 0), (546, 559, 0), (637, 655, 0)]),
     ] },
     Page { slug: r####"card"####, title: r####"Card"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a card with header, content, and footer."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Card. Source: card.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
 
@@ -3354,8 +3343,6 @@ Card::new()
             .build(theme),
     )
     .build(theme)"####, ex_card_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The class strings are the TSX file's. The web header is a CSS grid; Rune has no grid container, so CardHeader stacks its children in a column and parks CardActions at the top right, which is where the grid's 1fr auto columns put them."####, &[(99, 109, 0), (152, 162, 0), (208, 216, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Card"####),
         Block::P(r####"A shadcn Card: a column with 24 pt gaps, 14 pt corners, a border and a small shadow. Base classes: flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm."####, &[(99, 180, 0)]),
@@ -3378,10 +3365,11 @@ Card::new()
         Block::H3(r####"CardFooter"####),
         Block::P(r####"The card's footer: a centered row with 24 pt horizontal padding. Base classes: flex items-center px-6 [.border-t]:pt-6."####, &[(79, 118, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The class strings are the TSX file's. The web header is a CSS grid; Rune has no grid container, so CardHeader stacks its children in a column and parks CardActions at the top right, which is where the grid's 1fr auto columns put them."####, &[(99, 109, 0), (152, 162, 0), (208, 216, 0)]),
     ] },
     Page { slug: r####"carousel"####, title: r####"Carousel"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A carousel with motion and swipe built on a scrolling track."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Carousel. Source: carousel.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The current slide index is your state. Give the carousel its length in points along the scroll axis. The arrows move one slide; so does a swipe or a drag."####, &[(61, 67, 0)]),
         Block::Example(r####"use rune::TextStyle;
@@ -3455,17 +3443,16 @@ Carousel::new()
     .item(slide(3))
     .on_change(|s: &mut State, i: usize| s.index = i)
     .build(theme)"####, ex_carousel_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The shown slide is the caller's state (Carousel::index, reported by Carousel::on_change for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport (or 1/n of it, see Carousel::per_view) and the track slides on Rune's offset spring. Rune has no container queries, so the slide length along the axis (Carousel::length, 320 for max-w-xs) is passed in. opts={{ loop: true }} is Carousel::wrap: past the last slide the track runs back to the first (Embla keeps cloned slides, so it keeps moving forward). Carousel::per_view is basis-1/n: several slides show at once and the last position leaves the final slides in view. Autoplay is the caller's timer (AppSpec::poll), which calls next_slide and its own handler. Gap: no finger-following drag."####, &[(39, 54, 0), (68, 87, 0), (184, 187, 0), (199, 217, 0), (332, 348, 0), (358, 366, 0), (382, 403, 0), (407, 421, 0), (533, 551, 0), (555, 564, 0), (681, 694, 0), (709, 719, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Carousel"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Carousel"####,r####"Creates it with shadcn's defaults."####],&[r####"vertical(vertical: bool) -> Self"####,r####"Lays it out vertically."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"length(length: f32) -> Self"####,r####"How many slots or characters."####],&[r####"index(index: usize) -> Self"####,r####"Sets index."####],&[r####"wrap(wrap: bool) -> Self"####,r####"Sets wrap."####],&[r####"per_view(n: usize) -> Self"####,r####"Sets per_view."####],&[r####"item(item: El) -> Self"####,r####"Adds one item."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, usize) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"next_slide(index: usize, count: usize, per_view: usize) -> usize"####,r####"Embla Autoplay's step for a timer the caller runs: the next position, back to the first after the last."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The shown slide is the caller's state (Carousel::index, reported by Carousel::on_change for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport (or 1/n of it, see Carousel::per_view) and the track slides on Rune's offset spring. Rune has no container queries, so the slide length along the axis (Carousel::length, 320 for max-w-xs) is passed in. opts={{ loop: true }} is Carousel::wrap: past the last slide the track runs back to the first (Embla keeps cloned slides, so it keeps moving forward). Carousel::per_view is basis-1/n: several slides show at once and the last position leaves the final slides in view. Autoplay is the caller's timer (AppSpec::poll), which calls next_slide and its own handler. Gap: no finger-following drag."####, &[(39, 54, 0), (68, 87, 0), (184, 187, 0), (199, 217, 0), (332, 348, 0), (358, 366, 0), (382, 403, 0), (407, 421, 0), (533, 551, 0), (555, 564, 0), (681, 694, 0), (709, 719, 0)]),
     ] },
     Page { slug: r####"chart"####, title: r####"Chart"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Beautiful charts: bar, line, area and pie."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Chart. Source: chart.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Give the chart its kind, its series and its data: one (label, values) row per category, with one value per series. The hovered category (shown in the tooltip) is your state."####, &[(54, 69, 0)]),
         Block::Example(r####"use rune::oklch;
@@ -3527,8 +3514,6 @@ Chart::new(
 .size(300.0, 300.0)
 .donut(0.6)
 .build(theme)"####, ex_chart_4::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The container is aspect-video by default (Chart::size sets both sides). The active category (the tooltip's index) is the caller's state: hovering a category reports it through Chart::on_active. Layout follows recharts: no margins but margin_top and margin_x, a 30 pt axis, a 28 pt legend; bars split a band 10% / 80% / 10% with a 4 pt gap, lines and areas put the first point on the left margin and the last on the right. Chart::y_axis adds the value labels, Chart::stacked stacks bar series (stackId), and ChartKind::Pie is a PieChart: series[i] is slice i's label and colour, data[i].1[0] its value, and Chart::donut cuts the hole. Gaps: no radar, stacked areas or pie tooltip, and the shapes animate in over recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and negative bars draw nothing."####, &[(17, 29, 0), (42, 53, 0), (176, 192, 0), (234, 244, 0), (249, 257, 0), (422, 435, 0), (459, 473, 0), (493, 500, 0), (507, 521, 0), (527, 535, 0), (537, 546, 0), (556, 557, 0), (578, 590, 0), (606, 618, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Chart"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(kind: ChartKind, series: Vec<ChartSeries>, data: Vec<(String, Vec<f32>)>) -> Chart"####,r####"Creates it with the given arguments."####],&[r####"size(width: f32, height: f32) -> Self"####,r####"The size prop."####],&[r####"margin_top(top: f32) -> Self"####,r####"Sets margin_top."####],&[r####"margin_x(x: f32) -> Self"####,r####"Sets margin_x."####],&[r####"y_axis(y_axis: bool) -> Self"####,r####"Sets y_axis."####],&[r####"stacked(stacked: bool) -> Self"####,r####"Sets stacked."####],&[r####"donut(inner: f32) -> Self"####,r####"Sets donut."####],&[r####"legend(legend: bool) -> Self"####,r####"Shows the legend."####],&[r####"active(active: Option<usize>) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"on_active<S: 'static>(f: impl Fn(&mut S, Option<usize>) + 'static) -> Self"####,r####"Called when the active item changes (hover or arrow keys)."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3537,10 +3522,11 @@ Chart::new(
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>, color: Color) -> ChartSeries"####,r####"Creates it with the given arguments."####]]),
         Block::H3(r####"ChartKind"####),
         Block::P(r####"Variants: Bar, Line, Area, Pie."####, &[(10, 13, 0), (15, 19, 0), (21, 25, 0), (27, 30, 0)]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The container is aspect-video by default (Chart::size sets both sides). The active category (the tooltip's index) is the caller's state: hovering a category reports it through Chart::on_active. Layout follows recharts: no margins but margin_top and margin_x, a 30 pt axis, a 28 pt legend; bars split a band 10% / 80% / 10% with a 4 pt gap, lines and areas put the first point on the left margin and the last on the right. Chart::y_axis adds the value labels, Chart::stacked stacks bar series (stackId), and ChartKind::Pie is a PieChart: series[i] is slice i's label and colour, data[i].1[0] its value, and Chart::donut cuts the hole. Gaps: no radar, stacked areas or pie tooltip, and the shapes animate in over recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and negative bars draw nothing."####, &[(17, 29, 0), (42, 53, 0), (176, 192, 0), (234, 244, 0), (249, 257, 0), (422, 435, 0), (459, 473, 0), (493, 500, 0), (507, 521, 0), (527, 535, 0), (537, 546, 0), (556, 557, 0), (578, 590, 0), (606, 618, 0)]),
     ] },
     Page { slug: r####"checkbox"####, title: r####"Checkbox"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A control that allows the user to toggle between checked and not checked."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Checkbox. Source: checkbox.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Checkbox;
@@ -3567,17 +3553,16 @@ row()
     .items_center()
     .child(Checkbox::new().aria_label("Accept terms and conditions").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
     .child(Label::new("Accept terms and conditions").build(theme))"####, ex_checkbox_4::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The class strings are the TSX file's, in the same order (base, checked, consumer), so tailwind-merge-lite resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(146, 150, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Checkbox"####),
         Block::P(r####"A shadcn Checkbox. Build it with Checkbox::build; the checked state lives in the builder, and on_toggle reports the state a press flipped to."####, &[(33, 48, 0), (94, 103, 0)]),
         Block::Code(r####"Checkbox::new().checked(s.forms.agree).on_toggle(|s: &mut State, checked| s.forms.agree = checked).build(&theme)"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Checkbox"####,r####"Creates it with shadcn's defaults."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"indeterminate(indeterminate: bool) -> Self"####,r####"Sets indeterminate."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"on_toggle_tx<S: 'static>(f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self"####,r####"Like on_toggle, with a Tx for scheduling work."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The class strings are the TSX file's, in the same order (base, checked, consumer), so tailwind-merge-lite resolves overrides exactly as the web's cn() does. Layout uses Rune points 1:1 with CSS pixels."####, &[(146, 150, 0)]),
     ] },
     Page { slug: r####"collapsible"####, title: r####"Collapsible"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"An interactive component which expands and collapses a panel."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Collapsible. Source: collapsible.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Collapsible::new(open) takes the open state. The first child is always visible (it is the header, with your trigger in it). Each content shows only while open."####, &[(0, 22, 0), (55, 60, 0), (129, 136, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Collapsible, Size, Variant};
@@ -3608,15 +3593,14 @@ Collapsible::new(state.open)
     .content(item("@radix-ui/colors"))
     .content(item("@stitches/react"))
     .build(theme)"####, ex_collapsible_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass open, put the always-visible children (the trigger among them, wired by the caller) in Collapsible::child and what CollapsibleContent holds in Collapsible::content, which exists only while open."####, &[(84, 88, 0), (171, 189, 0), (199, 217, 0), (227, 247, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Collapsible"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(open: bool) -> Collapsible"####,r####"Creates it with the given arguments."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"content(child: El) -> Self"####,r####"The content element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass open, put the always-visible children (the trigger among them, wired by the caller) in Collapsible::child and what CollapsibleContent holds in Collapsible::content, which exists only while open."####, &[(84, 88, 0), (171, 189, 0), (199, 217, 0), (227, 247, 0)]),
     ] },
     Page { slug: r####"combobox"####, title: r####"Combobox"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Autocomplete input and command palette with a list of suggestions."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Combobox. Source: combobox.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A combobox is a button that opens a popover with a searchable list. You own the value, the open flag, the search text and the highlighted row. It is pushed into the overlay layer."####, &[(173, 178, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Combobox;
@@ -3638,15 +3622,14 @@ Combobox::new("framework")
         s.open = false;
     })
     .build(theme, layer)"####, ex_combobox_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The value, open, the query and the active option are the caller's state. Combobox::on_select gets the pressed option's value (the demo clears the value when it is pressed again: that is the caller's if) and Combobox::on_open_change the trigger's toggle, Escape and an outside press. The @base-ui combobox.tsx in the registry (multiple values, chips, a clear button) is not ported."####, &[(11, 15, 0), (73, 92, 0), (199, 201, 0), (207, 231, 0), (287, 295, 0), (296, 308, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Combobox"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Combobox"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"options<V: Into<String>, L: Into<String>>(options: impl IntoIterator<Item = (V, L)>) -> Self"####,r####"Sets options."####],&[r####"value(value: Option<&str>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"search_placeholder(placeholder: impl Into<String>) -> Self"####,r####"Sets search_placeholder."####],&[r####"empty(empty: impl Into<String>) -> Self"####,r####"Sets empty."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"query(query: &TextEdit) -> Self"####,r####"The current search query."####],&[r####"active(active: Option<&str>) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_search<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Called when the search text changes."####],&[r####"on_active<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Self"####,r####"Called when the active item changes (hover or arrow keys)."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Self"####,r####"Called when an entry is picked."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The value, open, the query and the active option are the caller's state. Combobox::on_select gets the pressed option's value (the demo clears the value when it is pressed again: that is the caller's if) and Combobox::on_open_change the trigger's toggle, Escape and an outside press. The @base-ui combobox.tsx in the registry (multiple values, chips, a clear button) is not ported."####, &[(11, 15, 0), (73, 92, 0), (199, 201, 0), (207, 231, 0), (287, 295, 0), (296, 308, 0)]),
     ] },
     Page { slug: r####"command"####, title: r####"Command"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Fast, composable command menu: a search field over a grouped list."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Command. Source: command.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The search text and the highlighted item are your state. The list filters itself as the text changes."####, &[]),
         Block::Example(r####"use shadcn_ui_rs::{components::{Command, CommandGroup, CommandItem}, icons};
@@ -3719,8 +3702,6 @@ Command::new("keywords")
     .group(CommandGroup::new().item(CommandItem::new("Settings").keywords(["preferences", "config"])))
     .on_edit(|s: &mut State| &mut s.search)
     .build(theme)"####, ex_command_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The query (a TextEdit) and the active item are the caller's state, as with the other popups: Command::on_edit reaches the query, Command::on_active reports the item the pointer or the arrow keys moved to, and each CommandItem::on_select runs on a press or Enter. Focus stays in the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and results are sorted by that rank. Gaps: cmdk's exact scoring, CommandDialog (put a Command in a super::Dialog with overflow-hidden p-0). The arrows scroll the active item into view."####, &[(13, 21, 0), (93, 109, 0), (129, 147, 0), (214, 236, 0), (525, 538, 0), (546, 553, 0), (559, 572, 0), (578, 597, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Command"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Command"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"input_class(class: impl AsRef<str>) -> Self"####,r####"Sets input_class."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"query(query: &TextEdit) -> Self"####,r####"The current search query."####],&[r####"active(active: Option<&str>) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"empty(empty: impl Into<String>) -> Self"####,r####"Sets empty."####],&[r####"group(group: CommandGroup) -> Self"####,r####"Sets group."####],&[r####"separator() -> Self"####,r####"Adds a separator."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_search<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Called when the search text changes."####],&[r####"on_active<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Self"####,r####"Called when the active item changes (hover or arrow keys)."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -3728,10 +3709,11 @@ Command::new("keywords")
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Self"####,r####"Creates it with the given arguments."####],&[r####"value(value: impl Into<String>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"keywords(keywords: impl IntoIterator<Item = impl Into<String>>) -> Self"####,r####"Sets keywords."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"shortcut(shortcut: impl Into<String>) -> Self"####,r####"Shortcut hint shown at the end of the row."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"check(checked: bool) -> Self"####,r####"Sets check."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Called when an entry is picked."####]]),
         Block::H3(r####"CommandGroup"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"heading(heading: impl Into<String>) -> Self"####,r####"Sets heading."####],&[r####"item(item: CommandItem) -> Self"####,r####"Adds one item."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The query (a TextEdit) and the active item are the caller's state, as with the other popups: Command::on_edit reaches the query, Command::on_active reports the item the pointer or the arrow keys moved to, and each CommandItem::on_select runs on a press or Enter. Focus stays in the input, as in cmdk: Up and Down move the active item (wrapping), Home and End jump to the ends. Items filter by their label (and keywords): a substring ranks above a subsequence, and results are sorted by that rank. Gaps: cmdk's exact scoring, CommandDialog (put a Command in a super::Dialog with overflow-hidden p-0). The arrows scroll the active item into view."####, &[(13, 21, 0), (93, 109, 0), (129, 147, 0), (214, 236, 0), (525, 538, 0), (546, 553, 0), (559, 572, 0), (578, 597, 0)]),
     ] },
     Page { slug: r####"context-menu"####, title: r####"Context Menu"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a menu to the user, such as a set of actions or functions, triggered by a right click."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Context Menu. Source: context_menu.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The menu position (Some((x, y)) while open, None when closed) is your state. The menu itself is a Menu."####, &[(19, 31, 0), (44, 48, 0), (98, 102, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{ContextMenu, Menu, MenuItem};
@@ -3759,15 +3741,14 @@ ContextMenu::new("context")
     )
     .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at = at)
     .build(theme, layer)"####, ex_context_menu_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The caller's state is the point the menu was opened at (None while closed): ContextMenu::on_open_change gets Some((x, y)) for a right-click on the trigger area, in window points, and None for Escape, a press outside or a chosen entry. The menu sits 2 pt right of the point (Radix's sideOffset) and is not moved back inside the window when it would overflow."####, &[(56, 60, 0), (76, 103, 0), (109, 121, 0), (183, 187, 0), (282, 292, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ContextMenu"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> ContextMenu"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"at(at: Option<(f32, f32)>) -> Self"####,r####"Sets at."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"menu(menu: Menu) -> Self"####,r####"Sets menu."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, Option<(f32, f32)>) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The caller's state is the point the menu was opened at (None while closed): ContextMenu::on_open_change gets Some((x, y)) for a right-click on the trigger area, in window points, and None for Escape, a press outside or a chosen entry. The menu sits 2 pt right of the point (Radix's sideOffset) and is not moved back inside the window when it would overflow."####, &[(56, 60, 0), (76, 103, 0), (109, 121, 0), (183, 187, 0), (282, 292, 0)]),
     ] },
     Page { slug: r####"dialog"####, title: r####"Dialog"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A window overlaid on the primary window, rendering the content underneath inert."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Dialog. Source: dialog.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer and draws a dimmed backdrop. Escape and a press outside call on_close."####, &[(64, 69, 0), (131, 139, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
@@ -3814,8 +3795,6 @@ Dialog::new("sticky")
     .build(theme, layer);
 
 Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_dialog_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"open is the caller's state and Dialog::on_close runs for Escape, a press on the scrim and the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted. The TSX's sm: breakpoints are taken as met (desktop widths)."####, &[(0, 4, 0), (31, 47, 0), (261, 264, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Dialog"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Dialog"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"show_close_button(show: bool) -> Self"####,r####"Shows or hides the close (x) button."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"close_on_outside_press(close: bool) -> Self"####,r####"Sets close_on_outside_press."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
@@ -3831,10 +3810,11 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::H3(r####"DialogDescription"####),
         Block::P(r####"Base classes: text-sm text-muted-foreground."####, &[(14, 43, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Self"####,r####"Creates the text with this label."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"open is the caller's state and Dialog::on_close runs for Escape, a press on the scrim and the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted. The TSX's sm: breakpoints are taken as met (desktop widths)."####, &[(0, 4, 0), (31, 47, 0), (261, 264, 0)]),
     ] },
     Page { slug: r####"drawer"####, title: r####"Drawer"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A panel that slides in from the edge of the screen."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Drawer. Source: drawer.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer. side picks the edge; the title and description take the same side."####, &[(64, 69, 0), (71, 75, 0), (132, 136, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
@@ -3871,8 +3851,6 @@ Drawer::new("right")
     .build(theme, layer);
 
 Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_drawer_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The same modal edge panel as super::Sheet, with rounded inner corners, a border on the side facing the page and, from the bottom, a grab handle. Dragging the panel toward its edge past a quarter of its size closes it, otherwise it springs back (vaul's gesture, minus the velocity flick). Gap: no max-h-[80vh] (Rune has no viewport units). md: classes are taken as met."####, &[(29, 41, 0), (73, 79, 0), (296, 308, 0), (339, 342, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Drawer"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Drawer"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: DrawerSide) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
@@ -3890,10 +3868,11 @@ Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"DrawerSide"####),
         Block::P(r####"Variants: Top, Right, Bottom, Left."####, &[(10, 13, 0), (15, 20, 0), (22, 28, 0), (30, 34, 0)]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The same modal edge panel as super::Sheet, with rounded inner corners, a border on the side facing the page and, from the bottom, a grab handle. Dragging the panel toward its edge past a quarter of its size closes it, otherwise it springs back (vaul's gesture, minus the velocity flick). Gap: no max-h-[80vh] (Rune has no viewport units). md: classes are taken as met."####, &[(29, 41, 0), (73, 79, 0), (296, 308, 0), (339, 342, 0)]),
     ] },
     Page { slug: r####"dropdown-menu"####, title: r####"Dropdown Menu"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a menu to the user, such as a set of actions or functions, triggered by a button."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Dropdown Menu. Source: dropdown_menu.rs."####, &[(50, 66, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. The menu itself is a Menu. It is pushed into the overlay layer."####, &[(55, 59, 0), (91, 96, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
@@ -3992,15 +3971,14 @@ DropdownMenu::new("sub")
     )
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_dropdown_menu_4::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"open is the caller's state and DropdownMenu::on_open_change reports the trigger's press, Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a Menu; see super::menu."####, &[(0, 4, 0), (31, 59, 0), (198, 202, 0), (208, 219, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"DropdownMenu"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> DropdownMenu"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: Side) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"side_offset(side_offset: f32) -> Self"####,r####"Gap between the trigger and the popup, in points."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"menu(menu: Menu) -> Self"####,r####"Sets menu."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"open is the caller's state and DropdownMenu::on_open_change reports the trigger's press, Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a Menu; see super::menu."####, &[(0, 4, 0), (31, 59, 0), (198, 202, 0), (208, 219, 0)]),
     ] },
     Page { slug: r####"empty"####, title: r####"Empty"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Use the Empty component to display an empty state."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Empty. Source: empty.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::{components::{EmptyDescription, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle}, icons};
 
@@ -4019,8 +3997,6 @@ col()
     .gap(24.0)
     .child(EmptyHeader::new().child(EmptyTitle::new("No results").build(theme)).child(EmptyDescription::new("Try a different search.").build(theme)).build(theme))
     .child(EmptyContent::new().child(Button::new("Clear filters").build(theme)).build(theme))"####, ex_empty_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Rune has no CSS inheritance, so the parent's text-center is written into the title and description. flex-1 is left off Empty: Rune's flex basis is zero, which collapses it in an auto-height column; call .grow(1.0) on the built element where a bounded parent should stretch it. Add border for the usual dashed outline: Empty::new().class("border")."####, &[(45, 56, 0), (100, 106, 0), (119, 124, 0), (203, 213, 0), (281, 287, 0), (318, 346, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Empty"####),
         Block::P(r####"Base classes: flex min-w-0 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12."####, &[(14, 131, 0)]),
@@ -4043,10 +4019,11 @@ col()
         Block::H3(r####"EmptyMedia"####),
         Block::P(r####"The picture above an empty state's title."####, &[]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> EmptyMedia"####,r####"Creates it with shadcn's defaults."####],&[r####"variant(variant: MediaVariant) -> Self"####,r####"The variant prop."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Rune has no CSS inheritance, so the parent's text-center is written into the title and description. flex-1 is left off Empty: Rune's flex basis is zero, which collapses it in an auto-height column; call .grow(1.0) on the built element where a bounded parent should stretch it. Add border for the usual dashed outline: Empty::new().class("border")."####, &[(45, 56, 0), (100, 106, 0), (119, 124, 0), (203, 213, 0), (281, 287, 0), (318, 346, 0)]),
     ] },
     Page { slug: r####"field"####, title: r####"Field"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Combine labels, controls, and help text to compose accessible form fields and grouped inputs."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Field. Source: field.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::{Field, FieldDescription, Input, field_label};
 
@@ -4076,8 +4053,6 @@ Field::new()
         Block::Example(r####"use shadcn_ui_rs::components::{FieldGroup, FieldSet, field_legend_label};
 
 FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGroup::new().build(theme)).build(theme)"####, ex_field_3::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"responsive orientation switches at a 448 px container; Rune has no container queries, so it is laid out as vertical (use horizontal where the container is wide). data-[invalid=true]: text-destructive is inherited text colour in CSS; pass text-destructive to the label and description instead. The description's nth-last-2:-mt-1 tightening is left out."####, &[(0, 10, 0), (107, 115, 0), (121, 131, 0), (162, 199, 0), (238, 254, 0), (311, 327, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Field"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Field"####,r####"Creates it with shadcn's defaults."####],&[r####"orientation(orientation: Orientation) -> Self"####,r####"horizontal or vertical."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -4107,10 +4082,11 @@ FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGr
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"classes() -> &'static str"####,r####"The merged class string the component applies: base, variant, size, then your class."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"field_legend_label(label: impl Into<String>) -> FieldLegend"####,r####"<FieldLegend variant="label">."####],&[r####"field_label(label: impl Into<String>) -> Label"####,r####"FieldLabel: a [Label] with flex w-fit gap-2 leading-snug."####],&[r####"field_separator(theme: &Theme, label: Option<&str>) -> El"####,r####"FieldSeparator: a rule, with label centred over it on the page background."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"responsive orientation switches at a 448 px container; Rune has no container queries, so it is laid out as vertical (use horizontal where the container is wide). data-[invalid=true]: text-destructive is inherited text colour in CSS; pass text-destructive to the label and description instead. The description's nth-last-2:-mt-1 tightening is left out."####, &[(0, 10, 0), (107, 115, 0), (121, 131, 0), (162, 199, 0), (238, 254, 0), (311, 327, 0)]),
     ] },
     Page { slug: r####"hover-card"####, title: r####"Hover Card"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"For sighted users to preview content available behind a link."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Hover Card. Source: hover_card.rs."####, &[(47, 60, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Hover state is yours: set open in on_open_change. Put the card's content in child."####, &[(26, 30, 0), (34, 48, 0), (76, 81, 0)]),
         Block::Example(r####"use rune::TextStyle;
@@ -4137,15 +4113,14 @@ HoverCard::new("nextjs")
     )
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_hover_card_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"open is the caller's state and HoverCard::on_open_change reports the pointer entering or leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once rather than after 300 ms, since the trigger and the card are two hover areas and a delayed close from one would race the other's enter. The card's area includes the gap to the trigger, so crossing it does not close the card. A touch screen (Theme::touch) has no hover, and as with Radix nothing opens the card there but your own trigger."####, &[(0, 4, 0), (31, 56, 0), (425, 437, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"HoverCard"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> HoverCard"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: Side) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"side_offset(side_offset: f32) -> Self"####,r####"Gap between the trigger and the popup, in points."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"open is the caller's state and HoverCard::on_open_change reports the pointer entering or leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once rather than after 300 ms, since the trigger and the card are two hover areas and a delayed close from one would race the other's enter. The card's area includes the gap to the trigger, so crossing it does not close the card. A touch screen (Theme::touch) has no hover, and as with Radix nothing opens the card there but your own trigger."####, &[(0, 4, 0), (31, 56, 0), (425, 437, 0)]),
     ] },
     Page { slug: r####"input"####, title: r####"Input"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A text input field."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Input. Source: input.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A text field's content lives in a TextEdit that you keep in your state. value shows it and on_edit tells the input where to find it, so typing, selection and undo all work."####, &[(34, 42, 0), (72, 77, 0), (91, 98, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Input;
@@ -4180,7 +4155,6 @@ Input::new().aria_label("Email")
     ] },
     Page { slug: r####"input-group"####, title: r####"Input Group"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Display additional information or actions to an input or textarea."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Input Group. Source: input_group.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"An InputGroup wraps one control and any number of addons. Build the control with input_group_input().aria_label("Search") so it drops its own border."####, &[(3, 13, 0), (81, 121, 0)]),
         Block::Example(r####"use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, input_group_input}, icons};
@@ -4201,8 +4175,6 @@ InputGroup::new()
         Block::Example(r####"use shadcn_ui_rs::components::{InputGroup, input_group_input};
 
 InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)"####, ex_input_group_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The TSX styles the field from the group with has-[…] selectors; Rune has no parent selectors, so the group is told what it holds: InputGroup::control takes the field (built with input_group_input or input_group_textarea), InputGroup::addon the addons, and the group lays them out by align, pulls the field's padding in beside inline addons, and draws the focus ring when focus is anywhere inside (focus_within_ring). The ring colour changes, the border colour does not. ml-auto on an addon's child has no equivalent: give the addon justify-between. has-[>button]:ml-[-0.45rem] is left out: pass the margin as a class."####, &[(45, 54, 0), (132, 151, 0), (180, 197, 0), (201, 221, 0), (224, 241, 0), (285, 290, 0), (399, 416, 0), (472, 479, 0), (534, 549, 0), (551, 578, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"InputGroup"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> InputGroup"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"control(control: El) -> Self"####,r####"Sets control."####],&[r####"addon(addon: InputGroupAddon) -> Self"####,r####"Sets addon."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -4219,10 +4191,11 @@ InputGroup::new().invalid(true).control(input_group_input().aria_label("Search")
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> InputGroupAddon"####,r####"Creates it with shadcn's defaults."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"button(button: El) -> Self"####,r####"Sets button."####],&[r####"icon(glyph: &'static Icon, theme: &Theme) -> Self"####,r####"Adds an icon."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"input_group_input() -> Input"####,r####"The borderless field for a group: flex-1 rounded-none border-0 bg-transparent shadow-none."####],&[r####"input_group_textarea() -> Textarea"####,r####"The borderless multi-line field for a group."####],&[r####"input_group_button(label: impl Into<String>, size: ButtonSizeKind, theme: &Theme) -> Button"####,r####"InputGroupButton: a ghost [Button] with the group's sizes (xs by default)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The TSX styles the field from the group with has-[…] selectors; Rune has no parent selectors, so the group is told what it holds: InputGroup::control takes the field (built with input_group_input or input_group_textarea), InputGroup::addon the addons, and the group lays them out by align, pulls the field's padding in beside inline addons, and draws the focus ring when focus is anywhere inside (focus_within_ring). The ring colour changes, the border colour does not. ml-auto on an addon's child has no equivalent: give the addon justify-between. has-[>button]:ml-[-0.45rem] is left out: pass the margin as a class."####, &[(45, 54, 0), (132, 151, 0), (180, 197, 0), (201, 221, 0), (224, 241, 0), (285, 290, 0), (399, 416, 0), (472, 479, 0), (534, 549, 0), (551, 578, 0)]),
     ] },
     Page { slug: r####"input-otp"####, title: r####"Input OTP"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Accessible one-time password component with copy-paste functionality."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Input OTP. Source: input_otp.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"InputOTP::new(length) takes the number of slots. The value is your state."####, &[(0, 21, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
@@ -4237,15 +4210,14 @@ InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true)
         Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
 
 InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)"####, ex_input_otp_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The web component is one hidden <input> drawn as slots. Here each slot is a focusable box and the group handles keys while focus is inside it: typed text is appended (up to the length), Backspace removes the last character, and focus follows to the next empty slot. The value is the caller's state. Differences: the active slot's border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops."####, &[(32, 39, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"InputOTP"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(length: usize) -> InputOTP"####,r####"Creates it with the given arguments."####],&[r####"key(key: impl Into<String>) -> Self"####,r####"Sets key."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(value: impl Into<String>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"groups(groups: impl IntoIterator<Item = usize>) -> Self"####,r####"Sets groups."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The web component is one hidden <input> drawn as slots. Here each slot is a focusable box and the group handles keys while focus is inside it: typed text is appended (up to the length), Backspace removes the last character, and focus follows to the next empty slot. The value is the caller's state. Differences: the active slot's border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops."####, &[(32, 39, 0)]),
     ] },
     Page { slug: r####"item"####, title: r####"Item"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A versatile component for displaying content with media, title, description, and actions."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Item. Source: item.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
 
@@ -4290,8 +4262,6 @@ ItemGroup::new()
     .child(item_separator(theme))
     .child(Item::new().child(ItemContent::new().child(ItemTitle::new("Two").build(theme)).build(theme)).build(theme))
     .build(theme)"####, ex_item_4::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The TSX's group-has-[[data-slot=item-description]]/item: classes top-align the media when the item has a description; Rune can't see a sibling, so call ItemMedia::top in that case. [a]:hover:bg-accent/50 is Item::on_press: an item with a handler is the link item, with the hover fill on duration-100."####, &[(10, 56, 0), (152, 166, 0), (181, 203, 0), (207, 221, 0), (287, 299, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Item"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Item"####,r####"Creates it with shadcn's defaults."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"variant(variant: Variant) -> Self"####,r####"The variant prop."####],&[r####"size(size: Size) -> Self"####,r####"The size prop."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -4329,10 +4299,11 @@ ItemGroup::new()
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> ItemMedia"####,r####"Creates it with shadcn's defaults."####],&[r####"variant(variant: MediaVariant) -> Self"####,r####"The variant prop."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"top(top: bool) -> Self"####,r####"Sets top."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"item_separator(theme: &Theme) -> El"####,r####"ItemSeparator: a horizontal [Separator] with no margin."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The TSX's group-has-[[data-slot=item-description]]/item: classes top-align the media when the item has a description; Rune can't see a sibling, so call ItemMedia::top in that case. [a]:hover:bg-accent/50 is Item::on_press: an item with a handler is the link item, with the hover fill on duration-100."####, &[(10, 56, 0), (152, 166, 0), (181, 203, 0), (207, 221, 0), (287, 299, 0)]),
     ] },
     Page { slug: r####"kbd"####, title: r####"Kbd"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Used to display textual user input from keyboard."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Kbd. Source: kbd.rs."####, &[(40, 46, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::Kbd;
 
@@ -4347,8 +4318,6 @@ KbdGroup::new().child(Kbd::new("Ctrl").build(theme)).child(Kbd::new("B").build(t
         Block::Example(r####"use shadcn_ui_rs::{components::Kbd, icons};
 
 Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)"####, ex_kbd_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The TSX's [[data-slot=tooltip-content]_&]: classes style a Kbd inside a Tooltip; Tooltip does not restyle its children, so they are left out."####, &[(10, 42, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Kbd"####),
         Block::P(r####"A keyboard key: Kbd::new("⌘"), or Kbd::new("") with an icon child. Base classes: pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-foreground select-none [&_svg:not([class*='size-'])]:size-3."####, &[(16, 31, 0), (36, 48, 0), (83, 292, 0)]),
@@ -4356,10 +4325,11 @@ Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)"####, ex_kbd_2
         Block::H3(r####"KbdGroup"####),
         Block::P(r####"Keys side by side. Base classes: inline-flex items-center gap-1."####, &[(33, 63, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The TSX's [[data-slot=tooltip-content]_&]: classes style a Kbd inside a Tooltip; Tooltip does not restyle its children, so they are left out."####, &[(10, 42, 0)]),
     ] },
     Page { slug: r####"label"####, title: r####"Label"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Renders an accessible label associated with controls."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Label. Source: label.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::Label;
 
@@ -4378,15 +4348,14 @@ row()
         Block::Example(r####"use shadcn_ui_rs::components::Label;
 
 Label::new("Disabled").disabled(true).build(theme)"####, ex_label_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Association with a control (clicking the label toggles/focuses it) is left to the app: Rune has no implicit label-control pairing, and wiring one up here would require a control handle this component does not own. Pass htmlFor-equivalent via the app's own press handler if needed."####, &[(219, 226, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Label"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Label"####,r####"Creates it with the given arguments."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Association with a control (clicking the label toggles/focuses it) is left to the app: Rune has no implicit label-control pairing, and wiring one up here would require a control handle this component does not own. Pass htmlFor-equivalent via the app's own press handler if needed."####, &[(219, 226, 0)]),
     ] },
     Page { slug: r####"menu"####, title: r####"Menu"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"The menu content shared by the dropdown menu, the context menu and the menubar."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Menu. Source: menu.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Build a Menu once, then hand it to DropdownMenu, ContextMenu or MenubarMenu."####, &[(8, 12, 0), (35, 47, 0), (49, 60, 0), (64, 75, 0)]),
         Block::Example(r####"use shadcn_ui_rs::{components::{Menu, MenuItem}, icons};
@@ -4404,8 +4373,6 @@ Menu::new()
         Block::Example(r####"use shadcn_ui_rs::components::{Menu, MenuItem};
 
 Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("Inset").inset())"####, ex_menu_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Handlers are stored type-erased and wired when the owning menu gets its on_open_change: a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens while its trigger is hovered (caller state plus MenuSub::on_open_change) and closes when the pointer moves to a sibling. Arrow keys and typeahead move through the items (Rune's focus group). A menu taller than MAX_H scrolls (a sub menu does not). Gaps: none known."####, &[(72, 86, 0), (228, 251, 0), (390, 395, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Menu"####),
         Block::P(r####"The entries of one menu: DropdownMenuContent's children."####, &[(25, 44, 0)]),
@@ -4427,10 +4394,11 @@ Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("I
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>, menu: Menu) -> Self"####,r####"Creates it with the given arguments."####],&[r####"inset() -> Self"####,r####"Adds left padding so it lines up with items that have an icon."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"wire<S: 'static>(close: Rc<dyn Fn(&mut S)>) -> Wire"####,r####"A wire from a menu's close callback, for the owning component's on_open_change."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Handlers are stored type-erased and wired when the owning menu gets its on_open_change: a pressed entry runs its own handler, then closes the menu, as Radix does. A sub menu opens while its trigger is hovered (caller state plus MenuSub::on_open_change) and closes when the pointer moves to a sibling. Arrow keys and typeahead move through the items (Rune's focus group). A menu taller than MAX_H scrolls (a sub menu does not). Gaps: none known."####, &[(72, 86, 0), (228, 251, 0), (390, 395, 0)]),
     ] },
     Page { slug: r####"menubar"####, title: r####"Menubar"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Menubar. Source: menubar.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The open menu's value (None when all are closed) is your state. Each MenubarMenu takes a value, its label and a Menu."####, &[(23, 27, 0), (69, 80, 0), (112, 116, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Menu, MenuItem, Menubar, MenubarMenu};
@@ -4441,18 +4409,17 @@ Menubar::new("menubar")
     .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z"))))
     .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
     .build(theme, layer)"####, ex_menubar_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The caller's state is which menu is open (Some(value)). Menubar::on_change reports a press on a trigger (it opens; pressing the open one keeps it open, as in Radix), hovering another trigger while a menu is open (switch), and Escape, a press outside or a chosen entry (None). The bar is the modal while a menu is open, so its triggers stay live. The entries are a Menu."####, &[(42, 53, 0), (56, 74, 0), (269, 273, 0), (364, 368, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Menubar"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Menubar"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"value(value: Option<&str>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"menu(menu: MenubarMenu) -> Self"####,r####"Sets menu."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, Option<&str>) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H3(r####"MenubarMenu"####),
         Block::P(r####"One MenubarMenu: its value, its trigger's label and the entries."####, &[(4, 15, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(value: impl Into<String>, label: impl Into<String>, menu: Menu) -> Self"####,r####"Creates it with the given arguments."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The caller's state is which menu is open (Some(value)). Menubar::on_change reports a press on a trigger (it opens; pressing the open one keeps it open, as in Radix), hovering another trigger while a menu is open (switch), and Escape, a press outside or a chosen entry (None). The bar is the modal while a menu is open, so its triggers stay live. The entries are a Menu."####, &[(42, 53, 0), (56, 74, 0), (269, 273, 0), (364, 368, 0)]),
     ] },
     Page { slug: r####"navigation-menu"####, title: r####"Navigation Menu"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A collection of links for navigating websites."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Navigation Menu. Source: navigation_menu.rs."####, &[(52, 70, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Each item is either a trigger (a label that opens a panel of content) or a plain link. The open item's value is your state. A trigger opens on hover and on a press; on a touch screen (theme.touch, set from Cx::hover_none) only on a tap, and a tap outside the content closes it."####, &[(22, 29, 0), (81, 85, 0), (184, 195, 0), (206, 220, 0)]),
         Block::Example(r####"use rune::TextStyle;
@@ -4494,8 +4461,6 @@ NavigationMenu::new("nav")
         Block::Example(r####"use shadcn_ui_rs::components::NavigationMenuLink;
 
 NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s.count += 1).build(theme)"####, ex_navigation_menu_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The caller's state is which item's content is open (Some(value)); NavigationMenu::on_change reports a press or hover on a trigger and the pointer leaving the menu (None). As in Radix, hovering a trigger opens it after 200 ms unless a menu is open already (then it switches at once). Leaving closes at once, not after Radix's 150 ms: the root and the content are two hover areas, and a delayed close from one would race the other's enter. The content does not slide between items. With the default viewport the content shows in one box under the list's left edge; with .viewport(false) it hangs under its own trigger."####, &[(52, 63, 0), (66, 91, 0), (164, 168, 0), (568, 584, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"NavigationMenu"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> NavigationMenu"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"value(value: Option<&str>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"viewport(viewport: bool) -> Self"####,r####"Sets viewport."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"item(item: NavigationMenuItem) -> Self"####,r####"Adds one item."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, Option<&str>) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
@@ -4505,10 +4470,11 @@ NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s
         Block::H3(r####"NavigationMenuItem"####),
         Block::P(r####"One item of the list: a trigger that opens content, or a plain link."####, &[(43, 50, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"trigger(value: impl Into<String>, label: impl Into<String>, content: El) -> Self"####,r####"The element that opens it."####],&[r####"link(link: El) -> Self"####,r####"Sets link."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The caller's state is which item's content is open (Some(value)); NavigationMenu::on_change reports a press or hover on a trigger and the pointer leaving the menu (None). As in Radix, hovering a trigger opens it after 200 ms unless a menu is open already (then it switches at once). Leaving closes at once, not after Radix's 150 ms: the root and the content are two hover areas, and a delayed close from one would race the other's enter. The content does not slide between items. With the default viewport the content shows in one box under the list's left edge; with .viewport(false) it hangs under its own trigger."####, &[(52, 63, 0), (66, 91, 0), (164, 168, 0), (568, 584, 0)]),
     ] },
     Page { slug: r####"pagination"####, title: r####"Pagination"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Pagination with page navigation, next and previous links."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Pagination. Source: pagination.rs."####, &[(47, 60, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::{
     Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
@@ -4526,8 +4492,6 @@ Pagination::new()
             .build(theme),
     )
     .build(theme)"####, ex_pagination_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"PaginationLink is a Button (ghost, or outline when active), as in the TSX, so the links are functions returning the builder: give them on_press and build."####, &[(0, 14, 0), (20, 26, 0), (135, 143, 0), (148, 153, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Pagination"####),
         Block::P(r####"Base classes: mx-auto flex w-full justify-center."####, &[(14, 48, 0)]),
@@ -4539,10 +4503,11 @@ Pagination::new()
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"pagination_link(label: impl Into<String>, active: bool) -> Button"####,r####"A page number: outline when active, ghost otherwise, at icon size."####],&[r####"pagination_previous() -> Button"####,r####""Previous": a left chevron before the label."####],&[r####"pagination_next(theme: &Theme) -> Button"####,r####""Next": the label, then a right chevron (an icon child, which Button lays out last)."####],&[r####"pagination_ellipsis(theme: &Theme) -> El"####,r####"PaginationEllipsis: a size-9 box with a 16 pt "more" glyph."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"PaginationLink is a Button (ghost, or outline when active), as in the TSX, so the links are functions returning the builder: give them on_press and build."####, &[(0, 14, 0), (20, 26, 0), (135, 143, 0), (148, 153, 0)]),
     ] },
     Page { slug: r####"popover"####, title: r####"Popover"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays rich content in a portal, triggered by a button."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Popover. Source: popover.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer."####, &[(64, 69, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Input, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle, Variant};
@@ -4584,8 +4549,6 @@ Popover::new("offset")
     .child(text("Further away"))
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_popover_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"open is the caller's state; Popover::on_open_change reports the trigger's press, Escape and a press outside. The surface is a modal: focus moves into it and goes back to the trigger on close, and a press outside closes it but is swallowed, where Radix lets it through to the control it landed on. build returns the trigger for the page and pushes the surface into layer."####, &[(0, 4, 0), (28, 51, 0), (297, 302, 0), (364, 369, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Popover"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Popover"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: Side) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"side_offset(side_offset: f32) -> Self"####,r####"Gap between the trigger and the popup, in points."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
@@ -4598,25 +4561,25 @@ Popover::new("offset")
         Block::H3(r####"PopoverDescription"####),
         Block::P(r####"Base classes: text-sm text-muted-foreground."####, &[(14, 43, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Self"####,r####"Creates the text with this label."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"open is the caller's state; Popover::on_open_change reports the trigger's press, Escape and a press outside. The surface is a modal: focus moves into it and goes back to the trigger on close, and a press outside closes it but is swallowed, where Radix lets it through to the control it landed on. build returns the trigger for the page and pushes the surface into layer."####, &[(0, 4, 0), (28, 51, 0), (297, 302, 0), (364, 369, 0)]),
     ] },
     Page { slug: r####"progress"####, title: r####"Progress"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays an indicator showing the completion progress of a task."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Progress. Source: progress.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"value is a percentage from 0 to 100."####, &[(0, 5, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Progress;
 
 Progress::new().value(60.0).class("w-[60%]").build(theme)"####, ex_progress_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The web indicator is a full-width bar translated left by the remaining percentage; Rune has no relative transform on a layout box, so the indicator takes the value's fraction of the track instead. The width change lands on Rune's layout spring, which is what transition-all does on the web."####, &[(259, 273, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Progress"####),
         Block::P(r####"A progress bar. value is 0–100; it is clamped."####, &[(16, 21, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Progress"####,r####"Creates it with shadcn's defaults."####],&[r####"value(value: f32) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"fraction(&self) -> f32"####,r####"Sets fraction."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The web indicator is a full-width bar translated left by the remaining percentage; Rune has no relative transform on a layout box, so the indicator takes the value's fraction of the track instead. The width change lands on Rune's layout spring, which is what transition-all does on the web."####, &[(259, 273, 0)]),
     ] },
     Page { slug: r####"radio-group"####, title: r####"Radio Group"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A set of checkable buttons where no more than one can be checked at a time."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Radio Group. Source: radio_group.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Which item is checked is your state. Give each item checked and an on_select that stores its value."####, &[(52, 59, 0), (67, 76, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
@@ -4634,18 +4597,17 @@ RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(
         Block::Example(r####"use shadcn_ui_rs::components::RadioGroupItem;
 
 row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))"####, ex_radio_group_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The group is its grid gap-3 box; the selected value lives in the caller's state, and each RadioGroupItem is told whether it is the selected one and what selecting it does, as super::Checkbox is told its state. The indicator is Lucide's CircleIcon at size-2."####, &[(17, 27, 0), (90, 104, 0), (175, 190, 0), (236, 246, 0), (250, 256, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"RadioGroup"####),
         Block::P(r####"grid gap-3; its items take arrow keys (Rune's focus group selects as it moves)."####, &[(0, 10, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"Applies a Style directly."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"RadioGroupItem"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> RadioGroupItem"####,r####"Creates it with shadcn's defaults."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"checked(checked: bool) -> Self"####,r####"Whether it is checked. The caller owns this state."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_select<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Called when an entry is picked."####],&[r####"on_select_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Handler for select tx. Receives the app state."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The group is its grid gap-3 box; the selected value lives in the caller's state, and each RadioGroupItem is told whether it is the selected one and what selecting it does, as super::Checkbox is told its state. The indicator is Lucide's CircleIcon at size-2."####, &[(17, 27, 0), (90, 104, 0), (175, 190, 0), (236, 246, 0), (250, 256, 0)]),
     ] },
     Page { slug: r####"resizable"####, title: r####"Resizable"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Accessible resizable panel groups and layouts with keyboard support."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Resizable. Source: resizable.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Panel sizes (percentages) are your state; on_resize reports the new ones while a handle is dragged, and a focused handle moves with the arrow keys. Give the group its length in points along its axis. Groups nest: here a vertical group is the second panel of a horizontal one."####, &[(42, 51, 0), (167, 173, 0)]),
         Block::Example(r####"use rune::TextStyle;
@@ -4744,15 +4706,14 @@ ResizablePanelGroup::new()
     .panel(50.0, pane("The rest"))
     .on_resize(|s: &mut State, sizes: Vec<f32>| s.sizes = sizes)
     .build(theme)"####, ex_resizable_3::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The panel sizes (percentages that add up to 100) are the caller's state: pass them with ResizablePanelGroup::sizes and take dragged ones from ResizablePanelGroup::on_resize. Rune has no container queries, so the group needs its length along its axis (ResizablePanelGroup::length, in points) to turn a drag distance into a percentage. A focused handle moves with the arrow keys (10 % a press, as react-resizable-panels does) and ResizablePanelGroup::limits sets a panel's minSize and maxSize. Gaps: no collapsible panels, no layout persistence."####, &[(88, 114, 0), (142, 172, 0), (251, 278, 0), (428, 455, 0), (471, 478, 0), (483, 490, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ResizablePanelGroup"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> ResizablePanelGroup"####,r####"Creates it with shadcn's defaults."####],&[r####"vertical(vertical: bool) -> Self"####,r####"Lays it out vertically."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"panel(default_size: f32, content: El) -> Self"####,r####"Sets panel."####],&[r####"limits(min: f32, max: f32) -> Self"####,r####"Sets limits."####],&[r####"handle(grip: bool) -> Self"####,r####"Sets handle."####],&[r####"sizes(sizes: &[f32]) -> Self"####,r####"Sets sizes."####],&[r####"length(length: f32) -> Self"####,r####"How many slots or characters."####],&[r####"on_resize<S: 'static>(f: impl Fn(&mut S, Vec<f32>) + 'static) -> Self"####,r####"Handler for resize. Receives the app state."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The panel sizes (percentages that add up to 100) are the caller's state: pass them with ResizablePanelGroup::sizes and take dragged ones from ResizablePanelGroup::on_resize. Rune has no container queries, so the group needs its length along its axis (ResizablePanelGroup::length, in points) to turn a drag distance into a percentage. A focused handle moves with the arrow keys (10 % a press, as react-resizable-panels does) and ResizablePanelGroup::limits sets a panel's minSize and maxSize. Gaps: no collapsible panels, no layout persistence."####, &[(88, 114, 0), (142, 172, 0), (251, 278, 0), (428, 455, 0), (471, 478, 0), (483, 490, 0)]),
     ] },
     Page { slug: r####"scroll-area"####, title: r####"Scroll Area"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Augments native scroll functionality for custom, cross-browser styling."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Scroll Area. Source: scroll_area.rs."####, &[(48, 62, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Give the area a fixed size with class, put taller content inside, and it scrolls with a thin overlay scrollbar."####, &[(32, 37, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::ScrollArea;
@@ -4766,15 +4727,14 @@ ScrollArea::new()
         Block::Example(r####"use shadcn_ui_rs::components::ScrollArea;
 
 ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().gap(16.0).padding(16.0).child(text("One")).child(text("Two"))).build(theme)"####, ex_scroll_area_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The area is a clipped box (its classes) around a Rune scroll viewport whose scroll bar is drawn in the TSX's look: a bg-border pill in a 10 pt gutter. Radix's default type="hover" is what Rune's overlay bar does (it appears while scrolling or while the pointer is near the edge and fades at rest). Gaps: vertical or horizontal, not both at once, and no type="always"."####, &[(117, 126, 0), (167, 179, 0), (353, 366, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ScrollArea"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> ScrollArea"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"horizontal(horizontal: bool) -> Self"####,r####"Sets horizontal."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The area is a clipped box (its classes) around a Rune scroll viewport whose scroll bar is drawn in the TSX's look: a bg-border pill in a 10 pt gutter. Radix's default type="hover" is what Rune's overlay bar does (it appears while scrolling or while the pointer is near the edge and fades at rest). Gaps: vertical or horizontal, not both at once, and no type="always"."####, &[(117, 126, 0), (167, 179, 0), (353, 366, 0)]),
     ] },
     Page { slug: r####"select"####, title: r####"Select"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a list of options for the user to pick from, triggered by a button."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Select. Source: select.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The chosen value and the open flag are your state. on_change takes two handlers: one for a picked value, one for open and close. It is pushed into the overlay layer."####, &[(51, 60, 0), (159, 164, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Select;
@@ -4861,18 +4821,17 @@ Select::new("status")
     .item("done", "Done")
     .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_select_4::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The value and open are the caller's state. The list is item-aligned like the TSX's default: it opens over the trigger with the selected item (or the first) on the trigger's text. Arrow keys, Home/End and typeahead come from Rune's focus group. Gaps: a list taller than MAX_H scrolls (from the top: it does not start at the selected item)."####, &[(14, 18, 0), (55, 67, 0), (269, 274, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Select"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Select"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"value(value: Option<&str>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"size(size: SelectSize) -> Self"####,r####"The size prop."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"native(native: bool) -> Self"####,r####"Sets native."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"content_class(class: impl AsRef<str>) -> Self"####,r####"Extra classes for the content."####],&[r####"label(label: impl Into<String>) -> Self"####,r####"The text label."####],&[r####"item(value: impl Into<String>, label: impl Into<String>) -> Self"####,r####"Adds one item."####],&[r####"disabled_item(value: impl Into<String>, label: impl Into<String>) -> Self"####,r####"Sets disabled_item."####],&[r####"separator() -> Self"####,r####"Adds a separator."####],&[r####"on_change<S: 'static>(on_change: impl Fn(&mut S, &str) + 'static, on_open_change: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H3(r####"SelectSize"####),
         Block::P(r####"Variants: Default, Sm."####, &[(10, 17, 0), (19, 21, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"name() -> &'static str"####,r####"The name as written in shadcn (for example "outline")."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The value and open are the caller's state. The list is item-aligned like the TSX's default: it opens over the trigger with the selected item (or the first) on the trigger's text. Arrow keys, Home/End and typeahead come from Rune's focus group. Gaps: a list taller than MAX_H scrolls (from the top: it does not start at the selected item)."####, &[(14, 18, 0), (55, 67, 0), (269, 274, 0)]),
     ] },
     Page { slug: r####"separator"####, title: r####"Separator"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Visually or semantically separates content."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Separator. Source: separator.rs."####, &[(46, 58, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::Separator;
 
@@ -4889,8 +4848,6 @@ row()
     .child(text("Blog"))
     .child(Separator::new().orientation(SeparatorOrientation::Vertical).build(theme))
     .child(text("Docs"))"####, ex_separator_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The TSX picks its size with data-[orientation=…] variants; this port takes the orientation as a builder argument instead, which is the same choice Rune's own Divider makes."####, &[(28, 50, 0), (160, 167, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Separator"####),
         Block::P(r####"A 1 pt rule in the theme's border colour."####, &[]),
@@ -4899,10 +4856,11 @@ row()
         Block::P(r####"orientation in the TSX file."####, &[(0, 11, 0)]),
         Block::P(r####"Variants: Horizontal, Vertical."####, &[(10, 20, 0), (22, 30, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"name() -> &'static str"####,r####"The name as written in shadcn (for example "outline")."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The TSX picks its size with data-[orientation=…] variants; this port takes the orientation as a builder argument instead, which is the same choice Rune's own Divider makes."####, &[(28, 50, 0), (160, 167, 0)]),
     ] },
     Page { slug: r####"sheet"####, title: r####"Sheet"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Extends the Dialog component to display content that complements the main content of the screen."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Sheet. Source: sheet.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is open is your state. It is pushed into the overlay layer."####, &[(64, 69, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
@@ -4941,8 +4899,6 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
 Sheet::new("plain").aria_label("Plain sheet").open(state.open).on_close(|s: &mut State| s.open = false).show_close_button(false).build(theme, layer);
 
 Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_sheet_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"A super::Dialog-style modal panel docked to a window edge. open is the caller's state; Sheet::on_close runs for Escape, a press on the scrim and the close button. The edge border (border-l …) is a one-sided Rune border. sm:max-w-sm is taken as met (desktop widths), and the slide uses Rune's move-from-edge transition."####, &[(2, 15, 0), (59, 63, 0), (87, 102, 0), (180, 188, 0), (222, 233, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Sheet"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Sheet"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: SheetSide) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"show_close_button(show: bool) -> Self"####,r####"Shows or hides the close (x) button."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_close<S: 'static>(f: impl Fn(&mut S) + Clone + 'static) -> Self"####,r####"Called when it is dismissed."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
@@ -4960,10 +4916,11 @@ Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.o
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"SheetSide"####),
         Block::P(r####"Variants: Top, Right, Bottom, Left."####, &[(10, 13, 0), (15, 20, 0), (22, 28, 0), (30, 34, 0)]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"A super::Dialog-style modal panel docked to a window edge. open is the caller's state; Sheet::on_close runs for Escape, a press on the scrim and the close button. The edge border (border-l …) is a one-sided Rune border. sm:max-w-sm is taken as met (desktop widths), and the slide uses Rune's move-from-edge transition."####, &[(2, 15, 0), (59, 63, 0), (87, 102, 0), (180, 188, 0), (222, 233, 0)]),
     ] },
     Page { slug: r####"sidebar"####, title: r####"Sidebar"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A composable, themeable and customizable sidebar component."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Sidebar. Source: sidebar.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"A sidebar is a column of groups of menu buttons. collapsed shrinks it to icons only. Pass the same flag to every part that takes it."####, &[(49, 58, 0)]),
         Block::Example(r####"use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
@@ -4997,8 +4954,6 @@ Sidebar::new().variant(SidebarVariant::Floating).build(theme)"####, ex_sidebar_1
 Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
 
 Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)"####, ex_sidebar_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"A column laid out beside the page (row().child(sidebar).child(SidebarInset…)): the expanded width is 16rem and collapsible="icon"'s is 3rem (Sidebar::collapsed). Rune has no context, so the collapsed flag is passed to the parts that change with it (SidebarGroup::collapsed, SidebarMenuButton::collapsed, SidebarMenuSub::collapsed), and the open state is the caller's: sidebar_trigger only reports a press. The --sidebar-* colours are SidebarColors. The floating and inset variants are Sidebar::variant with sidebar_inset_card for the page, and the mobile sidebar is Sidebar::build_sheet (a left Sheet 18 rem wide; the caller decides when the window is mobile). Gaps: the offcanvas mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips."####, &[(35, 78, 0), (113, 131, 0), (143, 161, 0), (251, 274, 0), (276, 304, 0), (306, 331, 0), (370, 385, 0), (412, 423, 0), (436, 449, 0), (455, 463, 0), (468, 473, 0), (487, 503, 0), (509, 527, 0), (568, 588, 0), (597, 602, 0), (673, 682, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Sidebar"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Sidebar"####,r####"Creates it with shadcn's defaults."####],&[r####"variant(variant: SidebarVariant) -> Self"####,r####"The variant prop."####],&[r####"collapsed(collapsed: bool) -> Self"####,r####"Whether the sidebar is collapsed to icons."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####],&[r####"build_sheet<S: 'static>(theme: &Theme, key: &str, open: bool, on_close: impl Fn(&mut S) + Clone + 'static, layer: &mut Vec<El>)"####,r####"Sets build_sheet."####]]),
@@ -5023,10 +4978,11 @@ Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Self"####,r####"Creates it with the given arguments."####],&[r####"active(active: bool) -> Self"####,r####"Which item is active. The caller owns this state."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"sidebar_section(children: impl IntoIterator<Item = El>) -> El"####,r####"SidebarHeader and SidebarFooter: flex flex-col gap-2 p-2."####],&[r####"sidebar_content(collapsed: bool, children: impl IntoIterator<Item = El>) -> El"####,r####"SidebarContent: flex min-h-0 flex-1 flex-col gap-2 overflow-auto (hidden while collapsed)."####],&[r####"sidebar_separator(theme: &Theme) -> El"####,r####"SidebarSeparator: mx-2 w-auto bg-sidebar-border, 1 pt."####],&[r####"sidebar_menu(items: impl IntoIterator<Item = El>) -> El"####,r####"SidebarMenu: flex w-full min-w-0 flex-col gap-1."####],&[r####"sidebar_menu_item(theme: &Theme, button: El, badge: Option<&str>, sub: Option<El>) -> El"####,r####"SidebarMenuItem with an optional SidebarMenuBadge and SidebarMenuSub."####],&[r####"sidebar_menu_sub(theme: &Theme, collapsed: bool, items: impl IntoIterator<Item = El>) -> El"####,r####"SidebarMenuSub: mx-3.5 flex flex-col gap-1 border-l px-2.5 py-0.5, shifted 1 pt right."####],&[r####"sidebar_trigger<S: 'static>(theme: &Theme, f: impl Fn(&mut S) + 'static) -> El"####,r####"SidebarTrigger: a ghost icon button, size-7."####],&[r####"sidebar_inset(theme: &Theme, children: impl IntoIterator<Item = El>) -> El"####,r####"SidebarInset: the page beside the sidebar, relative flex w-full flex-1 flex-col bg-background."####],&[r####"sidebar_inset_card(theme: &Theme, collapsed: bool, children: impl IntoIterator<Item = El>) -> El"####,r####"SidebarInset beside an inset sidebar: m-2 ml-0 rounded-xl shadow-sm (ml-2 while collapsed)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"A column laid out beside the page (row().child(sidebar).child(SidebarInset…)): the expanded width is 16rem and collapsible="icon"'s is 3rem (Sidebar::collapsed). Rune has no context, so the collapsed flag is passed to the parts that change with it (SidebarGroup::collapsed, SidebarMenuButton::collapsed, SidebarMenuSub::collapsed), and the open state is the caller's: sidebar_trigger only reports a press. The --sidebar-* colours are SidebarColors. The floating and inset variants are Sidebar::variant with sidebar_inset_card for the page, and the mobile sidebar is Sidebar::build_sheet (a left Sheet 18 rem wide; the caller decides when the window is mobile). Gaps: the offcanvas mode and the right side, the cookie and the ⌘B shortcut, the rail, hiding badges while collapsed (the caller drops them), menu actions, skeletons and the collapsed tooltips."####, &[(35, 78, 0), (113, 131, 0), (143, 161, 0), (251, 274, 0), (276, 304, 0), (306, 331, 0), (370, 385, 0), (412, 423, 0), (436, 449, 0), (455, 463, 0), (468, 473, 0), (487, 503, 0), (509, 527, 0), (568, 588, 0), (597, 602, 0), (673, 682, 0)]),
     ] },
     Page { slug: r####"skeleton"####, title: r####"Skeleton"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Use to show a placeholder while content is loading."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Skeleton. Source: skeleton.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::Skeleton;
 
@@ -5040,16 +4996,15 @@ row()
             .child(Skeleton::new().class("h-4 w-[250px]").build(theme))
             .child(Skeleton::new().class("h-4 w-[200px]").build(theme)),
     )"####, ex_skeleton_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"animate-pulse is Tailwind's 2 s opacity keyframes (1 → 0.5 → 1). The parser drops the class and the component runs the same cycle through Rune's loop engine, which only requests frames while the skeleton is visible."####, &[(0, 13, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Skeleton"####),
         Block::P(r####"A placeholder box in the theme's accent colour."####, &[]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Skeleton"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"animate-pulse is Tailwind's 2 s opacity keyframes (1 → 0.5 → 1). The parser drops the class and the component runs the same cycle through Rune's loop engine, which only requests frames while the skeleton is visible."####, &[(0, 13, 0)]),
     ] },
     Page { slug: r####"slider"####, title: r####"Slider"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"An input where the user selects a value from within a given range."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Slider. Source: slider.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The value is your state. min, max and step default to 0, 100 and 1."####, &[(25, 28, 0), (30, 33, 0), (38, 42, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Slider;
@@ -5072,7 +5027,6 @@ Slider::new().value(state.num).disabled(true).build(theme)"####, ex_slider_2::f)
     ] },
     Page { slug: r####"sonner"####, title: r####"Sonner"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"An opinionated toast component."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Sonner. Source: sonner.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The list of toasts is your state: add a Toast to show one, drop it to hide it. Toaster stacks them at the bottom right of the window and shows at most three. The button below also sets a deadline with tx.wake_at; the site's AppSpec::poll drops the toast when it passes."####, &[(40, 45, 0), (79, 86, 0), (201, 211, 0), (224, 237, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
@@ -5131,8 +5085,6 @@ Button::new("Show Toasts")
         tx.wake_at(tx.clock() + 4.0);
     })
     .build(theme)"####, ex_sonner_2::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The list of toasts is the caller's state: push a Toast to show one, drop it (from Toast::on_action or its own timer) to hide it. Toaster::build pushes the stack into layer, bottom right, newest last, like <Toaster expand />. Toaster::stack is sonner's default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt) and the list opens while Toaster::hovered, which the caller sets from Toaster::on_hover (and stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls Toast::on_dismiss; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its toast data, fired from AppSpec::poll). Like sonner, it shows at most three. The toast's font is sonner's 13 px in the app's font (sonner uses the system's)."####, &[(49, 54, 0), (82, 98, 0), (129, 143, 0), (166, 171, 0), (205, 223, 0), (225, 239, 0), (374, 390, 0), (419, 436, 0), (539, 556, 0), (670, 683, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ToastKind"####),
         Block::P(r####"Variants: Default, Success, Info, Warning, Error, Loading."####, &[(10, 17, 0), (19, 26, 0), (28, 32, 0), (34, 41, 0), (43, 48, 0), (50, 57, 0)]),
@@ -5140,10 +5092,11 @@ Button::new("Show Toasts")
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>, title: impl Into<String>) -> Toast"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"description(description: impl Into<String>) -> Self"####,r####"The description text."####],&[r####"kind(kind: ToastKind) -> Self"####,r####"Sets kind."####],&[r####"on_action<S: 'static>(label: impl Into<String>, f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler for action. Receives the app state."####],&[r####"on_dismiss<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler for dismiss. Receives the app state."####]]),
         Block::H3(r####"Toaster"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Toaster"####,r####"Creates it with shadcn's defaults."####],&[r####"toasts(toasts: impl IntoIterator<Item = Toast>) -> Self"####,r####"Sets toasts."####],&[r####"stack(stack: bool) -> Self"####,r####"Sets stack."####],&[r####"hovered(hovered: bool) -> Self"####,r####"Sets hovered."####],&[r####"on_hover<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Handler for hover. Receives the app state."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The list of toasts is the caller's state: push a Toast to show one, drop it (from Toast::on_action or its own timer) to hide it. Toaster::build pushes the stack into layer, bottom right, newest last, like <Toaster expand />. Toaster::stack is sonner's default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt) and the list opens while Toaster::hovered, which the caller sets from Toaster::on_hover (and stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls Toast::on_dismiss; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its toast data, fired from AppSpec::poll). Like sonner, it shows at most three. The toast's font is sonner's 13 px in the app's font (sonner uses the system's)."####, &[(49, 54, 0), (82, 98, 0), (129, 143, 0), (166, 171, 0), (205, 223, 0), (225, 239, 0), (374, 390, 0), (419, 436, 0), (539, 556, 0), (670, 683, 0)]),
     ] },
     Page { slug: r####"spinner"####, title: r####"Spinner"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"An indicator that can be used to show a loading state."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Spinner. Source: spinner.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::Example(r####"use shadcn_ui_rs::components::Spinner;
 
@@ -5153,15 +5106,14 @@ Spinner::new().build(theme)"####, ex_spinner_0::f),
         Block::Example(r####"use shadcn_ui_rs::components::Spinner;
 
 Spinner::new().class("size-8 text-primary").build(theme)"####, ex_spinner_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"animate-spin is Tailwind's linear one-second turn; Rune's rotation loop does the same and only requests frames while the spinner is on screen. Under the OS's reduced-motion setting Rune holds it still, where the CSS keeps spinning."####, &[(0, 12, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Spinner"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Spinner"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"animate-spin is Tailwind's linear one-second turn; Rune's rotation loop does the same and only requests frames while the spinner is on screen. Under the OS's reduced-motion setting Rune holds it still, where the CSS keeps spinning."####, &[(0, 12, 0)]),
     ] },
     Page { slug: r####"switch"####, title: r####"Switch"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A control that allows the user to toggle between checked and not checked."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Switch. Source: switch.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"The checked state is yours. on_toggle reports the state a press flipped to."####, &[(28, 37, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Switch;
@@ -5180,8 +5132,6 @@ Switch::new().aria_label("Airplane Mode").checked(true).disabled(true).build(the
         Block::Example(r####"use shadcn_ui_rs::components::{Label, Switch};
 
 row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))"####, ex_switch_3::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The class strings are the TSX file's, in the same order (base, checked, consumer). The track and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating calc(100% - 2px)) is Rune points 1:1 with CSS pixels, and the thumb springs on Spring::SNAPPY."####, &[(172, 188, 0), (251, 265, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Switch"####),
         Block::P(r####"A shadcn Switch. Build it with Switch::build; the checked state lives in the builder, and on_toggle reports the state a press flipped to."####, &[(31, 44, 0), (90, 99, 0)]),
@@ -5191,10 +5141,11 @@ row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").bu
         Block::P(r####"sm / default, the TSX size prop."####, &[(0, 2, 0), (5, 12, 0), (22, 26, 0)]),
         Block::P(r####"Variants: Default, Sm."####, &[(10, 17, 0), (19, 21, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"name() -> &'static str"####,r####"The name as written in shadcn (for example "outline")."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The class strings are the TSX file's, in the same order (base, checked, consumer). The track and thumb geometry (18.4 x 32 default, 14 x 24 small; thumb 16 pt, translating calc(100% - 2px)) is Rune points 1:1 with CSS pixels, and the thumb springs on Spring::SNAPPY."####, &[(172, 188, 0), (251, 265, 0)]),
     ] },
     Page { slug: r####"table"####, title: r####"Table"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A responsive table component."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Table. Source: table.rs."####, &[(42, 50, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Rune has no table layout, so tell the table its columns: a fixed width in points (Px) or a share of the leftover space (Flex)."####, &[(82, 84, 0), (120, 124, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Table, TableCell, TableColumn, TableHead, TableRow};
@@ -5207,8 +5158,6 @@ Table::new()
     .row(TableRow::new().selected(true).cell(TableCell::new("INV002")).cell(TableCell::new("Pending")).cell(TableCell::new("$150.00").class("justify-end text-right")))
     .footer(TableRow::new().cell(TableCell::new("Total")).cell(TableCell::new("")).cell(TableCell::new("$400.00").class("justify-end text-right")))
     .build(theme)"####, ex_table_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Rune has no table layout, so a Table is told its Columns: a fixed width, or a share of the space left over, and every row lays its cells out the same way, which keeps columns aligned. A browser sizes auto columns by content; here the shares are the caller's choice. There is no colSpan: fill the spanned columns with empty cells. border-b / border-t rules are drawn as 1 pt lines between rows, as the TSX's tr / tfoot borders appear."####, &[(31, 36, 0), (49, 55, 0), (278, 285, 0), (330, 338, 0), (341, 349, 0), (407, 409, 0), (412, 417, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Table"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Table"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"columns(columns: impl IntoIterator<Item = Column>) -> Self"####,r####"Sets columns."####],&[r####"header(row: TableRow) -> Self"####,r####"Sets header."####],&[r####"row(row: TableRow) -> Self"####,r####"Sets row."####],&[r####"footer(row: TableRow) -> Self"####,r####"Sets footer."####],&[r####"caption(caption: impl Into<String>) -> Self"####,r####"Sets caption."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -5224,10 +5173,11 @@ Table::new()
         Block::H3(r####"TableRow"####),
         Block::P(r####"A row of cells. selected is data-state=selected."####, &[(16, 24, 0), (28, 47, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> TableRow"####,r####"Creates it with shadcn's defaults."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"selected(selected: bool) -> Self"####,r####"Which entry is selected."####],&[r####"cell(cell: Part) -> Self"####,r####"Sets cell."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Rune has no table layout, so a Table is told its Columns: a fixed width, or a share of the space left over, and every row lays its cells out the same way, which keeps columns aligned. A browser sizes auto columns by content; here the shares are the caller's choice. There is no colSpan: fill the spanned columns with empty cells. border-b / border-t rules are drawn as 1 pt lines between rows, as the TSX's tr / tfoot borders appear."####, &[(31, 36, 0), (49, 55, 0), (278, 285, 0), (330, 338, 0), (341, 349, 0), (407, 409, 0), (412, 417, 0)]),
     ] },
     Page { slug: r####"tabs"####, title: r####"Tabs"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A set of layered sections of content, known as tab panels, that are displayed one at a time."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Tabs. Source: tabs.rs."####, &[(41, 48, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Tabs::new(value) takes the active tab. Report changes in on_change."####, &[(0, 16, 0), (57, 66, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Tabs;
@@ -5267,8 +5217,6 @@ Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
         Block::Example(r####"use shadcn_ui_rs::components::Tabs;
 
 Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)"####, ex_tabs_3::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The active value is the caller's state. The TSX styles through group-data-[...] and data-[state=active] variants that crate::tw doesn't read, so this file applies the same classes by hand for the active / variant / orientation it is building."####, &[(63, 79, 0), (84, 103, 0), (118, 127, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Tabs"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(value: impl Into<String>) -> Tabs"####,r####"Creates it with the given arguments."####],&[r####"variant(variant: TabsVariant) -> Self"####,r####"The variant prop."####],&[r####"orientation(orientation: TabsOrientation) -> Self"####,r####"horizontal or vertical."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"list_class(class: impl AsRef<str>) -> Self"####,r####"Sets list_class."####],&[r####"trigger(value: impl Into<String>, label: impl Into<String>) -> Self"####,r####"The element that opens it."####],&[r####"disabled_trigger(value: impl Into<String>, label: impl Into<String>) -> Self"####,r####"Sets disabled_trigger."####],&[r####"content(value: impl Into<String>, content: El) -> Self"####,r####"The content element."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, &str, &mut Tx) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -5277,10 +5225,11 @@ Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"name() -> &'static str"####,r####"The name as written in shadcn (for example "outline")."####]]),
         Block::H3(r####"TabsOrientation"####),
         Block::P(r####"Variants: Horizontal, Vertical."####, &[(10, 20, 0), (22, 30, 0)]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The active value is the caller's state. The TSX styles through group-data-[...] and data-[state=active] variants that crate::tw doesn't read, so this file applies the same classes by hand for the active / variant / orientation it is building."####, &[(63, 79, 0), (84, 103, 0), (118, 127, 0)]),
     ] },
     Page { slug: r####"textarea"####, title: r####"Textarea"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a form textarea or a component that looks like a textarea."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Textarea. Source: textarea.rs."####, &[(45, 56, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Like Input, the text lives in a TextEdit in your state."####, &[(5, 10, 0), (32, 40, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::Textarea;
@@ -5299,15 +5248,14 @@ col()
     .gap(8.0)
     .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
     .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))"####, ex_textarea_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"field-sizing-content is what Rune's multi-line text input does: it grows with its text."####, &[(0, 20, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Textarea"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates it with shadcn's defaults."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(edit: &TextEdit) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"placeholder(placeholder: impl Into<String>) -> Self"####,r####"Placeholder text shown while empty."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"on_submit<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called on Enter."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"field-sizing-content is what Rune's multi-line text input does: it grows with its text."####, &[(0, 20, 0)]),
     ] },
     Page { slug: r####"toggle"####, title: r####"Toggle"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A two-state button that can be either on or off."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Toggle. Source: toggle.rs."####, &[(43, 52, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Whether it is pressed is your state."####, &[]),
         Block::Example(r####"use shadcn_ui_rs::{components::Toggle, icons};
@@ -5330,8 +5278,6 @@ Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)"####, ex_
         Block::Example(r####"use shadcn_ui_rs::components::Toggle;
 
 Toggle::new("Disabled").disabled(true).build(theme)"####, ex_toggle_4::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The pressed state lives in the caller's state and comes in with Toggle::pressed; Toggle::on_toggle reports the state a press flipped it to. data-[state=on]: classes are resolved by with_state."####, &[(64, 79, 0), (81, 98, 0), (140, 156, 0), (181, 191, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Toggle"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Toggle"####,r####"Creates it with the given arguments."####],&[r####"icon_only(icon: &'static Icon) -> Toggle"####,r####"Shows only the icon."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"variant(variant: Variant) -> Self"####,r####"The variant prop."####],&[r####"size(size: Size) -> Self"####,r####"The size prop."####],&[r####"pressed(pressed: bool) -> Self"####,r####"Sets pressed."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"corners(corners: [f32; 4]) -> Self"####,r####"Sets corners."####],&[r####"on_toggle<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when toggled, with the app state and the new state."####],&[r####"on_toggle_tx<S: 'static>(f: impl Fn(&mut S, bool, &mut Tx) + 'static) -> Self"####,r####"Like on_toggle, with a Tx for scheduling work."####],&[r####"classes(&self) -> String"####,r####"The merged class string the component applies: base, variant, size, then your class."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
@@ -5341,10 +5287,11 @@ Toggle::new("Disabled").disabled(true).build(theme)"####, ex_toggle_4::f),
         Block::H3(r####"Size"####),
         Block::P(r####"Variants: Default, Sm, Lg."####, &[(10, 17, 0), (19, 21, 0), (23, 25, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"name() -> &'static str"####,r####"The name as written in shadcn (for example "outline")."####],&[r####"classes() -> &'static str"####,r####"The merged class string the component applies: base, variant, size, then your class."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The pressed state lives in the caller's state and comes in with Toggle::pressed; Toggle::on_toggle reports the state a press flipped it to. data-[state=on]: classes are resolved by with_state."####, &[(64, 79, 0), (81, 98, 0), (140, 156, 0), (181, 191, 0)]),
     ] },
     Page { slug: r####"toggle-group"####, title: r####"Toggle Group"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A set of two-state buttons that can be toggled on or off."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Toggle Group. Source: toggle_group.rs."####, &[(49, 64, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Each item is a Toggle; pass them unbuilt."####, &[(15, 21, 0)]),
         Block::Example(r####"use shadcn_ui_rs::{components::{Toggle, ToggleGroup, ToggleVariant}, icons};
@@ -5360,15 +5307,14 @@ ToggleGroup::new()
         Block::Example(r####"use shadcn_ui_rs::components::{Toggle, ToggleGroup, ToggleVariant};
 
 ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)"####, ex_toggle_group_1::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"The group gives every item its variant and size (the TSX's context) and, at spacing 0, joins them: inner corners square, shadow off, and for outline the shared border drawn once (an item overlaps its neighbour by the 1 pt border, as border-l-0 leaves it). Which items are on is the caller's state: pass each Toggle its pressed, and let on_toggle pick the single or multiple rule."####, &[(31, 38, 0), (43, 47, 0), (76, 83, 0), (141, 148, 0), (233, 243, 0), (308, 314, 0), (319, 326, 0), (336, 345, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"ToggleGroup"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> ToggleGroup"####,r####"Creates it with shadcn's defaults."####],&[r####"variant(variant: Variant) -> Self"####,r####"The variant prop."####],&[r####"size(size: Size) -> Self"####,r####"The size prop."####],&[r####"spacing(spacing: f32) -> Self"####,r####"Sets spacing."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"item(item: Toggle) -> Self"####,r####"Adds one item."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"The group gives every item its variant and size (the TSX's context) and, at spacing 0, joins them: inner corners square, shadow off, and for outline the shared border drawn once (an item overlaps its neighbour by the 1 pt border, as border-l-0 leaves it). Which items are on is the caller's state: pass each Toggle its pressed, and let on_toggle pick the single or multiple rule."####, &[(31, 38, 0), (43, 47, 0), (76, 83, 0), (141, 148, 0), (233, 243, 0), (308, 314, 0), (319, 326, 0), (336, 345, 0)]),
     ] },
     Page { slug: r####"tooltip"####, title: r####"Tooltip"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A popup that displays information related to an element when it receives keyboard focus or the mouse hovers over it."####, &[]),
-        Block::P(r####"Rust port of the shadcn/ui Tooltip. Source: tooltip.rs."####, &[(44, 54, 0)]),
         Block::H2(r####"Usage"####),
         Block::P(r####"Hover state is yours: set open in on_open_change."####, &[(26, 30, 0), (34, 48, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Tooltip, Variant};
@@ -5379,11 +5325,11 @@ Tooltip::new("add")
     .text("Add to library")
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)"####, ex_tooltip_0::f),
-        Block::H2(r####"Differences from React"####),
-        Block::P(r####"Whether it shows is the caller's state: pass open and report hover through Tooltip::on_open_change, which also reports Escape (false) while the trigger has focus. A touch screen (Theme::touch) has no hover, and as with Radix nothing opens it there but your own trigger. Gap: Rune has no focus-change event, so focusing the trigger does not open it. The surface goes in the app's overlay layer; build returns the trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TSX draws it."####, &[(45, 49, 0), (75, 98, 0), (127, 132, 0), (179, 191, 0), (394, 399, 0)]),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Tooltip"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(key: impl Into<String>) -> Tooltip"####,r####"Creates it. Pass a stable key so state and focus survive rebuilds."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"side(side: Side) -> Self"####,r####"Which side of the trigger or window it appears on."####],&[r####"align(align: Align) -> Self"####,r####"Alignment against the trigger (start, center, end)."####],&[r####"side_offset(side_offset: f32) -> Self"####,r####"Gap between the trigger and the popup, in points."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"trigger(trigger: El) -> Self"####,r####"The element that opens it."####],&[r####"text(label: impl Into<String>) -> Self"####,r####"Sets text."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>) -> El"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"Whether it shows is the caller's state: pass open and report hover through Tooltip::on_open_change, which also reports Escape (false) while the trigger has focus. A touch screen (Theme::touch) has no hover, and as with Radix nothing opens it there but your own trigger. Gap: Rune has no focus-change event, so focusing the trigger does not open it. The surface goes in the app's overlay layer; build returns the trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TSX draws it."####, &[(45, 49, 0), (75, 98, 0), (127, 132, 0), (179, 191, 0), (394, 399, 0)]),
     ] },
 ];
 
@@ -5509,6 +5455,7 @@ pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"tooltip"####, scene_tooltip),
     ("search", crate::scene_search),
     ("nav", crate::scene_menu),
+    ("home-menu", crate::scene_home_menu),
     ("create-dark", crate::scene_create_dark),
     ("create-code", crate::scene_create_code),
 ];
