@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>shadcn-ui-rs</title>
+<!-- The page until the app draws its first frame: the Progress component, in HTML, filled by the download.
+     scripts/web-build.sh puts this file next to the build, with WASM_BYTES replaced by the size of app_bg.wasm. -->
+<style>
+html { --primary: #171717; background: #fff }
+html.dark { --primary: #e5e5e5; background: #0a0a0a }
+body { margin: 0 }
+#status { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; font: 14px/1.5 system-ui; text-align: center; color: var(--primary) }
+/* A cached build starts at once: the bar waits a moment, so it does not flash. */
+#track { position: relative; width: 192px; height: 8px; border-radius: 9999px; overflow: hidden; animation: show .2s .2s both }
+#track::before { content: ''; position: absolute; inset: 0; background: var(--primary); opacity: .2 }
+#bar { position: relative; height: 100%; background: var(--primary); transform: translateX(-100%); transition: transform .15s }
+@keyframes show { from { opacity: 0 } }
+</style>
+<script>
+// The theme picked on the last visit (save_theme in examples/site/src/web.rs), or else the system's.
+let theme;
+try { theme = localStorage.getItem('theme'); } catch {}
+if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.className = 'dark';
+// Without WebGPU the page paints on the CPU, and a phone at 3x repaints about 9x the pixels of 1x on every
+// scroll step. Draw at no more than 2x there (a little softer, a lot cheaper).
+if (!navigator.gpu && window.devicePixelRatio > 2) Object.defineProperty(window, 'devicePixelRatio', { get: () => 2 });
+</script>
+<div id="status"><div id="track" role="progressbar" aria-label="Loading" aria-valuenow="0"><div id="bar"></div></div></div>
+<script type="module">
+const status = document.querySelector('#status'), track = document.querySelector('#track'), bar = document.querySelector('#bar');
+try {
+    const [{ default: init }, wasm] = await Promise.all([import('./app.js'), fetch('./app_bg.wasm')]);
+    // Counted unpacked and against the size at build time: the server compresses, so Content-Length is another number.
+    let bytes = 0;
+    const counted = wasm.body.pipeThrough(new TransformStream({
+        transform(chunk, out) {
+            bytes += chunk.length;
+            const percent = Math.min(100, bytes / WASM_BYTES * 100);
+            bar.style.transform = `translateX(${percent - 100}%)`;
+            track.setAttribute('aria-valuenow', Math.round(percent));
+            out.enqueue(chunk);
+        },
+    }));
+    // Rune's first frame. It comes well after init(): up to two seconds on a slow phone.
+    addEventListener('runepresent', () => status.remove(), { once: true });
+    await init({ module_or_path: new Response(counted, wasm) });
+} catch (error) {
+    status.textContent = String(error);
+    status.setAttribute('role', 'alert');
+    console.error(error);
+}
+</script>
+</html>
