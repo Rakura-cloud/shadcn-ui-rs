@@ -41,7 +41,8 @@ import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./ui/resizable"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel"
 import { Calculator, Calendar as CalendarIcon, Check, CreditCard, Settings, Smile, User } from "lucide-react"
-import { FileText, GitCommitHorizontal } from "lucide-react"
+import { FileText, GitCommitHorizontal, Heart } from "lucide-react"
+import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
 import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
@@ -1557,6 +1558,24 @@ function Chat() {
             </MarkerIcon>
             <MarkerContent>Context compacted</MarkerContent>
           </Marker>
+        </div>
+      </Group>
+      <Group title="bubble">
+        <div className="flex w-full flex-col gap-3">
+          {(["default", "secondary", "muted", "tinted", "outline", "destructive"] as const).map((variant) => (
+            <Bubble key={variant} variant={variant}>
+              <BubbleContent>{variant === "default" ? "Default: the reader's own words" : variant[0].toUpperCase() + variant.slice(1)}</BubbleContent>
+            </Bubble>
+          ))}
+          <Bubble variant="muted">
+            <BubbleContent>A bubble with a reaction under its end</BubbleContent>
+            <BubbleReactions>
+              <Heart className="size-3.5" />
+            </BubbleReactions>
+          </Bubble>
+          <Bubble variant="ghost">
+            <BubbleContent>Ghost takes the whole width, without a bubble around it.</BubbleContent>
+          </Bubble>
         </div>
       </Group>
     </div>
