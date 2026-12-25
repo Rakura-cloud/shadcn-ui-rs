@@ -22,7 +22,12 @@ pub fn snap_value(raw: f32, min: f32, max: f32, step: f32) -> f32 {
         return clamped;
     }
     let steps = ((clamped - min) / step).round();
-    (min + steps * step).clamp(min, max)
+    // Rounded to the step's (or the minimum's) decimals, as Radix does: three steps of 0.1 are 0.3, not 0.30000001.
+    let decimals = |x: f32| x.to_string().split_once('.').map_or(0, |(_, d)| d.len());
+    let places = decimals(step).max(decimals(min));
+    let value = f64::from(min) + f64::from(steps) * f64::from(step);
+    // Adding zero drops the sign of a `-0.0`, which would print as "-0".
+    format!("{value:.places$}").parse().unwrap_or(clamped).clamp(min, max) + 0.0
 }
 
 pub fn value_from_pointer(x: f32, width: f32, min: f32, max: f32, step: f32) -> f32 {
@@ -175,6 +180,14 @@ mod tests {
         assert_eq!(snap_value(0.0, 0.0, 100.0, 10.0), 0.0);
         assert_eq!(snap_value(25.0, 0.0, 100.0, 10.0), 30.0);
         assert_eq!(snap_value(100.0, 0.0, 100.0, 10.0), 100.0);
+    }
+
+    #[test]
+    fn small_steps_leave_no_float_noise() {
+        assert_eq!(snap_value(0.300_000_07, -1.0, 1.0, 0.1), 0.3);
+        assert_eq!(snap_value(1.26, 0.25, 5.0, 0.5), 1.25);
+        assert_eq!(snap_value(7.0, 0.0, 9.0, 1.0), 7.0);
+        assert_eq!(snap_value(0.0, -0.3, 1.0, 0.1).to_string(), "0");
     }
 
     #[test]

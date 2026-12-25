@@ -53,14 +53,16 @@ impl Label {
         let style = self.resolved_style(theme);
         let text_color = style.resolved_text_color(theme);
         let mut el = if style.flow == Flow::Column { col() } else { row() };
-        el = style.apply(el, theme);
+        // A flex item shrinks on the web, so a long label wraps beside its checkbox.
+        el = style.apply(el, theme).shrink().min_w(0.0);
         if self.disabled {
-            el = el.disabled(true).layer_opacity(0.5);
+            // `group-data-[disabled=true]:pointer-events-none`
+            el = el.inert().disabled(true).layer_opacity(0.5);
         }
         if !self.label.is_empty() {
             // The text is hidden from the tree (it would be read twice), so the element carries it.
             el = el.label(self.label.clone());
-            el = el.child(text(self.label).key("label").font(style.text_style()).color(text_color).single_line().a11y_hidden());
+            el = el.child(text(self.label).key("label").font(style.text_style()).color(text_color).wrap().shrink().a11y_hidden());
         }
         for act in self.acts {
             el = act(el);

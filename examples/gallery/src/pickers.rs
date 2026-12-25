@@ -1,4 +1,4 @@
-//! Command, Combobox and Calendar: each scene shows one over the page, like the reference.
+//! Command, Combobox, Calendar and Date Picker: each scene shows one over the page, like the reference.
 
 use rune::{El, TextEdit, row};
 use shadcn_ui_rs::components::*;
@@ -21,6 +21,9 @@ pub struct State {
     pub month: Date,
     pub selected: Option<Date>,
     pub range: DateRange,
+    /// The date picker that is open: `day`, `range` or `presets`.
+    pub picker: Option<&'static str>,
+    pub preset_open: bool,
 }
 
 /// The screenshots pin the clock: today is 14 November 2026.
@@ -40,6 +43,8 @@ impl Default for State {
             month: today(),
             selected: Some(Date::new(2026, 11, 20)),
             range: DateRange { from: Some(Date::new(2026, 11, 10)), to: Some(Date::new(2026, 11, 17)) },
+            picker: None,
+            preset_open: false,
         }
     }
 }
@@ -119,4 +124,58 @@ pub fn calendar_section(theme: &Theme, state: &State, range: bool) -> El {
         )
     };
     page(theme, "Calendar", note).child(row().w_full().items_start().child(calendar.build(theme)))
+}
+
+/// `only`: the one picker a scene shows.
+pub fn date_picker_section(theme: &Theme, state: &State, only: Option<&str>, layer: &mut Vec<El>) -> El {
+    let open = |name: &'static str| state.picker == Some(name);
+    let toggle = |name: &'static str| move |s: &mut App, open: bool| s.pickers.picker = open.then_some(name);
+    let month = |s: &mut App, month: Date| s.pickers.month = month;
+    let show = |name: &str| only.is_none_or(|o| o == name);
+    let mut content = page(theme, "Date picker", "A button that opens a calendar.");
+    if show("date-picker") {
+        let calendar = Calendar::new(state.month).key("dp-day").today(today()).selected(state.selected).on_month_change(month);
+        let picker = DatePicker::new("dp-day-picker", calendar.on_select(|s: &mut App, day| s.pickers.selected = Some(day)))
+            .value(state.selected.map(Date::long))
+            .open(open("day"))
+            .on_open_change(toggle("day"));
+        content = content.child(row().child(picker.build(theme, layer)));
+    }
+    if show("date-picker-range") {
+        let calendar = Calendar::new(state.month).key("dp-range").months(2).today(today()).range(state.range).on_month_change(month);
+        let picker = DatePicker::new("dp-range-picker", calendar.on_select(|s: &mut App, day| s.pickers.range = s.pickers.range.pick(day)))
+            .class("w-[300px]")
+            .value(state.range.label())
+            .open(open("range"))
+            .on_open_change(toggle("range"));
+        content = content.child(row().child(picker.build(theme, layer)));
+    }
+    if show("date-picker-presets") {
+        let calendar = Calendar::new(state.month).key("dp-presets").today(today()).selected(state.selected).on_month_change(month);
+        let picker = DatePicker::new("dp-presets-picker", calendar.on_select(|s: &mut App, day| s.pickers.selected = Some(day)))
+            .value(state.selected.map(Date::long))
+            .open(open("presets"))
+            .on_open_change(toggle("presets"))
+            .header(|theme, layer| {
+                Select::new("dp-preset")
+                    .class("w-full")
+                    .placeholder("Select")
+                    .open(state.preset_open)
+                    .item("0", "Today")
+                    .item("1", "Tomorrow")
+                    .item("3", "In 3 days")
+                    .item("7", "In a week")
+                    .on_change(
+                        |s: &mut App, days: &str| {
+                            let day = today().add_days(days.parse().unwrap_or(0));
+                            s.pickers.selected = Some(day);
+                            s.pickers.month = day;
+                        },
+                        |s: &mut App, open| s.pickers.preset_open = open,
+                    )
+                    .build(theme, layer)
+            });
+        content = content.child(row().child(picker.build(theme, layer)));
+    }
+    content
 }

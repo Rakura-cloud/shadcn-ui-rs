@@ -196,21 +196,23 @@ impl NavigationMenu {
             let close = close.clone();
             el.modal(true, move |s: &mut S| close(s, None))
         }));
+        let menu = self.key.clone();
         self.leave = Some(Rc::new(move |el, open: Option<String>| {
             let (f, esc) = (f.clone(), f.clone());
-            let is_open = open.is_some();
+            let trigger = open.as_ref().map(|value| format!("{menu}-trigger-{value}"));
             el.on_hover_change(move |s: &mut S, hovered, _tx| match (hovered, &open) {
                 (true, Some(value)) => f(s, Some(value)),
                 (true, None) => {}
                 (false, _) => f(s, None),
             })
             // Escape closes it while focus is inside (only then: a closed menu leaves the key alone).
-            .on_key(move |s: &mut S, key, _| {
-                let close = is_open && key.key == rune::Key::Escape;
-                if close {
+            .on_key(move |s: &mut S, key, tx| match &trigger {
+                Some(trigger) if key.key == rune::Key::Escape => {
                     esc(s, None);
+                    tx.return_focus(trigger.clone(), true);
+                    true
                 }
-                close
+                _ => false,
             })
         }));
         self

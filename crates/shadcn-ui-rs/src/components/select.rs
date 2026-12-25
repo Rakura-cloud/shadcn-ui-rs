@@ -188,9 +188,16 @@ impl Select {
             })
         }));
         let toggle = f.clone();
+        let key = self.key.clone();
         self.toggle = Some(Rc::new(move |el, open| {
-            let toggle = toggle.clone();
-            el.on_press(move |s: &mut S| toggle(s, open))
+            let (toggle, key) = (toggle.clone(), key.clone());
+            el.on_press_tx(move |s: &mut S, tx| {
+                toggle(s, open);
+                // A list too long to show whole opens with the selected item in sight, as Radix's does.
+                if open {
+                    tx.scroll_center_in_instant(format!("{key}-list"), format!("{key}-first"));
+                }
+            })
         }));
         // A press outside the open list closes it: Rune dismisses the modal before anything else sees the press.
         self.modal = Some(Box::new(move |el| el.modal(true, move |s: &mut S| f(s, false))));
@@ -258,11 +265,15 @@ impl Select {
         let scrolls = total > MAX_H;
         let gap = if scrolls { 4.0 } else { -(trigger_h / 2.0) - border - pad - offset - item_h / 2.0 };
 
-        let mut list = viewport.apply(col(), theme).w_full();
+        // The item focus opens on: the selected one, else the first that can be chosen.
+        let enabled = |e: &Entry| matches!(e, Entry::Item { disabled: false, .. });
+        let first = self.entries.iter().position(|e| is_selected(e) && enabled(e)).or_else(|| self.entries.iter().position(enabled));
+
+        let mut list = viewport.apply(col(), theme).key(format!("{}-list", self.key)).w_full();
         if scrolls {
             list = list.max_h(MAX_H - 2.0 * border).scroll(rune::ScrollSpec { stick_bottom: false });
         }
-        for entry in self.entries {
+        for (i, entry) in self.entries.into_iter().enumerate() {
             list = list.child(match entry {
                 Entry::Label(label) => {
                     let color = label_style.resolved_text_color(theme);
@@ -274,6 +285,9 @@ impl Select {
                     let mut item = build_item(&item_style, &label, checked, disabled, theme);
                     if !disabled && let Some(pick) = &self.pick {
                         item = pick(item, &value);
+                    }
+                    if Some(i) == first {
+                        item = item.key(format!("{}-first", self.key)).autofocus();
                     }
                     item
                 }
@@ -337,7 +351,8 @@ fn build_trigger(
         Some(label) => (label.clone(), color),
         None => (placeholder.to_string(), theme.colors.muted_foreground),
     };
-    el = el.child(text(label).font(style.text_style()).color(label_color).single_line().a11y_hidden());
+    // `line-clamp-1`
+    el = el.child(text(label).font(style.text_style()).color(label_color).truncate().a11y_hidden());
     // `size-4 opacity-50`, over a muted-foreground stroke.
     let chevron = icon(&icons::CHEVRON_DOWN, 16.0).a11y_hidden().color(theme.colors.muted_foreground).layer_opacity(0.5);
     el = if native {

@@ -16,7 +16,9 @@ use shadcn_ui_rs::theme::Theme;
 
 mod blocks;
 mod buttons;
+mod chat;
 mod controls;
+mod data;
 mod display;
 mod extras;
 mod forms;
@@ -26,12 +28,15 @@ mod menus;
 mod pickers;
 mod popups;
 mod sheets;
+mod typography;
 
 /// Root state: one field per gallery section, plus which single section a snapshot scene shows.
 #[derive(Default)]
 pub struct State {
     pub buttons: buttons::State,
+    pub chat: chat::State,
     pub controls: controls::State,
+    pub data: data::State,
     pub display: display::State,
     pub extras: extras::State,
     pub forms: forms::State,
@@ -53,6 +58,7 @@ pub(crate) fn section_title(value: impl Into<String>, theme: &Theme) -> El {
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
+    cx.web_focus();
     let theme = if cx.system_dark() { Theme::dark() } else { Theme::light() };
     let show = |name: &str| state.only.is_none() || state.only == Some(name);
     if state.only.is_some_and(|o| o.starts_with("sidebar")) {
@@ -117,6 +123,12 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if starts("calendar") {
         content = content.child(pickers::calendar_section(&theme, &state.pickers, state.only == Some("calendar-range")));
     }
+    if starts("data-table") {
+        content = content.child(data::section(&theme, &state.data, state.only == Some("data-table-pages"), &mut layer));
+    }
+    if starts("date-picker") {
+        content = content.child(pickers::date_picker_section(&theme, &state.pickers, state.only, &mut layer));
+    }
     if starts("chart") {
         content = content.child(extras::chart_section(
             &theme,
@@ -146,8 +158,20 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if show("popups") {
         content = content.child(popups::section(&theme, &state.popups, &mut layer));
     }
+    if show("chat") {
+        content = content.child(chat::chat_section(&theme));
+    }
+    if show("agent") {
+        content = content.child(chat::agent_section(&theme, &state.chat));
+    }
+    if show("message-scroller") {
+        content = content.child(chat::scroller_section(&theme, &state.chat));
+    }
     if show("blocks") {
         content = content.child(blocks::section(&theme));
+    }
+    if show("typography") {
+        content = content.child(typography::section(&theme));
     }
     let page = col().w_full().h_full().fill(theme.colors.background).scroll(ScrollSpec { stick_bottom: false }).child(content);
     // Popups mount above the page, in window coordinates.
@@ -156,6 +180,36 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn scene_blocks(s: &mut State) {
     s.only = Some("blocks");
+}
+fn scene_data_table(s: &mut State) {
+    s.only = Some("data-table");
+}
+fn scene_data_table_pages(s: &mut State) {
+    s.only = Some("data-table-pages");
+}
+fn scene_date_picker(s: &mut State) {
+    s.only = Some("date-picker");
+    s.pickers.picker = Some("day");
+}
+fn scene_date_picker_range(s: &mut State) {
+    s.only = Some("date-picker-range");
+    s.pickers.picker = Some("range");
+}
+fn scene_date_picker_presets(s: &mut State) {
+    s.only = Some("date-picker-presets");
+    s.pickers.picker = Some("presets");
+}
+fn scene_typography(s: &mut State) {
+    s.only = Some("typography");
+}
+fn scene_chat(s: &mut State) {
+    s.only = Some("chat");
+}
+fn scene_agent(s: &mut State) {
+    s.only = Some("agent");
+}
+fn scene_message_scroller(s: &mut State) {
+    s.only = Some("message-scroller");
 }
 fn scene_controls(s: &mut State) {
     s.only = Some("controls");
@@ -358,6 +412,10 @@ pub fn spec() -> AppSpec<State> {
             ("inputs", scene_inputs),
             ("display", scene_display),
             ("blocks", scene_blocks),
+            ("typography", scene_typography),
+            ("chat", scene_chat),
+            ("agent", scene_agent),
+            ("message-scroller", scene_message_scroller),
             ("controls", scene_controls),
             ("layout", scene_layout),
             ("popups", scene_popups),
@@ -393,6 +451,11 @@ pub fn spec() -> AppSpec<State> {
             ("sidebar-floating", scene_sidebar_floating),
             ("sidebar-inset", scene_sidebar_inset),
             ("sidebar-mobile", scene_sidebar_mobile),
+            ("data-table", scene_data_table),
+            ("data-table-pages", scene_data_table_pages),
+            ("date-picker", scene_date_picker),
+            ("date-picker-range", scene_date_picker_range),
+            ("date-picker-presets", scene_date_picker_presets),
             ("nativeselect", scene_nativeselect),
             ("scrollarea", scene_scrollarea),
             ("resizable", scene_resizable),

@@ -24,8 +24,11 @@ pub const GROUP_CLASSES: &str = "flex w-full";
 pub const GRIP_CLASSES: &str = "z-10 flex h-4 w-3 items-center justify-center rounded-xs border bg-border";
 /// The least a panel may shrink to while dragging, in percent.
 const MIN_SIZE: f32 = 5.0;
-/// The handle's drag area: `after:w-1`, centred on its 1 pt line.
-const HIT: f32 = 4.0;
+/// The handle's drag area, centred on its 1 pt line: react-resizable-panels adds 5 px on each side for a mouse and 15 for
+/// a finger (`hitAreaMargins`).
+const fn hit_width(touch: bool) -> f32 {
+    if touch { 31.0 } else { 11.0 }
+}
 
 /// `(hit area, handle line, handle index, sizes, limits, group length, vertical)` -> the same two, wired.
 type Resize = Rc<dyn Fn(El, El, usize, Vec<f32>, Vec<(f32, f32)>, f32, bool) -> (El, El)>;
@@ -183,11 +186,10 @@ impl ResizablePanelGroup {
                     group = group.child(wrap.grow(share).min_h(0.0).min_w(0.0).child(content));
                 }
                 Item::Handle { grip } => {
-                    let mut hit = el().absolute(
-                        if self.vertical { 0.0 } else { -(HIT - 1.0) / 2.0 },
-                        if self.vertical { -(HIT - 1.0) / 2.0 } else { 0.0 },
-                    );
-                    hit = if self.vertical { hit.w_full().h(HIT) } else { hit.h_full().w(HIT) };
+                    let wide = hit_width(theme.touch);
+                    let out = -(wide - 1.0) / 2.0;
+                    let mut hit =
+                        if self.vertical { el().absolute(0.0, out).w_full().h(wide) } else { el().absolute(out, 0.0).h_full().w(wide) };
                     hit = hit.cursor(if self.vertical { Cursor::ResizeRow } else { Cursor::ResizeColumn });
                     // `relative flex w-px items-center justify-center bg-border` (`h-px w-full` when vertical).
                     let mut line = if self.vertical { row().w_full().h(1.0) } else { col().h_full().w(1.0) };
@@ -203,7 +205,6 @@ impl ResizablePanelGroup {
                     if let (Some(resize), Some(pair)) = (&self.resize, pair) {
                         (hit, line) = resize(hit, line, pair, sizes.clone(), limits.clone(), self.length, self.vertical);
                     }
-                    line = line.child(hit);
                     if grip {
                         let box_style = Style::parse(GRIP_CLASSES, theme);
                         // `[&[aria-orientation=horizontal]>div]:rotate-90`: the horizontal grip is the vertical one turned a quarter.
@@ -214,6 +215,8 @@ impl ResizablePanelGroup {
                         let grip_box = if self.vertical { grip_box.w(16.0).h(12.0) } else { grip_box };
                         line = line.child(grip_box);
                     }
+                    // Over the grip, so a press on the dots drags too.
+                    line = line.child(hit);
                     group = group.child(line);
                 }
             }

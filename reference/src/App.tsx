@@ -1,6 +1,7 @@
 // The real shadcn components (copied verbatim from ref/ui new-york-v4) laid out exactly like
 // examples/gallery, so screenshots of the two line up for a side-by-side comparison.
 import { useEffect, useRef, useState, type ReactNode } from "react"
+import { ArrowUpDown, ChevronDown, MoreHorizontal } from "lucide-react"
 import { Bluetooth, ChevronsUpDown, ArrowRight, BadgeCheck, Info as InfoIcon, Bold, Italic, Underline, ChevronRight, Inbox, Info, Plus, ShieldAlert, TriangleAlert } from "lucide-react"
 
 import { AspectRatio } from "./ui/aspect-ratio"
@@ -41,6 +42,15 @@ import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./ui/resizable"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel"
 import { Calculator, Calendar as CalendarIcon, Check, CreditCard, Settings, Smile, User } from "lucide-react"
+import { CircleAlert, CircleCheck, FileCode, FileText, GitCommitHorizontal, Globe, Heart, X } from "lucide-react"
+import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from "./ui/attachment"
+import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
+import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "./ui/code-block"
+import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
+import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./ui/message"
+import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from "./ui/message-scroller"
+import { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle } from "./ui/questionnaire"
+import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "./ui/trace"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "./ui/dropdown-menu"
@@ -1273,6 +1283,126 @@ function Calendars({ range }: { range: boolean }) {
 }
 
 
+// data-table-demo.tsx as it first draws, without TanStack: the columns' widths are the gallery's shares.
+function DataTables() {
+  const payments = [
+    ["Success", "ken99@example.com", "$316.00"],
+    ["Success", "abe45@example.com", "$242.00"],
+    ["Processing", "monserrat44@example.com", "$837.00"],
+    ["Success", "silas22@example.com", "$874.00"],
+    ["Failed", "carmella@example.com", "$721.00"],
+  ]
+  return (
+    <Page title="Data table" note="Filter, sort, select and page through rows.">
+      <div className="w-full">
+        <div className="flex items-center py-4">
+          <Input placeholder="Filter emails..." className="max-w-sm" />
+          <Button variant="outline" className="ml-auto">
+            Columns <ChevronDown />
+          </Button>
+        </div>
+        <div className="overflow-hidden rounded-md border">
+          <Table className="table-fixed">
+            <colgroup>
+              <col className="w-8" />
+              <col className="w-1/4" />
+              <col className="w-1/2" />
+              <col className="w-1/4" />
+              <col className="w-12" />
+            </colgroup>
+            <TableHeader>
+              <TableRow>
+                <TableHead>
+                  <Checkbox aria-label="Select all" />
+                </TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>
+                  <Button variant="ghost">
+                    Email <ArrowUpDown />
+                  </Button>
+                </TableHead>
+                <TableHead>
+                  <div className="text-right">Amount</div>
+                </TableHead>
+                <TableHead />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {payments.map(([status, email, amount]) => (
+                <TableRow key={email}>
+                  <TableCell>
+                    <Checkbox aria-label="Select row" />
+                  </TableCell>
+                  <TableCell>{status}</TableCell>
+                  <TableCell>{email}</TableCell>
+                  <TableCell>
+                    <div className="text-right font-medium">{amount}</div>
+                  </TableCell>
+                  <TableCell>
+                    <Button variant="ghost" className="h-8 w-8 p-0">
+                      <MoreHorizontal />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <div className="flex-1 text-sm text-muted-foreground">0 of 5 row(s) selected.</div>
+          <div className="space-x-2">
+            <Button variant="outline" size="sm" disabled>
+              Previous
+            </Button>
+            <Button variant="outline" size="sm" disabled>
+              Next
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Page>
+  )
+}
+
+function DatePickers({ scene }: { scene: string }) {
+  const today = new Date(2026, 10, 14)
+  const day = new Date(2026, 10, 20)
+  const range: DateRange = { from: new Date(2026, 10, 10), to: new Date(2026, 10, 17) }
+  const many = scene === "date-picker-range"
+  const presets = scene === "date-picker-presets"
+  const single = <Calendar mode="single" defaultMonth={today} today={today} selected={day} />
+  return (
+    <Page title="Date picker" note="A button that opens a calendar.">
+      <div>
+        <Popover open>
+          <PopoverTrigger asChild>
+            <Button variant="outline" className={(many ? "w-[300px]" : "w-[240px]") + " justify-start text-left font-normal"}>
+              <CalendarIcon />
+              {many ? "Nov 10, 2026 - Nov 17, 2026" : "November 20th, 2026"}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className={presets ? "flex w-auto flex-col space-y-2 p-2" : "w-auto p-0"}>
+            {presets && (
+              <Select>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select" />
+                </SelectTrigger>
+              </Select>
+            )}
+            {many ? (
+              <Calendar mode="range" defaultMonth={today} today={today} selected={range} numberOfMonths={2} />
+            ) : presets ? (
+              <div className="rounded-md border">{single}</div>
+            ) : (
+              single
+            )}
+          </PopoverContent>
+        </Popover>
+      </div>
+    </Page>
+  )
+}
+
 function NativeSelects() {
   return (
     <Page title="Native select" note="A styled system select (closed).">
@@ -1534,6 +1664,299 @@ function Charts({ kind }: { kind: "bar" | "line" | "area" }) {
   )
 }
 
+// The typography-*.tsx examples, with the gap of the gallery's column in place of their margins.
+function Typography() {
+  const cell = "border px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right"
+  const rows = [
+    ["Empty", "Overflowing"],
+    ["Modest", "Satisfied"],
+    ["Full", "Ecstatic"],
+  ]
+  const code = "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold"
+  return (
+    <section className="flex flex-col gap-6">
+      <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight">Taxing Laughter: The Joke Tax Chronicles</h1>
+      <p className="text-xl text-muted-foreground">
+        Once upon a time, in a far-off land, there was a very lazy king who spent all day lounging on his throne.
+      </p>
+      <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">The King's Plan</h2>
+      <p className="leading-7">
+        The king thought long and hard, and finally came up with{" "}
+        <a href="#" className="font-medium text-primary underline underline-offset-4">
+          a brilliant plan
+        </a>
+        : he would tax the jokes in the kingdom.
+      </p>
+      <blockquote className="border-l-2 pl-6 italic">
+        "After all," he said, "everyone enjoys a good joke, so it's only fair that they should pay for the privilege."
+      </blockquote>
+      <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight">The Joke Tax</h3>
+      <p className="leading-7">The king's subjects were not amused. They grumbled and complained, but the king was firm:</p>
+      <ul className="ml-6 list-disc [&>li:not(:first-child)]:mt-2">
+        <li>1st level of puns: 5 gold coins</li>
+        <li>2nd level of jokes: 10 gold coins</li>
+        <li>3rd level of one-liners : 20 gold coins</li>
+      </ul>
+      <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">The treasury</h4>
+      <table className="w-full table-fixed">
+        <thead>
+          <tr className="m-0 border-t p-0 even:bg-muted">
+            <th className={cell + " font-bold"}>King's Treasury</th>
+            <th className={cell + " font-bold"}>People's happiness</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]} className="m-0 border-t p-0 even:bg-muted">
+              <td className={cell}>{row[0]}</td>
+              <td className={cell}>{row[1]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="leading-7">
+        Install it with <code className={code}>cargo add shadcn-ui-rs</code> today.
+      </p>
+      <code className={code + " self-start"}>@radix-ui/react-alert-dialog</code>
+      <div className="text-lg font-semibold">Are you absolutely sure?</div>
+      <small className="text-sm leading-none font-medium">Email address</small>
+      <p className="text-sm text-muted-foreground">Enter your email address.</p>
+    </section>
+  )
+}
+
+function Chat() {
+  const file = (title: string, description: string | null, props: object, actions = false) => (
+    <Attachment {...props}>
+      <AttachmentMedia>
+        <FileText />
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle>{title}</AttachmentTitle>
+        {description && <AttachmentDescription>{description}</AttachmentDescription>}
+      </AttachmentContent>
+      {actions && (
+        <AttachmentActions>
+          <AttachmentAction aria-label="Remove">
+            <X />
+          </AttachmentAction>
+        </AttachmentActions>
+      )}
+    </Attachment>
+  )
+  return (
+    <div className="flex w-full flex-col gap-[18px]">
+      <H1>Chat</H1>
+      <Group title="marker">
+        <div className="flex w-full flex-col gap-4">
+          <Marker>
+            <MarkerIcon>
+              <GitCommitHorizontal />
+            </MarkerIcon>
+            <MarkerContent>Switched to main</MarkerContent>
+          </Marker>
+          <Marker variant="separator">
+            <MarkerContent>Today</MarkerContent>
+          </Marker>
+          <Marker variant="border">
+            <MarkerIcon>
+              <FileText />
+            </MarkerIcon>
+            <MarkerContent>Context compacted</MarkerContent>
+          </Marker>
+        </div>
+      </Group>
+      <Group title="bubble">
+        <div className="flex w-full flex-col gap-3">
+          {(["default", "secondary", "muted", "tinted", "outline", "destructive"] as const).map((variant) => (
+            <Bubble key={variant} variant={variant}>
+              <BubbleContent>{variant === "default" ? "Default: the reader's own words" : variant[0].toUpperCase() + variant.slice(1)}</BubbleContent>
+            </Bubble>
+          ))}
+          <Bubble variant="muted">
+            <BubbleContent>A bubble with a reaction under its end</BubbleContent>
+            <BubbleReactions>
+              <Heart className="size-3.5" />
+            </BubbleReactions>
+          </Bubble>
+          <Bubble variant="ghost">
+            <BubbleContent>Ghost takes the whole width, without a bubble around it.</BubbleContent>
+          </Bubble>
+        </div>
+      </Group>
+      <Group title="message">
+        <MessageGroup>
+          <Message>
+            <MessageAvatar>
+              <Avatar>
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+            </MessageAvatar>
+            <MessageContent>
+              <MessageHeader>shadcn</MessageHeader>
+              <Bubble variant="muted">
+                <BubbleContent>Did you see the new components? There are eight of them.</BubbleContent>
+              </Bubble>
+              <MessageFooter>Read 10:42</MessageFooter>
+            </MessageContent>
+          </Message>
+          <Message align="end">
+            <MessageAvatar>
+              <Avatar>
+                <AvatarFallback>ME</AvatarFallback>
+              </Avatar>
+            </MessageAvatar>
+            <MessageContent>
+              <Bubble align="end">
+                <BubbleContent>Porting them now.</BubbleContent>
+              </Bubble>
+              <MessageFooter>Delivered</MessageFooter>
+            </MessageContent>
+          </Message>
+        </MessageGroup>
+      </Group>
+      <Group title="attachment">
+        <div className="flex w-full flex-col gap-3">
+          {file("report-2026.pdf", "PDF · 2.4 MB", {}, true)}
+          {file("scan.pdf", "Upload failed", { state: "error" }, true)}
+          <div className="flex gap-2">
+            {file("small.txt", "2 KB", { size: "sm" })}
+            {file("tiny.txt", null, { size: "xs" })}
+          </div>
+          <AttachmentGroup>
+            {file("one.pdf", "PDF · 1 MB", { orientation: "vertical" })}
+            {file("two.pdf", "PDF · 1 MB", { orientation: "vertical" })}
+          </AttachmentGroup>
+        </div>
+      </Group>
+    </div>
+  )
+}
+
+function Agent() {
+  const line = (icon: ReactNode, title: string, props: object = {}, description?: string, end?: ReactNode) => (
+    <TraceLine {...props}>
+      <TraceIcon>{icon}</TraceIcon>
+      <TraceTitle>{title}</TraceTitle>
+      {description && <TraceDescription>{description}</TraceDescription>}
+      {end && <TraceIcon>{end}</TraceIcon>}
+    </TraceLine>
+  )
+  return (
+    <div className="flex w-full flex-col gap-[18px]">
+      <H1>Agent</H1>
+      <Group title="trace">
+        <Trace>
+          {line(<CircleCheck />, "Thought for 5s")}
+          {line(<CircleCheck />, "Ran git diff --stat", {}, "0.9s")}
+          <TraceCollapsible defaultOpen>
+            <TraceCollapsibleTrigger>{line(<CircleAlert />, "Failed to run pnpm install", { status: "error" })}</TraceCollapsibleTrigger>
+            <TraceCollapsibleContent>
+              <CodeBlock size="sm" variant="destructive">
+                <CodeBlockContent wrap>ERR_OUTDATED_LOCKFILE&nbsp; Cannot install because the lockfile is not up to date with package.json</CodeBlockContent>
+              </CodeBlock>
+            </TraceCollapsibleContent>
+          </TraceCollapsible>
+          {line(<Globe />, "Continuous integration", {}, undefined, <ArrowRight />)}
+          {line(<FileText />, "Write the answer", { status: "pending" })}
+        </Trace>
+      </Group>
+      <Group title="code block">
+        <div className="flex w-full flex-col gap-3">
+          <CodeBlock>
+            <CodeBlockHeader>
+              <CodeBlockTitle>
+                <FileCode />
+                src/main.rs
+              </CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopyButton value="cargo run" />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+            <CodeBlockContent lineNumbers>
+              <CodeBlockLine>{"fn main() {"}</CodeBlockLine>
+              <CodeBlockLine variant="removed">{'    let name = "shadcn";'}</CodeBlockLine>
+              <CodeBlockLine variant="added">{'    let name = "Rune";'}</CodeBlockLine>
+              <CodeBlockLine />
+              <CodeBlockLine variant="highlighted">{'    println!("Hello, {name}");'}</CodeBlockLine>
+              <CodeBlockLine>{"}"}</CodeBlockLine>
+            </CodeBlockContent>
+          </CodeBlock>
+          <CodeBlock size="sm">
+            <CodeBlockContent>cargo add shadcn-ui-rs</CodeBlockContent>
+            {/* Shown at rest here, as in the gallery: on the web it needs the mouse over the block. */}
+            <CodeBlockActions className="opacity-100!">
+              <CodeBlockCopyButton value="cargo run" />
+            </CodeBlockActions>
+          </CodeBlock>
+          <CodeBlock>
+            <CodeBlockContent>{"cargo run -p gallery\ncargo test"}</CodeBlockContent>
+          </CodeBlock>
+        </div>
+      </Group>
+      <Group title="questionnaire">
+        <Questionnaire defaultItem="stack" shortcuts="letters">
+          <QuestionnaireProgress />
+          <QuestionnaireItem name="size">
+            <QuestionnaireTitle>How large is the team?</QuestionnaireTitle>
+          </QuestionnaireItem>
+          <QuestionnaireItem name="stack" multiple>
+            <QuestionnaireTitle>Which parts should be ported first?</QuestionnaireTitle>
+            <QuestionnaireDescription>Pick as many as you like.</QuestionnaireDescription>
+            <QuestionnaireChoices>
+              <QuestionnaireChoice value="forms">Forms</QuestionnaireChoice>
+              <QuestionnaireChoice value="chat">
+                Chat
+                <QuestionnaireChoiceDescription>Bubbles, markers and attachments</QuestionnaireChoiceDescription>
+              </QuestionnaireChoice>
+              <QuestionnaireInput name="stack" placeholder="Something else" />
+            </QuestionnaireChoices>
+            <QuestionnaireError />
+          </QuestionnaireItem>
+          <QuestionnaireItem name="theme">
+            <QuestionnaireTitle>Which theme?</QuestionnaireTitle>
+          </QuestionnaireItem>
+          <QuestionnaireActions>
+            <QuestionnairePrevious />
+            <QuestionnaireSkip />
+            <QuestionnaireNext />
+            <QuestionnaireSubmit />
+          </QuestionnaireActions>
+        </Questionnaire>
+      </Group>
+    </div>
+  )
+}
+
+function Scrollers() {
+  return (
+    <Page title="Message scroller" note="Open at its start, with the button that goes to the end.">
+      <div className="h-[300px] w-[360px] overflow-hidden rounded-md border">
+        <MessageScrollerProvider defaultScrollPosition="start">
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent className="gap-4 p-4">
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((i) => (
+                  <MessageScrollerItem key={i} messageId={String(i)}>
+                    <Message align={i % 2 ? "start" : "end"}>
+                      <MessageContent>
+                        <Bubble align={i % 2 ? "start" : "end"} variant={i % 2 ? "muted" : "default"}>
+                          <BubbleContent>Message number {i}</BubbleContent>
+                        </Bubble>
+                      </MessageContent>
+                    </Message>
+                  </MessageScrollerItem>
+                ))}
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton />
+          </MessageScroller>
+        </MessageScrollerProvider>
+      </div>
+    </Page>
+  )
+}
+
 export function App({ scene }: { scene: string | null }) {
   const show = (name: string) => !scene || scene === name
   return (
@@ -1543,6 +1966,10 @@ export function App({ scene }: { scene: string | null }) {
       {show("inputs") && <Inputs />}
       {show("display") && <Display />}
       {show("blocks") && <Blocks />}
+      {show("typography") && <Typography />}
+      {show("chat") && <Chat />}
+      {show("agent") && <Agent />}
+      {show("message-scroller") && <Scrollers />}
       {show("controls") && <Controls />}
       {show("layout") && <Layout />}
       {show("popups") && <Popups />}
@@ -1578,6 +2005,8 @@ export function App({ scene }: { scene: string | null }) {
       {show("sidebar-floating") && <Sidebars collapsed={false} variant="floating" />}
       {show("sidebar-inset") && <Sidebars collapsed={false} variant="inset" />}
       {show("sidebar-mobile") && <Sidebars collapsed={false} mobile />}
+      {show("data-table") && <DataTables />}
+      {["date-picker", "date-picker-range", "date-picker-presets"].filter((s) => scene === s).map((s) => <DatePickers key={s} scene={s} />)}
       {show("nativeselect") && <NativeSelects />}
       {show("scrollarea") && <ScrollAreas />}
       {show("resizable") && <Resizables />}

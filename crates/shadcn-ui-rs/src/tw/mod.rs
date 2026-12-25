@@ -154,10 +154,15 @@ pub struct Style {
     /// `leading-none` / `leading-snug` / `text-sm/relaxed`: line height as a multiple of the font size;
     /// it beats the `text-*` size's own line height whatever the order, as in Tailwind v4.
     pub leading: Option<f32>,
+    /// `leading-7`: line height in points. Beats the size's own too; it and `leading` replace each other.
+    pub leading_px: Option<f32>,
+    pub italic: bool,
     /// `text-center` / `text-right`: Rune aligns on the text element, so text parts read this.
     pub text_align: Option<rune::Align>,
     /// `flex-1` / `grow`.
     pub grow: Option<f32>,
+    /// `shrink`, which Rune leaves off where CSS has it on.
+    pub shrink: bool,
     /// `aspect-square` (1) / `aspect-video` (16/9): width over height.
     pub aspect: Option<f32>,
     /// `flex-wrap`.
@@ -205,8 +210,11 @@ impl Default for Style {
             line_height: None,
             tracking: None,
             leading: None,
+            leading_px: None,
+            italic: false,
             text_align: None,
             grow: None,
+            shrink: false,
             aspect: None,
             wrap: false,
             border_dashed: false,
@@ -236,10 +244,13 @@ impl Style {
     /// (16/24, weight 400, Tailwind preflight's line-height 1.5).
     pub fn text_style(&self) -> TextStyle {
         let size = self.font_size.unwrap_or(16.0);
-        let line_height = if let Some(multiple) = self.leading { size * multiple } else { self.line_height.unwrap_or(size * 1.5) };
+        let line_height = self.leading_px.or(self.leading.map(|multiple| size * multiple)).or(self.line_height).unwrap_or(size * 1.5);
         let mut style = TextStyle::new(size, self.font_weight.unwrap_or(400.0)).lh(line_height);
         if self.font_mono {
             style = style.mono();
+        }
+        if self.italic {
+            style = style.italic();
         }
         match self.tracking {
             Some(em) => style.tracking(em * size),

@@ -338,11 +338,8 @@ impl Command {
         let hover = f.clone();
         self.item_wire = Some(Rc::new(move |el, value| {
             let (hover, value) = (hover.clone(), value.to_string());
-            el.on_hover_change(move |s: &mut S, hovered, _| {
-                if hovered {
-                    hover(s, &value)
-                }
-            })
+            // Moving, not hovering: an item the arrow keys scroll under a resting pointer must not take over.
+            el.on_pointer_move(move |s: &mut S, _| hover(s, &value))
         }));
         self.key_wire = Some(keys::<S>(Some(f), self.key.clone()));
         self
@@ -465,7 +462,7 @@ fn item_el(theme: &Theme, key: &str, item: CommandItem, active: bool, wire: Opti
     if let Some(ic) = item.icon {
         el = el.child(icon(ic, 16.0).a11y_hidden().color(theme.colors.muted_foreground));
     }
-    el = el.child(text(item.label).font(style.text_style()).color(color).single_line().a11y_hidden());
+    el = el.child(text(item.label).font(style.text_style()).color(color).wrap().shrink().a11y_hidden());
     if let Some(shortcut) = item.shortcut {
         let s = Style::parse(SHORTCUT_CLASSES, theme);
         el = el.child(super::menu::at_end(
@@ -485,8 +482,8 @@ fn item_el(theme: &Theme, key: &str, item: CommandItem, active: bool, wire: Opti
         el = click(el);
     }
     match wire {
-        Some(wire) => wire(el, value),
-        None => el,
+        Some(wire) if !active => wire(el, value),
+        _ => el,
     }
 }
 

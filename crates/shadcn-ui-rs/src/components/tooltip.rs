@@ -15,6 +15,9 @@ use crate::tw::{Style, merge_classes};
 
 pub const CONTENT_CLASSES: &str = "z-50 w-fit rounded-md bg-foreground px-3 py-1.5 text-xs text-balance text-background";
 
+/// Longer text wraps at this width (`max-w-xs`), so it stays on a phone's screen.
+const MAX_W: f32 = 320.0;
+
 /// Wires the trigger's hover and Escape; the flag is whether the tooltip is open.
 type Hover = Box<dyn FnOnce(El, bool) -> El>;
 
@@ -118,7 +121,7 @@ impl Tooltip {
         let color = style.resolved_text_color(theme);
         let mut content = style.apply(col(), theme).key(format!("{}-content", self.key)).role("tooltip");
         if let Some(label) = self.label {
-            content = content.child(text(label).font(style.text_style()).color(color).single_line());
+            content = content.child(text(label).font(style.text_style()).color(color).wrap().max_w(MAX_W));
         }
         content = content.children(self.content);
         // `size-2.5 rotate-45 rounded-[2px]`, centred 2 pt inside the edge it hangs from, so 5 pt

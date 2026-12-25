@@ -62,6 +62,16 @@ impl Context {
             {
                 return false;
             }
+            // The chat components' selectors on a parent, a child or their own state: each works them
+            // out from the values it is built with.
+            "before" | "after" | "motion-reduce" => return false,
+            m if ["group-data-[", "group-has-data-[", "has-data-[", "has-[", "in-", "data-[status=", "data-[align=", "data-[variant="]
+                .iter()
+                .any(|p| m.starts_with(p))
+                || ["[a]", "[button", "[&>"].iter().any(|p| m.starts_with(p)) =>
+            {
+                return false;
+            }
             _ => {
                 warn(class);
                 return false;
@@ -216,6 +226,10 @@ fn utility_class(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
         }
         "flex-col" => {
             style.flow = Flow::Column;
+            return;
+        }
+        "shrink" => {
+            style.shrink = true;
             return;
         }
         "flex-1" | "grow" => {
@@ -435,6 +449,17 @@ fn utility_class(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
     // Line height and tracking, resolved against the font size in `text_style`.
     if let Some(multiple) = utility.strip_prefix("leading-").and_then(leading_multiple) {
         style.leading = Some(multiple);
+        style.leading_px = None;
+        return;
+    }
+    // `leading-7`: spacing units, as `h-7`.
+    if let Some(units) = utility.strip_prefix("leading-").and_then(|v| v.parse::<f32>().ok()) {
+        style.leading_px = Some(units * 4.0);
+        style.leading = None;
+        return;
+    }
+    if let "italic" | "not-italic" = utility {
+        style.italic = utility == "italic";
         return;
     }
     if let Some(em) = match utility {
@@ -771,6 +796,14 @@ fn is_ignored(utility: &str) -> bool {
         || utility == "outline-hidden"
         || utility.starts_with("overflow-")
         || utility.starts_with("z-")
+        // Text wrapping, scroll edges and the running title's sweep: the component's own calls.
+        || utility == "wrap-break-word"
+        || utility == "tabular-nums"
+        || utility == "shimmer"
+        || utility.starts_with("scroll-fade")
+        || utility.starts_with("scrollbar-")
+        || utility.starts_with("snap-")
+        || utility.starts_with("overscroll-")
 }
 
 /// Split `hover:dark:bg-x` on top-level `:`, leaving bracket interiors (`[&_svg:not(...)]`)
@@ -852,6 +885,15 @@ mod tests {
         let t = s.text_style();
         assert_eq!((t.size, t.line_height, t.weight), (14.0, 14.0, 600.0));
         assert!((t.tracking - (-0.025 * 14.0)).abs() < 1e-6);
+    }
+
+    #[test]
+    fn leading_in_units_and_italic() {
+        let t = Style::parse("leading-7 text-xl italic", &Theme::light()).text_style();
+        assert_eq!((t.size, t.line_height, t.italic), (20.0, 28.0, true));
+        // The last leading wins, whichever way it is written.
+        assert_eq!(Style::parse("leading-7 leading-none text-xl", &Theme::light()).text_style().line_height, 20.0);
+        assert!(!Style::parse("italic not-italic", &Theme::light()).text_style().italic);
     }
 
     #[test]

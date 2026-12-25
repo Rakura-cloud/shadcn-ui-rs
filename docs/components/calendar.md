@@ -141,6 +141,9 @@ A calendar day (proleptic Gregorian).
 | `weekday() -> u32` | Sets `weekday`. |
 | `first_of_month() -> Date` | Sets `first_of_month`. |
 | `add_months(delta: i32) -> Date` | Sets `add_months`. |
+| `add_days(days: i64) -> Date` | Sets `add_days`. |
+| `long() -> String` | Sets `long`. |
+| `short() -> String` | Sets `short`. |
 
 ### `Range`
 
@@ -149,6 +152,7 @@ A `mode="range"` selection.
 | Method | Description |
 |---|---|
 | `pick(day: Date) -> Range` | Sets `pick`. |
+| `label() -> Option<String>` | The text label. |
 
 ### `CaptionMenu`
 
@@ -171,6 +175,4 @@ are the caller's state: Rune has no clock on every target, so `today` is passed 
 `Calendar::disabled` is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
 `captionLayout="dropdown"` is `Calendar::caption_dropdowns`: month and year `super::Select`s
 in place of the label, which push their lists into the layer, so build with `Calendar::build_in`.
-Gaps: week numbers,
-and keyboard movement beyond Rune's arrow-key focus group (it does not cross
-months).
+Gap: week numbers.

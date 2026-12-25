@@ -97,6 +97,7 @@ pub struct State {
     pub query: Per<TextEdit>,
     pub name: Per<TextEdit>,
     pub email: Per<TextEdit>,
+    pub code: Per<TextEdit>,
     pub message: Per<TextEdit>,
     pub search: Per<TextEdit>,
     pub num: Per<f32>,
@@ -109,6 +110,8 @@ pub struct State {
     pub sizes: Per<Vec<f32>>,
     pub sizes2: Per<Vec<f32>>,
     pub due: Per<f32>,
+    pub answers: Per<QuestionnaireAnswers>,
+    pub table: Per<DataTableState>,
 }
 
 /// A value for each docs example, read as `state.field[id]`.
@@ -166,6 +169,7 @@ impl State {
             query: Per::new(|| TextEdit::new("")),
             name: Per::new(|| TextEdit::new("")),
             email: Per::new(|| TextEdit::new("")),
+            code: Per::new(TextEdit::default),
             message: Per::new(|| TextEdit::new("")),
             search: Per::new(|| TextEdit::new("")),
             num: Per::new(|| 50.0),
@@ -178,6 +182,8 @@ impl State {
             sizes: Per::new(Vec::new),
             sizes2: Per::new(Vec::new),
             due: Per::new(|| 0.0),
+            answers: Per::new(QuestionnaireAnswers::new),
+            table: Per::new(DataTableState::new),
         }
     }
 }
@@ -607,6 +613,8 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
     s.dark_seen.set(dark);
     let theme = if dark { Theme::dark() } else { Theme::light() }.touch(cx.hover_none());
     web::chrome(dark);
+    // Buttons take focus on a click and press on Enter, as HTML ones do.
+    cx.web_focus();
     let document = DOCUMENT.load(Ordering::Relaxed);
     let width = cx.layout_size("site-root").map_or(1280.0, |size| size[0]);
     let wide = !document && width >= WIDE;
