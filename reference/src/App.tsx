@@ -41,9 +41,10 @@ import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./ui/resizable"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel"
 import { Calculator, Calendar as CalendarIcon, Check, CreditCard, Settings, Smile, User } from "lucide-react"
-import { FileText, GitCommitHorizontal, Heart, X } from "lucide-react"
+import { FileCode, FileText, GitCommitHorizontal, Heart, X } from "lucide-react"
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from "./ui/attachment"
 import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
+import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "./ui/code-block"
 import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./ui/message"
 import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from "./ui/message-scroller"
@@ -1648,6 +1649,47 @@ function Chat() {
   )
 }
 
+function Agent() {
+  return (
+    <div className="flex w-full flex-col gap-[18px]">
+      <H1>Agent</H1>
+      <Group title="code block">
+        <div className="flex w-full flex-col gap-3">
+          <CodeBlock>
+            <CodeBlockHeader>
+              <CodeBlockTitle>
+                <FileCode />
+                src/main.rs
+              </CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopyButton value="cargo run" />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+            <CodeBlockContent lineNumbers>
+              <CodeBlockLine>{"fn main() {"}</CodeBlockLine>
+              <CodeBlockLine variant="removed">{'    let name = "shadcn";'}</CodeBlockLine>
+              <CodeBlockLine variant="added">{'    let name = "Rune";'}</CodeBlockLine>
+              <CodeBlockLine />
+              <CodeBlockLine variant="highlighted">{'    println!("Hello, {name}");'}</CodeBlockLine>
+              <CodeBlockLine>{"}"}</CodeBlockLine>
+            </CodeBlockContent>
+          </CodeBlock>
+          <CodeBlock size="sm">
+            <CodeBlockContent>cargo add shadcn-ui-rs</CodeBlockContent>
+            {/* Shown at rest here, as in the gallery: on the web it needs the mouse over the block. */}
+            <CodeBlockActions className="opacity-100!">
+              <CodeBlockCopyButton value="cargo run" />
+            </CodeBlockActions>
+          </CodeBlock>
+          <CodeBlock>
+            <CodeBlockContent>{"cargo run -p gallery\ncargo test"}</CodeBlockContent>
+          </CodeBlock>
+        </div>
+      </Group>
+    </div>
+  )
+}
+
 function Scrollers() {
   return (
     <Page title="Message scroller" note="Open at its start, with the button that goes to the end.">
@@ -1687,6 +1729,7 @@ export function App({ scene }: { scene: string | null }) {
       {show("display") && <Display />}
       {show("blocks") && <Blocks />}
       {show("chat") && <Chat />}
+      {show("agent") && <Agent />}
       {show("message-scroller") && <Scrollers />}
       {show("controls") && <Controls />}
       {show("layout") && <Layout />}

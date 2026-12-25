@@ -151,6 +151,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if show("chat") {
         content = content.child(chat::chat_section(&theme));
     }
+    if show("agent") {
+        content = content.child(chat::agent_section(&theme, &state.chat));
+    }
     if show("message-scroller") {
         content = content.child(chat::scroller_section(&theme, &state.chat));
     }
@@ -167,6 +170,9 @@ fn scene_blocks(s: &mut State) {
 }
 fn scene_chat(s: &mut State) {
     s.only = Some("chat");
+}
+fn scene_agent(s: &mut State) {
+    s.only = Some("agent");
 }
 fn scene_message_scroller(s: &mut State) {
     s.only = Some("message-scroller");
@@ -373,6 +379,7 @@ pub fn spec() -> AppSpec<State> {
             ("display", scene_display),
             ("blocks", scene_blocks),
             ("chat", scene_chat),
+            ("agent", scene_agent),
             ("message-scroller", scene_message_scroller),
             ("controls", scene_controls),
             ("layout", scene_layout),

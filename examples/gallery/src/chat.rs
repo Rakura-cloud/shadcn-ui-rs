@@ -1,8 +1,9 @@
-//! What a chat is made of: marker, bubble, attachment, message, message scroller.
+//! What a chat is made of: marker, bubble, attachment, message, message scroller; and what an agent shows:
+//! code block.
 
 use rune::{El, TextStyle, col, row, text};
 use shadcn_ui_rs::components::*;
-use shadcn_ui_rs::icons::{FILE_TEXT, GIT_COMMIT_HORIZONTAL, HEART, X};
+use shadcn_ui_rs::icons::{FILE_CODE, FILE_TEXT, GIT_COMMIT_HORIZONTAL, HEART, X};
 use shadcn_ui_rs::theme::Theme;
 
 use crate::menus::page;
@@ -10,6 +11,7 @@ use crate::{State as App, section_title};
 
 #[derive(Default)]
 pub struct State {
+    pub copied: bool,
     pub at_end: bool,
 }
 
@@ -86,6 +88,27 @@ pub fn chat_section(theme: &Theme) -> El {
         .child(group(theme, "bubble", bubbles(theme)))
         .child(group(theme, "message", messages(theme)))
         .child(group(theme, "attachment", attachments(theme)))
+}
+
+fn code_blocks(theme: &Theme, state: &State) -> El {
+    let lines = [
+        ("fn main() {", CodeBlockLineVariant::Default),
+        ("    let name = \"shadcn\";", CodeBlockLineVariant::Removed),
+        ("    let name = \"Rune\";", CodeBlockLineVariant::Added),
+        ("", CodeBlockLineVariant::Default),
+        ("    println!(\"Hello, {name}\");", CodeBlockLineVariant::Highlighted),
+        ("}", CodeBlockLineVariant::Default),
+    ];
+    let lines = lines.map(|(code, variant)| CodeBlockLine::new(code).variant(variant));
+    let copy = || CodeBlockCopyButton::new("cargo run", state.copied, |s: &mut App, _| s.chat.copied = true);
+    let full = CodeBlock::new(CodeBlockContent::lines(lines).line_numbers(true)).title("src/main.rs").icon(&FILE_CODE).copy_button(copy());
+    let command = CodeBlock::new(CodeBlockContent::new("cargo add shadcn-ui-rs")).size(CodeBlockSize::Sm).copy_button(copy());
+    let plain = CodeBlock::new(CodeBlockContent::new("cargo run -p gallery\ncargo test")).variant(CodeBlockVariant::Default);
+    col().w_full().gap(12.0).child(full.build(theme)).child(command.build(theme)).child(plain.build(theme))
+}
+
+pub fn agent_section(theme: &Theme, state: &State) -> El {
+    col().w_full().gap(18.0).child(heading(theme, "Agent")).child(group(theme, "code block", code_blocks(theme, state)))
 }
 
 pub fn scroller_section(theme: &Theme, state: &State) -> El {

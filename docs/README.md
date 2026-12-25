@@ -24,6 +24,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Carousel](components/carousel.md) |
 | [Chart](components/chart.md) |
 | [Checkbox](components/checkbox.md) |
+| [Code Block](components/code-block.md) |
 | [Collapsible](components/collapsible.md) |
 | [Combobox](components/combobox.md) |
 | [Command](components/command.md) |
