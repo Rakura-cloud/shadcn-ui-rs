@@ -41,7 +41,8 @@ import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./ui/resizable"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel"
 import { Calculator, Calendar as CalendarIcon, Check, CreditCard, Settings, Smile, User } from "lucide-react"
-import { FileText, GitCommitHorizontal, Heart } from "lucide-react"
+import { FileText, GitCommitHorizontal, Heart, X } from "lucide-react"
+import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle } from "./ui/attachment"
 import { Bubble, BubbleContent, BubbleReactions } from "./ui/bubble"
 import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
 import type { DateRange } from "react-day-picker"
@@ -1538,6 +1539,24 @@ function Charts({ kind }: { kind: "bar" | "line" | "area" }) {
 }
 
 function Chat() {
+  const file = (title: string, description: string | null, props: object, actions = false) => (
+    <Attachment {...props}>
+      <AttachmentMedia>
+        <FileText />
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle>{title}</AttachmentTitle>
+        {description && <AttachmentDescription>{description}</AttachmentDescription>}
+      </AttachmentContent>
+      {actions && (
+        <AttachmentActions>
+          <AttachmentAction aria-label="Remove">
+            <X />
+          </AttachmentAction>
+        </AttachmentActions>
+      )}
+    </Attachment>
+  )
   return (
     <div className="flex w-full flex-col gap-[18px]">
       <H1>Chat</H1>
@@ -1576,6 +1595,20 @@ function Chat() {
           <Bubble variant="ghost">
             <BubbleContent>Ghost takes the whole width, without a bubble around it.</BubbleContent>
           </Bubble>
+        </div>
+      </Group>
+      <Group title="attachment">
+        <div className="flex w-full flex-col gap-3">
+          {file("report-2026.pdf", "PDF · 2.4 MB", {}, true)}
+          {file("scan.pdf", "Upload failed", { state: "error" }, true)}
+          <div className="flex gap-2">
+            {file("small.txt", "2 KB", { size: "sm" })}
+            {file("tiny.txt", null, { size: "xs" })}
+          </div>
+          <AttachmentGroup>
+            {file("one.pdf", "PDF · 1 MB", { orientation: "vertical" })}
+            {file("two.pdf", "PDF · 1 MB", { orientation: "vertical" })}
+          </AttachmentGroup>
         </div>
       </Group>
     </div>
