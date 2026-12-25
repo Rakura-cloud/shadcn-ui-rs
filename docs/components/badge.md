@@ -26,7 +26,10 @@ Badge::new("Badge").build(theme)
 use shadcn_ui_rs::components::{Badge, BadgeVariant};
 
 row()
+    .w_full()
     .gap(8.0)
+    .flex_wrap()
+    .justify_center()
     .child(Badge::new("Default").build(theme))
     .child(Badge::new("Secondary").variant(BadgeVariant::Secondary).build(theme))
     .child(Badge::new("Destructive").variant(BadgeVariant::Destructive).build(theme))
@@ -53,11 +56,22 @@ use shadcn_ui_rs::components::Badge;
 Badge::new("8").class("h-5 min-w-5 rounded-full bg-blue-500 px-1 text-white tabular-nums").build(theme)
 ```
 
-## Differences from React
+### On a button
 
-The class string is the TSX file's, in order (base, variant, consumer), so
-`merge_classes` resolves overrides exactly as the web's `cn()` does. Layout uses Rune points
-1:1 with CSS pixels.
+```rust
+use shadcn_ui_rs::components::{Badge, BadgeVariant, Button, Variant};
+
+row()
+    .gap(8.0)
+    .child(
+        Button::new("Inbox")
+            .variant(Variant::Outline)
+            .child(Badge::new(state.count.to_string()).variant(BadgeVariant::Secondary).build(theme))
+            .on_press(|s: &mut State| s.count += 1)
+            .build(theme),
+    )
+    .child(Button::new("Mark as read").variant(Variant::Ghost).disabled(state.count == 0).on_press(|s: &mut State| s.count = 0).build(theme))
+```
 
 ## API reference
 
@@ -88,3 +102,9 @@ Variants: `Default`, `Secondary`, `Destructive`, `Outline`, `Ghost`, `Link`.
 |---|---|
 | `name() -> &'static str` | The name as written in shadcn (for example `"outline"`). |
 | `classes() -> &'static str` | The merged class string the component applies: base, variant, size, then your `class`. |
+
+## Differences from React
+
+The class string is the TSX file's, in order (base, variant, consumer), so
+`merge_classes` resolves overrides exactly as the web's `cn()` does. Layout uses Rune points
+1:1 with CSS pixels.

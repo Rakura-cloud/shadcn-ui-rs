@@ -3,18 +3,27 @@ Displays a card with header, content, and footer.
 ## Usage
 
 ```rust
-use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+use shadcn_ui_rs::components::{Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Input};
 
+let name = state.name.text.trim();
 Card::new()
     .class("w-full max-w-sm")
     .child(
         CardHeader::new()
             .child(CardTitle::new("Create project").build(theme))
-            .child(CardDescription::new("Deploy your new project in one click.").build(theme))
+            .child(CardDescription::new(if state.value.is_empty() { "Deploy your new project in one click.".to_string() } else { format!("{} is live.", state.value) }).build(theme))
             .build(theme),
     )
-    .child(CardContent::new().child(text("Content")).build(theme))
-    .child(CardFooter::new().build(theme))
+    .child(
+        CardContent::new()
+            .child(Input::new().aria_label("Name").placeholder("Name of your project").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+            .build(theme),
+    )
+    .child(
+        CardFooter::new()
+            .child(Button::new("Deploy").class("w-full").disabled(name.is_empty()).on_press(|s: &mut State| s.value = s.name.text.trim().to_string()).build(theme))
+            .build(theme),
+    )
     .build(theme)
 ```
 
@@ -27,12 +36,13 @@ Card::new()
 ```rust
 use shadcn_ui_rs::components::{Button, Card, CardAction, CardHeader, CardTitle, Variant};
 
+let (title, other) = if state.on { ("Create an account", "Log in") } else { ("Login to your account", "Sign up") };
 Card::new()
     .class("w-full max-w-sm")
     .child(
         CardHeader::new()
-            .child(CardTitle::new("Login to your account").build(theme))
-            .action(CardAction::new().child(Button::new("Sign Up").variant(Variant::Link).build(theme)).build(theme))
+            .child(CardTitle::new(title).build(theme))
+            .action(CardAction::new().child(Button::new(other).variant(Variant::Link).on_press(|s: &mut State| s.on = !s.on).build(theme)).build(theme))
             .build(theme),
     )
     .build(theme)

@@ -20,12 +20,26 @@ use shadcn_ui_rs::components::Progress;
 Progress::new().value(60.0).class("w-[60%]").build(theme)
 ```
 
-## Differences from React
+## Examples
 
-The web indicator is a full-width bar translated left by the remaining percentage; Rune has no
-relative transform on a layout box, so the indicator takes the value's fraction of the track
-instead. The width change lands on Rune's layout spring, which is what `transition-all` does on
-the web.
+### Changing it
+
+```rust
+use shadcn_ui_rs::{components::{Button, Progress, Size, Variant}, icons};
+
+// `num` starts at 50.
+let step = |icon: &'static rune::Icon, label: &str, by: f32| {
+    Button::icon_only(icon).variant(Variant::Outline).size(Size::Icon).aria_label(label).on_press(move |s: &mut State| s.num = (s.num + by).clamp(0.0, 100.0)).build(theme)
+};
+row()
+    .w_full()
+    .items_center()
+    .gap(12.0)
+    .child(step(&icons::MINUS, "Less", -10.0))
+    .child(row().w(0.0).grow(1.0).child(Progress::new().value(state.num).class("w-full").build(theme)))
+    .child(step(&icons::PLUS, "More", 10.0))
+    .child(text(format!("{}%", state.num)))
+```
 
 ## API reference
 
@@ -41,3 +55,10 @@ A progress bar. `value` is 0–100; it is clamped.
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `fraction(&self) -> f32` | Sets `fraction`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The web indicator is a full-width bar translated left by the remaining percentage; Rune has no
+relative transform on a layout box, so the indicator takes the value's fraction of the track
+instead. The width change lands on Rune's layout spring, which is what `transition-all` does on
+the web.

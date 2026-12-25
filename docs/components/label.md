@@ -42,12 +42,6 @@ use shadcn_ui_rs::components::Label;
 Label::new("Disabled").disabled(true).build(theme)
 ```
 
-## Differences from React
-
-Association with a control (clicking the label toggles/focuses it) is left to the app: Rune
-has no implicit label-control pairing, and wiring one up here would require a control handle
-this component does not own. Pass `htmlFor`-equivalent via the app's own press handler if needed.
-
 ## API reference
 
 ### `Label`
@@ -61,3 +55,9 @@ this component does not own. Pass `htmlFor`-equivalent via the app's own press h
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+Association with a control (clicking the label toggles/focuses it) is left to the app: Rune
+has no implicit label-control pairing, and wiring one up here would require a control handle
+this component does not own. Pass `htmlFor`-equivalent via the app's own press handler if needed.

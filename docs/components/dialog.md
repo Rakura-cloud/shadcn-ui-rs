@@ -15,7 +15,9 @@ _The `dialogs` gallery scene, light theme._
 Whether it is open is your state. It is pushed into the overlay `layer` and draws a dimmed backdrop. Escape and a press outside call `on_close`.
 
 ```rust
-use shadcn_ui_rs::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
+use shadcn_ui_rs::components::{
+    Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Field, Input, Variant, field_label,
+};
 
 Dialog::new("profile")
     .aria_label("Edit profile")
@@ -28,19 +30,39 @@ Dialog::new("profile")
             .build(theme),
     )
     .child(
+        Field::new()
+            .child(field_label("Name").build(theme))
+            .child(Input::new().aria_label("Name").placeholder("Pedro Duarte").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+            .build(theme),
+    )
+    .child(
         DialogFooter::new()
             .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
-            .child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme))
+            .child(
+                Button::new("Save changes")
+                    .on_press(|s: &mut State| {
+                        s.value = s.name.text.to_string();
+                        s.open = false;
+                    })
+                    .build(theme),
+            )
             .build(theme),
     )
     .build(theme, layer);
 
-Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+let name = if state.value.is_empty() { "No name yet".to_string() } else { format!("Saved as {}", state.value) };
+col()
+    .items_center()
+    .gap(12.0)
+    .child(Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme))
+    .child(text(name).color(theme.colors.muted_foreground))
 ```
 
 ## Examples
 
 ### Without a close button
+
+Escape and a press outside still close it.
 
 ```rust
 use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
@@ -58,23 +80,26 @@ Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.
 ### Only the buttons close it
 
 ```rust
-use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+use shadcn_ui_rs::components::{Dialog, DialogFooter, DialogHeader, DialogTitle, Button, Variant};
 
+let choose = |label: &'static str| {
+    Button::new(label).variant(Variant::Outline).on_press(move |s: &mut State| {
+        s.value = label.to_string();
+        s.open = false;
+    })
+};
 Dialog::new("sticky")
-    .aria_label("Pick an option")
-    .open(state.open).on_close(|s: &mut State| s.open = false)
+    .aria_label("Pick a plan")
+    .open(state.open)
+    .on_close(|s: &mut State| s.open = false)
     .close_on_outside_press(false)
-    .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
+    .child(DialogHeader::new().child(DialogTitle::new("Pick a plan").build(theme)).build(theme))
+    .child(DialogFooter::new().child(choose("Free").build(theme)).child(choose("Pro").build(theme)).build(theme))
     .build(theme, layer);
 
-Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+let plan = if state.value.is_empty() { "Pick a plan".to_string() } else { format!("Plan: {}", state.value) };
+Button::new(plan).variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
 ```
-
-## Differences from React
-
-`open` is the caller's state and `Dialog::on_close` runs for Escape, a press on the scrim and
-the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted.
-The TSX's `sm:` breakpoints are taken as met (desktop widths).
 
 ## API reference
 
@@ -143,3 +168,9 @@ Base classes: `text-sm text-muted-foreground`.
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
 | `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`open` is the caller's state and `Dialog::on_close` runs for Escape, a press on the scrim and
+the close button (without a handler the dialog still shows, but nothing closes it). Rune's modal stack traps focus and makes the page inert while it is mounted.
+The TSX's `sm:` breakpoints are taken as met (desktop widths).

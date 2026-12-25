@@ -27,11 +27,31 @@ row()
     )
 ```
 
-## Differences from React
+## Examples
 
-`animate-pulse` is Tailwind's 2 s opacity keyframes (1 → 0.5 → 1). The parser drops the class and
-the component runs the same cycle through Rune's loop engine, which only requests frames while
-the skeleton is visible.
+### While something loads
+
+```rust
+use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, Skeleton, Variant};
+
+let line = |loaded: &str, class: &str| if state.on { text(loaded.to_string()) } else { Skeleton::new().class(class).build(theme) };
+let face = if state.on {
+    Avatar::new().class("size-12").child(AvatarFallback::new("CN").class("size-12").build(theme)).build(theme)
+} else {
+    Skeleton::new().class("size-12 rounded-full").build(theme)
+};
+col()
+    .items_center()
+    .gap(24.0)
+    .child(
+        row()
+            .gap(16.0)
+            .items_center()
+            .child(face)
+            .child(col().w(250.0).h(44.0).justify_center().gap(8.0).child(line("Chris Nolan", "h-4 w-[250px]")).child(line("chris@example.com", "h-4 w-[200px]"))),
+    )
+    .child(Button::new(if state.on { "Load again" } else { "Finish loading" }).variant(Variant::Outline).on_press(|s: &mut State| s.on = !s.on).build(theme))
+```
 
 ## API reference
 
@@ -45,3 +65,9 @@ A placeholder box in the theme's accent colour.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`animate-pulse` is Tailwind's 2 s opacity keyframes (1 → 0.5 → 1). The parser drops the class and
+the component runs the same cycle through Rune's loop engine, which only requests frames while
+the skeleton is visible.

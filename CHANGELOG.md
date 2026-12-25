@@ -4,7 +4,7 @@
 
 First release. Built against Rune `09ab92a`.
 
-- 54 shadcn/ui (new-york-v4) components as Rust builders, from Accordion to Tooltip, light and dark, with the
+- 55 shadcn/ui (new-york-v4) components as Rust builders, from Accordion to Tooltip, light and dark, with the
   upstream animations, keyboard handling and accessibility names.
 - `shadcn_ui_rs::tw`: a Tailwind subset for `class` strings, with `hover:`, `focus-visible:`, `disabled:`, `dark:` and
   `data-[state=…]:` variants.

@@ -22,7 +22,7 @@ let item = |value: usize, label: &str| {
         .gap(12.0)
         .items_center()
         .child(RadioGroupItem::new().aria_label(label.to_string()).checked(state.index == value).on_select(move |s: &mut State| s.index = value).build(theme))
-        .child(Label::new(label.to_string()).build(theme))
+        .child(Label::new(label.to_string()).on_press(move |s: &mut State| s.index = value).build(theme))
 };
 RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(item(2, "Compact")).build(theme)
 ```
@@ -31,17 +31,20 @@ RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(
 
 ### Disabled and invalid
 
+The second is invalid until it is picked.
+
 ```rust
-use shadcn_ui_rs::components::RadioGroupItem;
+use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
 
-row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
+let line = |item: RadioGroupItem, label: Label| row().gap(12.0).items_center().child(item.build(theme)).child(label.build(theme));
+RadioGroup::new()
+    .child(line(RadioGroupItem::new().aria_label("Disabled").disabled(true), Label::new("Disabled").disabled(true)))
+    .child(line(
+        RadioGroupItem::new().aria_label("Required").invalid(!state.on).checked(state.on).on_select(|s: &mut State| s.on = true),
+        Label::new("Required").on_press(|s: &mut State| s.on = true),
+    ))
+    .build(theme)
 ```
-
-## Differences from React
-
-The group is its `grid gap-3` box; the selected value lives in the caller's state, and each
-`RadioGroupItem` is told whether it is the selected one and what selecting it does, as
-`super::Checkbox` is told its state. The indicator is Lucide's `CircleIcon` at `size-2`.
 
 ## API reference
 
@@ -71,3 +74,9 @@ The group is its `grid gap-3` box; the selected value lives in the caller's stat
 | `on_select_tx<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self` | Handler for `select tx`. Receives the app state. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The group is its `grid gap-3` box; the selected value lives in the caller's state, and each
+`RadioGroupItem` is told whether it is the selected one and what selecting it does, as
+`super::Checkbox` is told its state. The indicator is Lucide's `CircleIcon` at `size-2`.

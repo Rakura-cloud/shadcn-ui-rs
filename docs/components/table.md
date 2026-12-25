@@ -27,13 +27,34 @@ Table::new()
     .build(theme)
 ```
 
-## Differences from React
+## Examples
 
-Rune has no table layout, so a `Table` is told its `Column`s: a fixed width, or a share of
-the space left over, and every row lays its cells out the same way, which keeps columns
-aligned. A browser sizes auto columns by content; here the shares are the caller's choice.
-There is no `colSpan`: fill the spanned columns with empty cells. `border-b` / `border-t` rules
-are drawn as 1 pt lines between rows, as the TSX's `tr` / `tfoot` borders appear.
+### Selecting rows
+
+```rust
+use shadcn_ui_rs::components::{Checkbox, Table, TableCell, TableColumn, TableHead, TableRow};
+
+let invoices = [("INV001", "Paid", 250), ("INV002", "Pending", 150), ("INV003", "Unpaid", 350)];
+let picked = |id: &str| state.list.iter().any(|v| v == id);
+let mut table = Table::new()
+    .columns([TableColumn::Px(40.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0)])
+    .header(TableRow::new().cell(TableHead::new("")).cell(TableHead::new("Invoice")).cell(TableHead::new("Status")).cell(TableHead::new("Amount").class("justify-end text-right")));
+for (id, status, amount) in invoices {
+    let checkbox = Checkbox::new().aria_label(id).checked(picked(id)).on_toggle(move |s: &mut State, on: bool| {
+        if on { s.list.push(id.to_string()) } else { s.list.retain(|v| v != id) }
+    });
+    table = table.row(
+        TableRow::new()
+            .selected(picked(id))
+            .cell(TableCell::new("").child(checkbox.build(theme)))
+            .cell(TableCell::new(id))
+            .cell(TableCell::new(status))
+            .cell(TableCell::new(format!("${amount}.00")).class("justify-end text-right")),
+    );
+}
+let total: i32 = invoices.iter().filter(|(id, ..)| picked(id)).map(|(.., amount)| amount).sum();
+table.caption(format!("{} of {} selected, ${total}.00", state.list.len(), invoices.len())).build(theme)
+```
 
 ## API reference
 
@@ -82,3 +103,11 @@ A row of cells. `selected` is `data-state=selected`.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `selected(selected: bool) -> Self` | Which entry is selected. |
 | `cell(cell: Part) -> Self` | Sets `cell`. |
+
+## Differences from React
+
+Rune has no table layout, so a `Table` is told its `Column`s: a fixed width, or a share of
+the space left over, and every row lays its cells out the same way, which keeps columns
+aligned. A browser sizes auto columns by content; here the shares are the caller's choice.
+There is no `colSpan`: fill the spanned columns with empty cells. `border-b` / `border-t` rules
+are drawn as 1 pt lines between rows, as the TSX's `tr` / `tfoot` borders appear.

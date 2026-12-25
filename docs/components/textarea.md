@@ -28,19 +28,28 @@ Textarea::new().aria_label("Message")
 
 ### Disabled and invalid
 
+The second is invalid until it has ten characters.
+
 ```rust
 use rune::TextEdit;
 use shadcn_ui_rs::components::Textarea;
 
+let length = state.message.text.chars().count();
 col()
+    .w_full()
     .gap(8.0)
-    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-    .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+    .child(Textarea::new().aria_label("Disabled").value(&TextEdit::new("Disabled")).disabled(true).build(theme).key("disabled"))
+    .child(
+        Textarea::new().aria_label("Bio")
+            .placeholder("Tell us about yourself")
+            .value(&state.message)
+            .invalid(length < 10)
+            .on_edit(|s: &mut State| &mut s.message)
+            .build(theme)
+            .key("bio"),
+    )
+    .child(text(format!("{length} characters")).color(theme.colors.muted_foreground))
 ```
-
-## Differences from React
-
-`field-sizing-content` is what Rune's multi-line text input does: it grows with its text.
 
 ## API reference
 
@@ -61,3 +70,7 @@ col()
 | `classes(&self) -> String` | The merged class string the component applies: base, variant, size, then your `class`. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`field-sizing-content` is what Rune's multi-line text input does: it grows with its text.

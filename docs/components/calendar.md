@@ -2,7 +2,7 @@
 
 # Calendar
 
-A date field component that allows users to enter and edit a date.
+A month grid to pick a day or a range from.
 
 Rust port of the shadcn/ui Calendar. Source: [`calendar.rs`](../../crates/shadcn-ui-rs/src/components/calendar.rs).
 
@@ -75,7 +75,7 @@ Calendar::new(state.month).key("disabled")
 
 ### Multiple months
 
-`numberOfMonths`: months side by side; the arrows move all of them.
+`numberOfMonths`: months side by side, or one under another where there is no room; the arrows move all of them.
 
 ```rust
 use shadcn_ui_rs::components::{Calendar, Date};
@@ -109,19 +109,6 @@ Calendar::new(state.month).key("dropdowns")
     .on_month_change(|s: &mut State, month: Date| s.month = month)
     .build_in(theme, layer)
 ```
-
-## Differences from React
-
-Weeks start on Sunday and outside days show (one month by default, `Calendar::months` for several): `mode="single"` through
-`Calendar::selected` and `mode="range"` through `Calendar::range` (with `Range::pick`
-applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
-are the caller's state: Rune has no clock on every target, so `today` is passed in.
-`Calendar::disabled` is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
-`captionLayout="dropdown"` is `Calendar::caption_dropdowns`: month and year `super::Select`s
-in place of the label, which push their lists into the layer, so build with `Calendar::build_in`.
-Gaps: week numbers,
-and keyboard movement beyond Rune's arrow-key focus group (it does not cross
-months).
 
 ## API reference
 
@@ -174,3 +161,16 @@ Variants: `Month`, `Year`.
 | Function | Description |
 |---|---|
 | `days_in_month(year: i32, month: u32) -> u32` | Sets `days_in_month`. |
+
+## Differences from React
+
+Weeks start on Sunday and outside days show (one month by default, `Calendar::months` for several): `mode="single"` through
+`Calendar::selected` and `mode="range"` through `Calendar::range` (with `Range::pick`
+applying react-day-picker's rules to a pressed day). The shown month, the selection and `today`
+are the caller's state: Rune has no clock on every target, so `today` is passed in.
+`Calendar::disabled` is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
+`captionLayout="dropdown"` is `Calendar::caption_dropdowns`: month and year `super::Select`s
+in place of the label, which push their lists into the layer, so build with `Calendar::build_in`.
+Gaps: week numbers,
+and keyboard movement beyond Rune's arrow-key focus group (it does not cross
+months).

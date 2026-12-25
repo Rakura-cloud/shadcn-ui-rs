@@ -30,9 +30,10 @@ InputGroup::new()
 ```rust
 use shadcn_ui_rs::{components::{InputGroup, InputGroupAddon, InputGroupAlign, input_group_input}, icons};
 
+let valid = state.email.text.contains('@');
 InputGroup::new()
-    .control(input_group_input().value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
-    .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(&icons::CIRCLE_CHECK, theme))
+    .control(input_group_input().aria_label("Email").value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
+    .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(if valid { &icons::CIRCLE_CHECK } else { &icons::INFO }, theme))
     .build(theme)
 ```
 
@@ -41,18 +42,28 @@ InputGroup::new()
 ```rust
 use shadcn_ui_rs::components::{InputGroup, input_group_input};
 
-InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)
+// Invalid while it is empty.
+InputGroup::new()
+    .invalid(state.name.text.is_empty())
+    .control(input_group_input().aria_label("Name").placeholder("Required").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+    .build(theme)
 ```
 
-## Differences from React
+### With a button
 
-The TSX styles the field from the group with `has-[…]` selectors; Rune has no parent
-selectors, so the group is told what it holds: `InputGroup::control` takes the field (built
-with `input_group_input` or `input_group_textarea`), `InputGroup::addon` the addons, and
-the group lays them out by `align`, pulls the field's padding in beside inline addons, and
-draws the focus ring when focus is anywhere inside (`focus_within_ring`). The ring colour
-changes, the border colour does not. `ml-auto` on an addon's child has no equivalent: give the
-addon `justify-between`. `has-[>button]:ml-[-0.45rem]` is left out: pass the margin as a class.
+```rust
+use rune::TextEdit;
+use shadcn_ui_rs::components::{InputGroup, InputGroupAddon, InputGroupAlign, InputGroupButtonSize, input_group_button, input_group_input};
+
+InputGroup::new()
+    .control(input_group_input().aria_label("Tag").placeholder("Type something").value(&state.text).on_edit(|s: &mut State| &mut s.text).build(theme))
+    .addon(
+        InputGroupAddon::new().align(InputGroupAlign::InlineEnd).button(
+            input_group_button("Clear", InputGroupButtonSize::Xs, theme).disabled(state.text.text.is_empty()).on_press(|s: &mut State| s.text = TextEdit::new("")).build(theme),
+        ),
+    )
+    .build(theme)
+```
 
 ## API reference
 
@@ -116,3 +127,13 @@ Variants: `Xs`, `Sm`, `IconXs`, `IconSm`.
 | `input_group_input() -> Input` | The borderless field for a group: `flex-1 rounded-none border-0 bg-transparent shadow-none`. |
 | `input_group_textarea() -> Textarea` | The borderless multi-line field for a group. |
 | `input_group_button(label: impl Into<String>, size: ButtonSizeKind, theme: &Theme) -> Button` | `InputGroupButton`: a ghost [`Button`] with the group's sizes (`xs` by default). |
+
+## Differences from React
+
+The TSX styles the field from the group with `has-[…]` selectors; Rune has no parent
+selectors, so the group is told what it holds: `InputGroup::control` takes the field (built
+with `input_group_input` or `input_group_textarea`), `InputGroup::addon` the addons, and
+the group lays them out by `align`, pulls the field's padding in beside inline addons, and
+draws the focus ring when focus is anywhere inside (`focus_within_ring`). The ring colour
+changes, the border colour does not. `ml-auto` on an addon's child has no equivalent: give the
+addon `justify-between`. `has-[>button]:ml-[-0.45rem]` is left out: pass the margin as a class.

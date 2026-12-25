@@ -17,24 +17,27 @@ use shadcn_ui_rs::components::{
     Pagination, PaginationContent, PaginationItem, pagination_ellipsis, pagination_link, pagination_next, pagination_previous,
 };
 
+const LAST: usize = 10;
+let here = state.index;
 let item = |content| PaginationItem::new().child(content).build(theme);
-Pagination::new()
-    .child(
-        PaginationContent::new()
-            .child(item(pagination_previous().on_press(|s: &mut State| s.index = 1).build(theme)))
-            .child(item(pagination_link("1", state.index <= 1).on_press(|s: &mut State| s.index = 1).build(theme)))
-            .child(item(pagination_link("2", state.index == 2).on_press(|s: &mut State| s.index = 2).build(theme)))
-            .child(item(pagination_ellipsis(theme)))
-            .child(item(pagination_next(theme).on_press(|s: &mut State| s.index = 2).build(theme)))
-            .build(theme),
-    )
-    .build(theme)
+let page = |i: usize| item(pagination_link((i + 1).to_string(), i == here).on_press(move |s: &mut State| s.index = i).build(theme));
+// Three pages around this one, and the last.
+let from = here.saturating_sub(1).min(LAST - 3);
+let mut pages = PaginationContent::new()
+    .class("w-full flex-wrap justify-center")
+    .child(item(pagination_previous().disabled(here == 0).on_press(|s: &mut State| s.index -= 1).build(theme)))
+    .children((from..from + 3).map(page));
+if from + 3 < LAST {
+    pages = pages.child(item(pagination_ellipsis(theme))).child(page(LAST - 1));
+}
+let pages = pages.child(item(pagination_next(theme).disabled(here == LAST - 1).on_press(|s: &mut State| s.index += 1).build(theme)));
+col()
+    .w_full()
+    .items_center()
+    .gap(12.0)
+    .child(Pagination::new().child(pages.build(theme)).build(theme))
+    .child(text(format!("Page {} of {LAST}", here + 1)).color(theme.colors.muted_foreground))
 ```
-
-## Differences from React
-
-`PaginationLink` is a `Button` (ghost, or outline when active), as in the TSX, so the links
-are functions returning the builder: give them `on_press` and `build`.
 
 ## API reference
 
@@ -83,3 +86,8 @@ Base classes: `flex flex-row items-center gap-1`.
 | `pagination_previous() -> Button` | "Previous": a left chevron before the label. |
 | `pagination_next(theme: &Theme) -> Button` | "Next": the label, then a right chevron (an icon child, which Button lays out last). |
 | `pagination_ellipsis(theme: &Theme) -> El` | `PaginationEllipsis`: a `size-9` box with a 16 pt "more" glyph. |
+
+## Differences from React
+
+`PaginationLink` is a `Button` (ghost, or outline when active), as in the TSX, so the links
+are functions returning the builder: give them `on_press` and `build`.

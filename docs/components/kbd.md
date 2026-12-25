@@ -38,10 +38,17 @@ use shadcn_ui_rs::{components::Kbd, icons};
 Kbd::new("").child(rune::icon(&icons::SEARCH, 12.0)).build(theme)
 ```
 
-## Differences from React
+### In a button
 
-The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; Tooltip
-does not restyle its children, so they are left out.
+```rust
+use shadcn_ui_rs::components::{Button, Kbd, Variant};
+
+Button::new(if state.count == 0 { "Save".to_string() } else { format!("Saved {} times", state.count) })
+    .variant(Variant::Outline)
+    .child(Kbd::new("⌘S").build(theme))
+    .on_press(|s: &mut State| s.count += 1)
+    .build(theme)
+```
 
 ## API reference
 
@@ -72,3 +79,8 @@ Base classes: `inline-flex items-center gap-1`.
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
 | `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The TSX's `[[data-slot=tooltip-content]_&]:` classes style a Kbd inside a Tooltip; Tooltip
+does not restyle its children, so they are left out.

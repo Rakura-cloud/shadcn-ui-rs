@@ -61,13 +61,6 @@ Popover::new("offset")
     .build(theme, layer)
 ```
 
-## Differences from React
-
-`open` is the caller's state; `Popover::on_open_change` reports the trigger's press, Escape and
-a press outside. The surface is a modal: focus moves into it and goes back to the trigger on
-close, and a press outside closes it but is swallowed, where Radix lets it through to the control
-it landed on. `build` returns the trigger for the page and pushes the surface into `layer`.
-
 ## API reference
 
 ### `Popover`
@@ -124,3 +117,10 @@ Base classes: `text-sm text-muted-foreground`.
 | `children(children: impl IntoIterator<Item = El>) -> Self` | Adds several child elements. |
 | `style(&self, theme: &Theme) -> Style` | The base classes parsed into a `Style`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`open` is the caller's state; `Popover::on_open_change` reports the trigger's press, Escape and
+a press outside. The surface is a modal: focus moves into it and goes back to the trigger on
+close, and a press outside closes it but is swallowed, where Radix lets it through to the control
+it landed on. `build` returns the trigger for the page and pushes the surface into `layer`.

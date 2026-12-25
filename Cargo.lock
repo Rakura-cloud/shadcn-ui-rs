@@ -2931,6 +2931,7 @@ name = "site"
 version = "0.1.0"
 dependencies = [
  "rune",
+ "serde_json",
  "shadcn-ui-rs",
  "wasm-bindgen",
 ]

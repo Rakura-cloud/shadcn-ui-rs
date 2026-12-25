@@ -21,14 +21,14 @@ use shadcn_ui_rs::components::{Card, CardContent, Carousel};
 let slide = |n: u32| {
     Card::new().class("w-full").child(
         CardContent::new()
-            .class("flex h-64 items-center justify-center p-6")
+            .class("flex h-40 items-center justify-center p-6")
             .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
             .build(theme),
     ).build(theme)
 };
 Carousel::new()
-    .class("w-full max-w-xs")
-    .length(320.0)
+    .class("w-[200px]")
+    .length(200.0)
     .index(state.index)
     .item(slide(1))
     .item(slide(2))
@@ -58,8 +58,8 @@ let slide = |n: u32| {
     ).build(theme)
 };
 Carousel::new()
-    .class("w-full max-w-sm")
-    .length(384.0)
+    .class("w-[200px]")
+    .length(200.0)
     .per_view(2)
     .wrap(true)
     .index(state.index)
@@ -87,27 +87,18 @@ let slide = |n: u32| {
     ).build(theme)
 };
 Carousel::new()
-    .class("w-full max-w-xs")
+    .class("w-[200px]")
     .vertical(true)
-    .length(160.0)
+    .length(180.0)
     .index(state.index)
     .item(slide(1))
     .item(slide(2))
     .item(slide(3))
     .on_change(|s: &mut State, i: usize| s.index = i)
     .build(theme)
+    // Room for the arrows.
+    .my(48.0)
 ```
-
-## Differences from React
-
-The shown slide is the caller's state (`Carousel::index`, reported by `Carousel::on_change`
-for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport (or `1/n` of it, see `Carousel::per_view`) and
-the track slides on Rune's offset spring. Rune has no container queries, so the slide length
-along the axis (`Carousel::length`, 320 for `max-w-xs`) is passed in. `opts={{ loop: true }}` is
-`Carousel::wrap`: past the last slide the track runs back to the first (Embla keeps cloned
-slides, so it keeps moving forward). `Carousel::per_view` is `basis-1/n`: several slides show at once and the last
-position leaves the final slides in view. Autoplay is the caller's timer (`AppSpec::poll`), which calls
-`next_slide` and its own handler. Gap: no finger-following drag.
 
 ## API reference
 
@@ -131,3 +122,14 @@ position leaves the final slides in view. Autoplay is the caller's timer (`AppSp
 | Function | Description |
 |---|---|
 | `next_slide(index: usize, count: usize, per_view: usize) -> usize` | Embla Autoplay's step for a timer the caller runs: the next position, back to the first after the last. |
+
+## Differences from React
+
+The shown slide is the caller's state (`Carousel::index`, reported by `Carousel::on_change`
+for the previous / next buttons, the arrow keys and a swipe). Each slide fills the viewport (or `1/n` of it, see `Carousel::per_view`) and
+the track slides on Rune's offset spring. Rune has no container queries, so the slide length
+along the axis (`Carousel::length`, 320 for `max-w-xs`) is passed in. `opts={{ loop: true }}` is
+`Carousel::wrap`: past the last slide the track runs back to the first (Embla keeps cloned
+slides, so it keeps moving forward). `Carousel::per_view` is `basis-1/n`: several slides show at once and the last
+position leaves the final slides in view. Autoplay is the caller's timer (`AppSpec::poll`), which calls
+`next_slide` and its own handler. Gap: no finger-following drag.

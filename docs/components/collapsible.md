@@ -20,7 +20,7 @@ use shadcn_ui_rs::icons;
 
 let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
 Collapsible::new(state.open)
-    .class("flex w-[350px] flex-col gap-2")
+    .class("flex w-full max-w-[350px] flex-col gap-2")
     .child(
         row()
             .w_full()
@@ -45,12 +45,6 @@ Collapsible::new(state.open)
     .build(theme)
 ```
 
-## Differences from React
-
-The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass `open`, put
-the always-visible children (the trigger among them, wired by the caller) in `Collapsible::child`
-and what `CollapsibleContent` holds in `Collapsible::content`, which exists only while open.
-
 ## API reference
 
 ### `Collapsible`
@@ -62,3 +56,9 @@ and what `CollapsibleContent` holds in `Collapsible::content`, which exists only
 | `child(child: El) -> Self` | Adds one child element. |
 | `content(child: El) -> Self` | The content element. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+The TSX is three unstyled Radix wrappers. Here the open state is the caller's: pass `open`, put
+the always-visible children (the trigger among them, wired by the caller) in `Collapsible::child`
+and what `CollapsibleContent` holds in `Collapsible::content`, which exists only while open.

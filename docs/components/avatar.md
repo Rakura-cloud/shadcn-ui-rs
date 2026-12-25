@@ -32,11 +32,21 @@ row()
     .child(Avatar::new().size(AvatarSize::Lg).child(AvatarFallback::new("LG").build(theme)).build(theme))
 ```
 
-## Differences from React
+### Opening a menu
 
-`AvatarImage` is not ported: Rune's image pipeline loads and decodes asynchronously and needs a
-bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback
-circle with initials, or an app's own child.
+```rust
+use shadcn_ui_rs::components::{Avatar, AvatarFallback, DropdownMenu, Menu, MenuItem};
+
+let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+let menu = DropdownMenu::new("avatar-menu")
+    .open(state.open)
+    .trigger(Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme).focusable(true).role("button").label("Account"))
+    .menu(Menu::new().label("My Account").separator().item(entry("Profile")).item(entry("Settings")).item(entry("Log out")))
+    .on_open_change(|s: &mut State, open: bool| s.open = open)
+    .build(theme, layer);
+let picked = if state.value.is_empty() { "Press the avatar" } else { state.value.as_str() };
+col().items_center().gap(12.0).child(menu).child(text(picked.to_string()).color(theme.colors.muted_foreground))
+```
 
 ## API reference
 
@@ -79,3 +89,9 @@ The initials circle shown when no image is ready.
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
 | `child(child: El) -> Self` | Adds one child element. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+`AvatarImage` is not ported: Rune's image pipeline loads and decodes asynchronously and needs a
+bounded, ratio-aware box, which is more than the display set needs. An avatar is the fallback
+circle with initials, or an app's own child.

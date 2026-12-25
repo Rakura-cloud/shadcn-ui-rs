@@ -57,16 +57,14 @@ use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
-    .item(AccordionItem::new("a", "Can't open this").disabled(true))
+    .open(state.list.clone())
+    .item(AccordionItem::new("a", "Open this one").child(text("The next one stays shut.")))
+    .item(AccordionItem::new("b", "Can't open this").disabled(true))
+    .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+        s.list = if open { vec![value.to_string()] } else { Vec::new() };
+    })
     .build(theme)
 ```
-
-## Differences from React
-
-Which items are open is the caller's state (pass the open values; `on_toggle` reports the value
-pressed and whether it should now be open, so "single" or "multiple" is the caller's rule).
-Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its
-up twin where the web turns it (a turned layer blanks the CPU painter).
 
 ## API reference
 
@@ -91,3 +89,10 @@ up twin where the web turns it (a turned layer blanks the CPU painter).
 | `content_class(class: impl AsRef<str>) -> Self` | Extra classes for the content. |
 | `disabled(disabled: bool) -> Self` | Disables it: 50% opacity and no pointer events. |
 | `child(child: El) -> Self` | Adds one child element. |
+
+## Differences from React
+
+Which items are open is the caller's state (pass the open values; `on_toggle` reports the value
+pressed and whether it should now be open, so "single" or "multiple" is the caller's rule).
+Gaps against the TSX: the trigger doesn't underline on hover, and the chevron cross-fades to its
+up twin where the web turns it (a turned layer blanks the CPU painter).

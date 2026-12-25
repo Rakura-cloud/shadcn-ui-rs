@@ -52,8 +52,8 @@ pub struct Theme {
     pub colors: Colors,
     /// `--radius`, in points. The default is shadcn's `0.625rem` (10 px).
     pub radius: f32,
-    /// The primary pointer can't hover (a phone's touch screen), so a popup that opens on hover opens on
-    /// a tap instead and closes with a tap outside it. Set it from `Cx::hover_none`; false by default.
+    /// The primary pointer can't hover (a phone's touch screen). A navigation menu and a chart's tooltip open on a tap
+    /// instead; a tooltip or hover card only opens if its trigger does it. Set it from `Cx::hover_none`; false by default.
     pub touch: bool,
 }
 

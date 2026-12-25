@@ -17,19 +17,16 @@ Whether it is open is your state. The menu itself is a [`Menu`](menu.md). It is 
 ```rust
 use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
-DropdownMenu::new("account")
+let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+let menu = DropdownMenu::new("account")
     .open(state.open)
     .class("w-56")
     .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
-    .menu(
-        Menu::new()
-            .label("My Account")
-            .separator()
-            .item(MenuItem::new("Profile").shortcut("⇧⌘P"))
-            .item(MenuItem::new("Settings").shortcut("⌘,")),
-    )
+    .menu(Menu::new().label("My Account").separator().item(entry("Profile").shortcut("⇧⌘P")).item(entry("Settings").shortcut("⌘,")))
     .on_open_change(|s: &mut State, open: bool| s.open = open)
-    .build(theme, layer)
+    .build(theme, layer);
+let picked = if state.value.is_empty() { "Nothing picked yet".to_string() } else { format!("{} picked", state.value) };
+col().items_center().gap(12.0).child(menu).child(text(picked).color(theme.colors.muted_foreground))
 ```
 
 ## Examples
@@ -41,31 +38,15 @@ A menu taller than 384 pt scrolls.
 ```rust
 use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, Variant};
 
+let menu = (1..=16).fold(Menu::new().label("Font size").separator(), |menu, n| {
+    menu.item(MenuItem::new(format!("{} pt", n * 2 + 6)).on_press(move |s: &mut State| s.index = n))
+});
+let size = if state.index == 0 { "Font size".to_string() } else { format!("{} pt", state.index * 2 + 6) };
 DropdownMenu::new("long")
     .open(state.open)
     .class("w-56")
-    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
-    .menu(
-        Menu::new()
-            .label("Actions")
-            .separator()
-            .item(MenuItem::new("Action 1"))
-            .item(MenuItem::new("Action 2"))
-            .item(MenuItem::new("Action 3"))
-            .item(MenuItem::new("Action 4"))
-            .item(MenuItem::new("Action 5"))
-            .item(MenuItem::new("Action 6"))
-            .item(MenuItem::new("Action 7"))
-            .item(MenuItem::new("Action 8"))
-            .item(MenuItem::new("Action 9"))
-            .item(MenuItem::new("Action 10"))
-            .item(MenuItem::new("Action 11"))
-            .item(MenuItem::new("Action 12"))
-            .item(MenuItem::new("Action 13"))
-            .item(MenuItem::new("Action 14"))
-            .item(MenuItem::new("Action 15"))
-            .item(MenuItem::new("Action 16"))
-    )
+    .trigger(Button::new(size).variant(Variant::Outline).build(theme))
+    .menu(menu)
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
@@ -75,19 +56,27 @@ DropdownMenu::new("long")
 ```rust
 use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuCheckboxItem, Variant};
 
-DropdownMenu::new("checks")
+let shown = match (state.on, state.count % 2 == 1) {
+    (true, true) => "Both bars shown",
+    (true, false) => "Status Bar shown",
+    (false, true) => "Activity Bar shown",
+    (false, false) => "No bars shown",
+};
+let menu = DropdownMenu::new("checks")
     .open(state.open)
     .class("w-56")
-    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+    .trigger(Button::new("View").variant(Variant::Outline).build(theme))
     .menu(
         Menu::new()
             .label("Appearance")
             .separator()
             .checkbox(MenuCheckboxItem::new("Status Bar", state.on).on_press(|s: &mut State| s.on = !s.on))
-            .checkbox(MenuCheckboxItem::new("Activity Bar", false).disabled(true)),
+            .checkbox(MenuCheckboxItem::new("Activity Bar", state.count % 2 == 1).on_press(|s: &mut State| s.count += 1))
+            .checkbox(MenuCheckboxItem::new("Panel", false).disabled(true)),
     )
     .on_open_change(|s: &mut State, open: bool| s.open = open)
-    .build(theme, layer)
+    .build(theme, layer);
+col().items_center().gap(12.0).child(menu).child(text(shown).color(theme.colors.muted_foreground))
 ```
 
 ### Radio group
@@ -95,18 +84,15 @@ DropdownMenu::new("checks")
 ```rust
 use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuRadioItem, Variant};
 
+let places = ["Top", "Bottom", "Right"];
+let menu = places.into_iter().enumerate().fold(Menu::new().label("Panel Position").separator(), |menu, (i, place)| {
+    menu.radio(MenuRadioItem::new(place, state.index == i).on_press(move |s: &mut State| s.index = i))
+});
 DropdownMenu::new("radio")
     .open(state.open)
     .class("w-56")
-    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
-    .menu(
-        Menu::new()
-            .label("Panel Position")
-            .separator()
-            .radio(MenuRadioItem::new("Top", state.index == 0).on_press(|s: &mut State| s.index = 0))
-            .radio(MenuRadioItem::new("Bottom", state.index == 1).on_press(|s: &mut State| s.index = 1))
-            .radio(MenuRadioItem::new("Right", state.index == 2).on_press(|s: &mut State| s.index = 2)),
-    )
+    .trigger(Button::new(format!("Panel: {}", places[state.index])).variant(Variant::Outline).build(theme))
+    .menu(menu)
     .on_open_change(|s: &mut State, open: bool| s.open = open)
     .build(theme, layer)
 ```
@@ -116,25 +102,23 @@ DropdownMenu::new("radio")
 ```rust
 use shadcn_ui_rs::components::{Button, DropdownMenu, Menu, MenuItem, MenuSub, Variant};
 
-DropdownMenu::new("sub")
+let entry = |label: &'static str, done: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = done.to_string());
+let menu = DropdownMenu::new("sub")
     .open(state.open)
     .class("w-56")
-    .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+    .trigger(Button::new("Team").variant(Variant::Outline).build(theme))
     .menu(
-        Menu::new().item(MenuItem::new("Team")).sub(
-            MenuSub::new("Invite users", Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")))
+        Menu::new().item(entry("New team", "Team created")).sub(
+            MenuSub::new("Invite users", Menu::new().item(entry("Email", "Invited by email")).item(entry("Message", "Invited by message")))
                 .open(state.on)
                 .on_open_change(|s: &mut State, open: bool| s.on = open),
         ),
     )
     .on_open_change(|s: &mut State, open: bool| s.open = open)
-    .build(theme, layer)
+    .build(theme, layer);
+let done = if state.value.is_empty() { "Nobody here yet" } else { state.value.as_str() };
+col().items_center().gap(12.0).child(menu).child(text(done.to_string()).color(theme.colors.muted_foreground))
 ```
-
-## Differences from React
-
-`open` is the caller's state and `DropdownMenu::on_open_change` reports the trigger's press,
-Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a `Menu`; see `super::menu`.
 
 ## API reference
 
@@ -152,3 +136,8 @@ Escape, a press outside (the modal's, which also makes the page inert) and a cho
 | `menu(menu: Menu) -> Self` | Sets `menu`. |
 | `on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when it opens or closes (trigger press, Escape, outside press). |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+## Differences from React
+
+`open` is the caller's state and `DropdownMenu::on_open_change` reports the trigger's press,
+Escape, a press outside (the modal's, which also makes the page inert) and a chosen entry. The entries are a `Menu`; see `super::menu`.

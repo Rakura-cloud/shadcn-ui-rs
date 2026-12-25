@@ -41,6 +41,8 @@ import { ScrollArea, ScrollBar } from "./ui/scroll-area"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "./ui/resizable"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./ui/carousel"
 import { Calculator, Calendar as CalendarIcon, Check, CreditCard, Settings, Smile, User } from "lucide-react"
+import { FileText, GitCommitHorizontal } from "lucide-react"
+import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "./ui/dropdown-menu"
@@ -1534,6 +1536,33 @@ function Charts({ kind }: { kind: "bar" | "line" | "area" }) {
   )
 }
 
+function Chat() {
+  return (
+    <div className="flex w-full flex-col gap-[18px]">
+      <H1>Chat</H1>
+      <Group title="marker">
+        <div className="flex w-full flex-col gap-4">
+          <Marker>
+            <MarkerIcon>
+              <GitCommitHorizontal />
+            </MarkerIcon>
+            <MarkerContent>Switched to main</MarkerContent>
+          </Marker>
+          <Marker variant="separator">
+            <MarkerContent>Today</MarkerContent>
+          </Marker>
+          <Marker variant="border">
+            <MarkerIcon>
+              <FileText />
+            </MarkerIcon>
+            <MarkerContent>Context compacted</MarkerContent>
+          </Marker>
+        </div>
+      </Group>
+    </div>
+  )
+}
+
 export function App({ scene }: { scene: string | null }) {
   const show = (name: string) => !scene || scene === name
   return (
@@ -1543,6 +1572,7 @@ export function App({ scene }: { scene: string | null }) {
       {show("inputs") && <Inputs />}
       {show("display") && <Display />}
       {show("blocks") && <Blocks />}
+      {show("chat") && <Chat />}
       {show("controls") && <Controls />}
       {show("layout") && <Layout />}
       {show("popups") && <Popups />}

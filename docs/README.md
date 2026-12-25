@@ -38,6 +38,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Item](components/item.md) |
 | [Kbd](components/kbd.md) |
 | [Label](components/label.md) |
+| [Marker](components/marker.md) |
 | [Menu](components/menu.md) |
 | [Menubar](components/menubar.md) |
 | [Navigation Menu](components/navigation-menu.md) |

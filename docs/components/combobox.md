@@ -36,14 +36,6 @@ Combobox::new("framework")
     .build(theme, layer)
 ```
 
-## Differences from React
-
-The value, `open`, the query and the active option are the caller's state.
-`Combobox::on_select` gets the pressed option's value (the demo clears the value when it is
-pressed again: that is the caller's `if`) and `Combobox::on_open_change` the trigger's toggle,
-Escape and an outside press. The `@base-ui` `combobox.tsx` in the registry (multiple values,
-chips, a clear button) is not ported.
-
 ## API reference
 
 ### `Combobox`
@@ -66,3 +58,11 @@ chips, a clear button) is not ported.
 | `on_active<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Self` | Called when the active item changes (hover or arrow keys). |
 | `on_select<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Self` | Called when an entry is picked. |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+## Differences from React
+
+The value, `open`, the query and the active option are the caller's state.
+`Combobox::on_select` gets the pressed option's value (the demo clears the value when it is
+pressed again: that is the caller's `if`) and `Combobox::on_open_change` the trigger's toggle,
+Escape and an outside press. The `@base-ui` `combobox.tsx` in the registry (multiple values,
+chips, a clear button) is not ported.

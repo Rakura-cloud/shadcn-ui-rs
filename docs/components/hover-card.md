@@ -12,7 +12,7 @@ _The `hovercard` gallery scene, light theme._
 
 ## Usage
 
-Hover state is yours: set `open` in `on_open_change`. Put the card's content in `child`.
+Hover state is yours: set `open` in `on_open_change`. Put the card's content in `child`. A touch screen has no hover: there it opens only if your trigger opens it, as this one does.
 
 ```rust
 use rune::TextStyle;
@@ -20,7 +20,7 @@ use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, HoverCard, Varian
 
 HoverCard::new("nextjs")
     .open(state.open)
-    .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
+    .trigger(Button::new("@nextjs").variant(Variant::Link).on_press(|s: &mut State| s.open = !s.open).build(theme))
     .child(
         row()
             .w_full()
@@ -41,14 +41,6 @@ HoverCard::new("nextjs")
     .build(theme, layer)
 ```
 
-## Differences from React
-
-`open` is the caller's state and `HoverCard::on_open_change` reports the pointer entering or
-leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once
-rather than after 300 ms, since the trigger and the card are two hover areas and a delayed close
-from one would race the other's enter. The card's area includes the gap to the trigger, so
-crossing it does not close the card.
-
 ## API reference
 
 ### `HoverCard`
@@ -65,3 +57,12 @@ crossing it does not close the card.
 | `child(child: El) -> Self` | Adds one child element. |
 | `on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Called when it opens or closes (trigger press, Escape, outside press). |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+## Differences from React
+
+`open` is the caller's state and `HoverCard::on_open_change` reports the pointer entering or
+leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once
+rather than after 300 ms, since the trigger and the card are two hover areas and a delayed close
+from one would race the other's enter. The card's area includes the gap to the trigger, so
+crossing it does not close the card. A touch screen (`Theme::touch`) has no hover, and as with Radix nothing opens
+the card there but your own trigger.

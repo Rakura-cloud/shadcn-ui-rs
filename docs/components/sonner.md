@@ -84,18 +84,6 @@ Button::new("Show Toasts")
     .build(theme)
 ```
 
-## Differences from React
-
-The list of toasts is the caller's state: push a `Toast` to show one, drop it (from
-`Toast::on_action` or its own timer) to hide it. `Toaster::build` pushes the stack into
-`layer`, bottom right, newest last, like `<Toaster expand />`. `Toaster::stack` is sonner's
-default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt)
-and the list opens while `Toaster::hovered`, which the caller sets from `Toaster::on_hover` (and
-stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls
-`Toast::on_dismiss`; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its
-toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
-13 px in the app's font (sonner uses the system's).
-
 ## API reference
 
 ### `ToastKind`
@@ -122,3 +110,15 @@ Variants: `Default`, `Success`, `Info`, `Warning`, `Error`, `Loading`.
 | `hovered(hovered: bool) -> Self` | Sets `hovered`. |
 | `on_hover<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self` | Handler for `hover`. Receives the app state. |
 | `build(theme: &Theme, layer: &mut Vec<El>)` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+## Differences from React
+
+The list of toasts is the caller's state: push a `Toast` to show one, drop it (from
+`Toast::on_action` or its own timer) to hide it. `Toaster::build` pushes the stack into
+`layer`, bottom right, newest last, like `<Toaster expand />`. `Toaster::stack` is sonner's
+default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt)
+and the list opens while `Toaster::hovered`, which the caller sets from `Toaster::on_hover` (and
+stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls
+`Toast::on_dismiss`; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its
+toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
+13 px in the app's font (sonner uses the system's).

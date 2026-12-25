@@ -6,7 +6,7 @@ use shadcn_ui_rs::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
 use shadcn_ui_rs::components::{Date, DateRange};
 
-pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32 }
+pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32 }
 
 mod accordion_0 {
     use super::*;
@@ -58,7 +58,12 @@ mod accordion_2 {
             
             Accordion::new()
                 .class("w-full")
-                .item(AccordionItem::new("a", "Can't open this").disabled(true))
+                .open(state.list.clone())
+                .item(AccordionItem::new("a", "Open this one").child(text("The next one stays shut.")))
+                .item(AccordionItem::new("b", "Can't open this").disabled(true))
+                .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+                    s.list = if open { vec![value.to_string()] } else { Vec::new() };
+                })
                 .build(theme)
             
         };
@@ -113,6 +118,30 @@ mod alert_2 {
     }
 }
 
+mod alert_3 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Alert, AlertDescription, AlertTitle, Button, Size, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            if state.on {
+                Button::new("Show the alert").variant(Variant::Outline).on_press(|s: &mut State| s.on = false).build(theme)
+            } else {
+                Alert::new()
+                    .icon(&icons::CIRCLE_CHECK)
+                    .child(AlertTitle::new("Your changes are saved").build(theme))
+                    .child(
+                        AlertDescription::new("Everyone on your team can see them now.")
+                            .child(Button::new("Dismiss").variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.on = true).build(theme).mt(8.0))
+                            .build(theme),
+                    )
+                    .build(theme)
+            }
+            
+        };
+    }
+}
+
 mod alert_dialog_0 {
     use super::*;
     use shadcn_ui_rs::components::{AlertDialog, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, Button, Variant};
@@ -132,12 +161,23 @@ mod alert_dialog_0 {
                 .child(
                     AlertDialogFooter::new()
                         .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
-                        .child(Button::new("Continue").on_press(|s: &mut State| s.open = false).build(theme))
+                        .child(
+                            Button::new("Continue")
+                                .on_press(|s: &mut State| {
+                                    s.on = true;
+                                    s.open = false;
+                                })
+                                .build(theme),
+                        )
                         .build(theme),
                 )
                 .build(theme, layer);
             
-            Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+            col()
+                .items_center()
+                .gap(12.0)
+                .child(Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme))
+                .child(text(if state.on { "Account deleted." } else { "Your account is active." }).color(theme.colors.muted_foreground))
             
         };
     }
@@ -151,10 +191,17 @@ mod alert_dialog_1 {
             
             AlertDialog::new("small")
                 .aria_label("Allow accessory to connect?")
-                .open(state.open).on_close(|s: &mut State| s.open = false)
+                .open(state.open)
+                .on_close(|s: &mut State| s.open = false)
                 .size(AlertDialogSize::Sm)
                 .child(AlertDialogHeader::new().size(AlertDialogSize::Sm).child(AlertDialogTitle::new("Allow accessory to connect?").build(theme)).build(theme))
-                .child(AlertDialogFooter::new().size(AlertDialogSize::Sm).child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
+                .child(
+                    AlertDialogFooter::new()
+                        .size(AlertDialogSize::Sm)
+                        .child(Button::new("Don't allow").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
+                        .child(Button::new("Allow").on_press(|s: &mut State| s.open = false).build(theme))
+                        .build(theme),
+                )
                 .build(theme, layer);
             
             Button::new("Show Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
@@ -191,6 +238,29 @@ mod aspect_ratio_1 {
     }
 }
 
+mod aspect_ratio_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{AspectRatio, Toggle, ToggleGroup, ToggleVariant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let ratios = [("1:1", 1.0), ("4:3", 4.0 / 3.0), ("16:9", 16.0 / 9.0)];
+            let (name, ratio) = ratios[state.index];
+            let mut group = ToggleGroup::new().variant(ToggleVariant::Outline);
+            for (i, (label, _)) in ratios.into_iter().enumerate() {
+                group = group.item(Toggle::new(label).pressed(state.index == i).on_toggle(move |s: &mut State, _| s.index = i));
+            }
+            col()
+                .w(280.0)
+                .items_center()
+                .gap(16.0)
+                .child(group.build(theme))
+                .child(AspectRatio::new(ratio).child(text(name)).build().radius(theme.radius_lg()).fill(theme.colors.muted))
+            
+        };
+    }
+}
+
 mod avatar_0 {
     use super::*;
     use shadcn_ui_rs::components::{Avatar, AvatarFallback};
@@ -219,6 +289,26 @@ mod avatar_1 {
     }
 }
 
+mod avatar_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, DropdownMenu, Menu, MenuItem};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+            let menu = DropdownMenu::new("avatar-menu")
+                .open(state.open)
+                .trigger(Avatar::new().child(AvatarFallback::new("CN").build(theme)).build(theme).focusable(true).role("button").label("Account"))
+                .menu(Menu::new().label("My Account").separator().item(entry("Profile")).item(entry("Settings")).item(entry("Log out")))
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
+                .build(theme, layer);
+            let picked = if state.value.is_empty() { "Press the avatar" } else { state.value.as_str() };
+            col().items_center().gap(12.0).child(menu).child(text(picked.to_string()).color(theme.colors.muted_foreground))
+            
+        };
+    }
+}
+
 mod badge_0 {
     use super::*;
     use shadcn_ui_rs::components::Badge;
@@ -238,7 +328,10 @@ mod badge_1 {
         let _ = {
             
             row()
+                .w_full()
                 .gap(8.0)
+                .flex_wrap()
+                .justify_center()
                 .child(Badge::new("Default").build(theme))
                 .child(Badge::new("Secondary").variant(BadgeVariant::Secondary).build(theme))
                 .child(Badge::new("Destructive").variant(BadgeVariant::Destructive).build(theme))
@@ -274,6 +367,27 @@ mod badge_3 {
     }
 }
 
+mod badge_4 {
+    use super::*;
+    use shadcn_ui_rs::components::{Badge, BadgeVariant, Button, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            row()
+                .gap(8.0)
+                .child(
+                    Button::new("Inbox")
+                        .variant(Variant::Outline)
+                        .child(Badge::new(state.count.to_string()).variant(BadgeVariant::Secondary).build(theme))
+                        .on_press(|s: &mut State| s.count += 1)
+                        .build(theme),
+                )
+                .child(Button::new("Mark as read").variant(Variant::Ghost).disabled(state.count == 0).on_press(|s: &mut State| s.count = 0).build(theme))
+            
+        };
+    }
+}
+
 mod breadcrumb_0 {
     use super::*;
     use shadcn_ui_rs::components::{
@@ -282,20 +396,22 @@ mod breadcrumb_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            let link = |label: &str| {
-                BreadcrumbItem::new().child(BreadcrumbLink::new(label).on_press(|s: &mut State| s.count += 1).build(theme)).build(theme)
-            };
-            Breadcrumb::new()
-                .child(
-                    BreadcrumbList::new()
-                        .child(link("Home"))
-                        .child(breadcrumb_separator(theme))
-                        .child(link("Components"))
-                        .child(breadcrumb_separator(theme))
-                        .child(BreadcrumbItem::new().child(BreadcrumbPage::new("Breadcrumb").build(theme)).build(theme))
-                        .build(theme),
-                )
-                .build(theme)
+            let path = ["Home", "Components", "Breadcrumb"];
+            // The page you are on; pressing a link goes up to it.
+            let here = path.len() - 1 - state.index;
+            let mut list = BreadcrumbList::new();
+            for (i, label) in path.into_iter().enumerate().take(here + 1) {
+                let part = if i == here {
+                    BreadcrumbPage::new(label).build(theme)
+                } else {
+                    BreadcrumbLink::new(label).on_press(move |s: &mut State| s.index = path.len() - 1 - i).build(theme)
+                };
+                if i > 0 {
+                    list = list.child(breadcrumb_separator(theme));
+                }
+                list = list.child(BreadcrumbItem::new().child(part).build(theme));
+            }
+            Breadcrumb::new().child(list.build(theme)).build(theme)
             
         };
     }
@@ -304,17 +420,25 @@ mod breadcrumb_0 {
 mod breadcrumb_1 {
     use super::*;
     use shadcn_ui_rs::components::{
-        Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, breadcrumb_ellipsis, breadcrumb_separator,
+        Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, DropdownMenu, Menu, MenuItem, breadcrumb_ellipsis, breadcrumb_separator,
     };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+            let hidden = DropdownMenu::new("breadcrumb-menu")
+                .open(state.open)
+                .trigger(breadcrumb_ellipsis(theme).focusable(true).role("button").label("More"))
+                .menu(Menu::new().item(entry("Documentation")).item(entry("Themes")).item(entry("GitHub")))
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
+                .build(theme, layer);
+            let page = if state.value.is_empty() { "Page" } else { state.value.as_str() };
             Breadcrumb::new()
                 .child(
                     BreadcrumbList::new()
-                        .child(BreadcrumbItem::new().child(breadcrumb_ellipsis(theme)).build(theme))
+                        .child(BreadcrumbItem::new().child(hidden).build(theme))
                         .child(breadcrumb_separator(theme))
-                        .child(BreadcrumbItem::new().child(BreadcrumbPage::new("Page").build(theme)).build(theme))
+                        .child(BreadcrumbItem::new().child(BreadcrumbPage::new(page).build(theme)).build(theme))
                         .build(theme),
                 )
                 .build(theme)
@@ -329,7 +453,7 @@ mod button_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Button::new("Button").on_press(|s: &mut State| s.count += 1).build(theme)
+            Button::new(format!("Clicked {} times", state.count)).on_press(|s: &mut State| s.count += 1).build(theme)
             
         };
     }
@@ -341,16 +465,27 @@ mod button_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            row()
-                .gap(8.0)
-                .flex_wrap()
-                .justify_center()
-                .child(Button::new("Default").build(theme))
-                .child(Button::new("Destructive").variant(Variant::Destructive).build(theme))
-                .child(Button::new("Outline").variant(Variant::Outline).build(theme))
-                .child(Button::new("Secondary").variant(Variant::Secondary).build(theme))
-                .child(Button::new("Ghost").variant(Variant::Ghost).build(theme))
-                .child(Button::new("Link").variant(Variant::Link).build(theme))
+            let button = |label: &'static str, variant: Variant| {
+                Button::new(label).variant(variant).on_press(move |s: &mut State| s.value = label.to_string()).build(theme)
+            };
+            col()
+                .w_full()
+                .items_center()
+                .gap(16.0)
+                .child(
+                    row()
+                        .w_full()
+                        .gap(8.0)
+                        .flex_wrap()
+                        .justify_center()
+                        .child(button("Default", Variant::Default))
+                        .child(button("Destructive", Variant::Destructive))
+                        .child(button("Outline", Variant::Outline))
+                        .child(button("Secondary", Variant::Secondary))
+                        .child(button("Ghost", Variant::Ghost))
+                        .child(button("Link", Variant::Link)),
+                )
+                .child(text(if state.value.is_empty() { "Press one".to_string() } else { format!("{} pressed", state.value) }).color(theme.colors.muted_foreground))
             
         };
     }
@@ -362,11 +497,26 @@ mod button_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            row()
-                .gap(8.0)
-                .child(Button::new("Small").variant(Variant::Outline).size(Size::Sm).build(theme))
-                .child(Button::new("Default").variant(Variant::Outline).build(theme))
-                .child(Button::new("Large").variant(Variant::Outline).size(Size::Lg).build(theme))
+            let button = |label: &'static str, size: Size| {
+                Button::new(label).variant(Variant::Outline).size(size).on_press(move |s: &mut State| s.value = label.to_string()).build(theme)
+            };
+            col()
+                .w_full()
+                .items_center()
+                .gap(16.0)
+                .child(
+                    row()
+                        .w_full()
+                        .gap(8.0)
+                        .flex_wrap()
+                        .justify_center()
+                        .items_center()
+                        .child(button("Extra small", Size::Xs))
+                        .child(button("Small", Size::Sm))
+                        .child(button("Default", Size::Default))
+                        .child(button("Large", Size::Lg)),
+                )
+                .child(text(if state.value.is_empty() { "Press one".to_string() } else { format!("{} pressed", state.value) }).color(theme.colors.muted_foreground))
             
         };
     }
@@ -378,7 +528,11 @@ mod button_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Button::new("New").variant(Variant::Outline).icon(&icons::PLUS).build(theme)
+            row()
+                .items_center()
+                .gap(12.0)
+                .child(Button::new("New file").variant(Variant::Outline).icon(&icons::PLUS).on_press(|s: &mut State| s.count += 1).build(theme))
+                .child(text(format!("{} files", state.count)).color(theme.colors.muted_foreground))
             
         };
     }
@@ -390,7 +544,8 @@ mod button_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(Size::Icon).aria_label("Add").build(theme)
+            let (glyph, label) = if state.on { (&icons::SUN, "Use light mode") } else { (&icons::MOON, "Use dark mode") };
+            Button::icon_only(glyph).variant(Variant::Outline).size(Size::Icon).aria_label(label).on_press(|s: &mut State| s.on = !s.on).build(theme)
             
         };
     }
@@ -410,12 +565,16 @@ mod button_5 {
 
 mod button_6 {
     use super::*;
-    use std::time::Duration;
-    use shadcn_ui_rs::components::Button;
+    use shadcn_ui_rs::components::{Button, Spinner};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Button::new("Save").on_press_tx(|s: &mut State, tx| { s.on = true; tx.wake_after(Duration::from_secs(2)); }).build(theme)
+            let button = Button::new(if state.open { "Saving" } else { "Save" }).disabled(state.open).on_press_tx(|s: &mut State, tx| {
+                s.open = true;
+                s.due = (tx.clock() + 2.0) as f32;
+                tx.wake_at(tx.clock() + 2.0);
+            });
+            if state.open { button.child(Spinner::new().build(theme)) } else { button }.build(theme)
             
         };
     }
@@ -427,11 +586,20 @@ mod button_group_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            ButtonGroup::new()
-                .child(Button::new("Archive").variant(Variant::Outline).build(theme))
-                .child(Button::new("Report").variant(Variant::Outline).build(theme))
-                .child(Button::new("Snooze").variant(Variant::Outline).build(theme))
-                .build(theme)
+            let button = |label: &'static str, done: &'static str| {
+                Button::new(label).variant(Variant::Outline).on_press(move |s: &mut State| s.value = done.to_string()).build(theme)
+            };
+            col()
+                .items_center()
+                .gap(12.0)
+                .child(
+                    ButtonGroup::new()
+                        .child(button("Archive", "Archived."))
+                        .child(button("Report", "Reported."))
+                        .child(button("Snooze", "Snoozed until tomorrow."))
+                        .build(theme),
+                )
+                .child(text(if state.value.is_empty() { "One new message.".to_string() } else { state.value.clone() }).color(theme.colors.muted_foreground))
             
         };
     }
@@ -439,15 +607,29 @@ mod button_group_0 {
 
 mod button_group_1 {
     use super::*;
-    use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant};
+    use shadcn_ui_rs::{components::{Button, ButtonGroup, ButtonGroupOrientation, Size, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            ButtonGroup::new()
-                .orientation(ButtonGroupOrientation::Vertical)
-                .child(Button::new("Top").variant(Variant::Outline).build(theme))
-                .child(Button::new("Bottom").variant(Variant::Outline).build(theme))
-                .build(theme)
+            row()
+                .items_center()
+                .gap(16.0)
+                .child(
+                    ButtonGroup::new()
+                        .orientation(ButtonGroupOrientation::Vertical)
+                        .child(Button::icon_only(&icons::PLUS).variant(Variant::Outline).size(Size::Icon).aria_label("More").on_press(|s: &mut State| s.count += 1).build(theme))
+                        .child(
+                            Button::icon_only(&icons::MINUS)
+                                .variant(Variant::Outline)
+                                .size(Size::Icon)
+                                .aria_label("Fewer")
+                                .on_press(|s: &mut State| s.count = s.count.saturating_sub(1))
+                                .disabled(state.count == 0)
+                                .build(theme),
+                        )
+                        .build(theme),
+                )
+                .child(text(format!("{} seats", state.count)))
             
         };
     }
@@ -455,14 +637,23 @@ mod button_group_1 {
 
 mod button_group_2 {
     use super::*;
+    use rune::Tx;
     use shadcn_ui_rs::components::{Button, ButtonGroup, ButtonGroupOrientation, Variant, button_group_separator};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
             ButtonGroup::new()
-                .child(Button::new("Copy").variant(Variant::Secondary).build(theme))
+                .child(
+                    Button::new(if state.on { "Copied" } else { "Copy" })
+                        .variant(Variant::Secondary)
+                        .on_press_tx(|s: &mut State, tx: &mut Tx| {
+                            tx.copy("cargo add shadcn-ui-rs");
+                            s.on = true;
+                        })
+                        .build(theme),
+                )
                 .child(button_group_separator(theme, ButtonGroupOrientation::Horizontal))
-                .child(Button::new("Paste").variant(Variant::Secondary).build(theme))
+                .child(Button::new("Clear").variant(Variant::Secondary).disabled(!state.on).on_press(|s: &mut State| s.on = false).build(theme))
                 .build(theme)
             
         };
@@ -583,20 +774,29 @@ mod calendar_5 {
 
 mod card_0 {
     use super::*;
-    use shadcn_ui_rs::components::{Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle};
+    use shadcn_ui_rs::components::{Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Input};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let name = state.name.text.trim();
             Card::new()
                 .class("w-full max-w-sm")
                 .child(
                     CardHeader::new()
                         .child(CardTitle::new("Create project").build(theme))
-                        .child(CardDescription::new("Deploy your new project in one click.").build(theme))
+                        .child(CardDescription::new(if state.value.is_empty() { "Deploy your new project in one click.".to_string() } else { format!("{} is live.", state.value) }).build(theme))
                         .build(theme),
                 )
-                .child(CardContent::new().child(text("Content")).build(theme))
-                .child(CardFooter::new().build(theme))
+                .child(
+                    CardContent::new()
+                        .child(Input::new().aria_label("Name").placeholder("Name of your project").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+                        .build(theme),
+                )
+                .child(
+                    CardFooter::new()
+                        .child(Button::new("Deploy").class("w-full").disabled(name.is_empty()).on_press(|s: &mut State| s.value = s.name.text.trim().to_string()).build(theme))
+                        .build(theme),
+                )
                 .build(theme)
             
         };
@@ -609,12 +809,13 @@ mod card_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let (title, other) = if state.on { ("Create an account", "Log in") } else { ("Login to your account", "Sign up") };
             Card::new()
                 .class("w-full max-w-sm")
                 .child(
                     CardHeader::new()
-                        .child(CardTitle::new("Login to your account").build(theme))
-                        .action(CardAction::new().child(Button::new("Sign Up").variant(Variant::Link).build(theme)).build(theme))
+                        .child(CardTitle::new(title).build(theme))
+                        .action(CardAction::new().child(Button::new(other).variant(Variant::Link).on_press(|s: &mut State| s.on = !s.on).build(theme)).build(theme))
                         .build(theme),
                 )
                 .build(theme)
@@ -633,14 +834,14 @@ mod carousel_0 {
             let slide = |n: u32| {
                 Card::new().class("w-full").child(
                     CardContent::new()
-                        .class("flex h-64 items-center justify-center p-6")
+                        .class("flex h-40 items-center justify-center p-6")
                         .child(text(n.to_string()).font(TextStyle::new(36.0, 600.0).lh(40.0)).color(theme.colors.foreground))
                         .build(theme),
                 ).build(theme)
             };
             Carousel::new()
-                .class("w-full max-w-xs")
-                .length(320.0)
+                .class("w-[200px]")
+                .length(200.0)
                 .index(state.index)
                 .item(slide(1))
                 .item(slide(2))
@@ -670,8 +871,8 @@ mod carousel_1 {
                 ).build(theme)
             };
             Carousel::new()
-                .class("w-full max-w-sm")
-                .length(384.0)
+                .class("w-[200px]")
+                .length(200.0)
                 .per_view(2)
                 .wrap(true)
                 .index(state.index)
@@ -703,15 +904,17 @@ mod carousel_2 {
                 ).build(theme)
             };
             Carousel::new()
-                .class("w-full max-w-xs")
+                .class("w-[200px]")
                 .vertical(true)
-                .length(160.0)
+                .length(180.0)
                 .index(state.index)
                 .item(slide(1))
                 .item(slide(2))
                 .item(slide(3))
                 .on_change(|s: &mut State, i: usize| s.index = i)
                 .build(theme)
+                // Room for the arrows.
+                .my(48.0)
             
         };
     }
@@ -733,10 +936,10 @@ mod chart_0 {
                     ("March".to_string(), vec![237.0, 120.0]),
                 ],
             )
-            .size(448.0, 252.0)
+            .size(300.0, 200.0)
             .legend(true)
-            .active(None)
-            .on_active(|s: &mut State, i: Option<usize>| s.index = i.unwrap_or(0))
+            .active(state.hover)
+            .on_active(|s: &mut State, i: Option<usize>| s.hover = i)
             .build(theme)
             
         };
@@ -751,7 +954,10 @@ mod chart_1 {
         let _ = {
             
             Chart::new(ChartKind::Line, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0]), ("Mar".to_string(), vec![2.0])])
+                .size(300.0, 200.0)
                 .margin_x(12.0)
+                .active(state.hover)
+                .on_active(|s: &mut State, i: Option<usize>| s.hover = i)
                 .build(theme)
             
         };
@@ -766,7 +972,10 @@ mod chart_2 {
         let _ = {
             
             Chart::new(ChartKind::Area, vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0))], vec![("Jan".to_string(), vec![1.0]), ("Feb".to_string(), vec![3.0])])
+                .size(300.0, 200.0)
                 .margin_x(12.0)
+                .active(state.hover)
+                .on_active(|s: &mut State, i: Option<usize>| s.hover = i)
                 .build(theme)
             
         };
@@ -785,9 +994,11 @@ mod chart_3 {
                 vec![ChartSeries::new("Desktop", oklch(0.55, 0.2, 260.0)), ChartSeries::new("Mobile", oklch(0.7, 0.15, 160.0))],
                 vec![("Jan".to_string(), vec![186.0, 80.0]), ("Feb".to_string(), vec![305.0, 200.0]), ("Mar".to_string(), vec![237.0, 120.0])],
             )
-            .size(448.0, 252.0)
+            .size(300.0, 200.0)
             .y_axis(true)
             .stacked(true)
+            .active(state.hover)
+            .on_active(|s: &mut State, i: Option<usize>| s.hover = i)
             .build(theme)
             
         };
@@ -797,18 +1008,20 @@ mod chart_3 {
 mod chart_4 {
     use super::*;
     use rune::oklch;
-    use shadcn_ui_rs::components::{Chart, ChartKind, ChartSeries};
+    use shadcn_ui_rs::components::{Button, Chart, ChartKind, ChartSeries, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Chart::new(
+            let pie = Chart::new(
                 ChartKind::Pie,
                 vec![ChartSeries::new("Chrome", oklch(0.55, 0.2, 260.0)), ChartSeries::new("Safari", oklch(0.7, 0.15, 160.0)), ChartSeries::new("Firefox", oklch(0.75, 0.15, 60.0))],
                 vec![("Chrome".to_string(), vec![275.0]), ("Safari".to_string(), vec![200.0]), ("Firefox".to_string(), vec![187.0])],
             )
-            .size(300.0, 300.0)
-            .donut(0.6)
-            .build(theme)
+            .size(240.0, 260.0)
+            .donut(if state.on { 0.0 } else { 0.6 })
+            .build(theme);
+            let button = Button::new(if state.on { "Cut a hole" } else { "Fill the hole" }).variant(Variant::Outline).on_press(|s: &mut State| s.on = !s.on);
+            col().items_center().gap(12.0).child(pie).child(button.build(theme))
             
         };
     }
@@ -828,11 +1041,31 @@ mod checkbox_0 {
 
 mod checkbox_1 {
     use super::*;
-    use shadcn_ui_rs::components::Checkbox;
+    use shadcn_ui_rs::components::{Checkbox, Label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Checkbox::new().aria_label("Accept terms").indeterminate(true).build(theme)
+            let names = ["Recents", "Home", "Applications"];
+            let picked = state.list.len();
+            let line = |indent: f32, checkbox: Checkbox, label: Label| row().gap(8.0).ml(indent).items_center().child(checkbox.build(theme)).child(label.build(theme));
+            let toggle = |s: &mut State, name: &str| {
+                if s.list.iter().any(|n| n == name) { s.list.retain(|n| n != name) } else { s.list.push(name.to_string()) }
+            };
+            let all = move |s: &mut State| s.list = if s.list.len() == names.len() { Vec::new() } else { names.map(String::from).to_vec() };
+            col()
+                .gap(12.0)
+                .child(line(
+                    0.0,
+                    Checkbox::new().aria_label("Everything").checked(picked == names.len()).indeterminate(picked > 0 && picked < names.len()).on_toggle(move |s: &mut State, _| all(s)),
+                    Label::new("Everything").on_press(all),
+                ))
+                .children(names.map(|name| {
+                    line(
+                        24.0,
+                        Checkbox::new().aria_label(name).checked(state.list.iter().any(|n| n == name)).on_toggle(move |s: &mut State, _| toggle(s, name)),
+                        Label::new(name).on_press(move |s: &mut State| toggle(s, name)),
+                    )
+                }))
             
         };
     }
@@ -852,11 +1085,16 @@ mod checkbox_2 {
 
 mod checkbox_3 {
     use super::*;
-    use shadcn_ui_rs::components::Checkbox;
+    use shadcn_ui_rs::components::{Checkbox, Label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Checkbox::new().aria_label("Accept terms").invalid(true).build(theme)
+            // Invalid until it is checked.
+            row()
+                .gap(8.0)
+                .items_center()
+                .child(Checkbox::new().aria_label("I agree").invalid(!state.on).checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
+                .child(Label::new("I agree").on_press(|s: &mut State| s.on = !s.on).build(theme))
             
         };
     }
@@ -872,7 +1110,7 @@ mod checkbox_4 {
                 .gap(8.0)
                 .items_center()
                 .child(Checkbox::new().aria_label("Accept terms and conditions").checked(state.on).on_toggle(|s: &mut State, c: bool| s.on = c).build(theme))
-                .child(Label::new("Accept terms and conditions").build(theme))
+                .child(Label::new("Accept terms and conditions").on_press(|s: &mut State| s.on = !s.on).build(theme))
             
         };
     }
@@ -887,7 +1125,7 @@ mod collapsible_0 {
             
             let item = |label: &str| row().w_full().px(16.0).py(8.0).border(1.0, theme.colors.border).border_layout().radius(theme.radius_md()).child(text(label.to_string()));
             Collapsible::new(state.open)
-                .class("flex w-[350px] flex-col gap-2")
+                .class("flex w-full max-w-[350px] flex-col gap-2")
                 .child(
                     row()
                         .w_full()
@@ -949,29 +1187,32 @@ mod command_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Command::new("command")
-                .class("rounded-lg border shadow-md md:min-w-[450px]")
+            let item = |label: &'static str| CommandItem::new(label).on_select(move |s: &mut State| s.value = label.to_string());
+            let command = Command::new("command")
+                .class("rounded-lg border shadow-md w-full max-w-[450px]")
                 .placeholder("Type a command or search...")
                 .query(&state.query)
                 .active(state.pick.as_deref())
                 .group(
                     CommandGroup::new()
                         .heading("Suggestions")
-                        .item(CommandItem::new("Calendar").icon(&icons::CALENDAR))
-                        .item(CommandItem::new("Search Emoji").icon(&icons::SMILE))
-                        .item(CommandItem::new("Calculator").icon(&icons::CALCULATOR).disabled(true)),
+                        .item(item("Calendar").icon(&icons::CALENDAR))
+                        .item(item("Search Emoji").icon(&icons::SMILE))
+                        .item(item("Calculator").icon(&icons::CALCULATOR).disabled(true)),
                 )
                 .separator()
                 .group(
                     CommandGroup::new()
                         .heading("Settings")
-                        .item(CommandItem::new("Profile").icon(&icons::USER).shortcut("⌘P"))
-                        .item(CommandItem::new("Billing").icon(&icons::CREDIT_CARD).shortcut("⌘B")),
+                        .item(item("Profile").icon(&icons::USER).shortcut("⌘P"))
+                        .item(item("Billing").icon(&icons::CREDIT_CARD).shortcut("⌘B")),
                 )
                 .on_edit(|s: &mut State| &mut s.query)
                 .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
                 .on_search(|s: &mut State| s.pick = None)
-                .build(theme)
+                .build(theme);
+            let opened = if state.value.is_empty() { "Press an item, or Enter on it".to_string() } else { format!("Opened {}", state.value) };
+            col().w_full().items_center().gap(12.0).child(command).child(text(opened).color(theme.colors.muted_foreground))
             
         };
     }
@@ -983,37 +1224,25 @@ mod command_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Command::new("many")
-                .class("rounded-lg border shadow-md md:min-w-[450px]")
+            let commands = [
+                "Open file", "Save file", "Save all", "Close tab", "New window", "Find in files", "Replace", "Go to line", "Go to symbol",
+                "Toggle sidebar", "Toggle terminal", "Zoom in", "Zoom out", "Reload window", "Run task", "Format document", "Rename symbol", "Fold all",
+            ];
+            let group = commands.into_iter().fold(CommandGroup::new().heading("Commands"), |group, label| {
+                group.item(CommandItem::new(label).on_select(move |s: &mut State| s.value = label.to_string()))
+            });
+            let command = Command::new("many")
+                .class("rounded-lg border shadow-md w-full max-w-[450px]")
                 .placeholder("Type a command or search...")
                 .query(&state.query)
                 .active(state.pick.as_deref())
-                .group(
-                    CommandGroup::new()
-                        .heading("Commands")
-                        .item(CommandItem::new("Open file"))
-                        .item(CommandItem::new("Save file"))
-                        .item(CommandItem::new("Save all"))
-                        .item(CommandItem::new("Close tab"))
-                        .item(CommandItem::new("New window"))
-                        .item(CommandItem::new("Find in files"))
-                        .item(CommandItem::new("Replace"))
-                        .item(CommandItem::new("Go to line"))
-                        .item(CommandItem::new("Go to symbol"))
-                        .item(CommandItem::new("Toggle sidebar"))
-                        .item(CommandItem::new("Toggle terminal"))
-                        .item(CommandItem::new("Zoom in"))
-                        .item(CommandItem::new("Zoom out"))
-                        .item(CommandItem::new("Reload window"))
-                        .item(CommandItem::new("Run task"))
-                        .item(CommandItem::new("Format document"))
-                        .item(CommandItem::new("Rename symbol"))
-                        .item(CommandItem::new("Fold all"))
-                )
+                .group(group)
                 .on_edit(|s: &mut State| &mut s.query)
                 .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
                 .on_search(|s: &mut State| s.pick = None)
-                .build(theme)
+                .build(theme);
+            let ran = if state.value.is_empty() { "Nothing run yet".to_string() } else { format!("Ran {}", state.value) };
+            col().w_full().items_center().gap(12.0).child(command).child(text(ran).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1025,11 +1254,19 @@ mod command_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Command::new("keywords")
+            let item = |label: &'static str| CommandItem::new(label).on_select(move |s: &mut State| s.value = label.to_string());
+            let command = Command::new("keywords")
+                .class("rounded-lg border shadow-md w-full max-w-[450px]")
+                .placeholder("Search...")
                 .query(&state.search)
-                .group(CommandGroup::new().item(CommandItem::new("Settings").keywords(["preferences", "config"])))
+                .active(state.pick.as_deref())
+                .group(CommandGroup::new().item(item("Settings").keywords(["preferences", "config"])).item(item("Help").keywords(["support", "docs"])))
                 .on_edit(|s: &mut State| &mut s.search)
-                .build(theme)
+                .on_active(|s: &mut State, value: &str| s.pick = Some(value.to_string()))
+                .on_search(|s: &mut State| s.pick = None)
+                .build(theme);
+            let opened = if state.value.is_empty() { "Nothing opened yet".to_string() } else { format!("Opened {}", state.value) };
+            col().w_full().items_center().gap(12.0).child(command).child(text(opened).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1041,6 +1278,8 @@ mod context_menu_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+            let last = if state.value.is_empty() { if theme.touch { "Press and hold here" } else { "Right click here" }.to_string() } else { format!("{} chosen", state.value) };
             ContextMenu::new("context")
                 .at(state.at)
                 .class("w-52")
@@ -1053,15 +1292,9 @@ mod context_menu_0 {
                         .border(1.0, theme.colors.border)
                         .border_layout()
                         .radius(theme.radius_md())
-                        .child(text("Right click here").color(theme.colors.muted_foreground)),
+                        .child(text(last).color(theme.colors.muted_foreground)),
                 )
-                .menu(
-                    Menu::new()
-                        .item(MenuItem::new("Back").shortcut("⌘["))
-                        .item(MenuItem::new("Reload").shortcut("⌘R"))
-                        .separator()
-                        .item(MenuItem::new("Delete").destructive()),
-                )
+                .menu(Menu::new().item(entry("Back").shortcut("⌘[")).item(entry("Reload").shortcut("⌘R")).separator().item(entry("Delete").destructive()))
                 .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at = at)
                 .build(theme, layer)
             
@@ -1071,7 +1304,9 @@ mod context_menu_0 {
 
 mod dialog_0 {
     use super::*;
-    use shadcn_ui_rs::components::{Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Variant};
+    use shadcn_ui_rs::components::{
+        Button, Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle, Field, Input, Variant, field_label,
+    };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -1086,14 +1321,32 @@ mod dialog_0 {
                         .build(theme),
                 )
                 .child(
+                    Field::new()
+                        .child(field_label("Name").build(theme))
+                        .child(Input::new().aria_label("Name").placeholder("Pedro Duarte").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+                        .build(theme),
+                )
+                .child(
                     DialogFooter::new()
                         .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
-                        .child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme))
+                        .child(
+                            Button::new("Save changes")
+                                .on_press(|s: &mut State| {
+                                    s.value = s.name.text.to_string();
+                                    s.open = false;
+                                })
+                                .build(theme),
+                        )
                         .build(theme),
                 )
                 .build(theme, layer);
             
-            Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+            let name = if state.value.is_empty() { "No name yet".to_string() } else { format!("Saved as {}", state.value) };
+            col()
+                .items_center()
+                .gap(12.0)
+                .child(Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme))
+                .child(text(name).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1120,18 +1373,27 @@ mod dialog_1 {
 
 mod dialog_2 {
     use super::*;
-    use shadcn_ui_rs::components::{Dialog, DialogHeader, DialogTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Dialog, DialogFooter, DialogHeader, DialogTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let choose = |label: &'static str| {
+                Button::new(label).variant(Variant::Outline).on_press(move |s: &mut State| {
+                    s.value = label.to_string();
+                    s.open = false;
+                })
+            };
             Dialog::new("sticky")
-                .aria_label("Pick an option")
-                .open(state.open).on_close(|s: &mut State| s.open = false)
+                .aria_label("Pick a plan")
+                .open(state.open)
+                .on_close(|s: &mut State| s.open = false)
                 .close_on_outside_press(false)
-                .child(DialogHeader::new().child(DialogTitle::new("Pick an option").build(theme)).build(theme))
+                .child(DialogHeader::new().child(DialogTitle::new("Pick a plan").build(theme)).build(theme))
+                .child(DialogFooter::new().child(choose("Free").build(theme)).child(choose("Pro").build(theme)).build(theme))
                 .build(theme, layer);
             
-            Button::new("Open Dialog").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+            let plan = if state.value.is_empty() { "Pick a plan".to_string() } else { format!("Plan: {}", state.value) };
+            Button::new(plan).variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
             
         };
     }
@@ -1139,10 +1401,15 @@ mod dialog_2 {
 
 mod drawer_0 {
     use super::*;
-    use shadcn_ui_rs::components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Variant};
+    use rune::TextStyle;
+    use shadcn_ui_rs::{components::{Button, Drawer, DrawerDescription, DrawerFooter, DrawerHeader, DrawerSide, DrawerTitle, Size, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            // `num` starts at 50.
+            let step = |icon: &'static rune::Icon, label: &str, by: f32| {
+                Button::icon_only(icon).variant(Variant::Outline).size(Size::Icon).aria_label(label).on_press(move |s: &mut State| s.num = (s.num + by).clamp(10.0, 400.0)).build(theme)
+            };
             Drawer::new("goal")
                 .aria_label("Move Goal")
                 .open(state.open)
@@ -1155,14 +1422,19 @@ mod drawer_0 {
                         .build(theme),
                 )
                 .child(
-                    DrawerFooter::new()
-                        .child(Button::new("Submit").on_press(|s: &mut State| s.open = false).build(theme))
-                        .child(Button::new("Cancel").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme))
-                        .build(theme),
+                    row()
+                        .w_full()
+                        .justify_center()
+                        .items_center()
+                        .gap(24.0)
+                        .child(step(&icons::MINUS, "Decrease", -10.0))
+                        .child(text(format!("{}", state.num)).font(TextStyle::new(48.0, 700.0).lh(56.0)).color(theme.colors.foreground))
+                        .child(step(&icons::PLUS, "Increase", 10.0)),
                 )
+                .child(DrawerFooter::new().child(Button::new("Done").on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
                 .build(theme, layer);
             
-            Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+            Button::new(format!("Goal: {} calories a day", state.num)).variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
             
         };
     }
@@ -1170,15 +1442,25 @@ mod drawer_0 {
 
 mod drawer_1 {
     use super::*;
-    use shadcn_ui_rs::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Variant};
+    use shadcn_ui_rs::components::{Drawer, DrawerHeader, DrawerSide, DrawerTitle, Button, Label, Switch, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
             Drawer::new("right")
                 .aria_label("Settings")
-                .open(state.open).on_close(|s: &mut State| s.open = false)
+                .open(state.open)
+                .on_close(|s: &mut State| s.open = false)
                 .side(DrawerSide::Right)
                 .child(DrawerHeader::new().child(DrawerTitle::new("Settings").side(DrawerSide::Right).build(theme)).build(theme))
+                .child(
+                    row()
+                        .w_full()
+                        .px(16.0)
+                        .items_center()
+                        .justify_between()
+                        .child(Label::new("Notifications").on_press(|s: &mut State| s.on = !s.on).build(theme))
+                        .child(Switch::new().aria_label("Notifications").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)),
+                )
                 .build(theme, layer);
             
             Button::new("Open Drawer").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
@@ -1193,19 +1475,16 @@ mod dropdown_menu_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            DropdownMenu::new("account")
+            let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+            let menu = DropdownMenu::new("account")
                 .open(state.open)
                 .class("w-56")
                 .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
-                .menu(
-                    Menu::new()
-                        .label("My Account")
-                        .separator()
-                        .item(MenuItem::new("Profile").shortcut("⇧⌘P"))
-                        .item(MenuItem::new("Settings").shortcut("⌘,")),
-                )
+                .menu(Menu::new().label("My Account").separator().item(entry("Profile").shortcut("⇧⌘P")).item(entry("Settings").shortcut("⌘,")))
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
-                .build(theme, layer)
+                .build(theme, layer);
+            let picked = if state.value.is_empty() { "Nothing picked yet".to_string() } else { format!("{} picked", state.value) };
+            col().items_center().gap(12.0).child(menu).child(text(picked).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1217,31 +1496,15 @@ mod dropdown_menu_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let menu = (1..=16).fold(Menu::new().label("Font size").separator(), |menu, n| {
+                menu.item(MenuItem::new(format!("{} pt", n * 2 + 6)).on_press(move |s: &mut State| s.index = n))
+            });
+            let size = if state.index == 0 { "Font size".to_string() } else { format!("{} pt", state.index * 2 + 6) };
             DropdownMenu::new("long")
                 .open(state.open)
                 .class("w-56")
-                .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
-                .menu(
-                    Menu::new()
-                        .label("Actions")
-                        .separator()
-                        .item(MenuItem::new("Action 1"))
-                        .item(MenuItem::new("Action 2"))
-                        .item(MenuItem::new("Action 3"))
-                        .item(MenuItem::new("Action 4"))
-                        .item(MenuItem::new("Action 5"))
-                        .item(MenuItem::new("Action 6"))
-                        .item(MenuItem::new("Action 7"))
-                        .item(MenuItem::new("Action 8"))
-                        .item(MenuItem::new("Action 9"))
-                        .item(MenuItem::new("Action 10"))
-                        .item(MenuItem::new("Action 11"))
-                        .item(MenuItem::new("Action 12"))
-                        .item(MenuItem::new("Action 13"))
-                        .item(MenuItem::new("Action 14"))
-                        .item(MenuItem::new("Action 15"))
-                        .item(MenuItem::new("Action 16"))
-                )
+                .trigger(Button::new(size).variant(Variant::Outline).build(theme))
+                .menu(menu)
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
             
@@ -1255,19 +1518,27 @@ mod dropdown_menu_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            DropdownMenu::new("checks")
+            let shown = match (state.on, state.count % 2 == 1) {
+                (true, true) => "Both bars shown",
+                (true, false) => "Status Bar shown",
+                (false, true) => "Activity Bar shown",
+                (false, false) => "No bars shown",
+            };
+            let menu = DropdownMenu::new("checks")
                 .open(state.open)
                 .class("w-56")
-                .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+                .trigger(Button::new("View").variant(Variant::Outline).build(theme))
                 .menu(
                     Menu::new()
                         .label("Appearance")
                         .separator()
                         .checkbox(MenuCheckboxItem::new("Status Bar", state.on).on_press(|s: &mut State| s.on = !s.on))
-                        .checkbox(MenuCheckboxItem::new("Activity Bar", false).disabled(true)),
+                        .checkbox(MenuCheckboxItem::new("Activity Bar", state.count % 2 == 1).on_press(|s: &mut State| s.count += 1))
+                        .checkbox(MenuCheckboxItem::new("Panel", false).disabled(true)),
                 )
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
-                .build(theme, layer)
+                .build(theme, layer);
+            col().items_center().gap(12.0).child(menu).child(text(shown).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1279,18 +1550,15 @@ mod dropdown_menu_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let places = ["Top", "Bottom", "Right"];
+            let menu = places.into_iter().enumerate().fold(Menu::new().label("Panel Position").separator(), |menu, (i, place)| {
+                menu.radio(MenuRadioItem::new(place, state.index == i).on_press(move |s: &mut State| s.index = i))
+            });
             DropdownMenu::new("radio")
                 .open(state.open)
                 .class("w-56")
-                .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
-                .menu(
-                    Menu::new()
-                        .label("Panel Position")
-                        .separator()
-                        .radio(MenuRadioItem::new("Top", state.index == 0).on_press(|s: &mut State| s.index = 0))
-                        .radio(MenuRadioItem::new("Bottom", state.index == 1).on_press(|s: &mut State| s.index = 1))
-                        .radio(MenuRadioItem::new("Right", state.index == 2).on_press(|s: &mut State| s.index = 2)),
-                )
+                .trigger(Button::new(format!("Panel: {}", places[state.index])).variant(Variant::Outline).build(theme))
+                .menu(menu)
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
             
@@ -1304,19 +1572,22 @@ mod dropdown_menu_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            DropdownMenu::new("sub")
+            let entry = |label: &'static str, done: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = done.to_string());
+            let menu = DropdownMenu::new("sub")
                 .open(state.open)
                 .class("w-56")
-                .trigger(Button::new("Open").variant(Variant::Outline).build(theme))
+                .trigger(Button::new("Team").variant(Variant::Outline).build(theme))
                 .menu(
-                    Menu::new().item(MenuItem::new("Team")).sub(
-                        MenuSub::new("Invite users", Menu::new().item(MenuItem::new("Email")).item(MenuItem::new("Message")))
+                    Menu::new().item(entry("New team", "Team created")).sub(
+                        MenuSub::new("Invite users", Menu::new().item(entry("Email", "Invited by email")).item(entry("Message", "Invited by message")))
                             .open(state.on)
                             .on_open_change(|s: &mut State, open: bool| s.on = open),
                     ),
                 )
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
-                .build(theme, layer)
+                .build(theme, layer);
+            let done = if state.value.is_empty() { "Nobody here yet" } else { state.value.as_str() };
+            col().items_center().gap(12.0).child(menu).child(text(done.to_string()).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1340,15 +1611,21 @@ mod empty_0 {
 
 mod empty_1 {
     use super::*;
-    use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
+    use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let (title, about, action) = if state.on {
+                ("12 results", "Every project, without a filter.", "Filter by archived")
+            } else {
+                ("No results", "None of your projects is archived.", "Clear filters")
+            };
+            let button = Button::new(action).variant(if state.on { Variant::Outline } else { Variant::Default });
             col()
                 .items_center()
                 .gap(24.0)
-                .child(EmptyHeader::new().child(EmptyTitle::new("No results").build(theme)).child(EmptyDescription::new("Try a different search.").build(theme)).build(theme))
-                .child(EmptyContent::new().child(Button::new("Clear filters").build(theme)).build(theme))
+                .child(EmptyHeader::new().child(EmptyTitle::new(title).build(theme)).child(EmptyDescription::new(about).build(theme)).build(theme))
+                .child(EmptyContent::new().child(button.on_press(|s: &mut State| s.on = !s.on).build(theme)).build(theme))
             
         };
     }
@@ -1378,8 +1655,8 @@ mod field_1 {
             
             Field::new()
                 .orientation(FieldOrientation::Horizontal)
-                .child(Checkbox::new().aria_label("Accept terms").build(theme))
-                .child(field_label("Accept terms").build(theme))
+                .child(Checkbox::new().aria_label("Accept terms").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme))
+                .child(field_label("Accept terms").on_press(|s: &mut State| s.on = !s.on).build(theme))
                 .build(theme)
             
         };
@@ -1392,11 +1669,11 @@ mod field_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Field::new()
+            let valid = state.email.text.split_once('@').is_some_and(|(name, host)| !name.is_empty() && host.contains('.'));
+            let field = Field::new()
                 .child(field_label("Email").build(theme))
-                .child(Input::new().aria_label("Email").value(&state.email).invalid(true).on_edit(|s: &mut State| &mut s.email).build(theme))
-                .child(FieldError::new("Enter a valid email address.").build(theme))
-                .build(theme)
+                .child(Input::new().aria_label("Email").placeholder("name@example.com").value(&state.email).invalid(!valid).on_edit(|s: &mut State| &mut s.email).build(theme));
+            if valid { field } else { field.child(FieldError::new("Enter a valid email address.").build(theme)) }.build(theme)
             
         };
     }
@@ -1404,11 +1681,29 @@ mod field_2 {
 
 mod field_3 {
     use super::*;
-    use shadcn_ui_rs::components::{FieldGroup, FieldSet, field_legend_label};
+    use shadcn_ui_rs::components::{Field, FieldGroup, FieldSet, Input, field_label, field_legend_label};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            FieldSet::new().legend(field_legend_label("Address").build(theme)).child(FieldGroup::new().build(theme)).build(theme)
+            FieldSet::new()
+                .legend(field_legend_label("Address").build(theme))
+                .child(
+                    FieldGroup::new()
+                        .child(
+                            Field::new()
+                                .child(field_label("Street").build(theme))
+                                .child(Input::new().aria_label("Street").value(&state.text).on_edit(|s: &mut State| &mut s.text).build(theme))
+                                .build(theme),
+                        )
+                        .child(
+                            Field::new()
+                                .child(field_label("City").build(theme))
+                                .child(Input::new().aria_label("City").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+                                .build(theme),
+                        )
+                        .build(theme),
+                )
+                .build(theme)
             
         };
     }
@@ -1423,7 +1718,7 @@ mod hover_card_0 {
             
             HoverCard::new("nextjs")
                 .open(state.open)
-                .trigger(Button::new("@nextjs").variant(Variant::Link).build(theme))
+                .trigger(Button::new("@nextjs").variant(Variant::Link).on_press(|s: &mut State| s.open = !s.open).build(theme))
                 .child(
                     row()
                         .w_full()
@@ -1482,7 +1777,12 @@ mod input_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Input::new().aria_label("Email").value(&state.name).invalid(true).on_edit(|s: &mut State| &mut s.name).build(theme)
+            Input::new().aria_label("Email")
+                .placeholder("name@example.com")
+                .value(&state.name)
+                .invalid(!state.name.text.contains('@'))
+                .on_edit(|s: &mut State| &mut s.name)
+                .build(theme)
             
         };
     }
@@ -1494,12 +1794,23 @@ mod input_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Input::new().aria_label("Email")
-                .value(&state.message)
-                .on_edit(|s: &mut State| &mut s.message)
-                .on_change(|s: &mut State, _tx| s.count += 1)
-                .on_submit(|s: &mut State, _tx| s.on = true)
-                .build(theme)
+            let said = if state.value.is_empty() { format!("{} changes, press Enter to send", state.count) } else { format!("Sent: {}", state.value) };
+            col()
+                .w_full()
+                .gap(8.0)
+                .child(
+                    Input::new().aria_label("Message")
+                        .placeholder("Say something")
+                        .value(&state.message)
+                        .on_edit(|s: &mut State| &mut s.message)
+                        .on_change(|s: &mut State, _tx| {
+                            s.count += 1;
+                            s.value.clear();
+                        })
+                        .on_submit(|s: &mut State, _tx| s.value = s.message.text.to_string())
+                        .build(theme),
+                )
+                .child(text(said).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1526,9 +1837,10 @@ mod input_group_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let valid = state.email.text.contains('@');
             InputGroup::new()
-                .control(input_group_input().value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
-                .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(&icons::CIRCLE_CHECK, theme))
+                .control(input_group_input().aria_label("Email").value(&state.email).placeholder("Enter your email").on_edit(|s: &mut State| &mut s.email).build(theme))
+                .addon(InputGroupAddon::new().align(InputGroupAlign::InlineEnd).icon(if valid { &icons::CIRCLE_CHECK } else { &icons::INFO }, theme))
                 .build(theme)
             
         };
@@ -1541,7 +1853,31 @@ mod input_group_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputGroup::new().invalid(true).control(input_group_input().aria_label("Search").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme)).build(theme)
+            // Invalid while it is empty.
+            InputGroup::new()
+                .invalid(state.name.text.is_empty())
+                .control(input_group_input().aria_label("Name").placeholder("Required").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod input_group_3 {
+    use super::*;
+    use rune::TextEdit;
+    use shadcn_ui_rs::components::{InputGroup, InputGroupAddon, InputGroupAlign, InputGroupButtonSize, input_group_button, input_group_input};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            InputGroup::new()
+                .control(input_group_input().aria_label("Tag").placeholder("Type something").value(&state.text).on_edit(|s: &mut State| &mut s.text).build(theme))
+                .addon(
+                    InputGroupAddon::new().align(InputGroupAlign::InlineEnd).button(
+                        input_group_button("Clear", InputGroupButtonSize::Xs, theme).disabled(state.text.text.is_empty()).on_press(|s: &mut State| s.text = TextEdit::new("")).build(theme),
+                    ),
+                )
+                .build(theme)
             
         };
     }
@@ -1565,7 +1901,17 @@ mod input_otp_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputOTP::new(4).key("otp-invalid").aria_label("Code").value("12").invalid(true).build(theme)
+            let wrong = state.value.len() == 4 && state.value != "1234";
+            let said = match state.value.len() {
+                4 if wrong => "Wrong code",
+                4 => "Welcome back",
+                _ => "Enter your code",
+            };
+            col()
+                .items_center()
+                .gap(12.0)
+                .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(state.value.clone()).invalid(wrong).on_change(|s: &mut State, v: String| s.value = v).build(theme))
+                .child(text(said).color(if wrong { theme.colors.destructive } else { theme.colors.muted_foreground }))
             
         };
     }
@@ -1585,20 +1931,26 @@ mod input_otp_2 {
 
 mod item_0 {
     use super::*;
-    use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant}, icons};
+    use shadcn_ui_rs::{components::{Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemMediaVariant, ItemTitle, ItemVariant, Size, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let (icon, about, action) = if state.on {
+                (&icons::CIRCLE_CHECK, "You confirmed that it was you.", "Undo")
+            } else {
+                (&icons::INFO, "New login detected from unknown device.", "It was me")
+            };
             Item::new()
+                .class("w-full max-w-md")
                 .variant(ItemVariant::Outline)
-                .child(ItemMedia::new().variant(ItemMediaVariant::Icon).icon(&icons::INFO).build(theme))
+                .child(ItemMedia::new().variant(ItemMediaVariant::Icon).icon(icon).build(theme))
                 .child(
                     ItemContent::new()
                         .child(ItemTitle::new("Security Alert").build(theme))
-                        .child(ItemDescription::new("New login detected from unknown device.").build(theme))
+                        .child(ItemDescription::new(about).build(theme))
                         .build(theme),
                 )
-                .child(ItemActions::new().child(Button::new("Review").build(theme)).build(theme))
+                .child(ItemActions::new().child(Button::new(action).variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.on = !s.on).build(theme)).build(theme))
                 .build(theme)
             
         };
@@ -1612,6 +1964,7 @@ mod item_1 {
         let _ = {
             
             col()
+                .w_full()
                 .gap(8.0)
                 .child(Item::new().child(ItemContent::new().child(ItemTitle::new("Default").build(theme)).build(theme)).build(theme))
                 .child(Item::new().variant(ItemVariant::Outline).child(ItemContent::new().child(ItemTitle::new("Outline").build(theme)).build(theme)).build(theme))
@@ -1630,7 +1983,12 @@ mod item_2 {
             Item::new()
                 .variant(ItemVariant::Outline)
                 .on_press(|s: &mut State| s.count += 1)
-                .child(ItemContent::new().child(ItemTitle::new("Open the settings").build(theme)).child(ItemDescription::new("Pressed: a link item.").build(theme)).build(theme))
+                .child(
+                    ItemContent::new()
+                        .child(ItemTitle::new("Open the settings").build(theme))
+                        .child(ItemDescription::new(format!("Opened {} times", state.count)).build(theme))
+                        .build(theme),
+                )
                 .build(theme)
             
         };
@@ -1701,6 +2059,22 @@ mod kbd_2 {
     }
 }
 
+mod kbd_3 {
+    use super::*;
+    use shadcn_ui_rs::components::{Button, Kbd, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Button::new(if state.count == 0 { "Save".to_string() } else { format!("Saved {} times", state.count) })
+                .variant(Variant::Outline)
+                .child(Kbd::new("⌘S").build(theme))
+                .on_press(|s: &mut State| s.count += 1)
+                .build(theme)
+            
+        };
+    }
+}
+
 mod label_0 {
     use super::*;
     use shadcn_ui_rs::components::Label;
@@ -1741,19 +2115,85 @@ mod label_2 {
     }
 }
 
-mod menu_0 {
+mod marker_0 {
     use super::*;
-    use shadcn_ui_rs::{components::{Menu, MenuItem}, icons};
+    use shadcn_ui_rs::{components::{Button, Marker, Size, Spinner, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Menu::new()
+            let marker = if state.on {
+                Marker::new("Read 4 files").icon(&icons::CHECK)
+            } else {
+                Marker::new("Reading 4 files").icon_child(Spinner::new().build(theme)).shimmer(true)
+            };
+            col()
+                .w_full()
+                .max_w(320.0)
+                .gap(16.0)
+                .child(marker.status(true).build(theme))
+                .child(Button::new(if state.on { "Again" } else { "Finish" }).variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.on = !s.on).build(theme).self_start())
+            
+        };
+    }
+}
+
+mod marker_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Marker, MarkerVariant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let day = if state.on { "Yesterday" } else { "Today" };
+            col()
+                .w_full()
+                .max_w(320.0)
+                .gap(16.0)
+                .child(Marker::new("Switched to a new branch").icon(&icons::GIT_COMMIT_HORIZONTAL).build(theme))
+                .child(Marker::new(day).variant(MarkerVariant::Separator).build(theme))
+                .child(Marker::new("Press for the other day").variant(MarkerVariant::Border).icon(&icons::CLOCK).on_press(|s: &mut State| s.on = !s.on).build(theme))
+            
+        };
+    }
+}
+
+mod marker_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::Marker, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            Marker::new(format!("Reverted {} times", state.count))
+                .icon(&icons::REFRESH_CW)
+                .on_press(|s: &mut State| s.count += 1)
+                .build(theme)
+                .max_w(320.0)
+            
+        };
+    }
+}
+
+mod menu_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Button, DropdownMenu, Menu, MenuItem, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+            let menu = Menu::new()
                 .label("My Account")
                 .separator()
-                .item(MenuItem::new("Profile").icon(&icons::USER).shortcut("⇧⌘P").on_press(|s: &mut State| s.count += 1))
-                .item(MenuItem::new("Settings").icon(&icons::SETTINGS))
+                .item(entry("Profile").icon(&icons::USER).shortcut("⇧⌘P"))
+                .item(entry("Settings").icon(&icons::SETTINGS))
                 .separator()
-                .item(MenuItem::new("Log out").destructive())
+                .item(entry("Log out").destructive());
+            
+            DropdownMenu::new("menu-usage")
+                .open(state.open)
+                .class("w-56")
+                .trigger(Button::new(if state.value.is_empty() { "Open the menu".to_string() } else { format!("{} picked", state.value) }).variant(Variant::Outline).build(theme))
+                .menu(menu)
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
             
         };
     }
@@ -1761,11 +2201,20 @@ mod menu_0 {
 
 mod menu_1 {
     use super::*;
-    use shadcn_ui_rs::components::{Menu, MenuItem};
+    use shadcn_ui_rs::{components::{Button, DropdownMenu, Menu, MenuItem, Variant}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Menu::new().item(MenuItem::new("Disabled").disabled(true)).item(MenuItem::new("Inset").inset())
+            let menu = Menu::new()
+                .item(MenuItem::new("Copy").icon(&icons::COPY).on_press(|s: &mut State| s.on = true))
+                .item(MenuItem::new("Paste").inset().disabled(!state.on).on_press(|s: &mut State| s.count += 1));
+            DropdownMenu::new("menu-inset")
+                .open(state.open)
+                .class("w-56")
+                .trigger(Button::new(if state.on { format!("Copied, pasted {} times", state.count) } else { "Edit".to_string() }).variant(Variant::Outline).build(theme))
+                .menu(menu)
+                .on_open_change(|s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
             
         };
     }
@@ -1773,16 +2222,23 @@ mod menu_1 {
 
 mod menubar_0 {
     use super::*;
-    use shadcn_ui_rs::components::{Menu, MenuItem, Menubar, MenubarMenu};
+    use shadcn_ui_rs::components::{Menu, MenuCheckboxItem, MenuItem, Menubar, MenubarMenu};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Menubar::new("menubar")
+            let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+            let bar = Menubar::new("menubar")
                 .value(state.pick.as_deref())
-                .menu(MenubarMenu::new("file", "File", Menu::new().item(MenuItem::new("New Tab").shortcut("⌘T")).separator().item(MenuItem::new("Print..."))))
-                .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(MenuItem::new("Undo").shortcut("⌘Z"))))
+                .menu(MenubarMenu::new("file", "File", Menu::new().item(entry("New Tab").shortcut("⌘T")).item(entry("New Window").shortcut("⌘N")).separator().item(entry("Print...").shortcut("⌘P"))))
+                .menu(MenubarMenu::new("edit", "Edit", Menu::new().item(entry("Undo").shortcut("⌘Z")).item(entry("Redo").shortcut("⇧⌘Z"))))
+                .menu(MenubarMenu::new("view", "View", Menu::new().checkbox(MenuCheckboxItem::new("Always Show Full URLs", state.on).on_press(|s: &mut State| {
+                    s.on = !s.on;
+                    s.value = if s.on { "Full URLs shown" } else { "Full URLs hidden" }.to_string();
+                }))))
                 .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
-                .build(theme, layer)
+                .build(theme, layer);
+            let last = if state.value.is_empty() { "Pick a command" } else { state.value.as_str() };
+            col().items_center().gap(12.0).child(bar).child(text(last.to_string()).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1795,37 +2251,32 @@ mod navigation_menu_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            let entry = |title: &str, description: &str| {
+            let entry = |title: &'static str, description: &str| {
                 NavigationMenuLink::new()
                     .child(text(title.to_string()).font(TextStyle::new(14.0, 500.0).lh(14.0)).color(theme.colors.foreground).single_line())
                     .child(text(description.to_string()).wrap().w_full().font(TextStyle::new(14.0, 400.0).lh(18.9)).color(theme.colors.muted_foreground))
+                    .on_press(move |s: &mut State| {
+                        s.value = title.to_string();
+                        s.pick = None;
+                    })
                     .build(theme)
             };
-            let components = row()
-                .w(500.0)
-                .gap(8.0)
-                .child(
-                    col()
-                        .w(246.0)
-                        .gap(8.0)
-                        .child(entry("Alert Dialog", "A modal dialog that interrupts the user with important content."))
-                        .child(entry("Progress", "Displays an indicator showing the completion progress of a task.")),
-                )
-                .child(
-                    col()
-                        .w(246.0)
-                        .gap(8.0)
-                        .child(entry("Hover Card", "For sighted users to preview content available behind a link."))
-                        .child(entry("Scroll Area", "Visually or semantically separates content.")),
-                );
-            let home = row().w(200.0).padding(8.0).child(text("Welcome").font(TextStyle::new(14.0, 400.0).lh(20.0)).color(theme.colors.foreground));
-            NavigationMenu::new("nav")
+            let components = col()
+                .w(300.0)
+                .gap(4.0)
+                .child(entry("Alert Dialog", "Interrupts with important content."))
+                .child(entry("Hover Card", "Previews what is behind a link."))
+                .child(entry("Progress", "Shows how far a task is."));
+            let home = col().w(300.0).child(entry("Introduction", "What this is, and how to add it to your app."));
+            let menu = NavigationMenu::new("nav")
                 .value(state.pick.as_deref())
                 .item(NavigationMenuItem::trigger("home", "Home", home))
                 .item(NavigationMenuItem::trigger("components", "Components", components))
-                .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).build(theme)))
+                .item(NavigationMenuItem::link(NavigationMenuLink::new().trigger_style().child(text("Docs")).on_press(|s: &mut State| s.value = "Docs".to_string()).build(theme)))
                 .on_change(|s: &mut State, value: Option<&str>| s.pick = value.map(str::to_string))
-                .build(theme, layer)
+                .build(theme, layer);
+            let here = if state.value.is_empty() { "Nothing opened yet".to_string() } else { format!("{} opened", state.value) };
+            col().items_center().gap(12.0).child(menu).child(text(here).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1837,7 +2288,7 @@ mod navigation_menu_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            NavigationMenuLink::new().child(text("Introduction")).on_press(|s: &mut State| s.count += 1).build(theme)
+            NavigationMenuLink::new().active(state.on).child(text(if state.on { "Introduction, open" } else { "Introduction" })).on_press(|s: &mut State| s.on = !s.on).build(theme)
             
         };
     }
@@ -1851,18 +2302,26 @@ mod pagination_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            const LAST: usize = 10;
+            let here = state.index;
             let item = |content| PaginationItem::new().child(content).build(theme);
-            Pagination::new()
-                .child(
-                    PaginationContent::new()
-                        .child(item(pagination_previous().on_press(|s: &mut State| s.index = 1).build(theme)))
-                        .child(item(pagination_link("1", state.index <= 1).on_press(|s: &mut State| s.index = 1).build(theme)))
-                        .child(item(pagination_link("2", state.index == 2).on_press(|s: &mut State| s.index = 2).build(theme)))
-                        .child(item(pagination_ellipsis(theme)))
-                        .child(item(pagination_next(theme).on_press(|s: &mut State| s.index = 2).build(theme)))
-                        .build(theme),
-                )
-                .build(theme)
+            let page = |i: usize| item(pagination_link((i + 1).to_string(), i == here).on_press(move |s: &mut State| s.index = i).build(theme));
+            // Three pages around this one, and the last.
+            let from = here.saturating_sub(1).min(LAST - 3);
+            let mut pages = PaginationContent::new()
+                .class("w-full flex-wrap justify-center")
+                .child(item(pagination_previous().disabled(here == 0).on_press(|s: &mut State| s.index -= 1).build(theme)))
+                .children((from..from + 3).map(page));
+            if from + 3 < LAST {
+                pages = pages.child(item(pagination_ellipsis(theme))).child(page(LAST - 1));
+            }
+            let pages = pages.child(item(pagination_next(theme).disabled(here == LAST - 1).on_press(|s: &mut State| s.index += 1).build(theme)));
+            col()
+                .w_full()
+                .items_center()
+                .gap(12.0)
+                .child(Pagination::new().child(pages.build(theme)).build(theme))
+                .child(text(format!("Page {} of {LAST}", here + 1)).color(theme.colors.muted_foreground))
             
         };
     }
@@ -1935,6 +2394,29 @@ mod progress_0 {
     }
 }
 
+mod progress_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Button, Progress, Size, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            // `num` starts at 50.
+            let step = |icon: &'static rune::Icon, label: &str, by: f32| {
+                Button::icon_only(icon).variant(Variant::Outline).size(Size::Icon).aria_label(label).on_press(move |s: &mut State| s.num = (s.num + by).clamp(0.0, 100.0)).build(theme)
+            };
+            row()
+                .w_full()
+                .items_center()
+                .gap(12.0)
+                .child(step(&icons::MINUS, "Less", -10.0))
+                .child(row().w(0.0).grow(1.0).child(Progress::new().value(state.num).class("w-full").build(theme)))
+                .child(step(&icons::PLUS, "More", 10.0))
+                .child(text(format!("{}%", state.num)))
+            
+        };
+    }
+}
+
 mod radio_group_0 {
     use super::*;
     use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
@@ -1946,7 +2428,7 @@ mod radio_group_0 {
                     .gap(12.0)
                     .items_center()
                     .child(RadioGroupItem::new().aria_label(label.to_string()).checked(state.index == value).on_select(move |s: &mut State| s.index = value).build(theme))
-                    .child(Label::new(label.to_string()).build(theme))
+                    .child(Label::new(label.to_string()).on_press(move |s: &mut State| s.index = value).build(theme))
             };
             RadioGroup::new().child(item(0, "Default")).child(item(1, "Comfortable")).child(item(2, "Compact")).build(theme)
             
@@ -1956,11 +2438,18 @@ mod radio_group_0 {
 
 mod radio_group_1 {
     use super::*;
-    use shadcn_ui_rs::components::RadioGroupItem;
+    use shadcn_ui_rs::components::{Label, RadioGroup, RadioGroupItem};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            row().gap(12.0).child(RadioGroupItem::new().aria_label("Option").disabled(true).build(theme)).child(RadioGroupItem::new().aria_label("Option").invalid(true).build(theme))
+            let line = |item: RadioGroupItem, label: Label| row().gap(12.0).items_center().child(item.build(theme)).child(label.build(theme));
+            RadioGroup::new()
+                .child(line(RadioGroupItem::new().aria_label("Disabled").disabled(true), Label::new("Disabled").disabled(true)))
+                .child(line(
+                    RadioGroupItem::new().aria_label("Required").invalid(!state.on).checked(state.on).on_select(|s: &mut State| s.on = true),
+                    Label::new("Required").on_press(|s: &mut State| s.on = true),
+                ))
+                .build(theme)
             
         };
     }
@@ -2094,14 +2583,15 @@ mod resizable_3 {
 
 mod scroll_area_0 {
     use super::*;
-    use shadcn_ui_rs::components::ScrollArea;
+    use shadcn_ui_rs::components::{ScrollArea, Separator};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            ScrollArea::new()
-                .class("h-72 w-48 rounded-md border")
-                .child(col().gap(8.0).padding(16.0).child(text("v1.2.0-beta.50")).child(text("v1.2.0-beta.49")).child(text("v1.2.0-beta.48")))
-                .build(theme)
+            let mut list = col().padding(16.0).child(text("Tags"));
+            for n in (0..50).rev() {
+                list = list.child(text(format!("v1.2.0-beta.{n}")).mt(8.0).mb(8.0)).child(Separator::new().build(theme));
+            }
+            ScrollArea::new().class("h-72 w-48 rounded-md border").child(list).build(theme)
             
         };
     }
@@ -2113,7 +2603,10 @@ mod scroll_area_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            ScrollArea::new().horizontal(true).class("w-96 rounded-md border").child(row().gap(16.0).padding(16.0).child(text("One")).child(text("Two"))).build(theme)
+            let card = |n: usize| {
+                row().w(120.0).h(80.0).items_center().justify_center().radius(theme.radius_md()).fill(theme.colors.muted).child(text(format!("Photo {n}")))
+            };
+            ScrollArea::new().horizontal(true).class("w-full max-w-96 rounded-md border").child(row().gap(16.0).padding(16.0).children((1..=8).map(card))).build(theme)
             
         };
     }
@@ -2211,10 +2704,22 @@ mod select_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            // The second is invalid until something is picked.
             col()
                 .gap(8.0)
-                .child(Select::new("off").disabled(true).placeholder("Disabled").build(theme, layer))
-                .child(Select::new("bad").invalid(true).placeholder("Invalid").build(theme, layer))
+                .child(Select::new("off").disabled(true).class("w-[180px]").placeholder("Disabled").build(theme, layer))
+                .child(
+                    Select::new("bad")
+                        .class("w-[180px]")
+                        .invalid(state.pick.is_none())
+                        .value(state.pick.as_deref())
+                        .placeholder("Required")
+                        .open(state.open)
+                        .item("light", "Light")
+                        .item("dark", "Dark")
+                        .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+                        .build(theme, layer),
+                )
             
         };
     }
@@ -2229,7 +2734,8 @@ mod select_4 {
             Select::new("status")
                 .native(true)
                 .class("w-[220px]")
-                .value(state.pick.as_deref())
+                .value(Some(state.pick.as_deref().unwrap_or("")))
+                .open(state.open)
                 .item("", "Select status")
                 .item("todo", "Todo")
                 .item("in-progress", "In Progress")
@@ -2255,17 +2761,20 @@ mod separator_0 {
 
 mod separator_1 {
     use super::*;
-    use shadcn_ui_rs::components::{Separator, SeparatorOrientation};
+    use shadcn_ui_rs::components::{Button, Separator, SeparatorOrientation, Size, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            row()
-                .h(20.0)
-                .gap(16.0)
-                .items_center()
-                .child(text("Blog"))
-                .child(Separator::new().orientation(SeparatorOrientation::Vertical).build(theme))
-                .child(text("Docs"))
+            let link = |i: usize, label: &str| {
+                let class = if state.index == i { "" } else { "font-normal text-muted-foreground" };
+                Button::new(label).variant(Variant::Ghost).size(Size::Sm).class(class).on_press(move |s: &mut State| s.index = i).build(theme)
+            };
+            let line = || Separator::new().orientation(SeparatorOrientation::Vertical).build(theme);
+            col()
+                .gap(12.0)
+                .child(row().h(32.0).gap(8.0).items_center().child(link(0, "Blog")).child(line()).child(link(1, "Docs")).child(line()).child(link(2, "Source")))
+                .child(Separator::new().build(theme))
+                .child(text(["Twelve posts", "Fifty-four components", "On GitHub"][state.index]).color(theme.colors.muted_foreground))
             
         };
     }
@@ -2273,7 +2782,9 @@ mod separator_1 {
 
 mod sheet_0 {
     use super::*;
-    use shadcn_ui_rs::components::{Button, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant};
+    use shadcn_ui_rs::components::{
+        Button, Field, Input, Sheet, SheetDescription, SheetFooter, SheetHeader, SheetSide, SheetTitle, Variant, field_label,
+    };
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
@@ -2288,10 +2799,34 @@ mod sheet_0 {
                         .child(SheetDescription::new("Make changes to your profile here.").build(theme))
                         .build(theme),
                 )
-                .child(SheetFooter::new().child(Button::new("Save changes").on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
+                .child(
+                    col().w_full().px(16.0).child(
+                        Field::new()
+                            .child(field_label("Name").build(theme))
+                            .child(Input::new().aria_label("Name").placeholder("Pedro Duarte").value(&state.name).on_edit(|s: &mut State| &mut s.name).build(theme))
+                            .build(theme),
+                    ),
+                )
+                .child(
+                    SheetFooter::new()
+                        .child(
+                            Button::new("Save changes")
+                                .on_press(|s: &mut State| {
+                                    s.value = s.name.text.to_string();
+                                    s.open = false;
+                                })
+                                .build(theme),
+                        )
+                        .build(theme),
+                )
                 .build(theme, layer);
             
-            Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+            let name = if state.value.is_empty() { "No name yet".to_string() } else { format!("Saved as {}", state.value) };
+            col()
+                .items_center()
+                .gap(12.0)
+                .child(Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme))
+                .child(text(name).color(theme.colors.muted_foreground))
             
         };
     }
@@ -2303,14 +2838,25 @@ mod sheet_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Sheet::new("left")
-                .aria_label("Navigation")
-                .open(state.open).on_close(|s: &mut State| s.open = false)
-                .side(SheetSide::Left)
-                .child(SheetHeader::new().child(SheetTitle::new("Navigation").build(theme)).build(theme))
+            let sides = [("Top", SheetSide::Top), ("Right", SheetSide::Right), ("Bottom", SheetSide::Bottom), ("Left", SheetSide::Left)];
+            let (name, side) = sides[state.index];
+            Sheet::new(format!("sheet-{name}"))
+                .aria_label(name)
+                .open(state.open)
+                .on_close(|s: &mut State| s.open = false)
+                .side(side)
+                .child(SheetHeader::new().child(SheetTitle::new(format!("From the {}", name.to_lowercase())).build(theme)).build(theme))
                 .build(theme, layer);
             
-            Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+            row().gap(8.0).flex_wrap().justify_center().children(sides.into_iter().enumerate().map(|(i, (name, _))| {
+                Button::new(name)
+                    .variant(Variant::Outline)
+                    .on_press(move |s: &mut State| {
+                        s.index = i;
+                        s.open = true;
+                    })
+                    .build(theme)
+            }))
             
         };
     }
@@ -2318,11 +2864,18 @@ mod sheet_1 {
 
 mod sheet_2 {
     use super::*;
-    use shadcn_ui_rs::components::{Sheet, Button, Variant};
+    use shadcn_ui_rs::components::{Sheet, SheetFooter, SheetHeader, SheetTitle, Button, Variant};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Sheet::new("plain").aria_label("Plain sheet").open(state.open).on_close(|s: &mut State| s.open = false).show_close_button(false).build(theme, layer);
+            Sheet::new("plain")
+                .aria_label("Plain sheet")
+                .open(state.open)
+                .on_close(|s: &mut State| s.open = false)
+                .show_close_button(false)
+                .child(SheetHeader::new().child(SheetTitle::new("Press outside, or Escape").build(theme)).build(theme))
+                .child(SheetFooter::new().child(Button::new("Or here").variant(Variant::Outline).on_press(|s: &mut State| s.open = false).build(theme)).build(theme))
+                .build(theme, layer);
             
             Button::new("Open Sheet").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
             
@@ -2332,26 +2885,29 @@ mod sheet_2 {
 
 mod sidebar_0 {
     use super::*;
-    use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
+    use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, sidebar_content, sidebar_menu, sidebar_menu_item, sidebar_trigger}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            let collapsed = false;
-            let item = |label: &str, active: bool| {
-                sidebar_menu_item(
-                    theme,
-                    SidebarMenuButton::new().icon(&icons::HOUSE).label(label.to_string()).active(active).collapsed(collapsed).on_press(|s: &mut State| s.count += 1).build(theme),
-                    None,
-                    None,
-                )
-            };
-            Sidebar::new()
+            let collapsed = state.on;
+            let pages = [("Home", &icons::HOUSE), ("Inbox", &icons::INBOX), ("Calendar", &icons::CALENDAR), ("Settings", &icons::SETTINGS)];
+            let items = pages.into_iter().enumerate().map(|(i, (label, icon))| {
+                let button = SidebarMenuButton::new().icon(icon).label(label).aria_label(label).active(state.index == i).collapsed(collapsed);
+                sidebar_menu_item(theme, button.on_press(move |s: &mut State| s.index = i).build(theme), None, None)
+            });
+            let sidebar = Sidebar::new()
                 .collapsed(collapsed)
                 .child(sidebar_content(
                     collapsed,
-                    [SidebarGroup::new().label("Application").collapsed(collapsed).child(sidebar_menu([item("Home", true), item("Inbox", false)])).build(theme)],
+                    [SidebarGroup::new().label("Application").collapsed(collapsed).child(sidebar_menu(items)).build(theme)],
                 ))
-                .build(theme)
+                .build(theme);
+            col()
+                .w(256.0)
+                .h_full()
+                .gap(8.0)
+                .child(row().items_center().gap(8.0).child(sidebar_trigger(theme, |s: &mut State| s.on = !s.on)).child(text(pages[state.index].0)))
+                .child(row().h(0.0).grow(1.0).child(sidebar))
             
         };
     }
@@ -2359,11 +2915,19 @@ mod sidebar_0 {
 
 mod sidebar_1 {
     use super::*;
-    use shadcn_ui_rs::components::{Sidebar, SidebarVariant};
+    use shadcn_ui_rs::{components::{Sidebar, SidebarGroup, SidebarMenuButton, SidebarVariant, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Sidebar::new().variant(SidebarVariant::Floating).build(theme)
+            let items = [("Drafts", &icons::INBOX), ("Archive", &icons::FOLDER_KANBAN)].into_iter().enumerate().map(|(i, (label, icon))| {
+                let button = SidebarMenuButton::new().icon(icon).label(label).active(state.index == i);
+                sidebar_menu_item(theme, button.on_press(move |s: &mut State| s.index = i).build(theme), None, None)
+            });
+            let sidebar = Sidebar::new()
+                .variant(SidebarVariant::Floating)
+                .child(sidebar_content(false, [SidebarGroup::new().label("Mail").child(sidebar_menu(items)).build(theme)]))
+                .build(theme);
+            col().items_center().gap(12.0).child(row().h(180.0).child(sidebar)).child(text(["3 drafts", "The archive is empty"][state.index]))
             
         };
     }
@@ -2371,13 +2935,23 @@ mod sidebar_1 {
 
 mod sidebar_2 {
     use super::*;
-    use shadcn_ui_rs::components::{Button, Sidebar, Variant};
+    use shadcn_ui_rs::{components::{Button, Sidebar, SidebarGroup, SidebarMenuButton, Variant, sidebar_content, sidebar_menu, sidebar_menu_item}, icons};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Sidebar::new().build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
+            let pages = [("Home", &icons::HOUSE), ("Inbox", &icons::INBOX), ("Settings", &icons::SETTINGS)];
+            let items = pages.into_iter().enumerate().map(|(i, (label, icon))| {
+                let button = SidebarMenuButton::new().icon(icon).label(label).active(state.index == i).on_press(move |s: &mut State| {
+                    s.index = i;
+                    s.open = false;
+                });
+                sidebar_menu_item(theme, button.build(theme), None, None)
+            });
+            Sidebar::new()
+                .child(sidebar_content(false, [SidebarGroup::new().label("Application").child(sidebar_menu(items)).build(theme)]))
+                .build_sheet(theme, "sidebar", state.open, |s: &mut State| s.open = false, layer);
             
-            Button::new("Open sidebar").variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
+            Button::new(format!("Menu: {}", pages[state.index].0)).variant(Variant::Outline).on_press(|s: &mut State| s.open = true).build(theme)
             
         };
     }
@@ -2404,13 +2978,47 @@ mod skeleton_0 {
     }
 }
 
+mod skeleton_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{Avatar, AvatarFallback, Button, Skeleton, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let line = |loaded: &str, class: &str| if state.on { text(loaded.to_string()) } else { Skeleton::new().class(class).build(theme) };
+            let face = if state.on {
+                Avatar::new().class("size-12").child(AvatarFallback::new("CN").class("size-12").build(theme)).build(theme)
+            } else {
+                Skeleton::new().class("size-12 rounded-full").build(theme)
+            };
+            col()
+                .items_center()
+                .gap(24.0)
+                .child(
+                    row()
+                        .gap(16.0)
+                        .items_center()
+                        .child(face)
+                        .child(col().w(250.0).h(44.0).justify_center().gap(8.0).child(line("Chris Nolan", "h-4 w-[250px]")).child(line("chris@example.com", "h-4 w-[200px]"))),
+                )
+                .child(Button::new(if state.on { "Load again" } else { "Finish loading" }).variant(Variant::Outline).on_press(|s: &mut State| s.on = !s.on).build(theme))
+            
+        };
+    }
+}
+
 mod slider_0 {
     use super::*;
     use shadcn_ui_rs::components::Slider;
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Slider::new().aria_label("Volume").value(state.num).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme)
+            row()
+                .w_full()
+                .items_center()
+                .justify_center()
+                .gap(16.0)
+                .child(Slider::new().aria_label("Volume").value(state.num).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme))
+                .child(text(format!("{}", state.num)).w(32.0))
             
         };
     }
@@ -2422,7 +3030,13 @@ mod slider_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Slider::new().min(0.0).max(10.0).step(0.5).value(2.5).build(theme)
+            // `num` starts at 50.
+            col()
+                .w_full()
+                .items_center()
+                .gap(12.0)
+                .child(Slider::new().aria_label("Size").min(10.0).max(90.0).step(20.0).value(state.num).class("w-[60%]").on_change(|s: &mut State, v: f32| s.num = v).build(theme))
+                .child(text(format!("{} of 10, 30, 50, 70 or 90", state.num)).color(theme.colors.muted_foreground))
             
         };
     }
@@ -2542,6 +3156,23 @@ mod spinner_1 {
     }
 }
 
+mod spinner_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Button, Spinner, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let button = Button::new(if state.open { "Loading" } else { "Load more" }).variant(Variant::Outline).disabled(state.open).on_press_tx(|s: &mut State, tx| {
+                s.open = true;
+                s.due = (tx.clock() + 2.0) as f32;
+                tx.wake_at(tx.clock() + 2.0);
+            });
+            if state.open { button.child(Spinner::new().build(theme)) } else { button }.build(theme)
+            
+        };
+    }
+}
+
 mod switch_0 {
     use super::*;
     use shadcn_ui_rs::components::Switch;
@@ -2560,7 +3191,7 @@ mod switch_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).build(theme)
+            Switch::new().aria_label("Airplane Mode").size(SwitchSize::Sm).checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
             
         };
     }
@@ -2584,7 +3215,11 @@ mod switch_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            row().gap(8.0).items_center().child(Switch::new().aria_label("Airplane Mode").build(theme)).child(Label::new("Airplane Mode").build(theme))
+            row()
+                .gap(8.0)
+                .items_center()
+                .child(Switch::new().aria_label("Airplane Mode").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme))
+                .child(Label::new("Airplane Mode").on_press(|s: &mut State| s.on = !s.on).build(theme))
             
         };
     }
@@ -2609,18 +3244,52 @@ mod table_0 {
     }
 }
 
-mod tabs_0 {
+mod table_1 {
     use super::*;
-    use shadcn_ui_rs::components::Tabs;
+    use shadcn_ui_rs::components::{Checkbox, Table, TableCell, TableColumn, TableHead, TableRow};
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let invoices = [("INV001", "Paid", 250), ("INV002", "Pending", 150), ("INV003", "Unpaid", 350)];
+            let picked = |id: &str| state.list.iter().any(|v| v == id);
+            let mut table = Table::new()
+                .columns([TableColumn::Px(40.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0), TableColumn::Flex(1.0)])
+                .header(TableRow::new().cell(TableHead::new("")).cell(TableHead::new("Invoice")).cell(TableHead::new("Status")).cell(TableHead::new("Amount").class("justify-end text-right")));
+            for (id, status, amount) in invoices {
+                let checkbox = Checkbox::new().aria_label(id).checked(picked(id)).on_toggle(move |s: &mut State, on: bool| {
+                    if on { s.list.push(id.to_string()) } else { s.list.retain(|v| v != id) }
+                });
+                table = table.row(
+                    TableRow::new()
+                        .selected(picked(id))
+                        .cell(TableCell::new("").child(checkbox.build(theme)))
+                        .cell(TableCell::new(id))
+                        .cell(TableCell::new(status))
+                        .cell(TableCell::new(format!("${amount}.00")).class("justify-end text-right")),
+                );
+            }
+            let total: i32 = invoices.iter().filter(|(id, ..)| picked(id)).map(|(.., amount)| amount).sum();
+            table.caption(format!("{} of {} selected, ${total}.00", state.list.len(), invoices.len())).build(theme)
+            
+        };
+    }
+}
+
+mod tabs_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Button, Input, Tabs};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let pane = |label: &str, field: Input, action: &'static str| {
+                col().w_full().gap(12.0).pt(8.0).child(field.aria_label(label).placeholder(label).build(theme)).child(Button::new(action).on_press(move |s: &mut State| s.value = action.to_string()).build(theme))
+            };
             Tabs::new(if state.tab.is_empty() { "account" } else { state.tab.as_str() })
                 .class("w-full max-w-sm")
                 .trigger("account", "Account")
                 .trigger("password", "Password")
-                .content("account", text("Make changes to your account here."))
-                .content("password", text("Change your password here."))
+                .content("account", pane("Name", Input::new().value(&state.name).on_edit(|s: &mut State| &mut s.name), if state.value == "Save name" { "Name saved" } else { "Save name" }))
+                .content("password", pane("New password", Input::new().value(&state.text).on_edit(|s: &mut State| &mut s.text), if state.value == "Save password" { "Password saved" } else { "Save password" }))
                 .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
                 .build(theme)
             
@@ -2672,7 +3341,14 @@ mod tabs_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Tabs::new("a").trigger("a", "Active").disabled_trigger("b", "Billing").content("a", text("Content")).build(theme)
+            Tabs::new(if state.tab.is_empty() { "a" } else { state.tab.as_str() })
+                .trigger("a", "Plan")
+                .disabled_trigger("b", "Billing")
+                .trigger("c", "Team")
+                .content("a", text("You are on the free plan, so there is no billing."))
+                .content("c", text("Just you so far."))
+                .on_change(|s: &mut State, value: &str, _tx| s.tab = value.to_string())
+                .build(theme)
             
         };
     }
@@ -2701,10 +3377,21 @@ mod textarea_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
+            let length = state.message.text.chars().count();
             col()
+                .w_full()
                 .gap(8.0)
-                .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Disabled")).disabled(true).build(theme))
-                .child(Textarea::new().aria_label("Message").value(&TextEdit::new("Invalid")).invalid(true).build(theme))
+                .child(Textarea::new().aria_label("Disabled").value(&TextEdit::new("Disabled")).disabled(true).build(theme).key("disabled"))
+                .child(
+                    Textarea::new().aria_label("Bio")
+                        .placeholder("Tell us about yourself")
+                        .value(&state.message)
+                        .invalid(length < 10)
+                        .on_edit(|s: &mut State| &mut s.message)
+                        .build(theme)
+                        .key("bio"),
+                )
+                .child(text(format!("{length} characters")).color(theme.colors.muted_foreground))
             
         };
     }
@@ -2716,7 +3403,7 @@ mod toggle_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Toggle::new("Italic").icon(&icons::BOLD).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+            Toggle::new("Italic").icon(&icons::ITALIC).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
             
         };
     }
@@ -2728,7 +3415,7 @@ mod toggle_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Toggle::new("Outline").variant(ToggleVariant::Outline).build(theme)
+            Toggle::new("Outline").variant(ToggleVariant::Outline).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
             
         };
     }
@@ -2740,7 +3427,11 @@ mod toggle_2 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            row().gap(8.0).child(Toggle::new("Small").size(ToggleSize::Sm).build(theme)).child(Toggle::new("Large").size(ToggleSize::Lg).build(theme))
+            row()
+                .gap(8.0)
+                .items_center()
+                .child(Toggle::new("Small").size(ToggleSize::Sm).pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme))
+                .child(Toggle::new("Large").size(ToggleSize::Lg).pressed(state.open).on_toggle(|s: &mut State, on: bool| s.open = on).build(theme))
             
         };
     }
@@ -2752,7 +3443,7 @@ mod toggle_3 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").build(theme)
+            Toggle::icon_only(&icons::BOLD).aria_label("Toggle bold").pressed(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
             
         };
     }
@@ -2792,7 +3483,11 @@ mod toggle_group_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            ToggleGroup::new().variant(ToggleVariant::Outline).spacing(8.0).item(Toggle::new("A")).item(Toggle::new("B")).build(theme)
+            let mut group = ToggleGroup::new().variant(ToggleVariant::Outline).spacing(2.0);
+            for (i, label) in ["Day", "Week", "Month"].into_iter().enumerate() {
+                group = group.item(Toggle::new(label).pressed(state.index == i).on_toggle(move |s: &mut State, _| s.index = i));
+            }
+            group.build(theme)
             
         };
     }
@@ -2806,7 +3501,7 @@ mod tooltip_0 {
             
             Tooltip::new("add")
                 .open(state.open)
-                .trigger(Button::new("Hover").variant(Variant::Outline).build(theme))
+                .trigger(Button::new(if theme.touch { "Tap" } else { "Hover" }).variant(Variant::Outline).on_press(|s: &mut State| s.open = !s.open).build(theme))
                 .text("Add to library")
                 .on_open_change(|s: &mut State, open: bool| s.open = open)
                 .build(theme, layer)
@@ -2829,7 +3524,9 @@ mod getting_started_0 {
             fn view(state: &State, cx: &mut Cx<State>) -> El {
                 let theme = if cx.system_dark() { Theme::dark() } else { Theme::light() };
                 col().w_full().h_full().padding(32.0).fill(theme.colors.background).child(
-                    Button::new(format!("Clicked {} times", state.count)).on_press(|s: &mut State| s.count += 1).build(&theme),
+                    Button::new(format!("Clicked {} times", state.count))
+                        .on_press(|s: &mut State| s.count += 1)
+                        .build(&theme),
                 )
             }
             
@@ -2851,7 +3548,7 @@ mod getting_started_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Switch::new().aria_label("Airplane mode").checked(true).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
+            Switch::new().aria_label("Airplane mode").checked(state.on).on_toggle(|s: &mut State, on: bool| s.on = on).build(theme)
             
         };
     }
@@ -2895,7 +3592,7 @@ mod getting_started_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            Button::new("Full width").class("w-full rounded-full").build(theme)
+            Button::new(format!("Full width, pressed {} times", state.count)).class("w-full rounded-full").on_press(|s: &mut State| s.count += 1).build(theme)
             
         };
     }
@@ -2905,23 +3602,27 @@ mod getting_started_4 {
 fn docs_snippets_build() {
     let theme = Theme::light();
     let mut layer = Vec::new();
-    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0 };
+    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0 };
     accordion_0::f(&theme, &mut layer, &state);
     accordion_1::f(&theme, &mut layer, &state);
     accordion_2::f(&theme, &mut layer, &state);
     alert_0::f(&theme, &mut layer, &state);
     alert_1::f(&theme, &mut layer, &state);
     alert_2::f(&theme, &mut layer, &state);
+    alert_3::f(&theme, &mut layer, &state);
     alert_dialog_0::f(&theme, &mut layer, &state);
     alert_dialog_1::f(&theme, &mut layer, &state);
     aspect_ratio_0::f(&theme, &mut layer, &state);
     aspect_ratio_1::f(&theme, &mut layer, &state);
+    aspect_ratio_2::f(&theme, &mut layer, &state);
     avatar_0::f(&theme, &mut layer, &state);
     avatar_1::f(&theme, &mut layer, &state);
+    avatar_2::f(&theme, &mut layer, &state);
     badge_0::f(&theme, &mut layer, &state);
     badge_1::f(&theme, &mut layer, &state);
     badge_2::f(&theme, &mut layer, &state);
     badge_3::f(&theme, &mut layer, &state);
+    badge_4::f(&theme, &mut layer, &state);
     breadcrumb_0::f(&theme, &mut layer, &state);
     breadcrumb_1::f(&theme, &mut layer, &state);
     button_0::f(&theme, &mut layer, &state);
@@ -2985,6 +3686,7 @@ fn docs_snippets_build() {
     input_group_0::f(&theme, &mut layer, &state);
     input_group_1::f(&theme, &mut layer, &state);
     input_group_2::f(&theme, &mut layer, &state);
+    input_group_3::f(&theme, &mut layer, &state);
     input_otp_0::f(&theme, &mut layer, &state);
     input_otp_1::f(&theme, &mut layer, &state);
     input_otp_2::f(&theme, &mut layer, &state);
@@ -2996,9 +3698,13 @@ fn docs_snippets_build() {
     kbd_0::f(&theme, &mut layer, &state);
     kbd_1::f(&theme, &mut layer, &state);
     kbd_2::f(&theme, &mut layer, &state);
+    kbd_3::f(&theme, &mut layer, &state);
     label_0::f(&theme, &mut layer, &state);
     label_1::f(&theme, &mut layer, &state);
     label_2::f(&theme, &mut layer, &state);
+    marker_0::f(&theme, &mut layer, &state);
+    marker_1::f(&theme, &mut layer, &state);
+    marker_2::f(&theme, &mut layer, &state);
     menu_0::f(&theme, &mut layer, &state);
     menu_1::f(&theme, &mut layer, &state);
     menubar_0::f(&theme, &mut layer, &state);
@@ -3008,6 +3714,7 @@ fn docs_snippets_build() {
     popover_0::f(&theme, &mut layer, &state);
     popover_1::f(&theme, &mut layer, &state);
     progress_0::f(&theme, &mut layer, &state);
+    progress_1::f(&theme, &mut layer, &state);
     radio_group_0::f(&theme, &mut layer, &state);
     radio_group_1::f(&theme, &mut layer, &state);
     resizable_0::f(&theme, &mut layer, &state);
@@ -3030,6 +3737,7 @@ fn docs_snippets_build() {
     sidebar_1::f(&theme, &mut layer, &state);
     sidebar_2::f(&theme, &mut layer, &state);
     skeleton_0::f(&theme, &mut layer, &state);
+    skeleton_1::f(&theme, &mut layer, &state);
     slider_0::f(&theme, &mut layer, &state);
     slider_1::f(&theme, &mut layer, &state);
     slider_2::f(&theme, &mut layer, &state);
@@ -3038,11 +3746,13 @@ fn docs_snippets_build() {
     sonner_2::f(&theme, &mut layer, &state);
     spinner_0::f(&theme, &mut layer, &state);
     spinner_1::f(&theme, &mut layer, &state);
+    spinner_2::f(&theme, &mut layer, &state);
     switch_0::f(&theme, &mut layer, &state);
     switch_1::f(&theme, &mut layer, &state);
     switch_2::f(&theme, &mut layer, &state);
     switch_3::f(&theme, &mut layer, &state);
     table_0::f(&theme, &mut layer, &state);
+    table_1::f(&theme, &mut layer, &state);
     tabs_0::f(&theme, &mut layer, &state);
     tabs_1::f(&theme, &mut layer, &state);
     tabs_2::f(&theme, &mut layer, &state);

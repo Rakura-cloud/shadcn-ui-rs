@@ -47,6 +47,11 @@ use shadcn_ui_rs::components::{Accordion, AccordionItem};
 
 Accordion::new()
     .class("w-full")
-    .item(AccordionItem::new("a", "Can't open this").disabled(true))
+    .open(state.list.clone())
+    .item(AccordionItem::new("a", "Open this one").child(text("The next one stays shut.")))
+    .item(AccordionItem::new("b", "Can't open this").disabled(true))
+    .on_toggle(|s: &mut State, value: &str, open: bool, _| {
+        s.list = if open { vec![value.to_string()] } else { Vec::new() };
+    })
     .build(theme)
 ```

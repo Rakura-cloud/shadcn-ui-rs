@@ -93,9 +93,9 @@ impl Menubar {
         self
     }
 
-    /// `layer` is unused: the open menu mounts inside the bar, anchored to its trigger. It is taken
-    /// so the Menubar builds like the other popups.
-    pub fn build(self, theme: &Theme, _layer: &mut Vec<El>) -> El {
+    /// The bar; the open menu goes into `layer`. The bar is the modal, so its other triggers stay live, and Rune counts
+    /// the menu to it because it is anchored to one of them.
+    pub fn build(self, theme: &Theme, layer: &mut Vec<El>) -> El {
         let bar_style = Style::parse(&crate::tw::merge_classes([BAR_CLASSES, &self.class]), theme);
         let trigger_style = Style::parse(TRIGGER_CLASSES, theme);
         // Tab reaches the bar, Left and Right move between its triggers, Enter opens one.
@@ -140,10 +140,8 @@ impl Menubar {
             let mut subs = Vec::new();
             let content = menu::surface(theme, MenuKind::Menubar, "", &key, menu, self.wire.as_ref(), &mut subs);
             // `align="start" alignOffset={-4} sideOffset={8}`.
-            bar = bar.child(overlay::anchored(col().child(content.ml(-4.0)), &anchor, Side::Bottom, Align::Start, 8.0));
-            for sub in subs {
-                bar = bar.child(sub);
-            }
+            layer.push(overlay::anchored(col().child(content.ml(-4.0)), &anchor, Side::Bottom, Align::Start, 8.0));
+            layer.extend(subs);
             if let Some(modal) = &self.modal {
                 bar = modal(bar);
             }
@@ -158,7 +156,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_open_menu_mounts_inside_the_bar() {
+    fn the_open_menu_mounts_in_the_layer() {
         let theme = Theme::light();
         let build = |value: Option<&str>, layer: &mut Vec<El>| {
             Menubar::new("b")
@@ -171,8 +169,7 @@ mod tests {
         let mut layer = Vec::new();
         let _ = build(None, &mut layer);
         assert!(layer.is_empty());
-        // The open menu lives in the bar (the modal), not in the layer.
         let _ = build(Some("edit"), &mut layer);
-        assert!(layer.is_empty());
+        assert_eq!(layer.len(), 1);
     }
 }

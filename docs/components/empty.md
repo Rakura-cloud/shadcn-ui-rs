@@ -29,21 +29,20 @@ EmptyHeader::new()
 `EmptyContent` holds buttons under the header.
 
 ```rust
-use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle};
+use shadcn_ui_rs::components::{Button, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle, Variant};
 
+let (title, about, action) = if state.on {
+    ("12 results", "Every project, without a filter.", "Filter by archived")
+} else {
+    ("No results", "None of your projects is archived.", "Clear filters")
+};
+let button = Button::new(action).variant(if state.on { Variant::Outline } else { Variant::Default });
 col()
     .items_center()
     .gap(24.0)
-    .child(EmptyHeader::new().child(EmptyTitle::new("No results").build(theme)).child(EmptyDescription::new("Try a different search.").build(theme)).build(theme))
-    .child(EmptyContent::new().child(Button::new("Clear filters").build(theme)).build(theme))
+    .child(EmptyHeader::new().child(EmptyTitle::new(title).build(theme)).child(EmptyDescription::new(about).build(theme)).build(theme))
+    .child(EmptyContent::new().child(button.on_press(|s: &mut State| s.on = !s.on).build(theme)).build(theme))
 ```
-
-## Differences from React
-
-Rune has no CSS inheritance, so the parent's `text-center` is written into the title and
-description. `flex-1` is left off `Empty`: Rune's flex basis is zero, which collapses it in
-an auto-height column; call `.grow(1.0)` on the built element where a bounded parent should
-stretch it. Add `border` for the usual dashed outline: `Empty::new().class("border")`.
 
 ## API reference
 
@@ -133,3 +132,10 @@ The picture above an empty state's title.
 | `child(child: El) -> Self` | Adds one child element. |
 | `resolved_style(&self, theme: &Theme) -> Style` | The class string parsed into a `Style` against `theme`. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
+
+## Differences from React
+
+Rune has no CSS inheritance, so the parent's `text-center` is written into the title and
+description. `flex-1` is left off `Empty`: Rune's flex basis is zero, which collapses it in
+an auto-height column; call `.grow(1.0)` on the built element where a bounded parent should
+stretch it. Add `border` for the usual dashed outline: `Empty::new().class("border")`.

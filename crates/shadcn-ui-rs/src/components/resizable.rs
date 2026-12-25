@@ -194,6 +194,12 @@ impl ResizablePanelGroup {
                     line = line.fill(theme.colors.border).items_center().justify_center().role("separator").focusable(true);
                     // A handle with no panel on either side has nothing to resize.
                     let pair = panel.checked_sub(1).filter(|i| i + 1 < sizes.len());
+                    if let Some(pair) = pair {
+                        // Radix's focusable `separator` with an `aria-valuenow`. Rune tells a separator apart only when it is
+                        // pressable itself, and here the wider `hit` is: a slider reads and steps the same.
+                        let (min, max) = limits.get(pair).copied().unwrap_or((MIN_SIZE, 100.0));
+                        line = line.role("slider").label("Resize").range_value(sizes[pair].into(), min.into(), max.into());
+                    }
                     if let (Some(resize), Some(pair)) = (&self.resize, pair) {
                         (hit, line) = resize(hit, line, pair, sizes.clone(), limits.clone(), self.length, self.vertical);
                     }

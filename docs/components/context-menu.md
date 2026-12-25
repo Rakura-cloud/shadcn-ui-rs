@@ -17,6 +17,8 @@ The menu position (`Some((x, y))` while open, `None` when closed) is your state.
 ```rust
 use shadcn_ui_rs::components::{ContextMenu, Menu, MenuItem};
 
+let entry = |label: &'static str| MenuItem::new(label).on_press(move |s: &mut State| s.value = label.to_string());
+let last = if state.value.is_empty() { if theme.touch { "Press and hold here" } else { "Right click here" }.to_string() } else { format!("{} chosen", state.value) };
 ContextMenu::new("context")
     .at(state.at)
     .class("w-52")
@@ -29,26 +31,12 @@ ContextMenu::new("context")
             .border(1.0, theme.colors.border)
             .border_layout()
             .radius(theme.radius_md())
-            .child(text("Right click here").color(theme.colors.muted_foreground)),
+            .child(text(last).color(theme.colors.muted_foreground)),
     )
-    .menu(
-        Menu::new()
-            .item(MenuItem::new("Back").shortcut("⌘["))
-            .item(MenuItem::new("Reload").shortcut("⌘R"))
-            .separator()
-            .item(MenuItem::new("Delete").destructive()),
-    )
+    .menu(Menu::new().item(entry("Back").shortcut("⌘[")).item(entry("Reload").shortcut("⌘R")).separator().item(entry("Delete").destructive()))
     .on_open_change(|s: &mut State, at: Option<(f32, f32)>| s.at = at)
     .build(theme, layer)
 ```
-
-## Differences from React
-
-The caller's state is the point the menu was opened at (`None` while closed):
-`ContextMenu::on_open_change` gets `Some((x, y))` for a right-click on the trigger area, in
-window points, and `None` for Escape, a press outside or a chosen entry. The menu sits 2 pt
-right of the point (Radix's `sideOffset`) and is not moved back inside the window when it
-would overflow.
 
 ## API reference
 
@@ -63,3 +51,11 @@ would overflow.
 | `menu(menu: Menu) -> Self` | Sets `menu`. |
 | `on_open_change<S: 'static>(f: impl Fn(&mut S, Option<(f32, f32)>) + 'static) -> Self` | Called when it opens or closes (trigger press, Escape, outside press). |
 | `build(theme: &Theme, layer: &mut Vec<El>) -> El` | Pushes the popup into `layer`, the app's overlay list (drawn above the page). Nothing is added in place. |
+
+## Differences from React
+
+The caller's state is the point the menu was opened at (`None` while closed):
+`ContextMenu::on_open_change` gets `Some((x, y))` for a right-click on the trigger area, in
+window points, and `None` for Escape, a press outside or a chosen entry. The menu sits 2 pt
+right of the point (Radix's `sideOffset`) and is not moved back inside the window when it
+would overflow.
