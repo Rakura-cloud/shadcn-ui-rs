@@ -1,6 +1,7 @@
 // The real shadcn components (copied verbatim from ref/ui new-york-v4) laid out exactly like
 // examples/gallery, so screenshots of the two line up for a side-by-side comparison.
 import { useEffect, useRef, useState, type ReactNode } from "react"
+import { ArrowUpDown, ChevronDown, MoreHorizontal } from "lucide-react"
 import { Bluetooth, ChevronsUpDown, ArrowRight, BadgeCheck, Info as InfoIcon, Bold, Italic, Underline, ChevronRight, Inbox, Info, Plus, ShieldAlert, TriangleAlert } from "lucide-react"
 
 import { AspectRatio } from "./ui/aspect-ratio"
@@ -1282,6 +1283,87 @@ function Calendars({ range }: { range: boolean }) {
 }
 
 
+// data-table-demo.tsx as it first draws, without TanStack: the columns' widths are the gallery's shares.
+function DataTables() {
+  const payments = [
+    ["Success", "ken99@example.com", "$316.00"],
+    ["Success", "abe45@example.com", "$242.00"],
+    ["Processing", "monserrat44@example.com", "$837.00"],
+    ["Success", "silas22@example.com", "$874.00"],
+    ["Failed", "carmella@example.com", "$721.00"],
+  ]
+  return (
+    <Page title="Data table" note="Filter, sort, select and page through rows.">
+      <div className="w-full">
+        <div className="flex items-center py-4">
+          <Input placeholder="Filter emails..." className="max-w-sm" />
+          <Button variant="outline" className="ml-auto">
+            Columns <ChevronDown />
+          </Button>
+        </div>
+        <div className="overflow-hidden rounded-md border">
+          <Table className="table-fixed">
+            <colgroup>
+              <col className="w-8" />
+              <col className="w-1/4" />
+              <col className="w-1/2" />
+              <col className="w-1/4" />
+              <col className="w-12" />
+            </colgroup>
+            <TableHeader>
+              <TableRow>
+                <TableHead>
+                  <Checkbox aria-label="Select all" />
+                </TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>
+                  <Button variant="ghost">
+                    Email <ArrowUpDown />
+                  </Button>
+                </TableHead>
+                <TableHead>
+                  <div className="text-right">Amount</div>
+                </TableHead>
+                <TableHead />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {payments.map(([status, email, amount]) => (
+                <TableRow key={email}>
+                  <TableCell>
+                    <Checkbox aria-label="Select row" />
+                  </TableCell>
+                  <TableCell>{status}</TableCell>
+                  <TableCell>{email}</TableCell>
+                  <TableCell>
+                    <div className="text-right font-medium">{amount}</div>
+                  </TableCell>
+                  <TableCell>
+                    <Button variant="ghost" className="h-8 w-8 p-0">
+                      <MoreHorizontal />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <div className="flex-1 text-sm text-muted-foreground">0 of 5 row(s) selected.</div>
+          <div className="space-x-2">
+            <Button variant="outline" size="sm" disabled>
+              Previous
+            </Button>
+            <Button variant="outline" size="sm" disabled>
+              Next
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Page>
+  )
+}
+
 function DatePickers({ scene }: { scene: string }) {
   const today = new Date(2026, 10, 14)
   const day = new Date(2026, 10, 20)
@@ -1923,6 +2005,7 @@ export function App({ scene }: { scene: string | null }) {
       {show("sidebar-floating") && <Sidebars collapsed={false} variant="floating" />}
       {show("sidebar-inset") && <Sidebars collapsed={false} variant="inset" />}
       {show("sidebar-mobile") && <Sidebars collapsed={false} mobile />}
+      {show("data-table") && <DataTables />}
       {["date-picker", "date-picker-range", "date-picker-presets"].filter((s) => scene === s).map((s) => <DatePickers key={s} scene={s} />)}
       {show("nativeselect") && <NativeSelects />}
       {show("scrollarea") && <ScrollAreas />}
