@@ -27,6 +27,7 @@ mod menus;
 mod pickers;
 mod popups;
 mod sheets;
+mod typography;
 
 /// Root state: one field per gallery section, plus which single section a snapshot scene shows.
 #[derive(Default)]
@@ -160,6 +161,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
     if show("blocks") {
         content = content.child(blocks::section(&theme));
     }
+    if show("typography") {
+        content = content.child(typography::section(&theme));
+    }
     let page = col().w_full().h_full().fill(theme.colors.background).scroll(ScrollSpec { stick_bottom: false }).child(content);
     // Popups mount above the page, in window coordinates.
     el().w_full().h_full().child(page).children(layer)
@@ -167,6 +171,9 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 fn scene_blocks(s: &mut State) {
     s.only = Some("blocks");
+}
+fn scene_typography(s: &mut State) {
+    s.only = Some("typography");
 }
 fn scene_chat(s: &mut State) {
     s.only = Some("chat");
@@ -378,6 +385,7 @@ pub fn spec() -> AppSpec<State> {
             ("inputs", scene_inputs),
             ("display", scene_display),
             ("blocks", scene_blocks),
+            ("typography", scene_typography),
             ("chat", scene_chat),
             ("agent", scene_agent),
             ("message-scroller", scene_message_scroller),

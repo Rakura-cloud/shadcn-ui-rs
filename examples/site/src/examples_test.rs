@@ -122,7 +122,9 @@ impl Stage {
             // Not the middle, which is where a slider may already be.
             let at = [x + w * 0.3, y + h * 0.5];
             let seen = at[0] > sight[0] && at[1] > sight[1] && at[0] < sight[0] + sight[2] && at[1] < sight[1] + sight[3];
-            if seen && !has("disabled") && (can("click") || can("focus")) {
+            // A text takes the focus for the links in it, which are controls of their own.
+            let focusable = can("focus") && v["role"] != "label";
+            if seen && !has("disabled") && (can("click") || focusable) {
                 controls.push(Control {
                     role: text("role"),
                     name: text("name"),

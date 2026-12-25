@@ -3970,6 +3970,92 @@ trace.build(theme)
     }
 }
 
+mod ex_typography_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Typography, TypographyList, TypographyTable};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+col()
+    .w_full()
+    .gap(24.0)
+    .child(Typography::h1("Taxing Laughter: The Joke Tax Chronicles").build(theme))
+    .child(Typography::lead("Once upon a time, in a far-off land, there was a very lazy king who spent all day lounging on his throne. One day, his advisors came to him with a problem: the kingdom was running out of money.").build(theme))
+    .child(Typography::h2("The King's Plan").build(theme))
+    .child(
+        Typography::p("The king thought long and hard, and finally came up with a brilliant plan: he would tax the jokes in the kingdom.")
+            .link("a brilliant plan")
+            .on_link(|s: &mut State, _link: &str| s.count[192] += 1)
+            .build(theme),
+    )
+    .child(Typography::blockquote("\"After all,\" he said, \"everyone enjoys a good joke, so it's only fair that they should pay for the privilege.\"").build(theme))
+    .child(Typography::h3("The Joke Tax").build(theme))
+    .child(Typography::p("The king's subjects were not amused. They grumbled and complained, but the king was firm:").build(theme))
+    .child(TypographyList::new(["1st level of puns: 5 gold coins", "2nd level of jokes: 10 gold coins", "3rd level of one-liners: 20 gold coins"]).build(theme))
+    .child(Typography::p("As a result, people stopped telling jokes, and the kingdom fell into a gloom. But there was one person who refused to let the king's foolishness get him down: a court jester named Jokester.").build(theme))
+    .child(Typography::h3("The People's Rebellion").build(theme))
+    .child(Typography::p("The people of the kingdom, feeling uplifted by the laughter, started to tell jokes and puns again, and soon the entire kingdom was in on the joke.").build(theme))
+    .child(
+        TypographyTable::new(["King's Treasury", "People's happiness"])
+            .row(["Empty", "Overflowing"])
+            .row(["Modest", "Satisfied"])
+            .row(["Full", "Ecstatic"])
+            .build(theme),
+    )
+    .child(Typography::muted(format!("The plan was read {} times.", state.count[192])).build(theme))
+        })
+    }
+}
+
+mod ex_typography_1 {
+    use super::*;
+    use shadcn_ui_rs::components::Typography;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+col()
+    .w_full()
+    .gap(16.0)
+    .child(Typography::h1("Taxing Laughter").class("text-center").build(theme))
+    .child(Typography::h2("The People of the Kingdom").build(theme))
+    .child(Typography::h3("The Joke Tax").build(theme))
+    .child(Typography::h4("People stopped telling jokes").build(theme))
+        })
+    }
+}
+
+mod ex_typography_2 {
+    use super::*;
+    use shadcn_ui_rs::components::Typography;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+col()
+    .w_full()
+    .gap(16.0)
+    .child(Typography::p("Add it with cargo add shadcn-ui-rs and build a Theme.").code("cargo add shadcn-ui-rs").code("Theme").build(theme))
+    .child(Typography::inline_code("@radix-ui/react-alert-dialog").build(theme))
+        })
+    }
+}
+
+mod ex_typography_3 {
+    use super::*;
+    use shadcn_ui_rs::components::Typography;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+col()
+    .w_full()
+    .gap(16.0)
+    .child(Typography::lead("A modal dialog that interrupts the user with important content and expects a response.").build(theme))
+    .child(Typography::large("Are you absolutely sure?").build(theme))
+    .child(Typography::small("Email address").build(theme))
+    .child(Typography::muted("Enter your email address.").build(theme))
+        })
+    }
+}
+
 mod ex_getting_started_0 {
     use super::*;
     use rune::{AppSpec, Cx, El, col};
@@ -4007,7 +4093,7 @@ mod ex_getting_started_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Switch::new().aria_label("Airplane mode").checked(state.on[193]).on_toggle(|s: &mut State, on: bool| s.on[193] = on).build(theme)
+Switch::new().aria_label("Airplane mode").checked(state.on[197]).on_toggle(|s: &mut State, on: bool| s.on[197] = on).build(theme)
         })
     }
 }
@@ -4020,12 +4106,12 @@ mod ex_getting_started_2 {
 
 Dialog::new("hello")
     .aria_label("Hello")
-    .open(state.open[194])
-    .on_close(|s: &mut State| s.open[194] = false)
+    .open(state.open[198])
+    .on_close(|s: &mut State| s.open[198] = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
     .build(theme, layer);
 
-Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open[194] = true).build(theme)
+Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open[198] = true).build(theme)
         })
     }
 }
@@ -4048,12 +4134,12 @@ mod ex_getting_started_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Button::new(format!("Full width, pressed {} times", state.count[196])).class("w-full rounded-full").on_press(|s: &mut State| s.count[196] += 1).build(theme)
+Button::new(format!("Full width, pressed {} times", state.count[200])).class("w-full rounded-full").on_press(|s: &mut State| s.count[200] += 1).build(theme)
         })
     }
 }
 
-pub const EXAMPLES: usize = 197;
+pub const EXAMPLES: usize = 201;
 pub static PAGES: &[Page] = &[
     Page { slug: r####"getting-started"####, title: r####"Getting started"####, group: r####"Guide"####, blocks: &[
         Block::P(r####"shadcn-ui-rs is shadcn/ui for Rune, a Rust UI framework (not the scripting language of the same name) that draws native windows and browser canvases with wgpu."####, &[]),
@@ -7855,6 +7941,83 @@ trace.build(theme)"####, ex_trace_3::f),
         Block::H2(r####"Differences from React"####),
         Block::P(r####"TraceIcon, TraceTitle and TraceDescription are what TraceLine is built from. A line with TraceLine::on_press is the one the web wraps in a link or a button. TraceCollapsible takes the line of its trigger as a value, and its open state is the caller's. The chevron cross-fades to its down twin where the web turns it, as super::Accordion's does."####, &[(0, 9, 0), (11, 21, 0), (26, 42, 0), (52, 61, 0), (89, 108, 0), (157, 173, 0), (320, 336, 0)]),
     ] },
+    Page { slug: r####"typography"####, title: r####"Typography"####, group: r####"Components"####, blocks: &[
+        Block::Lead(r####"Styles for headings, paragraphs, lists, quotes and inline code."####, &[]),
+        Block::H2(r####"Usage"####),
+        Block::P(r####"One constructor for each style. The space between blocks is the parent's gap. link makes a part of a text a link, and on_link gets the text of the one pressed."####, &[(73, 76, 0), (78, 82, 0), (118, 125, 0)]),
+        Block::Example(r####"use shadcn_ui_rs::components::{Typography, TypographyList, TypographyTable};
+
+col()
+    .w_full()
+    .gap(24.0)
+    .child(Typography::h1("Taxing Laughter: The Joke Tax Chronicles").build(theme))
+    .child(Typography::lead("Once upon a time, in a far-off land, there was a very lazy king who spent all day lounging on his throne. One day, his advisors came to him with a problem: the kingdom was running out of money.").build(theme))
+    .child(Typography::h2("The King's Plan").build(theme))
+    .child(
+        Typography::p("The king thought long and hard, and finally came up with a brilliant plan: he would tax the jokes in the kingdom.")
+            .link("a brilliant plan")
+            .on_link(|s: &mut State, _link: &str| s.count += 1)
+            .build(theme),
+    )
+    .child(Typography::blockquote("\"After all,\" he said, \"everyone enjoys a good joke, so it's only fair that they should pay for the privilege.\"").build(theme))
+    .child(Typography::h3("The Joke Tax").build(theme))
+    .child(Typography::p("The king's subjects were not amused. They grumbled and complained, but the king was firm:").build(theme))
+    .child(TypographyList::new(["1st level of puns: 5 gold coins", "2nd level of jokes: 10 gold coins", "3rd level of one-liners: 20 gold coins"]).build(theme))
+    .child(Typography::p("As a result, people stopped telling jokes, and the kingdom fell into a gloom. But there was one person who refused to let the king's foolishness get him down: a court jester named Jokester.").build(theme))
+    .child(Typography::h3("The People's Rebellion").build(theme))
+    .child(Typography::p("The people of the kingdom, feeling uplifted by the laughter, started to tell jokes and puns again, and soon the entire kingdom was in on the joke.").build(theme))
+    .child(
+        TypographyTable::new(["King's Treasury", "People's happiness"])
+            .row(["Empty", "Overflowing"])
+            .row(["Modest", "Satisfied"])
+            .row(["Full", "Ecstatic"])
+            .build(theme),
+    )
+    .child(Typography::muted(format!("The plan was read {} times.", state.count)).build(theme))"####, ex_typography_0::f),
+        Block::H2(r####"Examples"####),
+        Block::H3(r####"Headings"####),
+        Block::P(r####"A screen reader hears levels 1 to 4. Extra classes win over the style's own."####, &[]),
+        Block::Example(r####"use shadcn_ui_rs::components::Typography;
+
+col()
+    .w_full()
+    .gap(16.0)
+    .child(Typography::h1("Taxing Laughter").class("text-center").build(theme))
+    .child(Typography::h2("The People of the Kingdom").build(theme))
+    .child(Typography::h3("The Joke Tax").build(theme))
+    .child(Typography::h4("People stopped telling jokes").build(theme))"####, ex_typography_1::f),
+        Block::H3(r####"Inline code"####),
+        Block::P(r####"code draws a part of a text as code; inline_code is a piece on its own."####, &[(0, 4, 0), (37, 48, 0)]),
+        Block::Example(r####"use shadcn_ui_rs::components::Typography;
+
+col()
+    .w_full()
+    .gap(16.0)
+    .child(Typography::p("Add it with cargo add shadcn-ui-rs and build a Theme.").code("cargo add shadcn-ui-rs").code("Theme").build(theme))
+    .child(Typography::inline_code("@radix-ui/react-alert-dialog").build(theme))"####, ex_typography_2::f),
+        Block::H3(r####"Lead, large, small and muted"####),
+        Block::Example(r####"use shadcn_ui_rs::components::Typography;
+
+col()
+    .w_full()
+    .gap(16.0)
+    .child(Typography::lead("A modal dialog that interrupts the user with important content and expects a response.").build(theme))
+    .child(Typography::large("Are you absolutely sure?").build(theme))
+    .child(Typography::small("Email address").build(theme))
+    .child(Typography::muted("Enter your email address.").build(theme))"####, ex_typography_3::f),
+        Block::H2(r####"API reference"####),
+        Block::H3(r####"Typography"####),
+        Block::P(r####"A text in one of the styles: Typography::h1("Title").build(theme)."####, &[(29, 65, 0)]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"h1(text: impl Into<String>) -> Typography"####,r####"Sets h1."####],&[r####"h2(text: impl Into<String>) -> Typography"####,r####"Sets h2."####],&[r####"h3(text: impl Into<String>) -> Typography"####,r####"Sets h3."####],&[r####"h4(text: impl Into<String>) -> Typography"####,r####"Sets h4."####],&[r####"p(text: impl Into<String>) -> Typography"####,r####"Sets p."####],&[r####"blockquote(text: impl Into<String>) -> Typography"####,r####"Sets blockquote."####],&[r####"inline_code(text: impl Into<String>) -> Typography"####,r####"Sets inline_code."####],&[r####"lead(text: impl Into<String>) -> Typography"####,r####"Sets lead."####],&[r####"large(text: impl Into<String>) -> Typography"####,r####"Sets large."####],&[r####"small(text: impl Into<String>) -> Typography"####,r####"Sets small."####],&[r####"muted(text: impl Into<String>) -> Typography"####,r####"Sets muted."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"code(part: impl Into<String>) -> Self"####,r####"Sets code."####],&[r####"link(part: impl Into<String>) -> Self"####,r####"Sets link."####],&[r####"on_link<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Self"####,r####"Handler for link. Receives the app state."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"Applies a Style directly."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H3(r####"TypographyList"####),
+        Block::P(r####"ul.list-disc: TypographyList::new(["one", "two"])."####, &[(0, 12, 0), (14, 49, 0)]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new<T: Into<String>>(items: impl IntoIterator<Item = T>) -> TypographyList"####,r####"Creates it with the given arguments."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H3(r####"TypographyTable"####),
+        Block::P(r####"A plain table with a line around every cell: a header, then TypographyTable::rows. For data to work with, see Table."####, &[(60, 80, 0), (110, 115, 0)]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new<T: Into<String>>(header: impl IntoIterator<Item = T>) -> TypographyTable"####,r####"Creates it with the given arguments."####],&[r####"row<T: Into<String>>(cells: impl IntoIterator<Item = T>) -> Self"####,r####"Sets row."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"In shadcn these are examples to copy, not a component. Here Typography has one constructor per style, and TypographyList and TypographyTable draw what holds more than one text. Everything wraps at its parent's width. Margins between blocks (mt-6) are left to the parent's gap. Gaps: Geist is bundled up to Bold, so font-extrabold draws as Bold, and its italic is slanted; its mono is Regular only, so code is not semibold; no text-balance; a table's columns are equally wide."####, &[(60, 70, 0), (106, 120, 0), (125, 140, 0), (241, 245, 0), (272, 275, 0), (315, 329, 0), (426, 438, 0)]),
+    ] },
 ];
 
 use crate::Route;
@@ -7926,6 +8089,7 @@ fn scene_toggle(s: &mut State) { s.route = Route::Doc(60); }
 fn scene_toggle_group(s: &mut State) { s.route = Route::Doc(61); }
 fn scene_tooltip(s: &mut State) { s.route = Route::Doc(62); }
 fn scene_trace(s: &mut State) { s.route = Route::Doc(63); }
+fn scene_typography(s: &mut State) { s.route = Route::Doc(64); }
 /// Every page as a headless scene: `--scene button`.
 pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"home"####, scene_home),
@@ -7995,6 +8159,7 @@ pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"toggle-group"####, scene_toggle_group),
     (r####"tooltip"####, scene_tooltip),
     (r####"trace"####, scene_trace),
+    (r####"typography"####, scene_typography),
     ("search", crate::scene_search),
     ("nav", crate::scene_menu),
     ("home-menu", crate::scene_home_menu),

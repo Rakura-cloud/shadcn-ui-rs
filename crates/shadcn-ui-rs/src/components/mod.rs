@@ -65,6 +65,7 @@ pub mod toggle;
 pub mod toggle_group;
 pub mod tooltip;
 pub mod trace;
+pub mod typography;
 
 pub use accordion::Accordion;
 pub use accordion::AccordionItem;
@@ -291,3 +292,6 @@ pub use trace::Status as TraceStatus;
 pub use trace::Trace;
 pub use trace::TraceCollapsible;
 pub use trace::TraceLine;
+pub use typography::Typography;
+pub use typography::TypographyList;
+pub use typography::TypographyTable;

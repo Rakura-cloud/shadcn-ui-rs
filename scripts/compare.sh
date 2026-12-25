@@ -20,10 +20,10 @@ cargo build -q -p gallery
 curl -sf -o /dev/null "http://127.0.0.1:${PORT:-8001}/shadcn/" || { echo "compare.sh: nothing serves preview/ on port ${PORT:-8001} (see the top of this file)" >&2; exit 1; }
 
 # Scene heights in points. Every gallery scene needs one: add a row when you add a scene.
-declare -A height=([buttons]=1800 [forms]=520 [inputs]=700 [display]=1400 [blocks]=1900 [chat]=1500 [agent]=1400 [message-scroller]=460 [controls]=2600 [layout]=1000 [popups]=900 [dialogs]=520 [alert]=420 [alert-sm]=420 [sheet-right]=560 [sheet-left]=560 [sheet-top]=560 [sheet-bottom]=560 [hovercard]=520 [drawer-bottom]=560 [drawer-right]=560 [drawer-left]=560 [drawer-top]=560 [dropdown]=520 [dropdown-checks]=520 [context]=520 [menubar]=520 [navmenu]=520 [command]=460 [combobox]=460 [combobox-search]=460 [calendar]=440 [calendar-range]=440 [nativeselect]=400 [scrollarea]=640 [resizable]=420 [carousel]=520 [sonner]=460 [sonner-types]=460 [sidebar]=460 [sidebar-icon]=460 [sidebar-floating]=460 [sidebar-inset]=460 [sidebar-mobile]=560 [chart]=520 [chart-line]=520 [chart-area]=520)
+declare -A height=([buttons]=1800 [forms]=520 [inputs]=700 [display]=1400 [blocks]=1900 [typography]=1310 [chat]=1500 [agent]=1400 [message-scroller]=460 [controls]=2600 [layout]=1000 [popups]=900 [dialogs]=520 [alert]=420 [alert-sm]=420 [sheet-right]=560 [sheet-left]=560 [sheet-top]=560 [sheet-bottom]=560 [hovercard]=520 [drawer-bottom]=560 [drawer-right]=560 [drawer-left]=560 [drawer-top]=560 [dropdown]=520 [dropdown-checks]=520 [context]=520 [menubar]=520 [navmenu]=520 [command]=460 [combobox]=460 [combobox-search]=460 [calendar]=440 [calendar-range]=440 [nativeselect]=400 [scrollarea]=640 [resizable]=420 [carousel]=520 [sonner]=460 [sonner-types]=460 [sidebar]=460 [sidebar-icon]=460 [sidebar-floating]=460 [sidebar-inset]=460 [sidebar-mobile]=560 [chart]=520 [chart-line]=520 [chart-area]=520)
 # The full-page sections are 420 wide at 2x. The other scenes are popups, positioned by
 # Radix/Floating UI, which CSS zoom breaks: 800 wide at 1x (shown enlarged); the phone sidebar is 420.
-sections=" buttons forms inputs display blocks chat agent controls layout "
+sections=" buttons forms inputs display blocks typography chat agent controls layout "
 scenes=("$@")
 [ ${#scenes[@]} -gt 0 ] || scenes=($(./target/debug/gallery --list-scenes))
 for scene in "${scenes[@]}"; do
