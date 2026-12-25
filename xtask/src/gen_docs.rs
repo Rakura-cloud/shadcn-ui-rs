@@ -79,6 +79,7 @@ const SCENE: &[(&str, Option<&str>)] = &[
     ("toggle", Some("controls")),
     ("toggle-group", Some("controls")),
     ("tooltip", Some("popups")),
+    ("trace", Some("agent")),
 ];
 
 /// Full-page section scenes (the others show one component).

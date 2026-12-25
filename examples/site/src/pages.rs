@@ -3748,6 +3748,84 @@ Tooltip::new("add")
     }
 }
 
+mod ex_trace_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let thought = TraceCollapsible::new(TraceLine::new("Thought for 5s").icon(&icons::BRAIN))
+    .open(state.open[182])
+    .on_open_change(|s: &mut State, open| s.open[182] = open)
+    .text("The lockfile and package.json disagree, so the install stops. I should look at the last commit.", theme);
+Trace::new()
+    .class("max-w-sm")
+    .child(thought.build(theme))
+    .child(TraceLine::new("Ran git diff --stat").icon(&icons::TERMINAL).description("0.9s").build(theme))
+    .child(TraceLine::new("Failed to install").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error).build(theme))
+    .child(TraceLine::new("Write the answer").icon(&icons::PENCIL).status(TraceStatus::Pending).build(theme))
+    .build(theme)
+        })
+    }
+}
+
+mod ex_trace_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Button, Size, Spinner, Trace, TraceLine, TraceStatus, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let line = if state.on[183] {
+    TraceLine::new("Searched the web").icon(&icons::GLOBE).description("3 results")
+} else {
+    TraceLine::new("Searching the web").icon_child(Spinner::new().build(theme)).status(TraceStatus::Running)
+};
+let toggle = Button::new(if state.on[183] { "Again" } else { "Finish" }).variant(Variant::Outline).size(Size::Sm);
+Trace::new()
+    .class("max-w-sm")
+    .child(line.build(theme))
+    .child(toggle.on_press(|s: &mut State| s.on[183] = !s.on[183]).build(theme).self_start())
+    .build(theme)
+        })
+    }
+}
+
+mod ex_trace_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::{CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockVariant, Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let output = CodeBlock::new(CodeBlockContent::new("error: the lockfile needs to be updated but --locked was passed").wrap(true))
+    .size(CodeBlockSize::Sm)
+    .variant(CodeBlockVariant::Destructive);
+let line = TraceLine::new("Failed to run cargo build").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error);
+let failed = TraceCollapsible::new(line)
+    .open(!state.on[184])
+    .on_open_change(|s: &mut State, open| s.on[184] = !open)
+    .child(output.build(theme));
+Trace::new().class("max-w-sm").child(failed.build(theme)).build(theme)
+        })
+    }
+}
+
+mod ex_trace_3 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Trace, TraceLine}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
+        Preview::preview({
+
+let mut trace = Trace::new().class("max-w-sm");
+for title in ["Getting started", "Theming", "Components"] {
+    let line = TraceLine::new(title).icon(&icons::GLOBE).end_icon(&icons::ARROW_RIGHT);
+    let line = if state.value[185] == title { line.description("opened") } else { line };
+    trace = trace.child(line.on_press(move |s: &mut State| s.value[185] = title.to_string()).build(theme));
+}
+trace.build(theme)
+        })
+    }
+}
+
 mod ex_getting_started_0 {
     use super::*;
     use rune::{AppSpec, Cx, El, col};
@@ -3785,7 +3863,7 @@ mod ex_getting_started_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Switch::new().aria_label("Airplane mode").checked(state.on[183]).on_toggle(|s: &mut State, on: bool| s.on[183] = on).build(theme)
+Switch::new().aria_label("Airplane mode").checked(state.on[187]).on_toggle(|s: &mut State, on: bool| s.on[187] = on).build(theme)
         })
     }
 }
@@ -3798,12 +3876,12 @@ mod ex_getting_started_2 {
 
 Dialog::new("hello")
     .aria_label("Hello")
-    .open(state.open[184])
-    .on_close(|s: &mut State| s.open[184] = false)
+    .open(state.open[188])
+    .on_close(|s: &mut State| s.open[188] = false)
     .child(DialogHeader::new().child(DialogTitle::new("Hello").build(theme)).build(theme))
     .build(theme, layer);
 
-Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open[184] = true).build(theme)
+Button::new("Say hello").variant(Variant::Outline).on_press(|s: &mut State| s.open[188] = true).build(theme)
         })
     }
 }
@@ -3826,12 +3904,12 @@ mod ex_getting_started_4 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-Button::new(format!("Full width, pressed {} times", state.count[186])).class("w-full rounded-full").on_press(|s: &mut State| s.count[186] += 1).build(theme)
+Button::new(format!("Full width, pressed {} times", state.count[190])).class("w-full rounded-full").on_press(|s: &mut State| s.count[190] += 1).build(theme)
         })
     }
 }
 
-pub const EXAMPLES: usize = 187;
+pub const EXAMPLES: usize = 191;
 pub static PAGES: &[Page] = &[
     Page { slug: r####"getting-started"####, title: r####"Getting started"####, group: r####"Guide"####, blocks: &[
         Block::P(r####"shadcn-ui-rs is shadcn/ui for Rune, a Rust UI framework (not the scripting language of the same name) that draws native windows and browser canvases with wgpu."####, &[]),
@@ -7419,6 +7497,79 @@ Tooltip::new("add")
         Block::H2(r####"Differences from React"####),
         Block::P(r####"Whether it shows is the caller's state: pass open and report hover through Tooltip::on_open_change, which also reports Escape (false) while the trigger has focus. A touch screen (Theme::touch) has no hover, and as with Radix nothing opens it there but your own trigger. Gap: Rune has no focus-change event, so focusing the trigger does not open it. The surface goes in the app's overlay layer; build returns the trigger to place in the page. The arrow is a 10 pt square turned 45°, as the TSX draws it."####, &[(45, 49, 0), (75, 98, 0), (127, 132, 0), (179, 191, 0), (394, 399, 0)]),
     ] },
+    Page { slug: r####"trace"####, title: r####"Trace"####, group: r####"Components"####, blocks: &[
+        Block::Lead(r####"Shows what an agent did, line after line: its reasoning, tool calls, and sources."####, &[]),
+        Block::H2(r####"Usage"####),
+        Block::P(r####"A TraceLine is one step. TraceCollapsible puts more under a line, and its open state is yours."####, &[(2, 11, 0), (25, 41, 0)]),
+        Block::Example(r####"use shadcn_ui_rs::{components::{Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+
+let thought = TraceCollapsible::new(TraceLine::new("Thought for 5s").icon(&icons::BRAIN))
+    .open(state.open)
+    .on_open_change(|s: &mut State, open| s.open = open)
+    .text("The lockfile and package.json disagree, so the install stops. I should look at the last commit.", theme);
+Trace::new()
+    .class("max-w-sm")
+    .child(thought.build(theme))
+    .child(TraceLine::new("Ran git diff --stat").icon(&icons::TERMINAL).description("0.9s").build(theme))
+    .child(TraceLine::new("Failed to install").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error).build(theme))
+    .child(TraceLine::new("Write the answer").icon(&icons::PENCIL).status(TraceStatus::Pending).build(theme))
+    .build(theme)"####, ex_trace_0::f),
+        Block::H2(r####"Examples"####),
+        Block::H3(r####"Running"####),
+        Block::P(r####"The title of a running line shimmers."####, &[]),
+        Block::Example(r####"use shadcn_ui_rs::{components::{Button, Size, Spinner, Trace, TraceLine, TraceStatus, Variant}, icons};
+
+let line = if state.on {
+    TraceLine::new("Searched the web").icon(&icons::GLOBE).description("3 results")
+} else {
+    TraceLine::new("Searching the web").icon_child(Spinner::new().build(theme)).status(TraceStatus::Running)
+};
+let toggle = Button::new(if state.on { "Again" } else { "Finish" }).variant(Variant::Outline).size(Size::Sm);
+Trace::new()
+    .class("max-w-sm")
+    .child(line.build(theme))
+    .child(toggle.on_press(|s: &mut State| s.on = !s.on).build(theme).self_start())
+    .build(theme)"####, ex_trace_1::f),
+        Block::H3(r####"Tool output"####),
+        Block::P(r####"Put a small CodeBlock in the content."####, &[(12, 21, 0)]),
+        Block::Example(r####"use shadcn_ui_rs::{components::{CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockVariant, Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+
+let output = CodeBlock::new(CodeBlockContent::new("error: the lockfile needs to be updated but --locked was passed").wrap(true))
+    .size(CodeBlockSize::Sm)
+    .variant(CodeBlockVariant::Destructive);
+let line = TraceLine::new("Failed to run cargo build").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error);
+let failed = TraceCollapsible::new(line)
+    .open(!state.on)
+    .on_open_change(|s: &mut State, open| s.on = !open)
+    .child(output.build(theme));
+Trace::new().class("max-w-sm").child(failed.build(theme)).build(theme)"####, ex_trace_2::f),
+        Block::H3(r####"Sources"####),
+        Block::P(r####"on_press makes a line a button, and end_icon puts an arrow after its title."####, &[(0, 8, 0), (36, 44, 0)]),
+        Block::Example(r####"use shadcn_ui_rs::{components::{Trace, TraceLine}, icons};
+
+let mut trace = Trace::new().class("max-w-sm");
+for title in ["Getting started", "Theming", "Components"] {
+    let line = TraceLine::new(title).icon(&icons::GLOBE).end_icon(&icons::ARROW_RIGHT);
+    let line = if state.value == title { line.description("opened") } else { line };
+    trace = trace.child(line.on_press(move |s: &mut State| s.value = title.to_string()).build(theme));
+}
+trace.build(theme)"####, ex_trace_3::f),
+        Block::H2(r####"API reference"####),
+        Block::H3(r####"Trace"####),
+        Block::P(r####"What an agent did, one line after another. Base classes: flex w-full min-w-0 flex-col gap-2."####, &[(57, 91, 0)]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H3(r####"Status"####),
+        Block::P(r####"Variants: None, Running, Error, Pending."####, &[(10, 14, 0), (16, 23, 0), (25, 30, 0), (32, 39, 0)]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"classes() -> &'static str"####,r####"The merged class string the component applies: base, variant, size, then your class."####]]),
+        Block::H3(r####"TraceLine"####),
+        Block::P(r####"One step: an icon, what was done, and a detail such as how long it took."####, &[]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(title: impl Into<String>) -> TraceLine"####,r####"Creates it with the given arguments."####],&[r####"description(description: impl Into<String>) -> Self"####,r####"The description text."####],&[r####"icon(icon: &'static Icon) -> Self"####,r####"Adds an icon."####],&[r####"icon_child(icon: El) -> Self"####,r####"Sets icon_child."####],&[r####"end_icon(icon: &'static Icon) -> Self"####,r####"Sets end_icon."####],&[r####"status(status: Status) -> Self"####,r####"Sets status."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_press<S: 'static>(f: impl Fn(&mut S) + 'static) -> Self"####,r####"Handler run when pressed. Receives the app state."####],&[r####"resolved_style(&self, theme: &Theme) -> Style"####,r####"The class string parsed into a Style against theme."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H3(r####"TraceCollapsible"####),
+        Block::P(r####"A line that opens to show what it was about."####, &[]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(line: TraceLine) -> TraceCollapsible"####,r####"Creates it with the given arguments."####],&[r####"open(open: bool) -> Self"####,r####"Whether it is open. The caller owns this state."####],&[r####"on_open_change<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Called when it opens or closes (trigger press, Escape, outside press)."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"text(content: impl Into<String>, theme: &Theme) -> Self"####,r####"Sets text."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::H2(r####"Differences from React"####),
+        Block::P(r####"TraceIcon, TraceTitle and TraceDescription are what TraceLine is built from. A line with TraceLine::on_press is the one the web wraps in a link or a button. TraceCollapsible takes the line of its trigger as a value, and its open state is the caller's. The chevron cross-fades to its down twin where the web turns it, as super::Accordion's does."####, &[(0, 9, 0), (11, 21, 0), (26, 42, 0), (52, 61, 0), (89, 108, 0), (157, 173, 0), (320, 336, 0)]),
+    ] },
 ];
 
 use crate::Route;
@@ -7487,6 +7638,7 @@ fn scene_textarea(s: &mut State) { s.route = Route::Doc(57); }
 fn scene_toggle(s: &mut State) { s.route = Route::Doc(58); }
 fn scene_toggle_group(s: &mut State) { s.route = Route::Doc(59); }
 fn scene_tooltip(s: &mut State) { s.route = Route::Doc(60); }
+fn scene_trace(s: &mut State) { s.route = Route::Doc(61); }
 /// Every page as a headless scene: `--scene button`.
 pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"home"####, scene_home),
@@ -7553,6 +7705,7 @@ pub static SCENES: &[(&str, fn(&mut State))] = &[
     (r####"toggle"####, scene_toggle),
     (r####"toggle-group"####, scene_toggle_group),
     (r####"tooltip"####, scene_tooltip),
+    (r####"trace"####, scene_trace),
     ("search", crate::scene_search),
     ("nav", crate::scene_menu),
     ("home-menu", crate::scene_home_menu),

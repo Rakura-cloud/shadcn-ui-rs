@@ -68,3 +68,4 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Toggle](components/toggle.md) |
 | [Toggle Group](components/toggle-group.md) |
 | [Tooltip](components/tooltip.md) |
+| [Trace](components/trace.md) |

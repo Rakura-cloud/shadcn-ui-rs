@@ -3928,6 +3928,88 @@ mod tooltip_0 {
     }
 }
 
+mod trace_0 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let thought = TraceCollapsible::new(TraceLine::new("Thought for 5s").icon(&icons::BRAIN))
+                .open(state.open)
+                .on_open_change(|s: &mut State, open| s.open = open)
+                .text("The lockfile and package.json disagree, so the install stops. I should look at the last commit.", theme);
+            Trace::new()
+                .class("max-w-sm")
+                .child(thought.build(theme))
+                .child(TraceLine::new("Ran git diff --stat").icon(&icons::TERMINAL).description("0.9s").build(theme))
+                .child(TraceLine::new("Failed to install").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error).build(theme))
+                .child(TraceLine::new("Write the answer").icon(&icons::PENCIL).status(TraceStatus::Pending).build(theme))
+                .build(theme)
+            
+        };
+    }
+}
+
+mod trace_1 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Button, Size, Spinner, Trace, TraceLine, TraceStatus, Variant}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let line = if state.on {
+                TraceLine::new("Searched the web").icon(&icons::GLOBE).description("3 results")
+            } else {
+                TraceLine::new("Searching the web").icon_child(Spinner::new().build(theme)).status(TraceStatus::Running)
+            };
+            let toggle = Button::new(if state.on { "Again" } else { "Finish" }).variant(Variant::Outline).size(Size::Sm);
+            Trace::new()
+                .class("max-w-sm")
+                .child(line.build(theme))
+                .child(toggle.on_press(|s: &mut State| s.on = !s.on).build(theme).self_start())
+                .build(theme)
+            
+        };
+    }
+}
+
+mod trace_2 {
+    use super::*;
+    use shadcn_ui_rs::{components::{CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockVariant, Trace, TraceCollapsible, TraceLine, TraceStatus}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let output = CodeBlock::new(CodeBlockContent::new("error: the lockfile needs to be updated but --locked was passed").wrap(true))
+                .size(CodeBlockSize::Sm)
+                .variant(CodeBlockVariant::Destructive);
+            let line = TraceLine::new("Failed to run cargo build").icon(&icons::CIRCLE_ALERT).status(TraceStatus::Error);
+            let failed = TraceCollapsible::new(line)
+                .open(!state.on)
+                .on_open_change(|s: &mut State, open| s.on = !open)
+                .child(output.build(theme));
+            Trace::new().class("max-w-sm").child(failed.build(theme)).build(theme)
+            
+        };
+    }
+}
+
+mod trace_3 {
+    use super::*;
+    use shadcn_ui_rs::{components::{Trace, TraceLine}, icons};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut trace = Trace::new().class("max-w-sm");
+            for title in ["Getting started", "Theming", "Components"] {
+                let line = TraceLine::new(title).icon(&icons::GLOBE).end_icon(&icons::ARROW_RIGHT);
+                let line = if state.value == title { line.description("opened") } else { line };
+                trace = trace.child(line.on_press(move |s: &mut State| s.value = title.to_string()).build(theme));
+            }
+            trace.build(theme)
+            
+        };
+    }
+}
+
 mod getting_started_0 {
     use super::*;
     use rune::{AppSpec, Cx, El, col};
@@ -4203,6 +4285,10 @@ fn docs_snippets_build() {
     toggle_group_0::f(&theme, &mut layer, &state);
     toggle_group_1::f(&theme, &mut layer, &state);
     tooltip_0::f(&theme, &mut layer, &state);
+    trace_0::f(&theme, &mut layer, &state);
+    trace_1::f(&theme, &mut layer, &state);
+    trace_2::f(&theme, &mut layer, &state);
+    trace_3::f(&theme, &mut layer, &state);
     getting_started_0::f(&theme, &mut layer, &state);
     getting_started_1::f(&theme, &mut layer, &state);
     getting_started_2::f(&theme, &mut layer, &state);
