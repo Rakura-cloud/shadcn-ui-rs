@@ -2487,6 +2487,76 @@ mod message_2 {
     }
 }
 
+mod message_scroller_0 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleVariant, Button, Message, MessageAlign, MessageScroller, Size};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut scroller = MessageScroller::new("chat")
+                .class("h-64 rounded-md border")
+                .content_class("p-4 gap-4")
+                .auto_scroll(true)
+                .at_end(!state.on)
+                .on_at_end(|s: &mut State, at_end| s.on = !at_end);
+            for i in 0..8 + state.count {
+                let (align, variant) = if i % 2 == 0 { (MessageAlign::Start, BubbleVariant::Muted) } else { (MessageAlign::End, BubbleVariant::Default) };
+                let bubble = Bubble::new().variant(variant).content(BubbleContent::new(format!("Message number {}", i + 1)));
+                scroller = scroller.item(i.to_string(), Message::new().align(align).bubble(bubble).build(theme));
+            }
+            col()
+                .w_full()
+                .max_w(360.0)
+                .gap(12.0)
+                .child(scroller.build(theme))
+                .child(Button::new("Send a message").size(Size::Sm).on_press(|s: &mut State| s.count += 1).build(theme).self_start())
+            
+        };
+    }
+}
+
+mod message_scroller_1 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleVariant, Button, Message, MessageScroller, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let mut scroller = MessageScroller::new("jump").class("h-64 rounded-md border").content_class("p-4 gap-4");
+            for i in 1..=20 {
+                let bubble = Bubble::new().variant(BubbleVariant::Muted).content(BubbleContent::new(format!("Message number {i}")));
+                scroller = scroller.item(i.to_string(), Message::new().bubble(bubble).build(theme));
+            }
+            let button = |label: &str| Button::new(label).variant(Variant::Outline).size(Size::Sm);
+            let buttons = row()
+                .gap(8.0)
+                .child(button("Start").on_press_tx(|_: &mut State, tx| MessageScroller::scroll_to_start("jump", tx)).build(theme))
+                .child(button("Number 10").on_press_tx(|_: &mut State, tx| MessageScroller::scroll_to_message("jump", "10", 16.0, tx)).build(theme))
+                .child(button("End").on_press_tx(|_: &mut State, tx| MessageScroller::scroll_to_end("jump", tx)).build(theme));
+            col().w_full().max_w(360.0).gap(12.0).child(scroller.build(theme)).child(buttons)
+            
+        };
+    }
+}
+
+mod message_scroller_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{Bubble, BubbleContent, BubbleVariant, Button, Message, MessageScroller, Size, Variant};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            let older = Button::new("Load older messages").variant(Variant::Outline).size(Size::Sm).on_press(|s: &mut State| s.count += 5);
+            let mut scroller = MessageScroller::new("history").class("h-64 rounded-md border").content_class("p-4 gap-4").auto_scroll(true);
+            for i in 0..8 + state.count {
+                let number = 100 - state.count + i;
+                let bubble = Bubble::new().variant(BubbleVariant::Muted).content(BubbleContent::new(format!("Message number {number}")));
+                scroller = scroller.item(number.to_string(), Message::new().bubble(bubble).build(theme));
+            }
+            col().w_full().max_w(360.0).gap(12.0).child(older.build(theme).self_start()).child(scroller.build(theme))
+            
+        };
+    }
+}
+
 mod navigation_menu_0 {
     use super::*;
     use rune::TextStyle;
@@ -3961,6 +4031,9 @@ fn docs_snippets_build() {
     message_0::f(&theme, &mut layer, &state);
     message_1::f(&theme, &mut layer, &state);
     message_2::f(&theme, &mut layer, &state);
+    message_scroller_0::f(&theme, &mut layer, &state);
+    message_scroller_1::f(&theme, &mut layer, &state);
+    message_scroller_2::f(&theme, &mut layer, &state);
     navigation_menu_0::f(&theme, &mut layer, &state);
     navigation_menu_1::f(&theme, &mut layer, &state);
     pagination_0::f(&theme, &mut layer, &state);
