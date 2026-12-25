@@ -15,6 +15,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Avatar](components/avatar.md) |
 | [Badge](components/badge.md) |
 | [Breadcrumb](components/breadcrumb.md) |
+| [Bubble](components/bubble.md) |
 | [Button](components/button.md) |
 | [Button Group](components/button-group.md) |
 | [Calendar](components/calendar.md) |

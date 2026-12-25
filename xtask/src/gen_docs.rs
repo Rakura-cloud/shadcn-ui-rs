@@ -26,6 +26,7 @@ const SCENE: &[(&str, Option<&str>)] = &[
     ("avatar", Some("display")),
     ("badge", Some("display")),
     ("breadcrumb", Some("blocks")),
+    ("bubble", Some("chat")),
     ("button", Some("buttons")),
     ("button-group", Some("controls")),
     ("calendar", Some("calendar")),
