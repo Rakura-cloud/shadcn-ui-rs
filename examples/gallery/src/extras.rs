@@ -48,8 +48,7 @@ impl Default for State {
 }
 
 pub fn native_select_section(theme: &Theme, state: &State, layer: &mut Vec<El>) -> El {
-    let status = Select::new("ns-status")
-        .native(true)
+    let status = NativeSelect::new("ns-status")
         .class("w-[220px]")
         .value(Some(&state.native_value[0]))
         .open(state.native_open[0])
@@ -58,8 +57,7 @@ pub fn native_select_section(theme: &Theme, state: &State, layer: &mut Vec<El>) 
         .item("done", "Done")
         .on_change(|s: &mut App, v| s.extras.native_value[0] = v.to_string(), |s: &mut App, open| s.extras.native_open[0] = open)
         .build(theme, layer);
-    let department = Select::new("ns-dept")
-        .native(true)
+    let department = NativeSelect::new("ns-dept")
         .size(SelectSize::Sm)
         .class("w-[220px]")
         .value(Some(&state.native_value[1]))
@@ -69,8 +67,7 @@ pub fn native_select_section(theme: &Theme, state: &State, layer: &mut Vec<El>) 
         .item("frontend", "Frontend")
         .on_change(|s: &mut App, v| s.extras.native_value[1] = v.to_string(), |s: &mut App, open| s.extras.native_open[1] = open)
         .build(theme, layer);
-    let role = Select::new("ns-role")
-        .native(true)
+    let role = NativeSelect::new("ns-role")
         .invalid(true)
         .class("w-[220px]")
         .value(Some(&state.native_value[2]))
@@ -79,8 +76,7 @@ pub fn native_select_section(theme: &Theme, state: &State, layer: &mut Vec<El>) 
         .item("admin", "Admin")
         .on_change(|s: &mut App, v| s.extras.native_value[2] = v.to_string(), |s: &mut App, open| s.extras.native_open[2] = open)
         .build(theme, layer);
-    let disabled =
-        Select::new("ns-off").native(true).disabled(true).class("w-[220px]").value(Some("")).item("", "Disabled").build(theme, layer);
+    let disabled = NativeSelect::new("ns-off").disabled(true).class("w-[220px]").value(Some("")).item("", "Disabled").build(theme, layer);
     let anchor = |el: El| row().items_start().child(el);
     page(theme, "Native select", "A styled system select (closed).").child(
         col().w_full().gap(24.0).items_start().child(anchor(status)).child(anchor(department)).child(anchor(role)).child(anchor(disabled)),

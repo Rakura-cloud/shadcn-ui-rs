@@ -46,6 +46,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Menubar](components/menubar.md) |
 | [Message](components/message.md) |
 | [Message Scroller](components/message-scroller.md) |
+| [Native Select](components/native-select.md) |
 | [Navigation Menu](components/navigation-menu.md) |
 | [Pagination](components/pagination.md) |
 | [Popover](components/popover.md) |

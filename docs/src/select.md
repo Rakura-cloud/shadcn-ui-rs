@@ -105,20 +105,4 @@ col()
 
 ### Native
 
-`native(true)` is shadcn's `NativeSelect`: a plain bordered box with a chevron.
-
-```rust
-use shadcn_ui_rs::components::Select;
-
-Select::new("status")
-    .native(true)
-    .class("w-[220px]")
-    .value(Some(state.pick.as_deref().unwrap_or("")))
-    .open(state.open)
-    .item("", "Select status")
-    .item("todo", "Todo")
-    .item("in-progress", "In Progress")
-    .item("done", "Done")
-    .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
-    .build(theme, layer)
-```
+For the look of a system select, see [Native Select](native-select.md).

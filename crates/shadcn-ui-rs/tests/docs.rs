@@ -2662,6 +2662,102 @@ mod message_scroller_2 {
     }
 }
 
+mod native_select_0 {
+    use super::*;
+    use shadcn_ui_rs::components::NativeSelect;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            NativeSelect::new("status")
+                .class("w-[220px]")
+                .value(Some(state.pick.as_deref().unwrap_or("")))
+                .open(state.open)
+                .item("", "Select status")
+                .item("todo", "Todo")
+                .item("in-progress", "In Progress")
+                .item("done", "Done")
+                .item("cancelled", "Cancelled")
+                .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod native_select_1 {
+    use super::*;
+    use shadcn_ui_rs::components::NativeSelect;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            NativeSelect::new("department")
+                .class("w-[220px]")
+                .value(Some(state.pick.as_deref().unwrap_or("")))
+                .open(state.open)
+                .item("", "Select department")
+                .label("Engineering")
+                .item("frontend", "Frontend")
+                .item("backend", "Backend")
+                .item("devops", "DevOps")
+                .label("Sales")
+                .item("sales-rep", "Sales Rep")
+                .item("account-manager", "Account Manager")
+                .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod native_select_2 {
+    use super::*;
+    use shadcn_ui_rs::components::{NativeSelect, SelectSize};
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            NativeSelect::new("priority")
+                .size(SelectSize::Sm)
+                .class("w-[160px]")
+                .value(Some(state.pick.as_deref().unwrap_or("medium")))
+                .open(state.open)
+                .item("low", "Low")
+                .item("medium", "Medium")
+                .item("high", "High")
+                .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+                .build(theme, layer)
+            
+        };
+    }
+}
+
+mod native_select_3 {
+    use super::*;
+    use shadcn_ui_rs::components::NativeSelect;
+    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
+        let _ = {
+            
+            // The second is invalid until a role is picked.
+            col()
+                .gap(16.0)
+                .child(NativeSelect::new("off").disabled(true).class("w-[220px]").value(Some("")).item("", "Disabled").build(theme, layer))
+                .child(
+                    NativeSelect::new("role")
+                        .class("w-[220px]")
+                        .invalid(state.pick.as_deref().unwrap_or("").is_empty())
+                        .value(Some(state.pick.as_deref().unwrap_or("")))
+                        .open(state.open)
+                        .item("", "Select role")
+                        .item("admin", "Admin")
+                        .item("editor", "Editor")
+                        .item("viewer", "Viewer")
+                        .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
+                        .build(theme, layer),
+                )
+            
+        };
+    }
+}
+
 mod navigation_menu_0 {
     use super::*;
     use rune::TextStyle;
@@ -3214,28 +3310,6 @@ mod select_3 {
                         .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
                         .build(theme, layer),
                 )
-            
-        };
-    }
-}
-
-mod select_4 {
-    use super::*;
-    use shadcn_ui_rs::components::Select;
-    pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
-        let _ = {
-            
-            Select::new("status")
-                .native(true)
-                .class("w-[220px]")
-                .value(Some(state.pick.as_deref().unwrap_or("")))
-                .open(state.open)
-                .item("", "Select status")
-                .item("todo", "Todo")
-                .item("in-progress", "In Progress")
-                .item("done", "Done")
-                .on_change(|s: &mut State, v: &str| s.pick = Some(v.to_string()), |s: &mut State, open: bool| s.open = open)
-                .build(theme, layer)
             
         };
     }
@@ -4302,6 +4376,10 @@ fn docs_snippets_build() {
     message_scroller_0::f(&theme, &mut layer, &state);
     message_scroller_1::f(&theme, &mut layer, &state);
     message_scroller_2::f(&theme, &mut layer, &state);
+    native_select_0::f(&theme, &mut layer, &state);
+    native_select_1::f(&theme, &mut layer, &state);
+    native_select_2::f(&theme, &mut layer, &state);
+    native_select_3::f(&theme, &mut layer, &state);
     navigation_menu_0::f(&theme, &mut layer, &state);
     navigation_menu_1::f(&theme, &mut layer, &state);
     pagination_0::f(&theme, &mut layer, &state);
@@ -4324,7 +4402,6 @@ fn docs_snippets_build() {
     select_1::f(&theme, &mut layer, &state);
     select_2::f(&theme, &mut layer, &state);
     select_3::f(&theme, &mut layer, &state);
-    select_4::f(&theme, &mut layer, &state);
     separator_0::f(&theme, &mut layer, &state);
     separator_1::f(&theme, &mut layer, &state);
     sheet_0::f(&theme, &mut layer, &state);

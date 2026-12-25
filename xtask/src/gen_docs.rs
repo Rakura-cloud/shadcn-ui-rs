@@ -57,6 +57,7 @@ const SCENE: &[(&str, Option<&str>)] = &[
     ("menubar", Some("menubar")),
     ("message", Some("chat")),
     ("message-scroller", Some("message-scroller")),
+    ("native-select", Some("nativeselect")),
     ("navigation-menu", Some("navmenu")),
     ("pagination", Some("blocks")),
     ("popover", Some("popups")),
