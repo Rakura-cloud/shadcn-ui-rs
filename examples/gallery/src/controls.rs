@@ -12,7 +12,7 @@ pub struct State {
     pub search: TextEdit,
     pub url: TextEdit,
     pub ask: TextEdit,
-    pub otp: String,
+    pub otp: TextEdit,
     pub radio: &'static str,
     pub pressed: bool,
     /// The standalone toggles after the first: icon outline, Italic, Small, Large.
@@ -31,7 +31,7 @@ impl Default for State {
             search: TextEdit::new(""),
             url: TextEdit::new(""),
             ask: TextEdit::new(""),
-            otp: "123".to_string(),
+            otp: TextEdit::new("123"),
             radio: "comfortable",
             pressed: false,
             more: [false; 4],
@@ -218,7 +218,7 @@ fn input_groups(theme: &Theme, state: &State) -> El {
 }
 
 fn otp(theme: &Theme, state: &State) -> El {
-    InputOTP::new(6).groups([3, 3]).value(state.otp.clone()).on_change(|s: &mut App, v| s.controls.otp = v).build(theme)
+    InputOTP::new(6).groups([3, 3]).value(&state.otp).on_edit(|s: &mut App| &mut s.controls.otp).build(theme)
 }
 
 fn fields(theme: &Theme) -> El {

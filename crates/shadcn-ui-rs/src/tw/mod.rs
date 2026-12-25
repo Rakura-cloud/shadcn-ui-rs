@@ -161,6 +161,8 @@ pub struct Style {
     pub text_align: Option<rune::Align>,
     /// `flex-1` / `grow`.
     pub grow: Option<f32>,
+    /// `shrink`, which Rune leaves off where CSS has it on.
+    pub shrink: bool,
     /// `aspect-square` (1) / `aspect-video` (16/9): width over height.
     pub aspect: Option<f32>,
     /// `flex-wrap`.
@@ -212,6 +214,7 @@ impl Default for Style {
             italic: false,
             text_align: None,
             grow: None,
+            shrink: false,
             aspect: None,
             wrap: false,
             border_dashed: false,

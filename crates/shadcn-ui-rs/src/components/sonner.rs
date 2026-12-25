@@ -18,7 +18,7 @@ use rune::{Color, Cursor, Edge, El, Icon, LoopSpec, Phase, TextStyle, Transition
 use crate::icons;
 use crate::theme::Theme;
 
-/// `--width: 356px`, `--offset: 24px`, the gap between expanded toasts, `visibleToasts`.
+/// `--width: 356px` (less on a phone, where a toast fills the width), `--offset: 24px`, the gap between expanded toasts, `visibleToasts`.
 const WIDTH: f32 = 356.0;
 const OFFSET: f32 = 24.0;
 const GAP: f32 = 14.0;
@@ -160,8 +160,15 @@ impl Toaster {
         let skip = self.toasts.len().saturating_sub(VISIBLE);
         // `transition: transform 400ms, opacity 400ms, height 400ms` (sonner's styles.css, default `ease`): the toasts below
         // the one that left close the gap on the same 400 ms.
-        let mut stack =
-            col().gap(GAP).items_end().motion(crate::motion::css(DURATION)).transition(crate::motion::holder(DURATION, DURATION));
+        let mut stack = col()
+            .w_full()
+            .max_w(WIDTH)
+            .shrink()
+            .min_w(0.0)
+            .gap(GAP)
+            .items_end()
+            .motion(crate::motion::css(DURATION))
+            .transition(crate::motion::holder(DURATION, DURATION));
         if self.stack && !self.hovered {
             // `data-expanded='false'`: the front toast sets the size, the ones behind are its shape, scaled and lifted
             // (their content is `opacity: 0`).
@@ -205,7 +212,7 @@ impl Toaster {
                 .h_full()
                 .justify_end()
                 .items_end()
-                .child(stack.mr(OFFSET).mb(OFFSET))
+                .child(stack.mx(OFFSET).mb(OFFSET))
                 .role("region")
                 .label("Notifications"),
         );
@@ -232,7 +239,7 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
     let mut el = row()
         .key(toast.key)
         .role("status")
-        .w(WIDTH)
+        .w_full()
         .items_center()
         .gap(6.0)
         .padding(16.0)

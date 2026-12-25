@@ -14,7 +14,7 @@ use crate::tw::{Style, merge_classes};
 part!(box Empty, "flex min-w-0 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12");
 // `w-full` is added: a CSS flex item shrinks to its container, Rune's centred one does not.
 part!(box EmptyHeader, "flex w-full max-w-sm flex-col items-center gap-2 text-center");
-part!(text EmptyTitle, "text-lg font-medium tracking-tight text-center");
+part!(text EmptyTitle, "w-full text-lg font-medium tracking-tight text-center");
 part!(text EmptyDescription, "w-full text-sm/relaxed text-muted-foreground text-center");
 part!(box EmptyContent, "flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance");
 

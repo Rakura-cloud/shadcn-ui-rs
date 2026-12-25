@@ -12,12 +12,12 @@ _Shown in the `controls` gallery scene (full page, click to open)._
 
 ## Usage
 
-`InputOTP::new(length)` takes the number of slots. The value is your state.
+`InputOTP::new(length)` takes the number of slots. The code is a `TextEdit` in your state, as for an [Input](input.md): `on_edit` reaches it, and `on_change` runs after each edit.
 
 ```rust
 use shadcn_ui_rs::components::InputOTP;
 
-InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
+InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(&state.code).on_edit(|s: &mut State| &mut s.code).build(theme)
 ```
 
 ## Examples
@@ -29,8 +29,9 @@ Here any code but 1234 is wrong.
 ```rust
 use shadcn_ui_rs::components::InputOTP;
 
-let wrong = state.value.len() == 4 && state.value != "1234";
-let said = match state.value.len() {
+let code = state.code.text.as_str();
+let wrong = code.len() == 4 && code != "1234";
+let said = match code.len() {
     4 if wrong => "Wrong code",
     4 => "Welcome back",
     _ => "Enter your code",
@@ -38,7 +39,7 @@ let said = match state.value.len() {
 col()
     .items_center()
     .gap(12.0)
-    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(state.value.clone()).invalid(wrong).on_change(|s: &mut State, v: String| s.value = v).build(theme))
+    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(&state.code).invalid(wrong).on_edit(|s: &mut State| &mut s.code).build(theme))
     .child(text(said).color(if wrong { theme.colors.destructive } else { theme.colors.muted_foreground }))
 ```
 
@@ -59,18 +60,17 @@ InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(the
 | `new(length: usize) -> InputOTP` | Creates it with the given arguments. |
 | `key(key: impl Into<String>) -> Self` | Sets `key`. |
 | `aria_label(label: impl Into<String>) -> Self` | The accessible name. |
-| `value(value: impl Into<String>) -> Self` | The current value. The caller owns this state. |
+| `value(edit: &TextEdit) -> Self` | The current value. The caller owns this state. |
 | `groups(groups: impl IntoIterator<Item = usize>) -> Self` | Sets `groups`. |
 | `disabled(disabled: bool) -> Self` | Disables it: 50% opacity and no pointer events. |
 | `invalid(invalid: bool) -> Self` | Marks it `aria-invalid`: destructive border and ring. |
 | `class(class: impl AsRef<str>) -> Self` | Extra Tailwind classes, merged after the component's own (like React's `className`). |
-| `on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self` | Called when the value changes. Receives the app state and the new value. |
+| `on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self` | Called as the text is edited. |
+| `on_change<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self` | Called when the value changes. Receives the app state and the new value. |
 | `build(theme: &Theme) -> El` | Builds the Rune element for `theme`. Add it to the tree with `.child(..)`. |
 
 ## Differences from React
 
-The web component is one hidden `<input>` drawn as slots. Here each slot is a focusable box and
-the group handles keys while focus is inside it: typed text is appended (up to the length),
-Backspace removes the last character, and focus follows to the next empty slot. The value is
-the caller's state. Differences: the active slot's
-border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops.
+One see-through text field over the slots, as on the web, so a phone raises its keyboard and a paste fills them
+all. The value is a `TextEdit` in the caller's state, as for `super::Input`; the field keeps it to `length`
+characters without spaces, and typing always goes on at the end.

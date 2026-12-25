@@ -33,6 +33,7 @@ struct State {
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
+    cx.web_focus();
     let theme = if cx.system_dark() { Theme::dark() } else { Theme::light() };
     col().w_full().h_full().padding(32.0).fill(theme.colors.background).child(
         Button::new(format!("Clicked {} times", state.count))
@@ -50,7 +51,7 @@ fn main() {
 }
 ```
 
-`fonts` and `families` load Geist, the typeface shadcn uses. In the snippets below, `theme` is a `&Theme`.
+`cx.web_focus()` makes the keyboard work as it does on a web page: a button takes focus when clicked and Enter presses it. Without it, Rune follows native apps, where only Space does. `fonts` and `families` load Geist, the typeface shadcn uses. In the snippets below, `theme` is a `&Theme`.
 
 ## State
 

@@ -378,12 +378,12 @@ mod tests {
         press_key(&mut rt, "cal-month-trigger");
         assert_eq!(rt.state.menu, Some(CaptionMenu::Month), "the month list opens");
         assert!(rt.state.open);
-        // February, not December: the list scrolls, and December's row sits below its visible part.
-        press_name(&mut rt, "Feb", "option");
-        assert_eq!(rt.state.month, Date::new(2026, 2, 1), "picking Feb shows February");
+        // The list opens scrolled to November, so October is in sight.
+        press_name(&mut rt, "Oct", "option");
+        assert_eq!(rt.state.month, Date::new(2026, 10, 1), "picking Oct shows October");
         assert_eq!(rt.state.menu, None, "the list closes over its pick");
         assert!(rt.state.open, "the popover stays open");
-        assert!(centre(&rt, "cal-day-2026-2-14", "", "").is_some(), "and now shows February's days");
+        assert!(centre(&rt, "cal-day-2026-10-14", "", "").is_some(), "and now shows October's days");
     }
 
     #[test]

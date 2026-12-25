@@ -6,7 +6,7 @@ use shadcn_ui_rs::{Theme, icons};
 use rune::{El, col, row, text, TextEdit};
 use shadcn_ui_rs::components::{DataTableState, Date, DateRange, QuestionnaireAnswers};
 
-pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32, pub answers: QuestionnaireAnswers, pub table: DataTableState }
+pub struct State { pub count: u32, pub on: bool, pub open: bool, pub value: String, pub tab: String, pub index: usize, pub hover: Option<usize>, pub text: TextEdit, pub query: TextEdit, pub name: TextEdit, pub email: TextEdit, pub code: TextEdit, pub message: TextEdit, pub search: TextEdit, pub num: f32, pub pick: Option<String>, pub month: Date, pub day: Option<Date>, pub range: DateRange, pub at: Option<(f32, f32)>, pub list: Vec<String>, pub sizes: Vec<f32>, pub sizes2: Vec<f32>, pub due: f32, pub answers: QuestionnaireAnswers, pub table: DataTableState }
 
 mod accordion_0 {
     use super::*;
@@ -2380,7 +2380,7 @@ mod input_otp_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
+            InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(&state.code).on_edit(|s: &mut State| &mut s.code).build(theme)
             
         };
     }
@@ -2392,8 +2392,9 @@ mod input_otp_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) {
         let _ = {
             
-            let wrong = state.value.len() == 4 && state.value != "1234";
-            let said = match state.value.len() {
+            let code = state.code.text.as_str();
+            let wrong = code.len() == 4 && code != "1234";
+            let said = match code.len() {
                 4 if wrong => "Wrong code",
                 4 => "Welcome back",
                 _ => "Enter your code",
@@ -2401,7 +2402,7 @@ mod input_otp_1 {
             col()
                 .items_center()
                 .gap(12.0)
-                .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(state.value.clone()).invalid(wrong).on_change(|s: &mut State, v: String| s.value = v).build(theme))
+                .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(&state.code).invalid(wrong).on_edit(|s: &mut State| &mut s.code).build(theme))
                 .child(text(said).color(if wrong { theme.colors.destructive } else { theme.colors.muted_foreground }))
             
         };
@@ -4478,6 +4479,7 @@ mod getting_started_0 {
             }
             
             fn view(state: &State, cx: &mut Cx<State>) -> El {
+                cx.web_focus();
                 let theme = if cx.system_dark() { Theme::dark() } else { Theme::light() };
                 col().w_full().h_full().padding(32.0).fill(theme.colors.background).child(
                     Button::new(format!("Clicked {} times", state.count))
@@ -4558,7 +4560,7 @@ mod getting_started_4 {
 fn docs_snippets_build() {
     let theme = Theme::light();
     let mut layer = Vec::new();
-    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0, answers: QuestionnaireAnswers::new(), table: DataTableState::new() };
+    let state = State { count: 0, on: false, open: false, value: String::new(), tab: String::new(), index: 0, hover: None, text: TextEdit::new(""), query: TextEdit::new(""), name: TextEdit::new(""), email: TextEdit::new(""), code: TextEdit::default(), message: TextEdit::new(""), search: TextEdit::new(""), num: 50.0, pick: None, month: Date::new(2026, 11, 1), day: None, range: DateRange::default(), at: None, list: Vec::new(), sizes: Vec::new(), sizes2: Vec::new(), due: 0.0, answers: QuestionnaireAnswers::new(), table: DataTableState::new() };
     accordion_0::f(&theme, &mut layer, &state);
     accordion_1::f(&theme, &mut layer, &state);
     accordion_2::f(&theme, &mut layer, &state);

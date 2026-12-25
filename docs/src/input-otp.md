@@ -2,12 +2,12 @@ Accessible one-time password component with copy-paste functionality.
 
 ## Usage
 
-`InputOTP::new(length)` takes the number of slots. The value is your state.
+`InputOTP::new(length)` takes the number of slots. The code is a `TextEdit` in your state, as for an [Input](input.md): `on_edit` reaches it, and `on_change` runs after each edit.
 
 ```rust
 use shadcn_ui_rs::components::InputOTP;
 
-InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)
+InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(&state.code).on_edit(|s: &mut State| &mut s.code).build(theme)
 ```
 
 ## Examples
@@ -19,8 +19,9 @@ Here any code but 1234 is wrong.
 ```rust
 use shadcn_ui_rs::components::InputOTP;
 
-let wrong = state.value.len() == 4 && state.value != "1234";
-let said = match state.value.len() {
+let code = state.code.text.as_str();
+let wrong = code.len() == 4 && code != "1234";
+let said = match code.len() {
     4 if wrong => "Wrong code",
     4 => "Welcome back",
     _ => "Enter your code",
@@ -28,7 +29,7 @@ let said = match state.value.len() {
 col()
     .items_center()
     .gap(12.0)
-    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(state.value.clone()).invalid(wrong).on_change(|s: &mut State, v: String| s.value = v).build(theme))
+    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(&state.code).invalid(wrong).on_edit(|s: &mut State| &mut s.code).build(theme))
     .child(text(said).color(if wrong { theme.colors.destructive } else { theme.colors.muted_foreground }))
 ```
 

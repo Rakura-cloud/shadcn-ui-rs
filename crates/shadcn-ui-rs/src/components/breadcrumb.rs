@@ -10,10 +10,11 @@ use crate::icons::{CHEVRON_RIGHT, ELLIPSIS};
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
 
-part!(box Breadcrumb, "");
-part!(box BreadcrumbList, "flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5");
-part!(box BreadcrumbItem, "inline-flex items-center gap-1.5");
-part!(line BreadcrumbPage, "text-sm font-normal text-foreground");
+// `min-w-0 shrink` is added on each level: a CSS flex item shrinks and wraps, Rune's has to be told.
+part!(box Breadcrumb, "min-w-0 shrink");
+part!(box BreadcrumbList, "flex min-w-0 shrink flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5");
+part!(box BreadcrumbItem, "inline-flex min-w-0 shrink items-center gap-1.5");
+part!(text BreadcrumbPage, "min-w-0 shrink text-sm font-normal text-foreground");
 
 const LINK_CLASSES: &str = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 
@@ -42,8 +43,8 @@ impl BreadcrumbLink {
 
     pub fn build(self, theme: &Theme) -> El {
         let style = Style::parse(&merge_classes([LINK_CLASSES, &self.class]), theme);
-        let mut label = text(self.label).font(style.text_style()).color(style.resolved_text_color(theme)).single_line();
-        let mut el = style.apply(row(), theme).role("link");
+        let mut label = text(self.label).font(style.text_style()).color(style.resolved_text_color(theme)).wrap().shrink();
+        let mut el = style.apply(row(), theme).min_w(0.0).shrink().role("link");
         if let Some(hover) = style.hover.foreground {
             el = crate::motion::hover_transition(el).hover_group();
             label = label.group_color(hover);

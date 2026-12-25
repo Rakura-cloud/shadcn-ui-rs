@@ -58,6 +58,7 @@ pub(crate) fn section_title(value: impl Into<String>, theme: &Theme) -> El {
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
+    cx.web_focus();
     let theme = if cx.system_dark() { Theme::dark() } else { Theme::light() };
     let show = |name: &str| state.only.is_none() || state.only == Some(name);
     if state.only.is_some_and(|o| o.starts_with("sidebar")) {

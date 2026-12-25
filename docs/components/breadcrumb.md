@@ -71,6 +71,8 @@ Breadcrumb::new()
 
 ### `Breadcrumb`
 
+Base classes: `min-w-0 shrink`.
+
 | Method | Description |
 |---|---|
 | `new() -> Self` | Creates the container. |
@@ -82,7 +84,7 @@ Breadcrumb::new()
 
 ### `BreadcrumbList`
 
-Base classes: `flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5`.
+Base classes: `flex min-w-0 shrink flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5`.
 
 | Method | Description |
 |---|---|
@@ -95,7 +97,7 @@ Base classes: `flex flex-wrap items-center gap-1.5 text-sm break-words text-mute
 
 ### `BreadcrumbItem`
 
-Base classes: `inline-flex items-center gap-1.5`.
+Base classes: `inline-flex min-w-0 shrink items-center gap-1.5`.
 
 | Method | Description |
 |---|---|
@@ -108,7 +110,7 @@ Base classes: `inline-flex items-center gap-1.5`.
 
 ### `BreadcrumbPage`
 
-Base classes: `text-sm font-normal text-foreground`.
+Base classes: `min-w-0 shrink text-sm font-normal text-foreground`.
 
 | Method | Description |
 |---|---|

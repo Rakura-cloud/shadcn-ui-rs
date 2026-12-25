@@ -77,7 +77,7 @@ pub type Press = Rc<dyn Fn(&mut dyn Any)>;
 pub type Wire = Rc<dyn Fn(El, Option<Press>) -> El>;
 /// Makes a sub menu's open state follow the hover: `true` on its trigger, `false` on a sibling.
 type Hover = Rc<dyn Fn(El, bool) -> El>;
-/// Adds a sub menu's keys: Right on its trigger opens it and focuses `String` (its content), Left
+/// Adds a sub menu's keys: Right, Enter or Space on its trigger opens it and focuses `String` (its content), Left
 /// inside it (`true`) closes it and focuses `String` (the trigger).
 type Keys = Rc<dyn Fn(El, bool, String) -> El>;
 
@@ -245,12 +245,17 @@ impl MenuSub {
         let key_f = f.clone();
         self.keys = Some(Rc::new(move |el, inside, focus| {
             let f = key_f.clone();
-            let (want, open) = if inside { (rune::Key::Left, false) } else { (rune::Key::Right, true) };
             el.on_key(move |s: &mut S, key, tx| {
-                if key.key != want {
+                let wanted = match &key.key {
+                    rune::Key::Left => inside,
+                    rune::Key::Right | rune::Key::Enter => !inside,
+                    rune::Key::Text(t) => !inside && t == " ",
+                    _ => false,
+                };
+                if !wanted {
                     return false;
                 }
-                f(s, open);
+                f(s, !inside);
                 tx.focus(focus.clone(), true);
                 true
             })
@@ -274,6 +279,19 @@ enum Entry {
     Label(String, bool),
     Separator,
     Sub(MenuSub),
+}
+
+impl Entry {
+    /// Whether focus can rest on it.
+    fn enabled(&self) -> bool {
+        match self {
+            Entry::Item(item) => !item.disabled,
+            Entry::Check(item) => !item.disabled,
+            Entry::Radio(item) => !item.disabled,
+            Entry::Sub(_) => true,
+            Entry::Label(..) | Entry::Separator => false,
+        }
+    }
 }
 
 /// The entries of one menu: `DropdownMenuContent`'s children.
@@ -339,7 +357,10 @@ pub(crate) fn surface(theme: &Theme, kind: MenuKind, class: &str, key: &str, men
     if height > MAX_H {
         content = content.max_h(MAX_H).scroll(rune::ScrollSpec { stick_bottom: false });
     }
-    content.children(entries(theme, kind, key, menu, wire, subs))
+    // Focus goes to the first entry that can be chosen, so the arrows and Enter work from the start.
+    let first = menu.entries.iter().position(Entry::enabled);
+    let rows = entries(theme, kind, key, menu, wire, subs).into_iter().enumerate();
+    content.children(rows.map(|(i, el)| if Some(i) == first { el.autofocus() } else { el }))
 }
 
 fn entries(theme: &Theme, kind: MenuKind, key: &str, menu: Menu, wire: Option<&Wire>, subs: &mut Vec<El>) -> Vec<El> {

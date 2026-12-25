@@ -2276,7 +2276,7 @@ mod ex_input_otp_0 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value[104].clone()).on_change(|s: &mut State, v: String| s.value[104] = v).build(theme)
+InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(&state.code[104]).on_edit(|s: &mut State| &mut s.code[104]).build(theme)
         })
     }
 }
@@ -2287,8 +2287,9 @@ mod ex_input_otp_1 {
     pub fn f(theme: &Theme, layer: &mut Vec<El>, state: &State) -> Option<El> {
         Preview::preview({
 
-let wrong = state.value[105].len() == 4 && state.value[105] != "1234";
-let said = match state.value[105].len() {
+let code = state.code[105].text.as_str();
+let wrong = code.len() == 4 && code != "1234";
+let said = match code.len() {
     4 if wrong => "Wrong code",
     4 => "Welcome back",
     _ => "Enter your code",
@@ -2296,7 +2297,7 @@ let said = match state.value[105].len() {
 col()
     .items_center()
     .gap(12.0)
-    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(state.value[105].clone()).invalid(wrong).on_change(|s: &mut State, v: String| s.value[105] = v).build(theme))
+    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(&state.code[105]).invalid(wrong).on_edit(|s: &mut State| &mut s.code[105]).build(theme))
     .child(text(said).color(if wrong { theme.colors.destructive } else { theme.colors.muted_foreground }))
         })
     }
@@ -4276,6 +4277,7 @@ struct State {
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
+    cx.web_focus();
     let theme = if cx.system_dark() { Theme::dark() } else { Theme::light() };
     col().w_full().h_full().padding(32.0).fill(theme.colors.background).child(
         Button::new(format!("Clicked {} times", state.count))
@@ -4372,6 +4374,7 @@ struct State {
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
+    cx.web_focus();
     let theme = if cx.system_dark() { Theme::dark() } else { Theme::light() };
     col().w_full().h_full().padding(32.0).fill(theme.colors.background).child(
         Button::new(format!("Clicked {} times", state.count))
@@ -4387,7 +4390,7 @@ fn main() {
         ..AppSpec::new("My app", (480.0, 320.0), || State { count: 0 }, view)
     });
 }"####, ex_getting_started_0::f),
-        Block::P(r####"fonts and families load Geist, the typeface shadcn uses. In the snippets below, theme is a &Theme."####, &[(0, 5, 0), (10, 18, 0), (80, 85, 0), (91, 97, 0)]),
+        Block::P(r####"cx.web_focus() makes the keyboard work as it does on a web page: a button takes focus when clicked and Enter presses it. Without it, Rune follows native apps, where only Space does. fonts and families load Geist, the typeface shadcn uses. In the snippets below, theme is a &Theme."####, &[(0, 14, 0), (182, 187, 0), (192, 200, 0), (262, 267, 0), (273, 279, 0)]),
         Block::H2(r####"State"####),
         Block::P(r####"Components keep no state, like controlled components in React. An open dialog, the active tab and the text in an input are all fields of yours: pass them in, change them in a handler."####, &[]),
         Block::Example(r####"use shadcn_ui_rs::components::Switch;
@@ -4862,15 +4865,16 @@ Breadcrumb::new()
     .build(theme)"####, ex_breadcrumb_1::f),
         Block::H2(r####"API reference"####),
         Block::H3(r####"Breadcrumb"####),
+        Block::P(r####"Base classes: min-w-0 shrink."####, &[(14, 28, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"BreadcrumbList"####),
-        Block::P(r####"Base classes: flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5."####, &[(14, 102, 0)]),
+        Block::P(r####"Base classes: flex min-w-0 shrink flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5."####, &[(14, 117, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"BreadcrumbItem"####),
-        Block::P(r####"Base classes: inline-flex items-center gap-1.5."####, &[(14, 46, 0)]),
+        Block::P(r####"Base classes: inline-flex min-w-0 shrink items-center gap-1.5."####, &[(14, 61, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"BreadcrumbPage"####),
-        Block::P(r####"Base classes: text-sm font-normal text-foreground."####, &[(14, 49, 0)]),
+        Block::P(r####"Base classes: min-w-0 shrink text-sm font-normal text-foreground."####, &[(14, 64, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Self"####,r####"Creates the text with this label."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"BreadcrumbLink"####),
         Block::P(r####"A link in the trail; hover:text-foreground is wired, navigation is the caller's on_press."####, &[(21, 42, 0), (80, 88, 0)]),
@@ -5240,7 +5244,7 @@ Calendar::new(state.month).key("dropdowns")
         Block::H3(r####"Functions"####),
         Block::Table(&[r####"Function"####,r####"Description"####], &[&[r####"days_in_month(year: i32, month: u32) -> u32"####,r####"Sets days_in_month."####]]),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"Weeks start on Sunday and outside days show (one month by default, Calendar::months for several): mode="single" through Calendar::selected and mode="range" through Calendar::range (with Range::pick applying react-day-picker's rules to a pressed day). The shown month, the selection and today are the caller's state: Rune has no clock on every target, so today is passed in. Calendar::disabled is react-day-picker's disabled matcher: those days are dimmed and take no press. captionLayout="dropdown" is Calendar::caption_dropdowns: month and year super::Selects in place of the label, which push their lists into the layer, so build with Calendar::build_in. Gaps: week numbers, and keyboard movement beyond Rune's arrow-key focus group (it does not cross months)."####, &[(67, 83, 0), (98, 111, 0), (120, 138, 0), (143, 155, 0), (164, 179, 0), (186, 197, 0), (286, 291, 0), (354, 359, 0), (374, 392, 0), (415, 423, 0), (474, 498, 0), (502, 529, 0), (546, 559, 0), (637, 655, 0)]),
+        Block::P(r####"Weeks start on Sunday and outside days show (one month by default, Calendar::months for several): mode="single" through Calendar::selected and mode="range" through Calendar::range (with Range::pick applying react-day-picker's rules to a pressed day). The shown month, the selection and today are the caller's state: Rune has no clock on every target, so today is passed in. Calendar::disabled is react-day-picker's disabled matcher: those days are dimmed and take no press. captionLayout="dropdown" is Calendar::caption_dropdowns: month and year super::Selects in place of the label, which push their lists into the layer, so build with Calendar::build_in. Gap: week numbers."####, &[(67, 83, 0), (98, 111, 0), (120, 138, 0), (143, 155, 0), (164, 179, 0), (186, 197, 0), (286, 291, 0), (354, 359, 0), (374, 392, 0), (415, 423, 0), (474, 498, 0), (502, 529, 0), (546, 559, 0), (637, 655, 0)]),
     ] },
     Page { slug: r####"card"####, title: r####"Card"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Displays a card with header, content, and footer."####, &[]),
@@ -6302,7 +6306,7 @@ col()
         Block::P(r####"Base classes: flex w-full max-w-sm flex-col items-center gap-2 text-center."####, &[(14, 74, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Self"####,r####"Creates the container."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"EmptyTitle"####),
-        Block::P(r####"Base classes: text-lg font-medium tracking-tight text-center."####, &[(14, 60, 0)]),
+        Block::P(r####"Base classes: w-full text-lg font-medium tracking-tight text-center."####, &[(14, 67, 0)]),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(label: impl Into<String>) -> Self"####,r####"Creates the text with this label."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"child(child: El) -> Self"####,r####"Adds one child element."####],&[r####"children(children: impl IntoIterator<Item = El>) -> Self"####,r####"Adds several child elements."####],&[r####"style(&self, theme: &Theme) -> Style"####,r####"The base classes parsed into a Style."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H3(r####"EmptyDescription"####),
         Block::P(r####"Base classes: w-full text-sm/relaxed text-muted-foreground text-center."####, &[(14, 70, 0)]),
@@ -6548,17 +6552,18 @@ InputGroup::new()
     Page { slug: r####"input-otp"####, title: r####"Input OTP"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"Accessible one-time password component with copy-paste functionality."####, &[]),
         Block::H2(r####"Usage"####),
-        Block::P(r####"InputOTP::new(length) takes the number of slots. The value is your state."####, &[(0, 21, 0)]),
+        Block::P(r####"InputOTP::new(length) takes the number of slots. The code is a TextEdit in your state, as for an Input: on_edit reaches it, and on_change runs after each edit."####, &[(0, 21, 0), (63, 71, 0), (104, 111, 0), (128, 137, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
 
-InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(state.value.clone()).on_change(|s: &mut State, v: String| s.value = v).build(theme)"####, ex_input_otp_0::f),
+InputOTP::new(6).aria_label("One-time password").groups([3, 3]).value(&state.code).on_edit(|s: &mut State| &mut s.code).build(theme)"####, ex_input_otp_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Invalid"####),
         Block::P(r####"Here any code but 1234 is wrong."####, &[]),
         Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
 
-let wrong = state.value.len() == 4 && state.value != "1234";
-let said = match state.value.len() {
+let code = state.code.text.as_str();
+let wrong = code.len() == 4 && code != "1234";
+let said = match code.len() {
     4 if wrong => "Wrong code",
     4 => "Welcome back",
     _ => "Enter your code",
@@ -6566,7 +6571,7 @@ let said = match state.value.len() {
 col()
     .items_center()
     .gap(12.0)
-    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(state.value.clone()).invalid(wrong).on_change(|s: &mut State, v: String| s.value = v).build(theme))
+    .child(InputOTP::new(4).key("otp-invalid").aria_label("Code").value(&state.code).invalid(wrong).on_edit(|s: &mut State| &mut s.code).build(theme))
     .child(text(said).color(if wrong { theme.colors.destructive } else { theme.colors.muted_foreground }))"####, ex_input_otp_1::f),
         Block::H3(r####"Disabled"####),
         Block::Example(r####"use shadcn_ui_rs::components::InputOTP;
@@ -6574,9 +6579,9 @@ col()
 InputOTP::new(4).key("otp-disabled").aria_label("Code").disabled(true).build(theme)"####, ex_input_otp_2::f),
         Block::H2(r####"API reference"####),
         Block::H3(r####"InputOTP"####),
-        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(length: usize) -> InputOTP"####,r####"Creates it with the given arguments."####],&[r####"key(key: impl Into<String>) -> Self"####,r####"Sets key."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(value: impl Into<String>) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"groups(groups: impl IntoIterator<Item = usize>) -> Self"####,r####"Sets groups."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, String) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
+        Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new(length: usize) -> InputOTP"####,r####"Creates it with the given arguments."####],&[r####"key(key: impl Into<String>) -> Self"####,r####"Sets key."####],&[r####"aria_label(label: impl Into<String>) -> Self"####,r####"The accessible name."####],&[r####"value(edit: &TextEdit) -> Self"####,r####"The current value. The caller owns this state."####],&[r####"groups(groups: impl IntoIterator<Item = usize>) -> Self"####,r####"Sets groups."####],&[r####"disabled(disabled: bool) -> Self"####,r####"Disables it: 50% opacity and no pointer events."####],&[r####"invalid(invalid: bool) -> Self"####,r####"Marks it aria-invalid: destructive border and ring."####],&[r####"class(class: impl AsRef<str>) -> Self"####,r####"Extra Tailwind classes, merged after the component's own (like React's className)."####],&[r####"on_edit<S: 'static>(f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static) -> Self"####,r####"Called as the text is edited."####],&[r####"on_change<S: 'static>(f: impl Fn(&mut S, &mut Tx) + 'static) -> Self"####,r####"Called when the value changes. Receives the app state and the new value."####],&[r####"build(theme: &Theme) -> El"####,r####"Builds the Rune element for theme. Add it to the tree with .child(..)."####]]),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"The web component is one hidden <input> drawn as slots. Here each slot is a focusable box and the group handles keys while focus is inside it: typed text is appended (up to the length), Backspace removes the last character, and focus follows to the next empty slot. The value is the caller's state. Differences: the active slot's border keeps its colour (the 3 pt focus ring marks it); slots are Tab stops."####, &[(32, 39, 0)]),
+        Block::P(r####"One see-through text field over the slots, as on the web, so a phone raises its keyboard and a paste fills them all. The value is a TextEdit in the caller's state, as for super::Input; the field keeps it to length characters without spaces, and typing always goes on at the end."####, &[(132, 140, 0), (171, 183, 0), (207, 213, 0)]),
     ] },
     Page { slug: r####"item"####, title: r####"Item"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"A versatile component for displaying content with media, title, description, and actions."####, &[]),
