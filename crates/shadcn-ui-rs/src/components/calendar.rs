@@ -84,8 +84,29 @@ impl Date {
         Date { year: index.div_euclid(12), month: index.rem_euclid(12) as u32 + 1, day: 1 }
     }
 
-    fn plus_days(self, days: i64) -> Date {
+    /// The day `days` later, or earlier.
+    pub fn add_days(self, days: i64) -> Date {
         Date::from_ordinal(self.ordinal() + days)
+    }
+
+    /// date-fns `PPP` (`"November 14th, 2026"`).
+    pub fn long(self) -> String {
+        let suffix = if (11..=13).contains(&self.day) {
+            "th"
+        } else {
+            match self.day % 10 {
+                1 => "st",
+                2 => "nd",
+                3 => "rd",
+                _ => "th",
+            }
+        };
+        format!("{} {}{}, {}", MONTHS[self.month as usize - 1], self.day, suffix, self.year)
+    }
+
+    /// date-fns `LLL dd, y` (`"Nov 04, 2026"`).
+    pub fn short(self) -> String {
+        format!("{} {:02}, {}", &MONTHS[self.month as usize - 1][..3], self.day, self.year)
     }
 }
 
@@ -123,6 +144,15 @@ impl Range {
             (Some(_), Some(to)) if day == to || self.from == Some(day) => one,
             (Some(from), Some(to)) if day < from => Range { from: Some(day), to: Some(to) },
             (Some(from), Some(_)) => Range { from: Some(from), to: Some(day) },
+        }
+    }
+
+    /// The trigger text of `date-picker-with-range.tsx`: both ends with `LLL dd, y`, else the one end there is.
+    pub fn label(self) -> Option<String> {
+        match (self.from, self.to) {
+            (Some(from), Some(to)) => Some(format!("{} - {}", from.short(), to.short())),
+            (Some(from), None) => Some(from.short()),
+            (None, _) => None,
         }
     }
 }
@@ -304,7 +334,7 @@ impl Calendar {
                     rune::Key::Down => 7,
                     _ => return false,
                 };
-                let to = day.plus_days(days);
+                let to = day.add_days(days);
                 tx.focus(day_key(&scope, to), true);
                 true
             })
@@ -392,12 +422,12 @@ impl Calendar {
 
         let lead = month.weekday();
         let weeks = week_count(month);
-        let start = month.plus_days(-i64::from(lead));
+        let start = month.add_days(-i64::from(lead));
         let mut grid = col().role("grid").focus_group();
         for w in 0..weeks {
             let mut week = row().mt(8.0);
             for d in 0..7 {
-                let day = start.plus_days(i64::from(w * 7 + d));
+                let day = start.add_days(i64::from(w * 7 + d));
                 week = week.child(if day.month == month.month || (self.show_outside_days && !many) {
                     self.cell(theme, day, d, month)
                 } else {
@@ -541,7 +571,7 @@ mod tests {
         for z in [-800_000, -1, 0, 1, 20_000, 60_000] {
             assert_eq!(Date::from_ordinal(z).ordinal(), z);
         }
-        assert_eq!(d.plus_days(30), Date::new(2026, 12, 1));
+        assert_eq!(d.add_days(30), Date::new(2026, 12, 1));
         assert_eq!(days_in_month(2100, 2), 28);
         assert_eq!(days_in_month(2000, 2), 29);
     }
@@ -580,10 +610,8 @@ mod tests {
         for theme in [Theme::light(), Theme::dark()] {
             let month = Date::new(2026, 11, 14);
             let _ = Calendar::new(month).today(month).selected(Some(month)).build(&theme);
-            let _ = Calendar::new(month)
-                .range(Range { from: Some(month), to: Some(month.plus_days(3)) })
-                .show_outside_days(false)
-                .build(&theme);
+            let _ =
+                Calendar::new(month).range(Range { from: Some(month), to: Some(month.add_days(3)) }).show_outside_days(false).build(&theme);
         }
     }
 }
