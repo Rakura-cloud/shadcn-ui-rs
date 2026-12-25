@@ -228,6 +228,10 @@ fn utility_class(style: &mut Style, utility: &str, class: &str, theme: &Theme) {
             style.flow = Flow::Column;
             return;
         }
+        "shrink" => {
+            style.shrink = true;
+            return;
+        }
         "flex-1" | "grow" => {
             style.grow = Some(1.0);
             return;

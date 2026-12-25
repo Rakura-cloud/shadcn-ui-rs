@@ -7,10 +7,9 @@
 //! [`Calendar::disabled`] is react-day-picker's `disabled` matcher: those days are dimmed and take no press.
 //! `captionLayout="dropdown"` is [`Calendar::caption_dropdowns`]: month and year [`super::Select`]s
 //! in place of the label, which push their lists into the layer, so build with [`Calendar::build_in`].
-//! Gaps: week numbers,
-//! and keyboard movement beyond Rune's arrow-key focus group (it does not cross
-//! months).
+//! Gap: week numbers.
 
+use std::any::Any;
 use std::ops::RangeInclusive;
 use std::rc::Rc;
 
@@ -172,8 +171,62 @@ pub enum CaptionMenu {
 /// Builds the caption's selects for the shown month, given which list is open.
 /// `(theme, layer, shown month, open menu, calendar key)` -> the caption row.
 type Dropdowns = Rc<dyn Fn(&Theme, &mut Vec<El>, Date, Option<CaptionMenu>, &str) -> El>;
-/// `(day button, day, calendar key)` -> the button, wired.
-type Press = Rc<dyn Fn(El, Date, &str) -> El>;
+/// `(day button, day, where its keys can go)` -> the button, wired.
+type Press = Rc<dyn Fn(El, Date, Keys) -> El>;
+type Off = Rc<dyn Fn(Date) -> bool>;
+/// Reports a month the arrow keys moved into; the state is the app's, as in `on_month_change`.
+type GoTo = Rc<dyn Fn(&mut dyn Any, Date)>;
+
+/// What a day's keys need to know of the calendar around it.
+#[derive(Clone)]
+struct Keys {
+    calendar: String,
+    /// The shown month and how many of them.
+    month: Date,
+    months: u32,
+    off: Option<Off>,
+    go: Option<GoTo>,
+}
+
+impl Keys {
+    /// The day `key` moves to from `day`, over the disabled ones, as react-day-picker does: the arrows by a day or a
+    /// week, Home and End to the week's ends, Page Up and Page Down by a month (a year with Shift).
+    fn target(&self, day: Date, key: &rune::KeyEvent) -> Option<Date> {
+        let months = if key.mods.shift { 12 } else { 1 };
+        let weekday = i64::from(day.weekday());
+        let (mut to, step) = match key.key {
+            rune::Key::Left => (day.add_days(-1), -1),
+            rune::Key::Right => (day.add_days(1), 1),
+            rune::Key::Up => (day.add_days(-7), -7),
+            rune::Key::Down => (day.add_days(7), 7),
+            rune::Key::Home => (day.add_days(-weekday), 1),
+            rune::Key::End => (day.add_days(6 - weekday), -1),
+            rune::Key::PageUp => (same_day(day, -months), -1),
+            rune::Key::PageDown => (same_day(day, months), 1),
+            _ => return None,
+        };
+        // A year of tries: a calendar with everything past a date disabled keeps focus where it is.
+        for _ in 0..366 {
+            if !self.off.as_ref().is_some_and(|off| off(to)) {
+                return Some(to);
+            }
+            to = to.add_days(step);
+        }
+        Some(day)
+    }
+
+    fn shows(&self, day: Date) -> bool {
+        let first = Date::new(self.month.year, self.month.month, 1);
+        day >= first && day < first.add_months(self.months as i32)
+    }
+}
+
+/// `day` in the month `delta` months away, or that month's last day when it is shorter.
+fn same_day(day: Date, delta: i32) -> Date {
+    let first = day.add_months(delta);
+    Date::new(first.year, first.month, day.day.min(days_in_month(first.year, first.month)))
+}
+
 /// The key of `day`'s button: the arrow keys focus a day by it.
 fn day_key(calendar: &str, day: Date) -> String {
     format!("{calendar}-day-{}-{}-{}", day.year, day.month, day.day)
@@ -191,7 +244,8 @@ pub struct Calendar {
     class: String,
     press: Option<Press>,
     nav: Option<Nav>,
-    off: Option<Rc<dyn Fn(Date) -> bool>>,
+    go: Option<GoTo>,
+    off: Option<Off>,
     dropdowns: Option<Dropdowns>,
     open_menu: Option<CaptionMenu>,
     months: u32,
@@ -210,6 +264,7 @@ impl Calendar {
             class: String::new(),
             press: None,
             nav: None,
+            go: None,
             off: None,
             dropdowns: None,
             open_menu: None,
@@ -325,17 +380,16 @@ impl Calendar {
     /// Called with the pressed day.
     pub fn on_select<S: 'static>(mut self, f: impl Fn(&mut S, Date) + 'static) -> Self {
         let f = Rc::new(f);
-        self.press = Some(Rc::new(move |el, day, key| {
-            let (f, scope) = (f.clone(), key.to_string());
-            // ArrowUp / ArrowDown move a week, as react-day-picker does; Left / Right use the focus group.
-            el.on_press(move |s: &mut S| f(s, day)).on_key(move |_: &mut S, key, tx| {
-                let days = match key.key {
-                    rune::Key::Up => -7,
-                    rune::Key::Down => 7,
-                    _ => return false,
-                };
-                let to = day.add_days(days);
-                tx.focus(day_key(&scope, to), true);
+        self.press = Some(Rc::new(move |el, day, keys| {
+            let f = f.clone();
+            el.on_press(move |s: &mut S| f(s, day)).on_key(move |s: &mut S, key, tx| {
+                let Some(to) = keys.target(day, key) else { return false };
+                if !keys.shows(to) {
+                    // Without `on_month_change` there is no way to show it, so focus stays.
+                    let Some(go) = &keys.go else { return true };
+                    go(s, Date::new(to.year, to.month, 1));
+                }
+                tx.focus(day_key(&keys.calendar, to), true);
                 true
             })
         }));
@@ -345,6 +399,14 @@ impl Calendar {
     /// Called with the first day of the month the previous / next button moves to.
     pub fn on_month_change<S: 'static>(mut self, f: impl Fn(&mut S, Date) + 'static) -> Self {
         let f = Rc::new(f);
+        let go = f.clone();
+        self.go = Some(Rc::new(move |any, month| {
+            let s = any.downcast_mut::<S>();
+            debug_assert!(s.is_some(), "a calendar's on_month_change takes the state type of its on_select");
+            if let Some(s) = s {
+                go(s, month)
+            }
+        }));
         self.nav = Some(Rc::new(move |el, month| {
             let f = f.clone();
             el.on_press(move |s: &mut S| f(s, month))
@@ -528,7 +590,9 @@ impl Calendar {
             // `disabled: text-muted-foreground opacity-50`, and the ghost Button's `disabled:pointer-events-none`.
             button = button.disabled(true).layer_opacity(0.5);
         } else if let Some(press) = &self.press {
-            button = press(button, day, &self.key);
+            let keys =
+                Keys { calendar: self.key.clone(), month: self.month, months: self.months, off: self.off.clone(), go: self.go.clone() };
+            button = press(button, day, keys);
         }
         td.child(button)
     }

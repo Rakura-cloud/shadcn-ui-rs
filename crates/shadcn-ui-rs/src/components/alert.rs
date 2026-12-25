@@ -143,7 +143,8 @@ impl AlertTitle {
         // `text-sm` is inherited from the Alert root.
         let style = Style::parse(&merge_classes(["text-sm", TITLE_CLASSES, &self.class]), theme);
         let color = self.color.unwrap_or_else(|| style.resolved_text_color(theme));
-        let mut el = text(self.label).key("title").font(style.text_style()).color(color).single_line();
+        // `line-clamp-1`
+        let mut el = text(self.label).key("title").font(style.text_style()).color(color).truncate();
         el = style.apply(el, theme);
         el
     }

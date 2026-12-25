@@ -30,10 +30,20 @@ impl MenubarMenu {
     }
 }
 
-/// Wires a trigger's press to report `target`: its value, or `None` to close. With `true` it wires
-/// the hover instead, which switches to `target`.
-/// `(trigger, the menu it opens, what opens it)`.
-type Open = Rc<dyn Fn(El, Option<String>, OpenOn) -> El>;
+/// Wires a trigger to open its menu, by press (which also focuses the menu) or by hover:
+/// `(trigger, the menu's value, what opens it)`.
+type Open = Rc<dyn Fn(El, String, OpenOn) -> El>;
+/// Wires Left and Right inside the open menu: `(content, the previous menu's value, the next one's)`.
+type Keys = Rc<dyn Fn(El, String, String) -> El>;
+
+/// The key of a menu's trigger, and of its entries (their surface is `{menu_key}-content`).
+fn trigger_key(bar: &str, value: &str) -> String {
+    format!("{bar}-trigger-{value}")
+}
+
+fn menu_key(bar: &str, value: &str) -> String {
+    format!("{bar}-{value}-menu")
+}
 
 pub struct Menubar {
     key: String,
@@ -42,12 +52,13 @@ pub struct Menubar {
     menus: Vec<MenubarMenu>,
     wire: Option<Wire>,
     open: Option<Open>,
+    keys: Option<Keys>,
     modal: Option<Rc<dyn Fn(El) -> El>>,
 }
 
 impl Menubar {
     pub fn new(key: impl Into<String>) -> Menubar {
-        Menubar { key: key.into(), value: None, class: String::new(), menus: Vec::new(), wire: None, open: None, modal: None }
+        Menubar { key: key.into(), value: None, class: String::new(), menus: Vec::new(), wire: None, open: None, keys: None, modal: None }
     }
 
     /// The open menu's value.
@@ -71,18 +82,46 @@ impl Menubar {
         let f = Rc::new(f);
         let close = f.clone();
         self.wire = Some(menu::wire(Rc::new(move |s: &mut S| close(s, None))));
-        let open = f.clone();
-        self.open = Some(Rc::new(move |el, target: Option<String>, open_on| {
-            let open = open.clone();
+        let (open, bar) = (f.clone(), self.key.clone());
+        self.open = Some(Rc::new(move |el, target, open_on| {
+            let content = format!("{}-content", menu_key(&bar, &target));
             if open_on == OpenOn::Hover {
-                el.on_hover_change(move |s: &mut S, hovered, _| {
+                let open = open.clone();
+                return el.on_hover_change(move |s: &mut S, hovered, tx| {
                     if hovered {
-                        open(s, target.as_deref())
+                        open(s, Some(&target));
+                        tx.focus(content.clone(), false);
                     }
-                })
-            } else {
-                el.on_press(move |s: &mut S| open(s, target.as_deref()))
+                });
             }
+            let (press, down) = (open.clone(), open.clone());
+            let (press_target, press_content) = (target.clone(), content.clone());
+            el.on_press_tx(move |s: &mut S, tx| {
+                press(s, Some(&press_target));
+                tx.focus(press_content.clone(), tx.focus_visible());
+            })
+            .on_key(move |s: &mut S, key, tx| {
+                let opens = key.key == rune::Key::Down;
+                if opens {
+                    down(s, Some(&target));
+                    tx.focus(content.clone(), true);
+                }
+                opens
+            })
+        }));
+        let (go, bar) = (f.clone(), self.key.clone());
+        self.keys = Some(Rc::new(move |el, previous, next| {
+            let (go, bar) = (go.clone(), bar.clone());
+            el.on_key(move |s: &mut S, key, tx| {
+                let to = match key.key {
+                    rune::Key::Left => &previous,
+                    rune::Key::Right => &next,
+                    _ => return false,
+                };
+                go(s, Some(to));
+                tx.focus(format!("{}-content", menu_key(&bar, to)), true);
+                true
+            })
         }));
         self.modal = Some(Rc::new(move |el| {
             el.modal(true, {
@@ -98,13 +137,15 @@ impl Menubar {
     pub fn build(self, theme: &Theme, layer: &mut Vec<El>) -> El {
         let bar_style = Style::parse(&crate::tw::merge_classes([BAR_CLASSES, &self.class]), theme);
         let trigger_style = Style::parse(TRIGGER_CLASSES, theme);
-        // Tab reaches the bar, Left and Right move between its triggers, Enter opens one.
+        // Tab reaches the bar, Left and Right move between its triggers, Enter or Down opens one. Inside a menu
+        // Left and Right go on to its neighbours.
         let mut bar = bar_style.apply(row(), theme).key(self.key.clone()).role("menubar").focus_group();
         let mut open_content = None;
         let none_open = !self.menus.iter().any(|m| self.value.as_deref() == Some(m.value.as_str()));
+        let values: Vec<String> = self.menus.iter().map(|m| m.value.clone()).collect();
         for (i, MenubarMenu { value, label, menu }) in self.menus.into_iter().enumerate() {
             let is_open = self.value.as_deref() == Some(value.as_str());
-            let anchor = format!("{}-trigger-{}", self.key, value);
+            let anchor = trigger_key(&self.key, &value);
             let color = if is_open { theme.colors.accent_foreground } else { trigger_style.resolved_text_color(theme) };
             let mut trigger = trigger_style
                 .apply(row(), theme)
@@ -125,20 +166,26 @@ impl Menubar {
             }
             if let Some(open) = &self.open {
                 // Radix opens on pointer-down and never toggles: a press on the open menu's trigger keeps it open.
-                trigger = open(trigger, Some(value.clone()), OpenOn::Press);
+                trigger = open(trigger, value.clone(), OpenOn::Press);
                 if self.value.is_some() && !is_open {
-                    trigger = open(trigger, Some(value.clone()), OpenOn::Hover);
+                    trigger = open(trigger, value.clone(), OpenOn::Hover);
                 }
             }
             if is_open {
-                open_content = Some((anchor, value, menu));
+                open_content = Some((anchor, i, menu));
             }
             bar = bar.child(trigger);
         }
-        if let Some((anchor, value, menu)) = open_content {
-            let key = format!("{}-{}-menu", self.key, value);
+        if let Some((anchor, at, menu)) = open_content {
+            let key = menu_key(&self.key, &values[at]);
             let mut subs = Vec::new();
-            let content = menu::surface(theme, MenuKind::Menubar, "", &key, menu, self.wire.as_ref(), &mut subs);
+            let mut content = menu::surface(theme, MenuKind::Menubar, "", &key, menu, self.wire.as_ref(), &mut subs);
+            // The bar is the modal and stays, so closing has to say where focus goes.
+            content = content.focus_return(anchor.clone());
+            if let Some(keys) = &self.keys {
+                let n = values.len();
+                content = keys(content, values[(at + n - 1) % n].clone(), values[(at + 1) % n].clone());
+            }
             // `align="start" alignOffset={-4} sideOffset={8}`.
             layer.push(overlay::anchored(col().child(content.ml(-4.0)), &anchor, Side::Bottom, Align::Start, 8.0));
             layer.extend(subs);

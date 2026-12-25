@@ -105,7 +105,7 @@ impl Textarea {
         }
         field = field.invalid(self.invalid);
         if self.disabled {
-            field = field.disabled(true);
+            field = field.inert().disabled(true);
         }
         field = style.apply(field, theme);
         if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {

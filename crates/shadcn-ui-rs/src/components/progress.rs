@@ -54,7 +54,7 @@ impl Progress {
 
         // `transition-all`: the width follows the value over 150 ms.
         let indicator = el().h_full().w_frac(self.fraction()).fill(indicator_color).motion(crate::motion::TRANSITION);
-        let mut track = el().clip_rounded(radius);
+        let mut track = el().role("progressbar").range_value((self.fraction() * 100.0).into(), 0.0, 100.0).clip_rounded(radius);
         track = track_style.apply(track, theme);
         track = track.fill(track_color);
         track.child(indicator)

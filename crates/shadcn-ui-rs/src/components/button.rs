@@ -273,7 +273,7 @@ impl Button {
         }
 
         if self.disabled {
-            el = el.disabled(true).layer_opacity(style.disabled_opacity.unwrap_or(0.5));
+            el = el.inert().disabled(true).layer_opacity(style.disabled_opacity.unwrap_or(0.5));
         }
 
         if let Some(glyph) = self.icon {

@@ -35,6 +35,9 @@ impl Style {
         if let Some(ratio) = self.aspect {
             el = el.aspect_ratio(ratio);
         }
+        if self.shrink {
+            el = el.shrink();
+        }
         if let Some(grow) = self.grow {
             el = el.grow(grow);
         }

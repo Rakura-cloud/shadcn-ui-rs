@@ -74,7 +74,7 @@ Base classes: `flex w-full max-w-sm flex-col items-center gap-2 text-center`.
 
 ### `EmptyTitle`
 
-Base classes: `text-lg font-medium tracking-tight text-center`.
+Base classes: `w-full text-lg font-medium tracking-tight text-center`.
 
 | Method | Description |
 |---|---|

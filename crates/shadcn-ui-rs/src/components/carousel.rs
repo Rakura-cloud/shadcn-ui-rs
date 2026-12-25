@@ -226,10 +226,15 @@ impl Carousel {
                 .size(Size::Icon)
                 .class("size-8 rounded-full")
                 .aria_label(name)
-                .disabled(to.is_none())
                 .build(theme);
-            if let (Some(to), Some(press)) = (to, &self.press) {
-                el = press(el, to);
+            match (to, &self.press) {
+                (Some(to), Some(press)) => el = press(el, to),
+                (Some(_), None) => {}
+                // At its end the button reads as disabled but keeps focus: losing it would take the arrow keys away.
+                (None, _) => {
+                    let none = rune::Color::TRANSPARENT;
+                    el = el.disabled(true).focusable(true).cursor(rune::Cursor::Default).hover(none).press(none).layer_opacity(0.5);
+                }
             }
             el
         };
