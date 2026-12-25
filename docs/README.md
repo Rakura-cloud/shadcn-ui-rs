@@ -50,6 +50,7 @@ One page per component: a usage snippet and examples (each compiled by `cargo te
 | [Pagination](components/pagination.md) |
 | [Popover](components/popover.md) |
 | [Progress](components/progress.md) |
+| [Questionnaire](components/questionnaire.md) |
 | [Radio Group](components/radio-group.md) |
 | [Resizable](components/resizable.md) |
 | [Scroll Area](components/scroll-area.md) |

@@ -48,6 +48,7 @@ import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, Cod
 import { Marker, MarkerContent, MarkerIcon } from "./ui/marker"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "./ui/message"
 import { MessageScroller, MessageScrollerButton, MessageScrollerContent, MessageScrollerItem, MessageScrollerProvider, MessageScrollerViewport } from "./ui/message-scroller"
+import { Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle } from "./ui/questionnaire"
 import { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from "./ui/trace"
 import type { DateRange } from "react-day-picker"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "./ui/drawer"
@@ -1710,6 +1711,36 @@ function Agent() {
             <CodeBlockContent>{"cargo run -p gallery\ncargo test"}</CodeBlockContent>
           </CodeBlock>
         </div>
+      </Group>
+      <Group title="questionnaire">
+        <Questionnaire defaultItem="stack" shortcuts="letters">
+          <QuestionnaireProgress />
+          <QuestionnaireItem name="size">
+            <QuestionnaireTitle>How large is the team?</QuestionnaireTitle>
+          </QuestionnaireItem>
+          <QuestionnaireItem name="stack" multiple>
+            <QuestionnaireTitle>Which parts should be ported first?</QuestionnaireTitle>
+            <QuestionnaireDescription>Pick as many as you like.</QuestionnaireDescription>
+            <QuestionnaireChoices>
+              <QuestionnaireChoice value="forms">Forms</QuestionnaireChoice>
+              <QuestionnaireChoice value="chat">
+                Chat
+                <QuestionnaireChoiceDescription>Bubbles, markers and attachments</QuestionnaireChoiceDescription>
+              </QuestionnaireChoice>
+              <QuestionnaireInput name="stack" placeholder="Something else" />
+            </QuestionnaireChoices>
+            <QuestionnaireError />
+          </QuestionnaireItem>
+          <QuestionnaireItem name="theme">
+            <QuestionnaireTitle>Which theme?</QuestionnaireTitle>
+          </QuestionnaireItem>
+          <QuestionnaireActions>
+            <QuestionnairePrevious />
+            <QuestionnaireSkip />
+            <QuestionnaireNext />
+            <QuestionnaireSubmit />
+          </QuestionnaireActions>
+        </Questionnaire>
       </Group>
     </div>
   )
