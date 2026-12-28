@@ -6,14 +6,15 @@
 //! `layer`, bottom right, newest last, like `<Toaster expand />`. [`Toaster::stack`] is sonner's
 //! default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt)
 //! and the list opens while [`Toaster::hovered`], which the caller sets from [`Toaster::on_hover`] (and
-//! stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls
-//! [`Toast::on_dismiss`]; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its
+//! stops its timers while it is true, as sonner pauses them). A toast follows the finger to the right, and past 45 pt it
+//! leaves that way and [`Toast::on_dismiss`] is called. The 4 s timeout is the caller's (a deadline on its
 //! toast data, fired from `AppSpec::poll`). Like sonner, it shows at most three. The toast's font is sonner's
 //! 13 px in the app's font (sonner uses the system's).
 
+use std::cell::RefCell;
 use std::rc::Rc;
 
-use rune::{Color, Cursor, Edge, El, Icon, LoopSpec, Phase, TextStyle, Transition, col, el, icon, row, text};
+use rune::{Color, Cursor, Edge, Effect, El, Icon, LoopSpec, Phase, TextStyle, Transition, Vec2, col, icon, row, text};
 
 use crate::icons;
 use crate::theme::Theme;
@@ -29,6 +30,13 @@ const DURATION: f32 = 0.4;
 const STEP: f32 = 0.05;
 /// `SWIPE_THRESHOLD`.
 const SWIPE: f32 = 45.0;
+/// `swipe-out-right 0.2s ease-out`.
+const SWIPE_OUT: f32 = 0.2;
+
+thread_local! {
+    /// The toast under the finger, by key, and how far it is dragged to the right.
+    static SWIPED: RefCell<Option<(String, f32)>> = const { RefCell::new(None) };
+}
 
 type Hover = Rc<dyn Fn(El) -> El>;
 
@@ -101,11 +109,18 @@ impl Toast {
     /// Called when the toast is swiped to the right past 45 pt: drop it from the caller's list.
     pub fn on_dismiss<S: 'static>(mut self, f: impl Fn(&mut S) + 'static) -> Self {
         let f = Rc::new(f);
+        let key = self.key.clone();
         self.dismiss = Some(Rc::new(move |el| {
-            let f = f.clone();
-            el.on_drag(move |s: &mut S, d, _| {
-                if d.phase == Phase::Up && !d.cancelled() && d.dx > SWIPE {
-                    f(s);
+            let (f, key) = (f.clone(), key.clone());
+            el.on_drag(move |s: &mut S, d, tx| match d.phase {
+                Phase::Down => {}
+                Phase::Move => SWIPED.set(Some((key.clone(), d.dx.max(0.0)))),
+                Phase::Up => {
+                    SWIPED.set(None);
+                    if !d.cancelled() && d.dx > SWIPE {
+                        f(s);
+                    }
+                    tx.animated();
                 }
             })
         }));
@@ -169,47 +184,35 @@ impl Toaster {
             .items_end()
             .motion(crate::motion::css(DURATION))
             .transition(crate::motion::holder(DURATION, DURATION));
-        if self.stack && !self.hovered {
-            // `data-expanded='false'`: the front toast sets the size, the ones behind are its shape, scaled and lifted
-            // (their content is `opacity: 0`).
-            let mut toasts: Vec<Toast> = self.toasts.into_iter().skip(skip).collect();
-            let Some(front) = toasts.pop() else { return };
-            let behind = toasts.len();
-            // The front toast stays a direct child of the stack, as when it is open, so hovering never remounts it: the
-            // shapes are absolute and fill the stack, which is as big as the front toast.
-            for n in (1..=behind).rev() {
-                let c = &theme.colors;
-                stack = stack.child(
-                    el().key(format!("behind-{n}"))
-                        .absolute(0.0, 0.0)
-                        .w_full()
-                        .h_full()
-                        .fill(c.popover)
-                        .border(1.0, c.border)
-                        .border_layout()
-                        .radius(theme.radius)
-                        .shadow(4.0, 12.0, Color::BLACK.alpha(0.1))
-                        .scale(1.0 - STEP * n as f32)
-                        .offset(0.0, -GAP * n as f32)
-                        .transition(Transition::none()),
-                );
-            }
-            stack = stack.child(toast_el(theme, front));
-        } else {
-            for toast in self.toasts.into_iter().skip(skip) {
-                stack = stack.child(toast_el(theme, toast));
-            }
+        // Collapsed (`data-expanded='false'`), the front toast sets the size and the ones behind fill it. They stay the same
+        // nodes when the stack opens, so everything between the two states moves on the 400 ms.
+        let count = self.toasts.len() - skip;
+        for (i, toast) in self.toasts.into_iter().skip(skip).enumerate() {
+            let behind = if self.stack && !self.hovered { count - 1 - i } else { 0 };
+            stack = stack.child(toast_el(theme, toast, behind));
         }
         if let Some(hover) = &self.hover {
             stack = hover(stack);
         }
+        // The last toast goes with this layer, whose own transition is then the one that plays: the toast's, over the same way.
+        let swiped = SWIPED.with_borrow(|s| s.is_some());
+        let rows = if self.stack && !self.hovered { 1 } else { count };
+        let mut motion = crate::motion::holder(DURATION, DURATION);
+        motion.removal = if swiped {
+            Effect { offset: Vec2::new(WIDTH, 0.0), ..Effect::opacity(0.0) }
+        } else {
+            Effect { offset_fraction: Vec2::new(0.0, 1.0 / rows as f32), ..Effect::opacity(0.0) }
+        };
+        if swiped {
+            motion.springs.exit = crate::motion::css(SWIPE_OUT);
+        }
         layer.push(
             row()
                 .key("toaster")
-                .transition(crate::motion::holder(DURATION, DURATION))
-                .absolute(0.0, 0.0)
-                .w_full()
-                .h_full()
+                .transition(motion)
+                // As the stack's, so that the front toast stays put while both grow.
+                .motion(crate::motion::css(DURATION))
+                .pin(Some(0.0), None, Some(0.0), Some(0.0))
                 .justify_end()
                 .items_end()
                 .child(stack.mx(OFFSET).mb(OFFSET))
@@ -225,7 +228,8 @@ impl Default for Toaster {
     }
 }
 
-fn toast_el(theme: &Theme, toast: Toast) -> El {
+/// `behind`: how many toasts are in front of this one in a collapsed stack.
+fn toast_el(theme: &Theme, toast: Toast, behind: usize) -> El {
     let c = &theme.colors;
     // `--normal-bg: var(--popover)`, `--normal-border: var(--border)`, `--border-radius: var(--radius)`.
     let description_color = rune::color::hex(if theme.dark { "#e8e8e8" } else { "#3f3f3f" }).unwrap_or(c.muted_foreground);
@@ -235,6 +239,18 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
         .child(text(toast.title).font(TextStyle::new(13.0, 500.0).lh(19.5)).color(c.popover_foreground).wrap().w_full());
     if let Some(description) = toast.description {
         body = body.child(text(description).font(TextStyle::new(13.0, 400.0).lh(18.2)).color(description_color).wrap().w_full());
+    }
+    let slow = crate::motion::css(DURATION);
+    let swiped = SWIPED.with_borrow(|s| s.as_ref().filter(|(key, _)| *key == toast.key).map(|(_, dx)| *dx));
+    let gone = |x: f32, y: f32| Effect { offset_fraction: Vec2::new(x, y), ..Effect::opacity(0.0) };
+    let mut motion = Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(DURATION, DURATION));
+    if swiped.is_some() {
+        // From where the finger let go.
+        motion.removal = gone(1.0, 0.0);
+        motion.springs.exit = crate::motion::css(SWIPE_OUT);
+    } else if behind > 0 {
+        // `data-front='false'` and collapsed: `--y: translateY(40%)`.
+        motion.removal = gone(0.0, 0.4);
     }
     let mut el = row()
         .key(toast.key)
@@ -249,20 +265,29 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
         .radius(theme.radius)
         .shadow(4.0, 12.0, Color::BLACK.alpha(0.1))
         // `data-mounted` / `data-removed`: in from and out to the bottom edge, fading, 400 ms.
-        .transition(Transition::move_edge(Edge::Bottom).combined(Transition::opacity()).springs(crate::motion::pair(DURATION, DURATION)));
+        .transition(motion)
+        .motion(slow)
+        // `--scale` and `--lift-amount`, and the swipe.
+        .scale(1.0 - STEP * behind as f32)
+        .offset(swiped.unwrap_or(0.0), -GAP * behind as f32);
+    if behind > 0 {
+        el = el.absolute(0.0, 0.0).h_full().inert().a11y_hidden();
+    }
+    // `[data-front='false'] > * { opacity: 0 }`, on the same 400 ms.
+    let shown = if behind > 0 { 0.0 } else { 1.0 };
     if let Some(dismiss) = toast.dismiss {
         el = dismiss(el);
     }
     if let Some(glyph) = toast.kind.icon() {
         // `margin-left: -3px` and the svg's `-1px`; `margin-right: 4px`.
-        let mut glyph = icon(glyph, 16.0).a11y_hidden().color(c.popover_foreground).ml(-4.0).mr(4.0);
+        let mut glyph = icon(glyph, 16.0).a11y_hidden().color(c.popover_foreground).ml(-4.0).mr(4.0).opacity(shown).motion(slow);
         if toast.kind == ToastKind::Loading {
             // shadcn's `Loader2Icon animate-spin`.
             glyph = glyph.looping(LoopSpec::rotation(1.0));
         }
         el = el.child(glyph);
     }
-    el = el.child(body);
+    el = el.child(body.opacity(shown).motion(slow));
     if let Some((label, wire)) = toast.action {
         // `[data-button]`: `bg: normal-text`, `color: normal-bg`, 24 pt tall, `px-2`, 12 px / 500, radius 4.
         let button = row()
@@ -277,7 +302,7 @@ fn toast_el(theme: &Theme, toast: Toast) -> El {
             .focusable(true)
             .focus_ring(2.0, 0.0, Color::BLACK.alpha(0.4))
             .child(text(label).font(TextStyle::new(12.0, 500.0).lh(16.0)).color(c.popover).single_line().a11y_hidden());
-        el = el.child(wire(button));
+        el = el.child(wire(button).opacity(shown).motion(slow));
     }
     el
 }

@@ -3850,6 +3850,7 @@ mod sonner_0 {
                     Toast::new("saved", "Event has been created")
                         .description("Sunday, December 03, 2023 at 9:00 AM")
                         .on_action("Undo", |s: &mut State| s.open = false)
+                        .on_dismiss(|s: &mut State| s.open = false)
                 }))
                 .build(theme, layer);
             

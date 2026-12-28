@@ -12,6 +12,7 @@ Toaster::new()
         Toast::new("saved", "Event has been created")
             .description("Sunday, December 03, 2023 at 9:00 AM")
             .on_action("Undo", |s: &mut State| s.open = false)
+            .on_dismiss(|s: &mut State| s.open = false)
     }))
     .build(theme, layer);
 
@@ -29,7 +30,7 @@ Button::new("Show Toast")
 
 ### Stack
 
-`Toaster::stack(true)` is sonner's default: older toasts peek out behind the newest and the list opens while the pointer is over it (`hovered` and `on_hover` are your state). A swipe to the right dismisses (`Toast::on_dismiss`).
+`Toaster::stack(true)` is sonner's default: older toasts peek out behind the newest and the list opens while the pointer is over it (`hovered` and `on_hover` are your state). A toast with `Toast::on_dismiss` follows the finger and a swipe to the right dismisses it.
 
 ```rust
 use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
