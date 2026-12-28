@@ -32,6 +32,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Navigation Menu | viewport `zoom-in-90` in, `zoom-out-95` out, no fade (Tailwind v4 has no `origin-top-center`: the origin is the centre); without a viewport `duration-200` fade + zoom 95 %; chevron `duration-300` rotate; content slides 208 pt between items | Viewport zoom (Rune fades every exit); one chevron turns over 300 ms (`El::icon_rotation`); on another item the old content slides out and the new one in, 208 pt, from the side it is on |
 | Input OTP | fake caret `animate-caret-blink` 1.25 s | Caret in the active (first empty) slot (a `focus_fill` child), same keyframes; it shows only while the keyboard has focus there. **Gap**: it blinks on the wall clock, so it can start hidden when focus arrives (React restarts it at full opacity) |
 | Progress | indicator `transition-all` | Width follows over 150 ms |
+| Message Scroller | a new message has no animation class | It shows in the frame (`motion::swap`) |
 | Questionnaire | choice `transition-colors`; its indicator has none | Border and fill 150 ms; the indicator changes in the frame |
 | Radio Group | indicator has no animation | Dot shows in the frame |
 | Resizable | none | Pane sizes follow the handle in the frame |

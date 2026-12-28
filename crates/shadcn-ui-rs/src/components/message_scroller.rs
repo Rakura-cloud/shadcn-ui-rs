@@ -97,9 +97,10 @@ impl MessageScroller {
         self
     }
 
-    /// One row of the conversation. `id` is what [`MessageScroller::scroll_to_message`] finds it by.
+    /// One row of the conversation, which appears in the frame it is added. `id` is what
+    /// [`MessageScroller::scroll_to_message`] finds it by.
     pub fn item(mut self, id: impl AsRef<str>, item: El) -> Self {
-        self.items.push(col().key(item_key(&self.key, id.as_ref())).w_full().child(item));
+        self.items.push(col().key(item_key(&self.key, id.as_ref())).w_full().transition(crate::motion::swap()).child(item));
         self
     }
 
