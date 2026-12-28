@@ -90,10 +90,11 @@ impl ContextMenu {
         if let Some(modal) = self.modal {
             content = modal(content);
         }
-        // Beside a point where the pointer is, so it turns to the other side and stays inside the window as any popup does.
+        // Radix's `side="right"`: it slides in from the left. Beside a point where the pointer is, so it turns to the
+        // other side and stays inside the window as any popup does.
         let at = format!("{}-at", self.key);
         layer.push(rune::el().key(at.clone()).absolute(x + 2.0, y).w(0.0).h(0.0).a11y_hidden());
-        layer.push(super::overlay::anchored(content, &at, Side::Bottom, rune::Align::Start, 0.0));
+        layer.push(super::overlay::anchored(content, &at, Side::Right, rune::Align::Start, 0.0));
         layer.extend(subs);
         wrapper
     }
