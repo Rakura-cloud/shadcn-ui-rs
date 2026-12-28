@@ -6,7 +6,7 @@
 //! its trigger as a value, and its open state is the caller's. The chevron cross-fades to its down twin where the
 //! web turns it, as [`super::Accordion`]'s does.
 
-use rune::{Color, Cursor, El, Icon, TextStyle, Transition, col, el, icon, row, text};
+use rune::{Color, Cursor, El, Icon, TextStyle, col, el, icon, row, text};
 
 use super::part::part;
 use crate::icons;
@@ -214,9 +214,10 @@ impl TraceCollapsible {
         let title = self.line.title.clone();
         let mut trigger = pressable(self.line.line(true, theme), title, theme).expanded(open);
         // `transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90`
-        let mut chevron = icon(if open { &icons::CHEVRON_DOWN } else { &icons::CHEVRON_RIGHT }, 16.0)
-            .key(if open { "chevron-down" } else { "chevron-right" })
-            .transition(Transition::opacity().springs(motion::ANIMATE))
+        let mut chevron = icon(&icons::CHEVRON_RIGHT, 16.0)
+            .key("chevron")
+            .icon_rotation(if open { std::f32::consts::FRAC_PI_2 } else { 0.0 })
+            .motion(motion::TRANSITION)
             .a11y_hidden()
             .color(color);
         if !error {

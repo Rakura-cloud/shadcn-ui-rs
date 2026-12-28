@@ -46,6 +46,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Switch | thumb `transition-transform`, track `transition-all` | 150 ms on both |
 | Tabs | trigger `transition-all`; panel swaps instantly; line variant underline fades | Same (`motion::swap`): the panel shows in the frame, and what it holds keeps its own animations |
 | Toggle, Toggle Group | `transition-[color,box-shadow]` | Hover tween 150 ms |
+| Trace | chevron `rotate-90` with `transition-transform` | The chevron turns over 150 ms |
 | Tooltip | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2`, delay 0 | Same as the popups |
 
 ## Clips
