@@ -4,10 +4,11 @@
 //! reports a press or hover on a trigger and the pointer leaving the menu (`None`). As in Radix,
 //! hovering a trigger opens it after 200 ms unless a menu is open already (then it switches at
 //! once). Leaving closes at once, not after Radix's 150 ms: the root and the content are two hover
-//! areas, and a delayed close from one would race the other's enter. The content does not slide
-//! between items. With the default viewport the content shows in one box under the list's left edge; with
-//! `.viewport(false)` it hangs under its own trigger.
+//! areas, and a delayed close from one would race the other's enter. With the default viewport the content shows in
+//! one box under the list's left edge; with `.viewport(false)` it hangs under its own trigger.
 
+use std::cell::RefCell;
+use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::Duration;
 
@@ -28,6 +29,9 @@ pub const CONTENT_CLASSES: &str = "p-2 pr-2.5";
 const VIEWPORT_CLASSES: &str = "relative overflow-hidden rounded-md border bg-popover text-popover-foreground shadow";
 /// Without a viewport, the content is its own popover.
 const BARE_CONTENT_CLASSES: &str = "overflow-hidden rounded-md border bg-popover text-popover-foreground shadow";
+
+/// `slide-in-from-right-52` and the like.
+const SLIDE: f32 = 208.0;
 
 /// `NavigationMenuLink`: a pressable box of the link style.
 pub struct NavigationMenuLink {
@@ -125,6 +129,34 @@ type Leave = Rc<dyn Fn(El, Option<String>) -> El>;
 
 /// Makes the open content modal, so a tap outside it closes the menu (where there is no hover to leave).
 type Dismiss = Rc<dyn Fn(El) -> El>;
+
+thread_local! {
+    /// The open menus: which item is open in each, and which one was before it.
+    static OPEN: RefCell<HashMap<String, (usize, Option<usize>)>> = RefCell::default();
+}
+
+/// How the content of the item `at` comes in, and how the one it takes over from leaves: `data-[motion=from-end]:
+/// slide-in-from-right-52`, `data-[motion=to-start]:slide-out-to-left-52` and their mirrors, with `fade-in` and
+/// `fade-out`. The first one to open has no motion of its own: it comes with the viewport.
+fn content_motion(menu: &str, at: Option<usize>) -> Transition {
+    let from = OPEN.with_borrow_mut(|open| {
+        let Some(at) = at else {
+            open.remove(menu);
+            return None;
+        };
+        let state = open.entry(menu.to_string()).or_insert((at, None));
+        if state.0 != at {
+            *state = (at, Some(state.0));
+        }
+        state.1.map(|from| if at > from { SLIDE } else { -SLIDE })
+    });
+    match from {
+        Some(dx) => Transition::asymmetric(Transition::offset(dx, 0.0), Transition::offset(-dx, 0.0))
+            .combined(Transition::opacity())
+            .springs(crate::motion::ANIMATE),
+        None => Transition::opacity().springs(crate::motion::ANIMATE),
+    }
+}
 
 pub struct NavigationMenu {
     key: String,
@@ -224,6 +256,8 @@ impl NavigationMenu {
         let trigger_style = Style::parse(TRIGGER_STYLE, theme);
         let mut list = list_style.apply(row(), theme).role("navigation");
         let mut open: Option<(String, El)> = None;
+        let at = self.value.as_ref().and_then(|value| self.items.iter().position(|item| item.content.is_some() && item.value == *value));
+        let motion = content_motion(&self.key, at);
         for item in self.items {
             let is_open = self.value.as_deref() == Some(item.value.as_str());
             let anchor = format!("{}-trigger-{}", self.key, item.value);
@@ -243,23 +277,33 @@ impl NavigationMenu {
                 .cursor(Cursor::Pointer)
                 .focusable(true)
                 .hover(theme.colors.accent);
-            trigger = crate::motion::hover_transition(trigger);
+            // `transition-[color,box-shadow]`: the fill lands in the frame, the text's colour takes 150 ms.
+            trigger = crate::motion::hover_instant(trigger).motion(rune::Spring::NONE);
             trigger = trigger.fill(if is_open {
                 super::button::composite(theme.colors.accent.alpha(0.5), theme.colors.background)
             } else {
                 rune::Color::TRANSPARENT
             });
-            // `ml-1 size-3 group-data-[state=open]:rotate-180`, one pt lower.
-            // `transition duration-300 group-data-[state=open]:rotate-180`: the two chevrons cross-fade over 300 ms.
-            let chevron = icon(if is_open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 12.0)
-                .key(if is_open { "chevron-up" } else { "chevron-down" })
-                .transition(Transition::opacity().springs(crate::motion::pair(0.3, 0.3)))
+            // `ml-1 size-3`, one pt lower, `transition duration-300 group-data-[state=open]:rotate-180`. Not `El::rotate`:
+            // its turned layer blanks the CPU painter that browsers without WebGPU use.
+            let chevron = icon(&icons::CHEVRON_DOWN, 12.0)
+                .key("chevron")
+                .icon_rotation(if is_open { std::f32::consts::PI } else { 0.0 })
+                .motion(crate::motion::css(0.3))
                 .a11y_hidden()
                 .color(color)
                 .ml(4.0)
                 .mt(2.0);
-            trigger =
-                trigger.child(text(item.label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden()).child(chevron);
+            trigger = trigger
+                .child(
+                    text(item.label)
+                        .font(trigger_style.text_style())
+                        .color(color)
+                        .single_line()
+                        .a11y_hidden()
+                        .motion(crate::motion::TRANSITION),
+                )
+                .child(chevron);
             if let Some(change) = &self.change {
                 let delay = if self.value.is_some() { Duration::ZERO } else { Duration::from_millis(200) };
                 trigger = change(trigger, (!is_open).then(|| item.value.clone()), OpenOn::Press, Duration::ZERO);
@@ -280,7 +324,9 @@ impl NavigationMenu {
         let Some((trigger_key, content)) = open else {
             return root;
         };
-        let body = Style::parse(CONTENT_CLASSES, theme).apply(col(), theme).child(content);
+        // Keyed by its trigger, so another item's content is another node: the old one slides out as the new one slides in.
+        let body = Style::parse(CONTENT_CLASSES, theme).apply(col(), theme).key(format!("{trigger_key}-body")).child(content);
+        let body = body.transition(motion);
         // With the viewport the content hangs from the menu's left edge, else from its trigger's.
         let (surface, anchor) = if self.viewport {
             (Style::parse(VIEWPORT_CLASSES, theme), self.key.as_str())
@@ -288,7 +334,12 @@ impl NavigationMenu {
             (Style::parse(BARE_CONTENT_CLASSES, theme), trigger_key.as_str())
         };
         // `mt-1.5`: the 6 pt gap belongs to the area the pointer may cross without leaving.
-        let area = col().pt(6.0).child(surface.apply(col(), theme).key(format!("{}-content", self.key)).role("region").child(body));
+        // The viewport is `overflow-hidden`, and takes the new content's size with no transition.
+        let radius = surface.radius.unwrap_or(0.0);
+        // The clip is an inner box, inside the 1 px border: on the surface itself it would cut the shadow off.
+        let clip = col().clip_rounded((radius - 1.0).max(0.0)).motion(rune::Spring::NONE).child_exit(motion).child(body);
+        let surface = surface.apply(col(), theme).key(format!("{}-content", self.key)).role("region").motion(rune::Spring::NONE);
+        let area = col().pt(6.0).motion(rune::Spring::NONE).child(surface.child(clip));
         // Without hover the content is modal instead: a tap outside it closes the menu.
         let area = match (&self.leave, &self.dismiss, theme.touch) {
             (_, Some(dismiss), true) => dismiss(area),

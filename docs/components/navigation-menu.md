@@ -99,6 +99,5 @@ The caller's state is which item's content is open (`Some(value)`); `NavigationM
 reports a press or hover on a trigger and the pointer leaving the menu (`None`). As in Radix,
 hovering a trigger opens it after 200 ms unless a menu is open already (then it switches at
 once). Leaving closes at once, not after Radix's 150 ms: the root and the content are two hover
-areas, and a delayed close from one would race the other's enter. The content does not slide
-between items. With the default viewport the content shows in one box under the list's left edge; with
-`.viewport(false)` it hangs under its own trigger.
+areas, and a delayed close from one would race the other's enter. With the default viewport the content shows in
+one box under the list's left edge; with `.viewport(false)` it hangs under its own trigger.

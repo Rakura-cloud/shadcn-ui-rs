@@ -541,3 +541,26 @@ fn a_drawer_slides_out_by_its_own_height() {
     let (_, y) = s.x_y("Body");
     assert!(y > rest + 10.0 && y < rest + 230.0, "from {rest}, at {y}");
 }
+
+#[test]
+fn a_navigation_menu_slides_between_items() {
+    let mut s = Screen::new(|app, theme, layer| {
+        NavigationMenu::new("nav")
+            .value((!app.value.is_empty()).then_some(app.value.as_str()))
+            .item(NavigationMenuItem::trigger("a", "One", text("First")))
+            .item(NavigationMenuItem::trigger("b", "Two", text("Second")))
+            .on_change(|s: &mut App, open| s.value = open.unwrap_or_default().to_string())
+            .build(theme, layer)
+    });
+    s.keys([Key::Tab, Key::Enter]);
+    let (rest, _) = s.x_y("First");
+    for (go, comes, leaves, side) in [("Two", "Second", "First", 1.0), ("One", "First", "Second", -1.0)] {
+        let [x, y, w, h] = s.at(go);
+        s.0.pointer_move(x + w / 2.0, y + h / 2.0);
+        s.run(0.05);
+        assert!((s.x_y(comes).0 - rest) * side > 10.0, "{comes} comes in from that side");
+        assert!((s.x_y(leaves).0 - rest) * side < -10.0, "{leaves} makes way to the other");
+        s.settle();
+        assert_eq!(s.x_y(comes).0, rest);
+    }
+}
