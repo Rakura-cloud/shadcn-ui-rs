@@ -6,7 +6,7 @@ use rune::{Cx, El, Env, Key, KeyEvent, Mods, Runtime, TextEdit, col, el, row, te
 use shadcn_ui_rs::Theme;
 use shadcn_ui_rs::components::{
     Alert, AlertTitle, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, Button, Calendar, CardHeader, CardTitle, Carousel,
-    Checkbox, Command, CommandGroup, CommandItem, ContextMenu, DataColumn, DataTable, DataTableState, Date, DropdownMenu, Empty,
+    Checkbox, Command, CommandGroup, CommandItem, ContextMenu, DataColumn, DataTable, DataTableState, Date, Drawer, DropdownMenu, Empty,
     EmptyHeader, EmptyTitle, Input, InputOTP, Label, Menu, MenuItem, MenuSub, Menubar, MenubarMenu, NavigationMenu, NavigationMenuItem,
     Popover, Progress, ResizablePanelGroup, Select, Tabs, Textarea, Toast, Toaster, Tooltip,
 };
@@ -524,4 +524,20 @@ fn what_a_tab_holds_still_moves() {
     s.tap("Next slide", 0.15);
     let x = s.x_y("Slide 0").0;
     assert!(x < rest - 20.0 && x > rest - 300.0, "the slide is on its way, from {rest} at {x}");
+}
+
+#[test]
+fn a_drawer_slides_out_by_its_own_height() {
+    let mut s = Screen::new(|app, theme, layer| {
+        let body = col().grow(1.0).h(200.0).child(text("Body"));
+        Drawer::new("d").open(app.open).on_close(|s: &mut App| s.open = false).child(body).build(theme, layer);
+        Button::new("Open").on_press(|s: &mut App| s.open = true).build(theme)
+    });
+    s.press("Open");
+    let (_, rest) = s.x_y("Body");
+    assert!((450.0..510.0).contains(&rest), "its 200 points show above the window's bottom, not at {rest}");
+    s.0.key(KeyEvent { key: Key::Escape, mods: Mods::default() });
+    s.run(0.1);
+    let (_, y) = s.x_y("Body");
+    assert!(y > rest + 10.0 && y < rest + 230.0, "from {rest}, at {y}");
 }

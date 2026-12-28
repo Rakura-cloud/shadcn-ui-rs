@@ -23,7 +23,7 @@ pub const fn pair(enter: f32, exit: f32) -> SpringPair {
     SpringPair::new(css(enter), css(exit))
 }
 
-/// A backdrop's `fade-in-0` / `fade-out-0` (`bg-black/50` Overlay of Dialog, Sheet, Drawer).
+/// A backdrop's `fade-in-0` / `fade-out-0` (`bg-black/50` Overlay of Dialog and Sheet; Drawer sets its own time).
 pub fn backdrop() -> Transition {
     Transition::opacity().springs(ANIMATE)
 }
