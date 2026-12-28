@@ -7,7 +7,7 @@
 
 use std::rc::Rc;
 
-use rune::{Align, Cursor, El, Side, col, row, text};
+use rune::{Align, Cursor, El, Side, Vec2, col, row, text};
 
 use super::menu::{self, Menu, MenuKind, Wire};
 use super::overlay::{self, OpenOn};
@@ -158,9 +158,11 @@ impl Menubar {
                 .focusable(true)
                 .focus_fill(theme.colors.accent)
                 .no_focus_ring()
+                // No `transition-*` class: the open menu's fill lands in the frame.
+                .motion(rune::Spring::NONE)
                 // The group's Tab stop: the open menu's trigger, else the first.
                 .focus_selected(is_open || (none_open && i == 0))
-                .child(text(label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden());
+                .child(text(label).font(trigger_style.text_style()).color(color).single_line().a11y_hidden().motion(rune::Spring::NONE));
             if is_open {
                 trigger = trigger.fill(theme.colors.accent);
             }
@@ -187,7 +189,11 @@ impl Menubar {
                 content = keys(content, values[(at + n - 1) % n].clone(), values[(at + 1) % n].clone());
             }
             // `align="start" alignOffset={-4} sideOffset={8}`.
-            layer.push(overlay::anchored(col().child(content.ml(-4.0)), &anchor, Side::Bottom, Align::Start, 8.0));
+            // `MenubarContent` has no `data-[state=closed]:animate-out`: it enters as the other menus do and leaves in the frame.
+            let menu = overlay::anchored(col().child(content.ml(-4.0)), &anchor, Side::Bottom, Align::Start, 8.0);
+            let mut motion = crate::motion::popup(Side::Bottom, Vec2::new(0.0, 0.0));
+            motion.springs.exit = rune::Spring::NONE;
+            layer.push(menu.transition(motion));
             layer.extend(subs);
             if let Some(modal) = &self.modal {
                 bar = modal(bar);
