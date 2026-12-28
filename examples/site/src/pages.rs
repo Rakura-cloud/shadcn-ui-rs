@@ -3682,6 +3682,7 @@ Toaster::new()
         Toast::new("saved", "Event has been created")
             .description("Sunday, December 03, 2023 at 9:00 AM")
             .on_action("Undo", |s: &mut State| s.open[170] = false)
+            .on_dismiss(|s: &mut State| s.open[170] = false)
     }))
     .build(theme, layer);
 
@@ -7903,6 +7904,7 @@ Toaster::new()
         Toast::new("saved", "Event has been created")
             .description("Sunday, December 03, 2023 at 9:00 AM")
             .on_action("Undo", |s: &mut State| s.open = false)
+            .on_dismiss(|s: &mut State| s.open = false)
     }))
     .build(theme, layer);
 
@@ -7916,7 +7918,7 @@ Button::new("Show Toast")
     .build(theme)"####, ex_sonner_0::f),
         Block::H2(r####"Examples"####),
         Block::H3(r####"Stack"####),
-        Block::P(r####"Toaster::stack(true) is sonner's default: older toasts peek out behind the newest and the list opens while the pointer is over it (hovered and on_hover are your state). A swipe to the right dismisses (Toast::on_dismiss)."####, &[(0, 20, 0), (131, 138, 0), (143, 151, 0), (201, 218, 0)]),
+        Block::P(r####"Toaster::stack(true) is sonner's default: older toasts peek out behind the newest and the list opens while the pointer is over it (hovered and on_hover are your state). A toast with Toast::on_dismiss follows the finger and a swipe to the right dismisses it."####, &[(0, 20, 0), (131, 138, 0), (143, 151, 0), (182, 199, 0)]),
         Block::Example(r####"use shadcn_ui_rs::components::{Button, Toast, Toaster, Variant};
 
 Toaster::new()
@@ -7960,7 +7962,7 @@ Button::new("Show Toasts")
         Block::H3(r####"Toaster"####),
         Block::Table(&[r####"Method"####,r####"Description"####], &[&[r####"new() -> Toaster"####,r####"Creates it with shadcn's defaults."####],&[r####"toasts(toasts: impl IntoIterator<Item = Toast>) -> Self"####,r####"Sets toasts."####],&[r####"stack(stack: bool) -> Self"####,r####"Sets stack."####],&[r####"hovered(hovered: bool) -> Self"####,r####"Sets hovered."####],&[r####"on_hover<S: 'static>(f: impl Fn(&mut S, bool) + 'static) -> Self"####,r####"Handler for hover. Receives the app state."####],&[r####"build(theme: &Theme, layer: &mut Vec<El>)"####,r####"Pushes the popup into layer, the app's overlay list (drawn above the page). Nothing is added in place."####]]),
         Block::H2(r####"Differences from React"####),
-        Block::P(r####"The list of toasts is the caller's state: push a Toast to show one, drop it (from Toast::on_action or its own timer) to hide it. Toaster::build pushes the stack into layer, bottom right, newest last, like <Toaster expand />. Toaster::stack is sonner's default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt) and the list opens while Toaster::hovered, which the caller sets from Toaster::on_hover (and stops its timers while it is true, as sonner pauses them). A swipe to the right past 45 pt calls Toast::on_dismiss; the toast does not follow the finger. The 4 s timeout is the caller's (a deadline on its toast data, fired from AppSpec::poll). Like sonner, it shows at most three. The toast's font is sonner's 13 px in the app's font (sonner uses the system's)."####, &[(49, 54, 0), (82, 98, 0), (129, 143, 0), (166, 171, 0), (205, 223, 0), (225, 239, 0), (374, 390, 0), (419, 436, 0), (539, 556, 0), (670, 683, 0)]),
+        Block::P(r####"The list of toasts is the caller's state: push a Toast to show one, drop it (from Toast::on_action or its own timer) to hide it. Toaster::build pushes the stack into layer, bottom right, newest last, like <Toaster expand />. Toaster::stack is sonner's default instead: older toasts peek out behind the newest (scaled down 5 % each and lifted 14 pt) and the list opens while Toaster::hovered, which the caller sets from Toaster::on_hover (and stops its timers while it is true, as sonner pauses them). A toast follows the finger to the right, and past 45 pt it leaves that way and Toast::on_dismiss is called. The 4 s timeout is the caller's (a deadline on its toast data, fired from AppSpec::poll). Like sonner, it shows at most three. The toast's font is sonner's 13 px in the app's font (sonner uses the system's)."####, &[(49, 54, 0), (82, 98, 0), (129, 143, 0), (166, 171, 0), (205, 223, 0), (225, 239, 0), (374, 390, 0), (419, 436, 0), (580, 597, 0), (683, 696, 0)]),
     ] },
     Page { slug: r####"spinner"####, title: r####"Spinner"####, group: r####"Components"####, blocks: &[
         Block::Lead(r####"An indicator that can be used to show a loading state."####, &[]),

@@ -595,3 +595,43 @@ fn a_hover_card_waits_for_the_pointer() {
     s.run(0.2);
     assert!(!s.app().open);
 }
+
+#[test]
+fn a_toast_leaves_where_it_is_swiped() {
+    let mut s = Screen::new(|app, theme, layer| {
+        let toasts = (!app.open).then(|| Toast::new("t", "Saved").on_dismiss(|s: &mut App| s.open = true));
+        Toaster::new().toasts(toasts).build(theme, layer);
+        el()
+    });
+    let (rest, y) = s.x_y("Saved");
+    s.drag(rest + 5.0, y + 5.0, 40.0);
+    assert!(!s.app().open, "45 points it is");
+    assert_eq!(s.x_y("Saved").0, rest, "and back");
+    s.0.pointer_down(rest + 5.0, y + 5.0);
+    for dx in [30.0, 60.0] {
+        s.0.pointer_move(rest + 5.0 + dx, y + 5.0);
+        s.run(0.02);
+        assert_eq!(s.x_y("Saved").0, rest + dx, "it follows the finger");
+    }
+    s.0.pointer_up(rest + 65.0, y + 5.0);
+    s.run(0.08);
+    assert!(s.app().open);
+    assert!(s.x_y("Saved").0 > rest + 80.0, "on to the right");
+}
+
+#[test]
+fn a_toast_stack_opens_in_place() {
+    let mut s = Screen::new(|app, theme, layer| {
+        let toasts = ["Old", "New"].map(|t| Toast::new(t, t));
+        Toaster::new().stack(true).hovered(app.open).on_hover(|s: &mut App, on| s.open = on).toasts(toasts).build(theme, layer);
+        el()
+    });
+    let (behind, front) = (s.x_y("Old").1, s.x_y("New"));
+    s.0.pointer_move(front.0 + 5.0, front.1 + 5.0);
+    s.run(0.12);
+    let (old, new) = (s.x_y("Old").1, s.x_y("New").1);
+    s.settle();
+    let open = s.x_y("Old").1;
+    assert!(old < behind - 5.0 && old > open + 5.0, "the one behind moves from {behind} to {open}, now at {old}");
+    assert!((new - front.1).abs() < 1.0, "the front one stays");
+}
