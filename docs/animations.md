@@ -38,7 +38,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Radio Group | indicator has no animation | Dot shows in the frame |
 | Resizable | none | Pane sizes follow the handle in the frame |
 | Sheet | slide 500 ms in / 300 ms out `ease-in-out`, no fade on the panel; backdrop 150 ms | Springs 0.65 / 0.4 s. The panel leaves by its own size; a top or bottom one inside a pinned holder of its height. Rune also fades every exit, which the web version does not |
-| Sidebar | `transition-[width] duration-200 ease-linear`; menu buttons have no colour transition; group labels `transition-[margin,opacity] duration-200` | 0.3 s spring; hover switches at once. The group label fades over 0.3 s (a linear 200 ms) but is not pulled up by `-mt-8`, so while it fades it overlaps the first menu button (**gap**) |
+| Sidebar | `transition-[width] duration-200 ease-linear`; menu buttons have no colour transition; group labels `transition-[margin,opacity] duration-200` | 200 ms linear from `sidebar_trigger` (a width changed elsewhere follows on a 0.3 s spring); hover switches at once. The group label fades over 0.3 s (a linear 200 ms) but is not pulled up by `-mt-8`, so while it fades it overlaps the first menu button (**gap**) |
 | Item | `[a]:transition-colors duration-100` hover | `Item::on_press` makes the link item: hover fill accent/50 tweened over 100 ms |
 | Skeleton | `animate-pulse`: 2 s `cubic-bezier(.4,0,.6,1)` per half | 2 s, 12 stops per half, 60 fps |
 | Slider | no transition on range and thumb; thumb `hover:ring-4` with `transition-[color,box-shadow]` | Follow the value in the frame; a 4 pt halo fades in over 150 ms on hover, not on keyboard focus (**gap**: React's ring also grows from 0 to 4 pt) |
