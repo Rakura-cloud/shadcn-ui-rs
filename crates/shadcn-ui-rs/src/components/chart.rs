@@ -10,8 +10,8 @@
 //! value labels, [`Chart::stacked`] stacks bar series (`stackId`), and [`ChartKind::Pie`] is a
 //! `PieChart`: `series[i]` is slice `i`'s label and colour, `data[i].1[0]` its value, and
 //! [`Chart::donut`] cuts the hole. Gaps: no radar, stacked areas or pie tooltip, and the shapes animate in over
-//! recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and
-//! negative bars draw nothing.
+//! recharts' times but not when the data changes, a pie by fading rather than by opening its slices; ticks are rounded
+//! as recharts' default ticks are, and negative bars draw nothing.
 
 use std::rc::Rc;
 
@@ -232,14 +232,14 @@ impl Chart {
                     } else {
                         [0.0; 4]
                     };
-                    // recharts grows each bar from the axis over its default `animationDuration` of 1500 ms on `ease`
-                    // (a 1.5 s spring has the same 10 / 50 / 90 % times): the bar rises into a clip of its own size.
+                    // recharts grows each bar from the axis over `Bar`'s default `animationDuration` of 400 ms
+                    // on `ease`: the bar rises into a clip of its own size.
                     let bar = el()
                         .w(bar_w)
                         .h(bar_h)
                         .corners(corners)
                         .fill(self.series[s].color)
-                        .transition(Transition::move_edge(Edge::Bottom).springs(crate::motion::pair(1.5, 0.15)));
+                        .transition(Transition::move_edge(Edge::Bottom).springs(crate::motion::pair(0.4, 0.15)));
                     chart = chart.child(
                         el().absolute(x, base - bar_h).w(bar_w).h(bar_h).clip_rounded(0.0).transition(Transition::none()).child(bar),
                     );
@@ -364,6 +364,8 @@ impl Chart {
                 .absolute(0.0, 0.0)
                 .w(w)
                 .h(h)
+                // `Pie`'s default `animationBegin` of 400 ms.
+                .enter_delay(0.4)
                 .transition(Transition::draw().springs(crate::motion::pair(1.5, 0.15))),
         );
         if self.legend {

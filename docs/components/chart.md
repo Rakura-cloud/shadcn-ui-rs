@@ -145,5 +145,5 @@ put the first point on the left margin and the last on the right. `Chart::y_axis
 value labels, `Chart::stacked` stacks bar series (`stackId`), and `ChartKind::Pie` is a
 `PieChart`: `series[i]` is slice `i`'s label and colour, `data[i].1[0]` its value, and
 `Chart::donut` cuts the hole. Gaps: no radar, stacked areas or pie tooltip, and the shapes animate in over
-recharts' 1500 ms but not when the data changes; ticks are rounded as recharts' default ticks are, and
-negative bars draw nothing.
+recharts' times but not when the data changes, a pie by fading rather than by opening its slices; ticks are rounded
+as recharts' default ticks are, and negative bars draw nothing.
