@@ -19,7 +19,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Badge, Card, Alert, Avatar, Aspect Ratio, Empty, Field, Kbd, Label, Separator, Pagination, Table (apart from the row hover), Textarea, Input Group | no animation beyond colour `transition-*` | n/a |
 | Breadcrumb | link colour `transition-colors` | 150 ms hover tween |
 | Button, Button Group | `transition-all` | Hover fill tweens 150 ms (it landed at once) |
-| Calendar | day = ghost Button (`transition-all`); the month swaps in the frame | Hover tween, fill change 150 ms; no fade between months |
+| Calendar | day = ghost Button (`transition-all`); the month swaps in the frame | Hover tween 150 ms; no fade between months, and the cells' own fill changes in the frame |
 | Carousel | Embla `duration: 25`: 50 / 90 % at 167 / 383 ms; `basis-1/2`, `loop` | Track spring 0.62 s (measured 150 / 384 ms); `per_view(n)`, `wrap(true)`; autoplay is the caller's timer |
 | Chart | recharts mount animation: bars 400 ms, lines, areas and pies 1500 ms, on `ease`; a pie begins after 400 ms | Same times: bars rise from the axis, lines draw on, areas and pies fade in where recharts wipes an area and opens the slices (**gap**) (bars, Y axis, stacked bars, pie and donut). Not animated when data changes |
 | Checkbox | indicator `transition-none`; shadow transition | Check, fill and border change in the frame |
