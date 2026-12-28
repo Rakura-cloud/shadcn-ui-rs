@@ -523,7 +523,8 @@ impl Calendar {
             (false, true) => [0.0, radius, radius, 0.0],
             _ => [0.0; 4],
         };
-        let mut td = row().w(CELL).h(CELL);
+        // The `td` has no transition: another month, or a new selection, fills it in the frame.
+        let mut td = row().w(CELL).h(CELL).motion(rune::Spring::NONE);
         if start || end {
             td = td.fill(c.accent).corners(corners);
         } else if middle {
