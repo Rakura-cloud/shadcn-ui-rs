@@ -23,6 +23,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Carousel | Embla `duration: 25`: 50 / 90 % at 167 / 383 ms; `basis-1/2`, `loop` | Track spring 0.62 s (measured 150 / 384 ms); `per_view(n)`, `wrap(true)`; autoplay is the caller's timer |
 | Chart | recharts mount animation: bars 400 ms, lines, areas and pies 1500 ms, on `ease`; a pie begins after 400 ms | Same times: bars rise from the axis, lines draw on, areas and pies fade in where recharts wipes an area and opens the slices (**gap**) (bars, Y axis, stacked bars, pie and donut). Not animated when data changes |
 | Checkbox | indicator `transition-none`; shadow transition | Check, fill and border change in the frame |
+| Code Block | floating actions `opacity-0 transition-opacity`, shown on `group-hover` and `focus-within` | Same, 150 ms; always in sight on a touch screen |
 | Collapsible | no animation classes | Content shows and hides in the frame |
 | Combobox, Command | Popover animation; list filter instant | Popover (150 ms) |
 | Context Menu, Dropdown Menu, Menubar, Popover, Hover Card | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2` 150 ms; out is fade + zoom only; zoom about `--radix-*-transform-origin` | `motion::popup`: same, slide 8 pt on entry only (measured 90 % at 83 ms, CSS: 93 ms). Item check marks and radio dots show in the frame. Menubar has no `animate-out` and no `transition-*` on its triggers: it closes, and a trigger fills, in the frame |

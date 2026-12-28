@@ -4,13 +4,13 @@
 //! The header is there once [`CodeBlock::title`] or [`CodeBlock::header`] fills it, and holds the actions; without
 //! one they float over the code. Colours for the syntax are the caller's ([`CodeBlockLine::spans`]), as they are on
 //! the web. Whether the copy button says "Copied" is the caller's state too, which React resets after 2 s.
-//! Gaps: the floating actions stay in sight, where a mouse on the web has to be over the block; a `max-h-*` block
-//! whose lines don't wrap shows no scroll bar.
+//! Gap: a `max-h-*` block whose lines don't wrap shows no scroll bar.
 
 use rune::{El, Icon, ScrollFade, ScrollSpec, Shadow, Span, TextStyle, Tx, col, el, icon, row, text};
 
 use super::button::{Button, Size as ButtonSize, Variant as ButtonVariant};
 use crate::icons;
+use crate::motion;
 use crate::theme::Theme;
 use crate::tw::{Style, merge_classes};
 
@@ -357,7 +357,13 @@ impl CodeBlock {
         } else {
             // `absolute top-3 end-3`, `sm`: `top-2 end-2`
             let edge = if small { 8.0 } else { 12.0 };
-            block = block.child(content).children(actions.map(|a| a.pin(None, Some(edge), Some(edge), None)));
+            // `opacity-0 transition-opacity group-hover/code-block:opacity-100 group-focus-within/code-block:opacity-100
+            // pointer-coarse:opacity-100`
+            let float = |a: El| {
+                let a = a.pin(None, Some(edge), Some(edge), None);
+                if theme.touch { a } else { a.group_opacity(0.0, 1.0) }
+            };
+            block = motion::hover_transition(block.hover_group()).child(content).children(actions.map(float));
         }
         if !self.footer.is_empty() {
             block = block.child(row().items_center().gap(8.0).px(inset).pb(inset).children(self.footer));

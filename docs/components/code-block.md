@@ -179,5 +179,4 @@ The code, line by line.
 The header is there once `CodeBlock::title` or `CodeBlock::header` fills it, and holds the actions; without
 one they float over the code. Colours for the syntax are the caller's (`CodeBlockLine::spans`), as they are on
 the web. Whether the copy button says "Copied" is the caller's state too, which React resets after 2 s.
-Gaps: the floating actions stay in sight, where a mouse on the web has to be over the block; a `max-h-*` block
-whose lines don't wrap shows no scroll bar.
+Gap: a `max-h-*` block whose lines don't wrap shows no scroll bar.
