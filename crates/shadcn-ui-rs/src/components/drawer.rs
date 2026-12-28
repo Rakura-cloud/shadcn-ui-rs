@@ -8,7 +8,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use rune::{Edge, El, Phase, col, el, row};
+use rune::{Edge, El, Phase, Transition, col, el, row};
 
 use super::overlay;
 use super::part::part;
@@ -188,7 +188,9 @@ impl Drawer {
         if !self.open {
             return;
         }
-        layer.push(overlay::backdrop(&self.key, theme));
+        // Vaul's own style fades the overlay with the panel: `animation-duration: 0.5s` on the panel's curve.
+        let fade = Transition::opacity().springs(crate::motion::pair(SLIDE, SLIDE));
+        layer.push(overlay::backdrop(&self.key, theme).transition(fade));
         let placement = if matches!(self.side, DrawerSide::Left | DrawerSide::Right) { SIDE } else { EDGE };
         let style = Style::parse(&merge_classes([BASE, placement, &self.class]), theme);
         let radius = theme.radius;

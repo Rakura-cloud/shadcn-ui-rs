@@ -49,26 +49,16 @@ pub(crate) fn backdrop(key: &str, theme: &Theme) -> El {
 /// A Sheet or Drawer panel docked to `edge` of the window, sliding in from it over `enter` seconds
 /// and out over `leave`. Returns what goes into the layer.
 ///
-/// Left and right: the panel is what the layer holds, pinned to its edge, so the node that leaves is
-/// the one that slides and its exit plays. A top or bottom panel has no height to pin by, so a
-/// full-window holder (keyed `{key}-layer`) carries it and slides out in its place (further than
-/// the panel is tall, over the same time).
+/// The node that leaves is the one that slides, by its own size. A left or right panel is that node, pinned to its
+/// edge. A top or bottom one is as tall as its content, which a pinned column measures short when a child grows, so a
+/// holder around it (keyed `{key}-layer`) is pinned instead and takes the panel's height.
 pub(crate) fn docked(panel: El, key: &str, edge: Edge, enter: f32, leave: f32) -> El {
-    let slide = || Transition::move_edge(edge).springs(motion::pair(enter, leave));
-    let hold = || motion::holder(enter, leave);
-    let panel = panel.transition(slide());
-    let holder = |inner: El| {
-        el().key(format!("{key}-layer"))
-            .absolute(0.0, 0.0)
-            .w_full()
-            .h_full()
-            .transition(Transition::asymmetric(hold(), slide()))
-            .child(inner)
-    };
+    let slide = Transition::move_edge(edge).springs(motion::pair(enter, leave));
+    let holder = |panel: El| col().key(format!("{key}-layer")).transition(slide).child(panel);
     match edge {
-        Edge::Trailing => panel.pin(None, Some(0.0), Some(0.0), Some(0.0)),
-        Edge::Leading => panel.pin(Some(0.0), Some(0.0), None, Some(0.0)),
-        Edge::Top => holder(col().w_full().h_full().transition(hold()).child(panel)),
-        Edge::Bottom => holder(col().w_full().h_full().transition(hold()).justify_end().child(panel)),
+        Edge::Trailing => panel.transition(slide).pin(None, Some(0.0), Some(0.0), Some(0.0)),
+        Edge::Leading => panel.transition(slide).pin(Some(0.0), Some(0.0), None, Some(0.0)),
+        Edge::Top => holder(panel).pin(Some(0.0), Some(0.0), Some(0.0), None),
+        Edge::Bottom => holder(panel).pin(Some(0.0), None, Some(0.0), Some(0.0)),
     }
 }
