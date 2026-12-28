@@ -467,7 +467,11 @@ pub fn sidebar_trigger<S: 'static>(theme: &Theme, f: impl Fn(&mut S) + 'static) 
         .size(Size::Icon)
         .class("size-7")
         .aria_label("Toggle Sidebar")
-        .on_press(f)
+        .on_press_tx(move |s: &mut S, tx| {
+            f(s);
+            // `transition-[width] duration-200 ease-linear`, on the sidebar and on the page that follows it.
+            tx.motion_curve(rune::Curve::tween(0.2, rune::Easing::LINEAR));
+        })
         .build(theme)
 }
 
