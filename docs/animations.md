@@ -22,7 +22,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Calendar | day = ghost Button (`transition-all`); the month swaps in the frame | Hover tween, fill change 150 ms; no fade between months |
 | Carousel | Embla `duration: 25`: 50 / 90 % at 167 / 383 ms; `basis-1/2`, `loop` | Track spring 0.62 s (measured 150 / 384 ms); `per_view(n)`, `wrap(true)`; autoplay is the caller's timer |
 | Chart | recharts mount animation: bars 400 ms, lines, areas and pies 1500 ms, on `ease`; a pie begins after 400 ms | Same times: bars rise from the axis, lines draw on, areas and pies fade in where recharts wipes an area and opens the slices (**gap**) (bars, Y axis, stacked bars, pie and donut). Not animated when data changes |
-| Checkbox | indicator `transition-none`; shadow transition | Check shows in the frame |
+| Checkbox | indicator `transition-none`; shadow transition | Check, fill and border change in the frame |
 | Collapsible | no animation classes | Content shows and hides in the frame |
 | Combobox, Command | Popover animation; list filter instant | Popover (150 ms) |
 | Context Menu, Dropdown Menu, Menubar, Popover, Hover Card | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2` 150 ms; out is fade + zoom only; zoom about `--radix-*-transform-origin` | `motion::popup`: same, slide 8 pt on entry only (measured 90 % at 83 ms, CSS: 93 ms). Item check marks and radio dots show in the frame |
