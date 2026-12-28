@@ -112,7 +112,8 @@ impl Checkbox {
 
     pub fn build(self, theme: &Theme) -> El {
         let style = self.resolved_style(theme);
-        let mut el = el().key("checkbox").size(16.0, 16.0).center();
+        // `transition-shadow`: the fill and border change in the frame.
+        let mut el = el().key("checkbox").size(16.0, 16.0).center().motion(rune::Spring::NONE);
         el = style.apply(el, theme);
         if let (Some(width), Some(color)) = (style.focus.ring_width, style.focus.ring_color) {
             el = el.focus_ring(width, 0.0, color);
@@ -129,7 +130,7 @@ impl Checkbox {
         }
         if self.checked || self.indeterminate {
             let mark_color = style.resolved_text_color(theme);
-            // `transition-none` on the indicator, and only the shadow transitions on the box: the check and the fill change in the frame.
+            // `transition-none` on the indicator: the check shows in the frame.
             el = el.child(icon(&crate::icons::CHECK, 14.0).key("mark").color(mark_color).transition(rune::Transition::none()));
         }
         // A disabled control takes no handlers: Rune's `disabled` leaves press handling on.
