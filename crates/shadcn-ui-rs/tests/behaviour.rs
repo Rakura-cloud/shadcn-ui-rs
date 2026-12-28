@@ -7,8 +7,8 @@ use shadcn_ui_rs::Theme;
 use shadcn_ui_rs::components::{
     Alert, AlertTitle, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, Button, Calendar, CardHeader, CardTitle, Carousel,
     Checkbox, Command, CommandGroup, CommandItem, ContextMenu, DataColumn, DataTable, DataTableState, Date, Drawer, DropdownMenu, Empty,
-    EmptyHeader, EmptyTitle, Input, InputOTP, Label, Menu, MenuItem, MenuSub, Menubar, MenubarMenu, NavigationMenu, NavigationMenuItem,
-    Popover, Progress, ResizablePanelGroup, Select, Tabs, Textarea, Toast, Toaster, Tooltip,
+    EmptyHeader, EmptyTitle, HoverCard, Input, InputOTP, Label, Menu, MenuItem, MenuSub, Menubar, MenubarMenu, NavigationMenu,
+    NavigationMenuItem, Popover, Progress, ResizablePanelGroup, Select, Tabs, Textarea, Toast, Toaster, Tooltip,
 };
 
 #[derive(Default)]
@@ -563,4 +563,35 @@ fn a_navigation_menu_slides_between_items() {
         s.settle();
         assert_eq!(s.x_y(comes).0, rest);
     }
+}
+
+#[test]
+fn a_hover_card_waits_for_the_pointer() {
+    let mut s = Screen::new(|app, theme, layer| {
+        HoverCard::new("h")
+            .open(app.open)
+            .on_open_change(|s: &mut App, open| s.open = open)
+            .trigger(Button::new("Hover").build(theme))
+            .child(text("Card"))
+            .build(theme, layer)
+    });
+    let [x, y, w, h] = s.at("Hover");
+    let (x, y) = (x + w / 2.0, y + h / 2.0);
+    s.0.pointer_move(x, y);
+    s.run(0.6);
+    assert!(!s.app().open, "700 ms");
+    s.run(0.3);
+    assert!(s.app().open);
+    let (cx, cy) = s.x_y("Card");
+    // Into the card, back to the trigger, and across it again: each leaves one area for the other.
+    for (x, y) in [(cx + 2.0, cy + 2.0), (x, y), (cx + 2.0, cy + 2.0)] {
+        s.0.pointer_move(x, y);
+        s.run(0.5);
+        assert!(s.app().open, "the pointer is still in one of the two");
+    }
+    s.0.pointer_move(700.0, 600.0);
+    s.run(0.2);
+    assert!(s.app().open, "300 ms");
+    s.run(0.2);
+    assert!(!s.app().open);
 }
