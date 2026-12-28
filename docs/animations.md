@@ -25,7 +25,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Checkbox | indicator `transition-none`; shadow transition | Check, fill and border change in the frame |
 | Collapsible | no animation classes | Content shows and hides in the frame |
 | Combobox, Command | Popover animation; list filter instant | Popover (150 ms) |
-| Context Menu, Dropdown Menu, Menubar, Popover, Hover Card | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2` 150 ms; out is fade + zoom only; zoom about `--radix-*-transform-origin` | `motion::popup`: same, slide 8 pt on entry only (measured 90 % at 83 ms, CSS: 93 ms). Item check marks and radio dots show in the frame |
+| Context Menu, Dropdown Menu, Menubar, Popover, Hover Card | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2` 150 ms; out is fade + zoom only; zoom about `--radix-*-transform-origin` | `motion::popup`: same, slide 8 pt on entry only (measured 90 % at 83 ms, CSS: 93 ms). Item check marks and radio dots show in the frame. Menubar has no `animate-out` and no `transition-*` on its triggers: it closes, and a trigger fills, in the frame |
 | Select | `position="item-aligned"` by default: Radix sets no side, so no slide and the zoom is about the centre; check marks instant | Fade + zoom 95 % about the centre, 150 ms; check marks show in the frame |
 | Drawer | Vaul `transform 0.5s cubic-bezier(.32,.72,0,1)`, the backdrop fades over the same | 0.3 s spring on both (passes 50 / 90 % where that curve does). Rune also fades every exit |
 | Input, Textarea | `transition-[color,box-shadow]` focus ring | Ring appears within ~3 frames, not 150 ms (**gap**: Rune has no ring timing) |
