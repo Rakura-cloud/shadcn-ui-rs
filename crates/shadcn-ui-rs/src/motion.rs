@@ -49,6 +49,14 @@ pub fn holder(enter: f32, exit: f32) -> Transition {
     Transition::identity().springs(pair(enter, exit))
 }
 
+/// Something that swaps in the frame, with all it holds, where the TSX has no animation class: a tab's panel, a new
+/// message. `Transition::none()` alone would let each child play Rune's default fade; children ride a parent that is
+/// itself entering, so this enters from an opacity nobody can tell from 1. What changes inside later animates as usual.
+pub fn swap() -> Transition {
+    let springs = SpringPair::new(css(0.05), Spring::NONE);
+    Transition { insertion: Effect::opacity(0.999), ..Transition::identity().springs(springs) }
+}
+
 /// `animate-accordion-down` and `animate-accordion-up`: the height goes between 0 and the content's
 /// on `.2s ease-out`, which passes 50 and 90 % at 0.34 and 0.74 of it, as a 0.24 s spring does.
 /// Set it as the `motion` of what holds the items so the items below follow in step.

@@ -7,7 +7,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 - tw-animate-css `animate-in` / `animate-out` run **150 ms on `ease`** unless a `duration-N` or `ease-*` class says otherwise (`accordion-down` / `-up`: 200 ms `ease-out`). `fade-in-0`, `zoom-in-95`, `slide-in-from-top-2` (8 pt) are its keyframes.
 - Rune's entrance and exit transitions are springs. A critically damped spring of duration D passes 10 / 50 / 90 % at 0.09 / 0.27 / 0.62 D; CSS `ease` passes them at 0.10 / 0.29 / 0.62 D. So the CSS duration is the spring's duration (`motion::css`). A spring can't start slowly, so `ease-in-out` and `linear` (Sheet, Sidebar) use the duration whose 90 % time matches.
 - Hover fills, and the other colour changes Rune takes a timed curve for, use the CSS curve itself: `motion::TRANSITION_CURVE` is 150 ms `cubic-bezier(.4, 0, .2, 1)`, Tailwind's `transition-*` default.
-- Rune fades every element it mounts or unmounts after the first frame. Where the React version has no animation class, the component sets `Transition::none()` (or `motion(Spring::NONE)` for layout).
+- Rune fades every element it mounts or unmounts after the first frame. Where the React version has no animation class, the component sets `Transition::none()` (or `motion(Spring::NONE)` for layout), or `motion::swap()` when what it holds must not fade either.
 - `crates/shadcn-ui-rs/src/motion.rs` holds these helpers. `cargo xtask motion-probe` and `cargo xtask colour-probe` measure what the native site really does (see below).
 
 ## Per component
@@ -42,7 +42,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 | Sonner | `transform 400ms, opacity 400ms, height 400ms` on the default `ease` in from and out to the edge; others close the gap; the default collapsed stack, opened on hover; swipe right dismisses | Move + fade 0.4 s; the stack closes the gap on 0.4 s. `Toaster::stack` draws the collapsed stack (scale 5 % and 14 pt per toast behind) and opens while `hovered`; `Toast::on_dismiss` is the swipe (it does not follow the finger). Pause on hover is the caller's, from `on_hover` |
 | Spinner | `animate-spin` 1 s linear | Unchanged (already a 1 s rotation loop) |
 | Switch | thumb `transition-transform`, track `transition-all` | 150 ms on both |
-| Tabs | trigger `transition-all`; panel swaps instantly; line variant underline fades | Same |
+| Tabs | trigger `transition-all`; panel swaps instantly; line variant underline fades | Same (`motion::swap`): the panel shows in the frame, and what it holds keeps its own animations |
 | Toggle, Toggle Group | `transition-[color,box-shadow]` | Hover tween 150 ms |
 | Tooltip | `animate-in fade-in-0 zoom-in-95 slide-in-from-*-2`, delay 0 | Same as the popups |
 

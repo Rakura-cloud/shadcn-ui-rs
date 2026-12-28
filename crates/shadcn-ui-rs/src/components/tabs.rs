@@ -166,7 +166,7 @@ impl Tabs {
                 let style = Style::parse(if fills { CONTENT_CLASSES } else { "outline-none" }, theme);
                 let wrap = style.apply(if vertical { row() } else { col() }, theme);
                 // TabsContent has no animation classes: the panel swaps in the frame the tab does.
-                root = root.child(wrap.key(format!("panel-{value}")).transition(Transition::none()).instant_changes().child(content));
+                root = root.child(wrap.key(format!("panel-{value}")).transition(crate::motion::swap()).child(content));
             }
         }
         root

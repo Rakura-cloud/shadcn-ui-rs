@@ -8,7 +8,7 @@ use shadcn_ui_rs::components::{
     Alert, AlertTitle, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, Button, Calendar, CardHeader, CardTitle, Carousel,
     Checkbox, Command, CommandGroup, CommandItem, ContextMenu, DataColumn, DataTable, DataTableState, Date, DropdownMenu, Empty,
     EmptyHeader, EmptyTitle, Input, InputOTP, Label, Menu, MenuItem, MenuSub, Menubar, MenubarMenu, NavigationMenu, NavigationMenuItem,
-    Popover, Progress, ResizablePanelGroup, Select, Textarea, Toast, Toaster, Tooltip,
+    Popover, Progress, ResizablePanelGroup, Select, Tabs, Textarea, Toast, Toaster, Tooltip,
 };
 
 #[derive(Default)]
@@ -92,6 +92,34 @@ impl Screen {
         let found = self.nodes().into_iter().find(|n| n.name == name);
         assert!(found.is_some(), "nothing here is called {name}");
         found.map_or([0.0; 4], |n| n.bounds)
+    }
+
+    /// The text `text` as drawn this frame, also while it leaves.
+    fn text(&self, text: &str) -> Option<rune::ElementInfo> {
+        self.0.elements().into_iter().find(|e| e.text.as_deref() == Some(text))
+    }
+
+    /// Where `text` starts in this frame.
+    fn x_y(&self, text: &str) -> (f32, f32) {
+        let found = self.text(text);
+        assert!(found.is_some(), "{text} is not drawn");
+        found.map_or((0.0, 0.0), |e| (e.rect[0], e.rect[1]))
+    }
+
+    /// A press without waiting for what it starts, then `seconds` of it.
+    fn tap(&mut self, name: &str, seconds: f64) {
+        let [x, y, w, h] = self.at(name);
+        self.0.pointer_move(x + w / 2.0, y + h / 2.0);
+        self.settle();
+        self.0.pointer_down(x + w / 2.0, y + h / 2.0);
+        self.0.pointer_up(x + w / 2.0, y + h / 2.0);
+        self.run(seconds);
+    }
+
+    fn run(&mut self, seconds: f64) {
+        for _ in 0..(seconds * 60.0).round() as usize {
+            self.0.frame(1.0 / 60.0);
+        }
     }
 
     fn role(&self, role: &str) -> Vec<Node> {
@@ -483,4 +511,17 @@ fn a_disabled_label_ignores_a_press() {
 fn progress_is_announced() {
     let s = Screen::new(|_, theme, _| Progress::new().value(40.0).build(theme));
     assert_eq!(s.role("progress-indicator").len(), 1);
+}
+
+#[test]
+fn what_a_tab_holds_still_moves() {
+    let mut s = Screen::new(|app, theme, _| {
+        let carousel = (0..3).fold(Carousel::new().index(app.index), |c, i| c.item(text(format!("Slide {i}"))));
+        let carousel = col().w(320.0).child(carousel.on_change(|s: &mut App, i| s.index = i).build(theme));
+        Tabs::new("a").trigger("a", "Preview").content("a", carousel).build(theme)
+    });
+    let rest = s.x_y("Slide 0").0;
+    s.tap("Next slide", 0.15);
+    let x = s.x_y("Slide 0").0;
+    assert!(x < rest - 20.0 && x > rest - 300.0, "the slide is on its way, from {rest} at {x}");
 }
