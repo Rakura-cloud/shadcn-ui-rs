@@ -554,6 +554,8 @@ fn build_choice(choice: QuestionnaireChoice, multiple: bool, checked: bool, inva
     // `size-4 rounded-[4px] border border-input dark:bg-input/30`, `rounded-full` for a radio button
     let colors = &theme.colors;
     let mut indicator = el().size(16.0, 16.0).radius(if multiple { 4.0 } else { 8.0 }).center().offset(0.0, nudge).a11y_hidden();
+    // No `transition-*` class: it fills in the frame.
+    indicator = indicator.motion(rune::Spring::NONE);
     indicator = if checked {
         // `size-3.5` and `size-2`
         let (glyph, size) = if multiple { (&icons::CHECK, 14.0) } else { (&DOT, 8.0) };
@@ -572,7 +574,8 @@ fn build_choice(choice: QuestionnaireChoice, multiple: bool, checked: bool, inva
         label = label.child(text(description.clone()).font(font).color(colors.muted_foreground).wrap());
     }
 
-    let mut el = style.apply(row(), theme).w_full().child(indicator).child(label);
+    // `transition-colors`
+    let mut el = style.apply(row(), theme).w_full().motion(motion::TRANSITION).child(indicator).child(label);
     if let Some(shortcut) = shortcut {
         let chip = Style::parse(SHORTCUT_CLASSES, theme);
         let key = text(shortcut).font(chip.text_style()).color(chip.resolved_text_color(theme));
