@@ -61,8 +61,6 @@ HoverCard::new("nextjs")
 ## Differences from React
 
 `open` is the caller's state and `HoverCard::on_open_change` reports the pointer entering or
-leaving the trigger or the card. The trigger opens it after Radix's 700 ms; closing is at once
-rather than after 300 ms, since the trigger and the card are two hover areas and a delayed close
-from one would race the other's enter. The card's area includes the gap to the trigger, so
-crossing it does not close the card. A touch screen (`Theme::touch`) has no hover, and as with Radix nothing opens
+leaving the trigger or the card: the trigger opens it after Radix's 700 ms, and it closes 300 ms after the
+pointer left both. A touch screen (`Theme::touch`) has no hover, and as with Radix nothing opens
 the card there but your own trigger.
