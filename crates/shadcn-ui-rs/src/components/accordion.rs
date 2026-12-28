@@ -7,7 +7,7 @@
 
 use std::rc::Rc;
 
-use rune::{Cursor, El, Transition, Tx, col, icon, row, text};
+use rune::{Cursor, El, Tx, col, icon, row, text};
 
 use crate::icons;
 use crate::theme::Theme;
@@ -145,11 +145,12 @@ fn build_item(item: AccordionItem, open: bool, last: bool, toggle: Option<Toggle
     }
     // The title takes the row so the chevron sits at its right edge, as `flex-1` + `justify-between` does.
     trigger = trigger.child(text(item.title.clone()).font(style.text_style()).color(color).wrap().grow(1.0).a11y_hidden());
-    // `rotate-180` when open: the up chevron is the down one turned half a circle, and a swapped icon needs no turned layer.
-    // `transition-transform duration-200`: the two chevrons cross-fade over 200 ms where the web turns one.
-    let chevron = icon(if open { &icons::CHEVRON_UP } else { &icons::CHEVRON_DOWN }, 16.0)
-        .key(if open { "chevron-up" } else { "chevron-down" })
-        .transition(Transition::opacity().springs(crate::motion::pair(0.2, 0.2)))
+    // `transition-transform duration-200`, `rotate-180` when open. `icon_rotation` turns the glyph alone: `El::rotate`
+    // makes a turned layer, which blanks the CPU painter that browsers without WebGPU use.
+    let chevron = icon(&icons::CHEVRON_DOWN, 16.0)
+        .key("chevron")
+        .icon_rotation(if open { std::f32::consts::PI } else { 0.0 })
+        .motion(crate::motion::css(0.2))
         .a11y_hidden()
         .color(theme.colors.muted_foreground)
         .mt(2.0);

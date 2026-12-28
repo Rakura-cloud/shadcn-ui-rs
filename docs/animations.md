@@ -14,7 +14,7 @@ What each component animates in the React version (`ref/ui/.../new-york-v4/ui/*.
 
 | Component | React | Port |
 |---|---|---|
-| Accordion | content height 0 ↔ auto, 200 ms ease-out; chevron `rotate-180` 200 ms | Height clips and springs on 0.24 s with the items below following; the chevrons cross-fade over 200 ms (a turned layer blanks the CPU painter) |
+| Accordion | content height 0 ↔ auto, 200 ms ease-out; chevron `rotate-180` 200 ms | Height clips and springs on 0.24 s with the items below following; the chevron turns over 200 ms (`El::icon_rotation`: a turned layer blanks the CPU painter) |
 | Alert Dialog, Dialog | backdrop 150 ms fade; panel 200 ms fade + zoom 95 %; close button `opacity-70` → 100 % on hover, 150 ms | Same. Rune plays an exit only on the node that is removed, so the dialog's layer carries the zoom-out and holds while the panel zooms in |
 | Badge, Card, Alert, Avatar, Aspect Ratio, Empty, Field, Kbd, Label, Separator, Pagination, Table (apart from the row hover), Textarea, Input Group | no animation beyond colour `transition-*` | n/a |
 | Breadcrumb | link colour `transition-colors` | 150 ms hover tween |
